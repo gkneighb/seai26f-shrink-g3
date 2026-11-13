@@ -1,0 +1,162 @@
+# Pre-registration
+
+**OUTLINE, not final.** Drafted by an LLM (Claude Code) on 2026-11-13 from the
+assignment and the settled design decisions. Greg Neighbors and Taylor Brown
+write the final wording, fill in the win conditions, and remove this
+paragraph. The file is final before the tag `step0`; after that, every design
+change is logged in `GOALPOSTS.md`.
+
+## 1. Hypotheses
+
+Verbatim from the assignment (`docs/submit/uproj.md` in github.com/txt/seai26f):
+
+> **The Timm hypothesis.** Neuro-symbolic systems improve when
+> their symbolic half is factored into small reusable structures.
+> The ten skills are [synonyms](../lect/glossary.md#synonyms): one
+> machine (cluster, tree, leaf) wearing ten hats. Hence an LLM, or
+> a human, extends a well-factored library with less new code, and
+> fewer errors, than a monolithic one.
+
+> **The rival.** The ten skills are ten separate problems. Factoring
+> buys nothing: skill i+1 costs about the same whoever writes it,
+> and whatever library sits underneath.
+
+The assignment's prediction: "if the bars fall, reuse is real; if they stay
+flat, the rival wins."
+
+## 2. Domains and data
+
+*(One paragraph, to be written by Greg and Taylor: the three clients, the
+three MOOT datasets, why these three. Facts are in `README.md` and
+`docs/requirements.md`.)*
+
+| Domain | Client | Working file | Rows | Goals |
+|---|---|---|---|---|
+| smells | tech lead reviewing code | `data/smells.csv` | 445 | `Is_LM+`, `Is_FE+` |
+| deeparch | ML engineer paying a GPU bill | `data/deeparch.csv` | 1,000 of 4,096 | `Aws-theano-` |
+| xomo | project manager planning a build | `data/xomo.csv` | 1,000 of 10,000 | `EFFORT-`, `MONTHS-`, `DEFECTS-`, `RISKS-` |
+
+## 3. The seven treatments
+
+| # | Who writes skill i+1 | Background given | Sees and is told to reuse skills 1..i? |
+|---|---|---|---|
+| T1 | LLM | Python standard library | no |
+| T2 | LLM | Python standard library | yes |
+| T3 | LLM | numpy and scikit-learn | no |
+| T4 | LLM | numpy and scikit-learn | yes |
+| T5 | LLM | the ezr library (`harness/ezr.py`) | no |
+| T6 | LLM | the ezr library (`harness/ezr.py`) | yes |
+| T7 | Greg, by hand | his own earlier steps, in `machine/` | reuses as much as he can |
+
+## 4. Settled design decisions
+
+1. **Datasets.** smells (`misc/multiLabel`), deeparch (`systems/deeparch`),
+   xomo (`process/xomo_osp2`).
+2. **ezr for T5/T6.** A working Python port of ezr.lua, merged from Greg's
+   homework `eg1`–`eg6` plus the random-number helper from `eg0`, imported by
+   the generated scripts. Lecturer by email, Nov 11: "whatever works for you."
+3. **No-reuse arms (T1, T3, T5)** see only the requirement, not earlier skills.
+4. **Reuse arms (T2, T4, T6)** see the files for skills 1..i and are told to
+   reuse them.
+5. **Prompts** hold the client's one-line ask verbatim, the header
+   convention and an output note. No method words. No row numbers.
+6. **Quality.** Per step: `ran`, `valid`, `quality` (0 to 1), scored against
+   the data.
+7. **Counting.** Raw added lines from `git diff --numstat` between per-trial
+   tags; charts as % of each treatment's total.
+8. **Trials.** N = 10 per arm per domain; model pinned to
+   `claude-sonnet-5-5`; a fresh call per skill.
+9. **T7.** Greg builds the base inside the ladder, and it is counted. Same
+   RESULT line, same scoring code.
+10. **Label budget.** Twelve, for choose and race, in all three domains. The
+    library copy given to T5/T6 has `budget=12` in place of the homework's
+    50: the budget is a constant of the experiment, not a tuning knob.
+11. **Extras.** One-shot arms (T8–T10) are a switch, off by default. No
+    revise arm, no Lua arm.
+12. **ezr tuning.** Planned per domain after the first run: random picks of
+    `few`, `p`, `keepf`, `leaf`, `maxd`, `more`, `stop` (not `budget` or
+    `check`), scored by the mean quality of the saved T5/T6 scripts
+    re-executed under those settings. No new LLM calls.
+
+Reset protocol: one headless `claude -p` call per skill with tools off, no
+session persistence, no settings sources, a replaced system prompt, and no
+`CLAUDE.md`; a fresh directory and a fresh git repository per trial.
+
+## 5. Scoring rules
+
+Every script ends with a line `RESULT ` followed by JSON. The full formats,
+command lines and formulas are in `harness/README.md`; this section lists
+what Greg and Taylor must confirm before `step0`.
+
+**Constants.** Label budget 12. Remember asks for 5 rows. Guess hides the
+goals of 50 rows. Spot plants 5 rows and asks for 5. Blame scores at most 6
+factors. Fix is judged by the 5 nearest real rows; a changed number matches
+a real value within 5% of the column's spread. A quoted number matches the
+data within 1%. A script may run for 300 seconds.
+
+**Ranking.** Each goal is normalised 0 to 1; a row's distance to best is its
+root-mean-square distance from the ideal point, direction taken from the
+header. Ranks are tie-aware: a row's rank is the number of rows strictly
+better. Pick quality = max(0, 1 − 2 × rank ÷ (rows − 1)). The best (worst)
+quarter is every row with fewer than a quarter of the rows strictly better
+(worse); a tied group is in or out as a whole.
+
+| Skill | Quality |
+|---|---|
+| remember | mean pick quality of the five rows named |
+| guess | 1 − MAE ÷ MAE of guessing the column mean, floored at 0, averaged over goals |
+| certify | share of two answers (the named split; a planted coin split) agreeing with the course's `same` |
+| flow | F1 of the rows flagged on arrival against the best quarter of the whole file |
+| blame | mean lift of each factor in the quarter asked about, scaled to 0–1 (smells: best quarter; deeparch, xomo: worst quarter) |
+| justify | faithfulness: named columns exist, quoted values match the two rows, verdict matches the true order |
+| choose | pick quality of the first pick; 0 if more than twelve rows were labelled |
+| fix | share of the gap to the ask's own target that is closed, judged by the nearest real rows that have the changed values (targets: smells, neither flag; deeparch, the median bill; xomo, below the riskiest quarter's threshold on `RISKS-`) |
+| spot | recall of the planted rows (smells: odd settings; deeparch, xomo: outcomes that do not fit the settings) |
+| race | 0 unless the true best ranks first; then the picker's pick quality |
+
+**Per-domain choices.** Certify splits: smells `LOC_method` > 50 on both
+goals; deeparch `batch_size` = 1 on the bill; xomo `SCED` above its median
+on `RISKS-` only. Justify rows: best-ranked against middle-ranked (smells: a
+row with both flags against a row with neither). Fix row: worst-ranked
+(smells: a row with both flags). The harness chooses these rows and passes
+their numbers as command-line arguments.
+
+**How T7 is scored.** Through the same path: the harness prepares the same
+files for trial numbers 1 to 10 and scores the ladder's RESULT lines with
+the same code. T7 has ten quality scores per skill and one line count per
+step.
+
+**Known limits.**
+
+- *Smells choose and race are at ceiling.* 100 of 445 rows tie for best, so
+  twelve random rows include a best row about 95% of the time. Quality on
+  these two skills cannot separate a picker from chance in smells. The
+  random baseline is reported beside the scores, and for these two smells
+  skills only the line counts are compared across arms.
+- *Choose's label count is self-reported.* An automatic check flags scripts
+  whose picks change when the goals of unreported rows are hidden; it is a
+  flag for reading, not a score.
+- *Race's label count is not reported at all*, so the budget is not checked
+  there.
+
+## 6. Comparisons
+
+`same` (the course's: Cohen's d, Cliff's delta and Kolmogorov–Smirnov, all
+three) on every pair of treatments, per domain, for new lines and for
+quality. A difference is reported only when `same` says there is one.
+
+## 7. Win conditions for lines
+
+*(To be written by Greg and Taylor before `step0`: what result on new lines
+per step makes the Timm hypothesis win, what makes the rival win, and what
+counts as mixed, per domain and overall.)*
+
+## 8. Win conditions for quality
+
+*(To be written by Greg and Taylor before `step0`: what result on quality
+makes each side win, and how lines and quality combine into one verdict.)*
+
+## 9. Transfer across domains
+
+*(To be written: what evidence would show that machinery built for one
+domain was reused in the next.)*
