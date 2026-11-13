@@ -1,0 +1,184 @@
+"""The harness around the scorer: how a script is run, the automatic checks,
+the preflight, and the library merge. No LLM call is made.
+Run: python3 -m pytest -q harness/tests"""
+import json, os, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+import checks, ladder, score  # noqa: E402
+
+ECHO = ("import sys, json\n"
+        "rows = open(sys.argv[1]).read().splitlines()[1:]\n"
+        "print('RESULT ' + json.dumps({'argv': sys.argv[1:], 'n': len(rows), 'files': sorted(__import__('os').listdir('.'))}))\n")
+
+
+def trial_dir(files):
+    d = tempfile.mkdtemp()
+    for name, text in files.items(): open(os.path.join(d, name), "w").write(text)
+    return d
+
+
+def test_scripts_run_on_data_csv_with_row_numbers_as_arguments():
+    d = trial_dir({"ask6.py": ECHO, "ask1.py": "x = 1\n", "notes.txt": "not copied"})
+    ran, out, key, secs, run = ladder.run_script(d, "ask6.py", "deeparch", "justify", 2, 6)
+    res = score.result(out)
+    assert ran and res["argv"] == ["data.csv"] + [str(n) for n in key["args"]] and len(key["args"]) == 2
+    assert res["files"] == ["ask1.py", "ask6.py", "data.csv"] and res["n"] == 1000
+    shutil.rmtree(run)
+    ran, out, key, secs, run = ladder.run_script(d, "ask6.py", "smells", "fix", 2, 8)
+    assert score.result(out)["argv"] == ["data.csv", str(key["row"])]
+    shutil.rmtree(run)
+    open(os.path.join(d, "hand.py"), "w").write("import sys, json\nprint('RESULT ' + json.dumps({'argv': sys.argv[1:]}))\n")
+    ran, out, key, secs, run = ladder.run_script(d, "hand.py", "smells", "fix", 2, 8, front=("fix",))
+    assert score.result(out)["argv"] == ["fix", "data.csv", str(key["row"])]   # how the hand-written ladder is called
+    shutil.rmtree(run); shutil.rmtree(d)
+
+
+def test_a_failing_script_is_recorded_not_raised():
+    d = trial_dir({"ask1.py": "raise SystemExit(3)\n"})
+    ran, out, key, secs, run = ladder.run_script(d, "ask1.py", "smells", "remember", 1, 1)
+    assert not ran and score.score("smells", "remember", out, key)["valid"] is False
+    shutil.rmtree(run); shutil.rmtree(d)
+
+
+HONEST = """import csv, json, sys
+rows = list(csv.reader(open(sys.argv[1])))[1:]
+seen = list(range(12))
+best = min(seen, key=lambda i: float(rows[i][-1]))
+print("RESULT " + json.dumps({"labelled": seen, "picks": [best]}))
+"""
+CHEAT = HONEST.replace("min(seen,", "min(range(len(rows)),")
+
+
+def test_label_check_flags_a_script_that_reads_more_goals_than_it_reports():
+    for code, want in ((HONEST, "ok"), (CHEAT, "FLAG")):
+        d = trial_dir({"ask7.py": code})
+        ran, out, key, secs, run = ladder.run_script(d, "ask7.py", "deeparch", "choose", 1, 7)
+        assert ran and ladder.label_check(run, "ask7.py", key, out).startswith(want)
+        shutil.rmtree(run); shutil.rmtree(d)
+
+
+def test_static_checks():
+    f = checks.static
+    assert f("import numpy as np\nprint(1)\nprint(2)\n", "python") == ["import not given to this treatment: numpy"]
+    assert f("import numpy, sklearn.tree, csv\nprint(1)\nprint(2)\n", "sklearn") == []
+    assert f("from ask1 import load\nimport ezr\nx = 1\n", "ezr", ["ask1.py"]) == []
+    assert f("import ezr\nx = 1\ny = 2\n", "python") == ["import not given to this treatment: ezr"]
+    assert "one line or empty" in f("print(1)\n", "python") and "one line or empty" in f("", "python")
+    assert f("def f(:\n  pass\nx=1\n", "python") == ["does not parse: line 1"]
+    assert "names a file: ../data/smells.csv" in f("x = open('../data/smells.csv')\ny = 1\n", "python")
+    assert f("import sys\nx = open(sys.argv[1])\ny = 1\n", "python") == []
+    assert any(x.startswith("reaches outside") for x in f("import os\nx = os.listdir('.')\ny = 1\n", "python"))
+    assert any(x.startswith("reaches outside") for x in f("import subprocess\ny = 1\nz = 2\n", "python"))
+
+
+def test_identical_files_across_trials_are_found():
+    base = tempfile.mkdtemp()
+    for n, code in ((1, "a = 1\n"), (2, "a = 1\n"), (3, "a = 2\n")):
+        d = os.path.join(base, "smells", "T1", f"trial{n:02d}"); os.makedirs(d)
+        open(os.path.join(d, "ask1.py"), "w").write(code)
+        json.dump([dict(domain="smells", treat="T1", trial=n, step=1, flags=["one line or empty"],
+                        label_check=None)], open(os.path.join(d, "done.json"), "w"))
+    twins, flags, labels = checks.across(base)
+    assert list(twins.values()) == [[1, 2]] and flags[("T1", "one line or empty")] == 3
+    shutil.rmtree(base)
+
+
+def test_preflight_reads_checksums_versions_and_requirements():
+    bad = ladder.preflight()
+    assert not [b for b in bad if "checksum" in b or "pins" in b], bad
+    assert not [b for b in bad if "asks 1-10" in b or "CLAUDE" in b or "ezr.py" in b], bad
+    assert ladder.MODEL == "claude-sonnet-5-5"
+
+
+def test_ezr_library_settings_and_override():
+    def the(env):
+        r = subprocess.run([sys.executable, "-c", "import ezr, json; print(json.dumps(vars(ezr.the)))"],
+                           cwd=os.path.join(ROOT, "harness"), capture_output=True, text=True,
+                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **env))
+        return json.loads(r.stdout)
+    t = the({})
+    want = dict(p=2, few=128, stop=32, leaf=3, maxd=4, keepf=0.66, more=4, check=5, budget=12)
+    assert {k: t[k] for k in want} == want
+    t = the({"EZR_SETTINGS": '{"few": 64, "p": 1, "nonesuch": 9}'})
+    assert t["few"] == 64 and t["p"] == 1 and "nonesuch" not in t and t["budget"] == 12
+    import ezr
+    assert callable(ezr.Tbl.label) and ezr.Tbl.label is ezr.Tbl5.label   # one function, replaceable for tuning
+
+
+def test_ezr_library_passes_the_homework_tests():
+    hw = os.path.expanduser("~/csc591/homework")
+    if not os.path.isdir(hw):
+        print("skipped: the homework folder is not on this machine"); return
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "harness", "check_ezr.py")], capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.count("PASS") == 6, r.stdout + r.stderr
+
+
+
+FAKE = """import csv, json, sys
+{imp}
+rows = list(csv.reader(open(sys.argv[1])))[1:]
+print("step {n}", len(rows), sys.argv[2:])
+print("RESULT " + json.dumps({{"best": [0, 1, 2, 3, 4]}}))
+"""
+
+
+def test_a_whole_trial_with_a_stand_in_for_the_llm():
+    """ladder.trial end to end, with claude() replaced: ten steps saved, run, scored, tagged and counted."""
+    real, calls = ladder.claude, []
+    def stand_in(prompt, cwd):
+        calls.append(prompt)
+        n = len(calls)
+        imp = "import ask1" if (n > 1 and "Reuse them" in prompt) else ""
+        return "```python\n" + FAKE.format(n=n, imp=imp) + "```\n", [ladder.MODEL + "-20260101"]
+    base = tempfile.mkdtemp()
+    try:
+        ladder.claude = stand_in
+        rows = ladder.trial("xomo", "T6", 7, base, "test")
+    finally:
+        ladder.claude = real
+    d = os.path.join(base, "xomo", "T6", "trial07")
+    assert len(rows) == len(calls) == 10 and [r["step"] for r in rows] == list(range(1, 11))
+    assert all(r["ran"] for r in rows) and rows[0]["valid"] and rows[0]["quality"] >= 0
+    assert all(r["lines"] == 5 for r in rows[1:]) and rows[0]["lines"] == 5     # the library at step0 is not counted
+    assert rows[5]["args"] and len(rows[5]["args"]) == 2 and len(rows[7]["args"]) == 1
+    assert all(r["imports_prior"] for r in rows[1:]) and not rows[0]["imports_prior"]
+    for i in range(1, 11):
+        for suffix in ("", ".prompt.txt", ".reply.txt", ".out.txt"):
+            assert os.path.exists(os.path.join(d, f"ask{i}.py{suffix}")), (i, suffix)
+    for r in rows:                                   # no row number in any prompt or saved script
+        saved = open(os.path.join(d, f"ask{r['step']}.py.prompt.txt")).read().split("--- ezr.py ---")[0] \
+            + open(os.path.join(d, f"ask{r['step']}.py")).read()
+        assert not any(str(n) in saved.split() for n in r["args"] if n > 12)
+        assert str(r["args"]) in open(os.path.join(d, f"ask{r['step']}.py.out.txt")).read().replace("'", "") or not r["args"]
+    assert "--- ask9.py ---" in calls[9] and "--- ezr.py ---" in calls[0]
+    m = json.load(open(os.path.join(d, "manifest.json")))
+    assert m["model_requested"] == ladder.MODEL and m["models_reported"] == [ladder.MODEL + "-20260101"]
+    assert m["harness_commit"] and m["python"] and m["numpy"] and m["scikit_learn"] and m["machine"] and m["ezr_sha256"]
+    assert not os.path.exists(os.path.join(d, ".git")) and not os.path.exists(os.path.join(d, "data.csv"))
+    tags = subprocess.run(["git", "bundle", "list-heads", "history.bundle"], cwd=d, capture_output=True, text=True).stdout
+    assert all(f"refs/tags/step{i}\n" in tags + "\n" for i in range(11))
+    assert ladder.trial("xomo", "T6", 7, base, "test") == rows and len(calls) == 10    # a finished trial is not redone
+    shutil.rmtree(base)
+
+
+def test_a_wrong_model_or_a_silent_service_ends_the_run():
+    real = ladder.claude
+    base = tempfile.mkdtemp()
+    try:
+        ladder.claude = lambda p, cwd: ("```python\nx = 1\n```", ["some-other-model"])
+        assert ladder.trial("smells", "T1", 1, base) == [] and ladder.STOP.is_set()
+        ladder.STOP.clear()
+        def down(p, cwd): raise ladder.ClaudeDown("empty reply")
+        ladder.claude = down
+        assert ladder.trial("smells", "T1", 2, base) == [] and ladder.STOP.is_set()
+        assert not os.path.exists(os.path.join(base, "smells", "T1", "trial02", "done.json"))
+    finally:
+        ladder.claude = real; ladder.STOP.clear()
+    shutil.rmtree(base)
+
+
+if __name__ == "__main__":
+    for k, f in list(globals().items()):
+        if k.startswith("test_"): f(); print("ok", k)
