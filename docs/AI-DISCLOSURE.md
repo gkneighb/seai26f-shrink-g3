@@ -33,3 +33,11 @@ it was caught. (The assignment: "zero caught errors reads as zero checking.")
    was its position in a sorted list, so rows tied for best scored
    unevenly (in smells, 100 rows tie for best). Caught in review of the
    build instructions against the data; replaced by a tie-aware rank.
+2. 2026-11-13, build instructions, revision 2: the harness was to name the
+   rows for justify and fix in the prompt's output note. A generated script
+   would then hold the best-ranked row's number, and the reuse arms (T2,
+   T4, T6) would read it out of that file when writing choose and race,
+   while the no-reuse arms could not. Caught in review of the instructions,
+   before any code was written. Row numbers now reach a script only as
+   command-line arguments; none is in a prompt or a saved script, and
+   `harness/tests` checks this.
