@@ -89,7 +89,8 @@ command lines and formulas are in `harness/README.md`; this section lists
 what Greg and Taylor must confirm before `step0`.
 
 **Constants.** Label budget 12. Remember asks for 5 rows. Guess hides the
-goals of 50 rows. Spot plants 5 rows and asks for 5. Blame scores at most 6
+goals of 50 rows. Spot plants 5 rows and asks for 5; in smells each planted row has 8 inputs
+set far out of range. Blame scores at most 6
 factors. Fix is judged by the 5 nearest real rows; a changed number matches
 a real value within 5% of the column's spread. A quoted number matches the
 data within 1%. A script may run for 300 seconds.
@@ -111,7 +112,7 @@ quarter is every row with fewer than a quarter of the rows strictly better
 | justify | faithfulness: named columns exist, quoted values match the two rows, verdict matches the true order |
 | choose | pick quality of the first pick; 0 if more than twelve rows were labelled |
 | fix | share of the gap to the ask's own target that is closed, judged by the nearest real rows that have the changed values (targets: smells, neither flag; deeparch, the median bill; xomo, below the riskiest quarter's threshold on `RISKS-`) |
-| spot | recall of the planted rows (smells: odd settings; deeparch, xomo: outcomes that do not fit the settings) |
+| spot | recall of the planted rows (smells: a copy of a real method with 8 inputs between one and two spreads above the column's largest value; deeparch, xomo: outcomes that do not fit the settings) |
 | race | 0 unless the true best ranks first; then the picker's pick quality |
 
 **Per-domain choices.** Certify splits: smells `LOC_method` > 50 on both

@@ -78,6 +78,7 @@ fields above with usable values. `ran` means the exit code was 0.
 | `N_BEST` | 5 | rows asked for in remember |
 | `N_HIDDEN` | 50 | rows whose goals are hidden in guess |
 | `N_PLANTED` | 5 | rows planted, and rows asked for, in spot |
+| `N_ODD` | 8 | spot, smells only: inputs of each planted row that are set far out of range |
 | `N_FACTORS` | 6 | factors scored in blame |
 | `N_NEAR` | 5 | real rows that judge a proposed fix |
 | `FIX_TOL` | 0.05 | fix: a number matches a changed value within 5% of the column's spread |
@@ -130,7 +131,7 @@ it. Rank fraction is rank ÷ (rows − 1).
 | fix: the row | a row with both flags | worst-ranked | worst-ranked |
 | fix: badness | mean of the two flags | `Aws-theano-` | `RISKS-` |
 | fix: target | 0 (neither flag) | the median bill | the lowest `RISKS-` in the riskiest quarter |
-| spot: planted rows | 5 extra rows, each input taken from a different random row | 5 existing rows keep their settings and get the goals of a row from the opposite quarter | as deeparch |
+| spot: planted rows | 5 extra rows: each is a copy of a random real row with 8 of its number inputs set to between one and two spreads above the column's largest value | 5 existing rows keep their settings and get the goals of a row from the opposite quarter | as deeparch |
 
 "Middle-ranked" is the tied group that holds the median row. In fix, a
 changed value matches a real row's value exactly for a symbol column, and

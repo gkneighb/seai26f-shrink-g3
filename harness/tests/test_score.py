@@ -195,6 +195,32 @@ def test_xomo_ignored_columns_cannot_be_fixed_or_planted():
     assert run("xomo", "fix", {"changes": {"AAX": 1}})[0]["quality"] == 0.0
 
 
+def test_smells_planted_rows_are_found_by_plain_outlier_measures():
+    """The first planting (each input from a different real row) hid the rows: no plain measure ranked one in the
+    top 5, and every script in the shakedown scored 0. A planted row must now top two plain measures."""
+    for trial in (1, 2, 3):
+        d0 = tempfile.mkdtemp()
+        key = score.prepare("smells", "spot", trial, 9, d0)
+        h, got = score.read(os.path.join(d0, "data.csv"))
+        shutil.rmtree(d0)
+        xs = score.input_ix(h)
+        X = [[float(r[c]) for c in xs] for r in got]
+        mu = [sum(c) / len(c) for c in zip(*X)]
+        sd = [(sum((v - m) ** 2 for v in c) / len(c)) ** .5 or 1 for c, m in zip(zip(*X), mu)]
+        Z = [[(v - m) / s for v, m, s in zip(r, mu, sd)] for r in X]
+        far = [sum(abs(v) for v in r) for r in Z]                                     # distance from the average row
+        alone = [min(sum((a - b) ** 2 for a, b in zip(r, q)) for j, q in enumerate(Z) if j != i)
+                 for i, r in enumerate(Z)]                                            # distance to the nearest row
+        for measure in (far, alone):
+            top = sorted(range(len(Z)), key=lambda i: -measure[i])[:5]
+            assert sorted(top) == key["planted"], (trial, top, key["planted"])
+        h0, rows = score._load("smells")                       # each planted row: a real row with N_ODD inputs out of range
+        hi = [max(float(r[c]) for r in rows) for c in xs]
+        for i in key["planted"]:
+            assert sum(float(got[i][c]) > m for c, m in zip(xs, hi)) == score.N_ODD
+            assert [got[i][c] for c in score.goal_ix(h)] in [[r[c] for c in score.goal_ix(h)] for r in rows]
+
+
 def test_spot_finds_planted_rows():
     for dom, extra in (("smells", 5), ("deeparch", 0), ("xomo", 0)):
         h, rows, d, _ = truth(dom)

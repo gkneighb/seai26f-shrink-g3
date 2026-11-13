@@ -41,6 +41,7 @@ BUDGET = 12        # labels for choose and race, all three domains
 N_BEST = 5         # remember: rows asked for
 N_HIDDEN = 50      # guess: rows whose goals are hidden
 N_PLANTED = 5      # spot: rows planted, and rows asked for
+N_ODD = 8          # spot, smells: inputs of a planted row that are set far out of range
 N_FACTORS = 6      # blame: factors scored
 N_NEAR = 5         # fix: real rows that judge a proposed change
 FIX_TOL = 0.05     # fix: a number matches a changed value within this share of the column's spread
@@ -250,12 +251,16 @@ def prepare(domain, skill, trial, step, outdir):
         row = r.choice(tied(d2h(header, rows), FIX[domain]["row"]))
         key.update(row=row, args=[row])
     elif skill == "spot":
-        if domain == "smells":                   # odd settings: each input from a different row
-            xs = input_ix(header)
+        if domain == "smells":                   # odd settings: a real row with N_ODD inputs far out of range
+            cols = {i: [num(x[i]) for x in rows] for i in input_ix(header) if is_num(header[i])}
+            live = sorted(i for i, v in cols.items() if max(v) > min(v))
             planted = []
             for _ in range(N_PLANTED):
                 new = list(rows[r.randrange(len(rows))])
-                for i in xs: new[i] = rows[r.randrange(len(rows))][i]
+                for i in r.sample(live, N_ODD):  # one to two spreads above the column's largest value
+                    lo, hi = min(cols[i]), max(cols[i])
+                    v = hi + (hi - lo) * r.uniform(1, 2)
+                    new[i] = str(int(round(v))) if all(c == int(c) for c in cols[i]) else f"{v:.4f}"
                 planted.append(new)
             at = sorted(r.sample(range(len(rows) + N_PLANTED), N_PLANTED))
             src, pl = iter(rows), iter(planted)

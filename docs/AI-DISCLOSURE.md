@@ -41,3 +41,13 @@ it was caught. (The assignment: "zero caught errors reads as zero checking.")
    before any code was written. Row numbers now reach a script only as
    command-line arguments; none is in a prompt or a saved script, and
    `harness/tests` checks this.
+3. 2026-11-13, `harness/score.py`, spot in smells: the harness planted five
+   rows built by taking each input from a different real row. Every value
+   in such a row is ordinary, so the rows were not strange; the real data
+   holds more extreme methods. Caught by the shakedown: all six scripts
+   scored 0, and none of four standard outlier measures ranked a planted
+   row in the top 5 of 450. A planted row is now a copy of a real row with
+   8 inputs set far above the column's largest value, and `harness/tests`
+   checks that two plain measures find all five. The six saved scripts,
+   re-run on the new files with no new LLM call, score 0.0 to 1.0 (mean
+   0.6); the other 54 steps reproduce their scores.
