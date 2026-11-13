@@ -17,5 +17,5 @@ for src, dst, n in JOBS:
         random.seed(SEED)
         body = random.sample(body, n)
     with open(os.path.join(HERE, dst), "w", newline="") as f:
-        csv.writer(f).writerows([head] + body)
+        csv.writer(f, lineterminator="\n").writerows([head] + body)
     print(f"{dst}: {len(body)} rows, {len(head)} columns")
