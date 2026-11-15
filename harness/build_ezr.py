@@ -2,7 +2,7 @@
 """build_ezr.py: merge the homework ports eg0..eg6 into one library file,
 harness/ezr.py, the library given to T5 and T6 (BUILD-INSTRUCTIONS.md, step 3).
 
-    python3 harness/build_ezr.py [--homework ~/csc591/homework]
+    python3 harness/build_ezr.py [--homework harness/homework]
 
 Kept: every top-level class, function and constant of eg0/rand.py and
 eg1..eg6 (comments and docstrings included), in that order.
@@ -24,6 +24,7 @@ Check the merge with harness/check_ezr.py.
 """
 import argparse, ast, os, re
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 BUDGET = 12   # the experiment's label budget (PREREG.md); the homework default is 50
 OVERRIDE = '''
 def _override():
@@ -99,9 +100,9 @@ def settings_of(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--homework", default=os.path.expanduser("~/csc591/homework"))
+    ap.add_argument("--homework", default=os.path.join(HERE, "homework"))
     a = ap.parse_args()
-    hw = a.homework
+    hw = os.path.abspath(a.homework)
     parts = [HEADER]
     sets = settings_of(os.path.join(hw, "eg6", "eg6.py"))
     lit = lambda v: v if re.fullmatch(r"-?[0-9.]+", v) else repr(v)

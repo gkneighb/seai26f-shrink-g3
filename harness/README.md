@@ -15,7 +15,8 @@ Use a Python with the packages in `requirements.txt`.
 | `aggregate.py` | Tables, `same` on every pair, and one chart per domain, into `results/` |
 | `reexec.py` | Runs saved scripts again, optionally under other library settings (the tuning step) |
 | `stats.py` | The course's `same` (Cohen's d, Cliff's delta, Kolmogorov–Smirnov), ported from `ezr.lua` |
-| `build_ezr.py`, `check_ezr.py` | Build `ezr.py` from the homework ports `eg0`–`eg6`; run the homework's tests against it |
+| `build_ezr.py`, `check_ezr.py` | Build `ezr.py` from the homework ports in `homework/`; run the homework's tests against it |
+| `homework/` | The sources `ezr.py` is built from: `eg0/rand.py`, `eg1`–`eg6` and the `auto93.csv` their tests read. Copies of Greg's course homework; not used by any trial |
 | `ezr.py` | The library given to T5 and T6. Generated; do not edit |
 | `tests/` | Tests of the instrument: `python3 -m pytest -q harness/tests` |
 

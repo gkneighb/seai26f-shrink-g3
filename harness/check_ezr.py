@@ -2,7 +2,7 @@
 """check_ezr.py: run each homework week's own tests (eg1..eg6 test_all)
 against the merged harness/ezr.py instead of the week's own code.
 
-    python3 harness/check_ezr.py [--homework ~/csc591/homework]
+    python3 harness/check_ezr.py [--homework harness/homework]
 
 For week N: import egN (and, through it, eg0..egN-1), then point every
 library name in those modules at the merged file (each week's Tbl at the
@@ -17,9 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--homework", default=os.path.expanduser("~/csc591/homework"))
+    ap.add_argument("--homework", default=os.path.join(HERE, "homework"))
     a = ap.parse_args()
-    hw = a.homework
+    hw = os.path.abspath(a.homework)
     for d in ("eg0", "eg1", "eg2", "eg3", "eg4", "eg5", "eg6"):
         sys.path.insert(0, os.path.join(hw, d))
     sys.path.insert(0, HERE)

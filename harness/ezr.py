@@ -277,7 +277,7 @@ class Sym:
 #    algebraic inverse of the forward pass. Floats are binary
 #    fractions of fixed width, so every add rounds, and adding then
 #    subtracting the same 50 values retraces a slightly different path
-#    -- measured here at about 1e-16, one unit in the last place. "=="
+#    -- measured here at 3.3e-16, a few units in the last place. "=="
 #    asks whether the exact bits match; what we mean is "equal to
 #    within rounding", which is a tolerance. Never compare computed
 #    floats with ==.
@@ -800,8 +800,8 @@ class Tree:
 #    order, so "tot - here" still subtracts correctly but now
 #    names a split that no test on x can produce -- while the
 #    threshold attached to it builds a different split
-#    entirely. Nothing crashes, and since `least` keeps the
-#    LOWEST score, the worst-wrong score wins. See test_sorted.
+#    entirely. Nothing crashes, and `least` keeps the LOWEST
+#    claim, true or not, so a flattered cut wins. See test_sorted.
 # 2. The floor on leaf size drops from 3 rows to 1, but at the
 #    default --maxd=4 almost nothing follows: 14 leafs become
 #    15 with one singleton, because depth, not the.leaf, stops
@@ -816,9 +816,9 @@ class Tree:
 #    leaf; every other branch collapses for free. 80 of the 256
 #    prunings still score val 0.17, and the smallest needs 5
 #    leafs instead of 14. Prefer that one: same claim, shorter
-#    to read, so the model stays arguable -- and what it drops
-#    are the branches resting on the fewest rows, which is
-#    where the fitting of noise lives. See test_prune.
+#    to read, so the model stays arguable. It keeps only the
+#    path to the best leaf and folds every side subtree, big
+#    (176 rows) or small, into one leaf. See test_prune.
 # 4. Line 1 is the header, which is where you learn what better
 #    even means: Lbs- is minimized, Acc+ and Mpg+ maximized.
 #    Line 2 is the baseline to beat -- all 398 cars, d2h 0.53,
