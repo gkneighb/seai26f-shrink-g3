@@ -236,8 +236,10 @@ scikit-learn, then the Python standard library. The test is on the two ends,
 among the arms that are told to reuse: T6 against T2.
 
 - **Timm wins** a domain if `same` says DIFFERENT and T6's mean is lower.
-- **The rival wins** a domain if `same` says SAME.
-- **Mixed** if `same` says DIFFERENT and T6's mean is higher.
+- **The rival wins** a domain if `same` says SAME, or if it says DIFFERENT
+  and T6's mean is higher: the better-factored library needed more new
+  code, which is evidence against Timm, just as a pair against Timm blocks
+  a win in the reuse test.
 
 Overall as above: at least two of three domains. T4 against T2, T6 against
 T4, and the same three pairs among the no-reuse arms are reported and not
