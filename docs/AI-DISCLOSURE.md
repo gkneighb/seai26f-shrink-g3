@@ -9,13 +9,13 @@ this file.
 | Part | Written by | Status |
 |---|---|---|
 | `machine/` (the hand-written ladder, treatment T7, tags `step1`–`step10`) | Greg Neighbors, by hand | not started; no LLM writes or edits anything in this folder |
-| `docs/requirements.md` | drafted by an LLM (Claude) from the data | reviewed by Taylor Brown for #8 on 2026-11-15, with an LLM (Claude Code) checking the asks, glossary and figures against the data; Greg Neighbors reviews the change; approved verbally by the lecturer, see `docs/approval.md` (#9) |
+| `docs/requirements.md` | drafted by an LLM (Claude) from the data | reviewed by Taylor Brown for #8 on 2026-11-15, with an LLM (Claude Code) checking the asks, glossary and figures against the data; Greg Neighbors reviews the change; approved by the lecturer by email on 2026-11-08, see `docs/approval.md` (#9) |
 | `PREREG.md` | outline by an LLM (Claude Code); hypotheses copied verbatim from the assignment | outline only; Greg and Taylor write the final wording and the win conditions |
 | `GOALPOSTS.md`, this file | LLM (Claude Code) wrote the headers and this table | entries are added by whoever makes the change |
 | `harness/ladder.py`, `harness/score.py`, `harness/checks.py`, `harness/aggregate.py`, `harness/reexec.py`, `harness/t7.py`, `harness/check_ezr.py`, `harness/ezr-lua/trace.lua`, `harness/ezr-lua/trace.py` | LLM (Claude Code, Nov 13), ported from the earlier repo's instrument (also LLM-written, Nov 11) under `BUILD-INSTRUCTIONS.md` | instrument code: it measures the experiment and is not part of any treatment |
 | `harness/stats.py` | LLM port, line for line, of the course's `same` in `ezr.lua` | instrument code |
 | `harness/ezr-lua/ezr.lua`, `harness/ezr-lua/ezr-lib.lua`, `harness/ezr-lua/auto93.csv` | Tim Menzies, for the course (MIT licence); copied byte for byte | the original library and its sample data; reference only, not used by any trial |
-| `harness/ezr-lua/ezr-verbose.lua` | a long-hand rewrite of `ezr.lua` supplied by Taylor Brown; how it was written is Taylor's to state here | what `harness/ezr.py` was ported from |
+| `harness/ezr-lua/ezr-verbose.lua` | a long-hand rewrite of `ezr.lua` by Taylor Brown, written by hand; an LLM (Claude, in the claude.ai chat) suggested the long-hand names and wrote or polished the comments | what `harness/ezr.py` was ported from |
 | `harness/ezr.py` | LLM (Claude Code, Nov 15): a port of `ezr-verbose.lua` to Python; `budget` set to 12 | the library given to T5 and T6. Checked by `harness/check_ezr.py`, which runs the Lua and the Python on the same data and seeds: 40 runs, about 6,600 lines, none differing except where Lua's own dictionary order is undefined |
 | `harness/tests/`, `tests/` | LLM (Claude Code) | tests of the instrument, and behaviour-only tests of the ladder |
 | `harness/README.md`, `requirements.txt`, `.gitignore` | LLM (Claude Code) | tooling |
