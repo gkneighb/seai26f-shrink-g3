@@ -1,7 +1,5 @@
 # Requirements
 
-**DRAFT of 2026-11-13, not yet reviewed.** Drafted by an LLM (Claude) from the data; to be reviewed and edited by Greg Neighbors and Taylor Brown, then shown to the lecturer. Remove this paragraph when the file is final.
-
 Three clients, three MOOT datasets, one shared codebase. Twenty asks per domain in the client's words, each tagged with the skill it demos. Asks 1–10 are the ladder, one per skill in order, and are the lines given to every treatment. Asks 11–20 are the second lap.
 
 Skills: remember, guess, certify, flow, blame, justify, choose, fix, spot, race.
@@ -101,11 +99,11 @@ Skills: remember, guess, certify, flow, blame, justify, choose, fix, spot, race.
 | 17 | "Among the plans with the tightest schedule, find me the least bad one without reviewing them all." | choose |
 | 18 | "Warn me the moment a new plan would be the riskiest we've seen." | flow |
 | 19 | "Which plans have outcomes that don't fit their settings, and which outcome is the odd one?" | spot |
-| 20 | "My assistant manager's rule of thumb is: most relaxed schedule, most testing. Does your picker find better plans than that rule does?" | race |
+| 20 | "My assistant manager's rule of thumb is: most relaxed schedule, most testing. Do the plans you pick beat that rule?" | race |
 
-**Glossary.** Standard COCOMO II names (to be verified before this file is final). KLOC size; SCED schedule (higher = more relaxed); ACAP analyst capability; AEXP application experience; LTEx language and tool experience; PCON staff continuity; TEAM team cohesion; PMAT process maturity; PREC familiarity with this kind of project; FLEx development flexibility; RESL architecture and risk resolution; TOOL tool use; CPLx product complexity; ETAT execution testing and tools; DATA database size; DOCU documentation required; RUSE required reusability; TIME execution-time constraint; STOR storage constraint. Constant here: PCAP, PLEx, PVOL, RELY, SITE.
+**Glossary.** MOOT does not define the columns. The names below follow COCOMO II, except for the defect-removal factors, which come from COQUALMO, one of the models XOMO combines. Checked against the data: 18 rated factors and size vary, and five factors are constant. KLOC size in thousands of lines; SCED required schedule (higher = more relaxed, confirmed by the data); ACAP analyst capability; AEXP application experience (APEX in COCOMO II); LTEx language and tool experience; PCON personnel continuity; TEAM team cohesion; PMAT process maturity; PREC precedentedness, familiarity with this kind of project; FLEx development flexibility; RESL architecture and risk resolution; TOOL use of software tools; CPLx product complexity; ETAT execution testing and tools (COQUALMO); DATA database size; DOCU documentation matched to life-cycle needs; RUSE required reusability; TIME execution-time constraint; STOR main-storage constraint. Constant here: PCAP programmer capability, PLEx platform experience, PVOL platform volatility, RELY required reliability, SITE multisite development. Ignored by the harness (see the notes): AAX automated analysis and PRX peer reviews, COQUALMO's other two defect-removal factors; BX, not defined in MOOT or COCOMO II, so its meaning is unverified.
 
-**Notes from the data.** A more relaxed schedule means more months (+0.48) and much less risk (−0.78). Size drives effort, months and defects. Testing cuts defects (−0.39). Team cohesion and complexity barely matter. `AAX` and `PRX`, two strong predictors of defects, are ignored because their names end in a capital X; the file is left as shipped and this is reported. Plans are random draws spread evenly over the ranges, so spot (9, 19) is about outcomes that don't fit.
+**Notes from the data.** Correlations are for the full 10,000-row file; the 1,000-row sample is within 0.02. A more relaxed schedule means more months (+0.48) and much less risk (−0.78). Size drives effort, months and defects. Testing cuts defects (−0.39). Team cohesion and complexity barely matter. `AAX`, `BX` and `PRX` are ignored because their names end in a capital X, which marks a column to skip; the file is left as shipped and this is reported. `AAX` and `PRX` are strong predictors of defects (−0.33, −0.49); `BX` moves no outcome by more than 0.03. Plans are random draws spread evenly over the ranges, so spot (9, 19) is about outcomes that don't fit.
 
 ---
 
