@@ -180,6 +180,15 @@ def test_a_whole_trial_with_a_stand_in_for_the_llm():
     m = json.load(open(os.path.join(d, "manifest.json")))
     assert m["model_requested"] == ladder.MODEL and m["models_reported"] == [ladder.MODEL + "-20260101"]
     assert m["harness_commit"] and m["python"] and m["numpy"] and m["scikit_learn"] and m["machine"] and m["ezr_sha256"]
+    r = m["reset"]                                                   # the reset rule, as each trial records it
+    assert r["command"] == [("<system prompt>" if a == ladder.SYSTEM else a) for a in ladder.claude_cmd()]
+    for flags in (["--tools", ""], ["--setting-sources", ""], ["--no-session-persistence"], ["--strict-mcp-config"],
+                  ["--disable-slash-commands"], ["--system-prompt", "<system prompt>"], ["--model", ladder.MODEL]):
+        at = r["command"].index(flags[0]); assert r["command"][at:at + len(flags)] == flags
+    assert len(r["system_prompt_sha256"]) == 64 and r["claude_md_found"] == []
+    one = os.path.join(base, "CLAUDE.md"); open(one, "w").write("x")  # one above a trial folder is found
+    assert ladder.claude_md(d)[:1] == [one] and ladder.reset_record(d)["claude_md_found"] == [one]
+    os.remove(one)
     assert not os.path.exists(os.path.join(d, ".git")) and not os.path.exists(os.path.join(d, "data.csv"))
     tags = subprocess.run(["git", "bundle", "list-heads", "history.bundle"], cwd=d, capture_output=True, text=True).stdout
     assert all(f"refs/tags/step{i}\n" in tags + "\n" for i in range(11))
