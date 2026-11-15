@@ -276,13 +276,15 @@ Overall: for or against Timm if it holds in at least two of the three
 domains; otherwise neither.
 
 **One verdict from lines and quality.** The lines verdict decides and
-quality can veto it:
+quality can veto it, for either side:
 
 - **Timm wins** if the reuse test on lines (section 7) goes to Timm overall
   and quality is not against Timm overall.
-- **The rival wins** if the reuse test on lines goes to the rival overall.
-- **Mixed** is anything else: lines mixed, or less code bought with more
-  errors (lines for Timm, quality against).
+- **The rival wins** if the reuse test on lines goes to the rival overall
+  and quality is not for Timm overall.
+- **Mixed** is anything else: lines mixed; less code bought with more
+  errors (lines for Timm, quality against); or no less code but fewer
+  errors (lines for the rival, quality for Timm).
 
 Quality alone cannot give Timm a win: with several skills near ceiling, a
 quality verdict of "neither" is the expected outcome and is no evidence
