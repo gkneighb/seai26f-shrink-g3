@@ -163,6 +163,32 @@ def sh(cmd, cwd, timeout=600, inp=None, env=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, input=inp, env=env)
 
 
+def claude_cmd():
+    """The command for every call: headless, no tools, no session kept, no settings read, no MCP servers, no
+    slash commands, and our own system prompt in place of the default. This is the reset rule in one place."""
+    return ["claude", "-p", "--model", MODEL, "--tools", "", "--no-session-persistence",
+            "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
+            "--system-prompt", SYSTEM, "--output-format", "json"]
+
+
+def claude_md(start):
+    """Every CLAUDE.md or CLAUDE.local.md in `start` or a folder above it. The reset rule wants none."""
+    found, d = [], os.path.abspath(start)
+    while True:
+        found += [os.path.join(d, name) for name in ("CLAUDE.md", "CLAUDE.local.md") if os.path.exists(os.path.join(d, name))]
+        if os.path.dirname(d) == d: return found
+        d = os.path.dirname(d)
+
+
+def reset_record(cwd):
+    """What a trial's manifest says about the reset rule: the flags every call used, and what was checked."""
+    return dict(command=[("<system prompt>" if a == SYSTEM else a) for a in claude_cmd()],
+                system_prompt_sha256=hashlib.sha256(SYSTEM.encode()).hexdigest(),
+                calls="each call is a new process; nothing is carried from one call to the next",
+                directory="made new for this trial, with its own git repository",
+                claude_md_found=sorted(set(claude_md(cwd) + claude_md(ROOT))))
+
+
 SPEND = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 
 
@@ -182,9 +208,7 @@ def claude(prompt, cwd):
     the service said the step cost: calls answered (more than 1 after a retry), cost_usd, and tokens in and
     out. Recorded for the report; never used in a score or a line count."""
     spend = dict(calls=0, cost_usd=0.0, cost_basis=None, **{k: 0 for k in SPEND})
-    cmd = ["claude", "-p", "--model", MODEL, "--tools", "", "--no-session-persistence",
-           "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
-           "--system-prompt", SYSTEM, "--output-format", "json"]
+    cmd = claude_cmd()
     err = "empty reply"
     for attempt in range(3):
         with LOCK:
@@ -298,12 +322,7 @@ def preflight():
         if m and have.get(m.group(1)) != m.group(2):
             bad.append(f"{m.group(1)} is {have.get(m.group(1))}, requirements.txt pins {m.group(2)}")
     if MODEL != "claude-sonnet-5-5": bad.append(f"model is {MODEL}, not the pinned claude-sonnet-5-5")
-    d = ROOT
-    while True:
-        for name in ("CLAUDE.md", "CLAUDE.local.md"):
-            if os.path.exists(os.path.join(d, name)): bad.append(f"{os.path.join(d, name)} exists; the reset rule forbids it")
-        if os.path.dirname(d) == d: break
-        d = os.path.dirname(d)
+    bad += [f"{f} exists; the reset rule forbids it" for f in claude_md(ROOT)]
     if not os.path.exists(EZR): bad.append("harness/ezr.py is missing")
     for dom in DOMAINS:
         try: asks(dom)
@@ -311,7 +330,7 @@ def preflight():
     return bad
 
 
-def manifest(domain, treat, n, label, reported):
+def manifest(domain, treat, n, label, reported, cwd=None):
     v = versions()
     return dict(domain=domain, treatment=treat, trial=n, label=label or None,
                 model_requested=MODEL, models_reported=sorted(reported),
@@ -322,7 +341,8 @@ def manifest(domain, treat, n, label, reported):
                 date=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 switches=dict(oneshot=ONESHOT, budget=score.BUDGET, hidden=score.N_HIDDEN, planted=score.N_PLANTED),
                 data_sha256=sha(os.path.join(ROOT, score.DATA[domain])),
-                ezr_sha256=sha(EZR) if TREATMENTS[treat]["background"] == "ezr" else None)
+                ezr_sha256=sha(EZR) if TREATMENTS[treat]["background"] == "ezr" else None,
+                reset=reset_record(cwd or ROOT))
 
 
 # ------------------------------------------------------------------ one trial
@@ -383,7 +403,7 @@ def trial(domain, treat, n, base, label=""):
         prior.append(fname)
         print(f"{domain} {treat} trial{n:02d} ask{step + 1}: {'ran' if ran else 'FAILED'}, "
               f"{'valid RESULT' if sc['valid'] else 'no valid RESULT'}", flush=True)
-    json.dump(manifest(domain, treat, n, label, reported), open(os.path.join(cwd, "manifest.json"), "w"), indent=1)
+    json.dump(manifest(domain, treat, n, label, reported, cwd), open(os.path.join(cwd, "manifest.json"), "w"), indent=1)
     json.dump(rows, open(os.path.join(cwd, "done.json"), "w"), indent=1)
     # Keep the trial's own git history (tags step0..step10) as one bundle file and
     # drop the nested .git, so the parent repo can commit the generated files.

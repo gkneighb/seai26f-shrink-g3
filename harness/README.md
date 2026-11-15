@@ -236,3 +236,11 @@ Each trial writes `manifest.json`: model requested and reported, harness
 commit, Claude command-line version, Python and package versions, machine
 name, date, switch values, and checksums of the data and the library. Each
 step records the checksum of the file it was run on.
+
+The manifest's `reset` entry is the record of the reset rule for that trial:
+`command`, the flags every call was made with (headless, no tools, no
+session kept, no settings read, no MCP servers, no slash commands, a
+replaced system prompt, whose checksum is beside it); that each call was a
+new process, in a directory made new for the trial; and `claude_md_found`,
+every `CLAUDE.md` in the trial's folder, the repository or any folder above
+them, which must be empty.
