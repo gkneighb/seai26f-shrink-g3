@@ -67,7 +67,11 @@ three MOOT datasets, why these three. Facts are in `README.md` and
 8. **Trials.** N = 10 per arm per domain; model pinned to
    `claude-sonnet-5-5`; a fresh call per skill.
 9. **T7.** Greg builds the base inside the ladder, and it is counted. Same
-   RESULT line, same scoring code.
+   RESULT line, same scoring code. The ladder runs on smells (`step1` to
+   `step10`) and is then extended to deeparch (`xfer2`) and xomo (`xfer3`);
+   see section 9. T7's per-step line counts exist for smells only. The rule
+   that nothing outside `machine/` is committed on `main` runs from `step1`
+   to `xfer3`.
 10. **Label budget.** Twelve, for choose and race, in all three domains. The
     library copy given to T5/T6 has `budget=12` in place of the homework's
     50: the budget is a constant of the experiment, not a tuning knob.
@@ -247,5 +251,47 @@ makes each side win, and how lines and quality combine into one verdict.)*
 
 ## 9. Transfer across domains
 
-*(To be written: what evidence would show that machinery built for one
-domain was reused in the next.)*
+**Design (agreed in #2).** Only T7 is tested for transfer. Greg builds the
+ten skills for smells first, tagged `step1` to `step10` from an empty
+`machine/` at `step0`. He then extends the same code to deeparch, tagged
+`xfer2`, and then to xomo, tagged `xfer3`. The order, smells, then deeparch,
+then xomo, is fixed here before any ladder code exists. It is the order used
+everywhere else in the project, so it was not picked to suit the result. It
+is also the harder direction: code written for two yes/no goals to maximise
+has to stretch to one numeric goal, and then to four, all to minimise. A
+transfer is finished when the ladder tests for that domain pass
+(`tests/test_ladder.py`: 10 tests at `step10`, 20 at `xfer2`, 30 at
+`xfer3`).
+
+**What is counted.** New lines under the same rule as every other
+treatment (settled decision 7): raw added lines from `git diff --numstat`
+under `machine/`, between tags. Three numbers:
+
+- *Build*, smells: `step0` to `step10`, the sum of the ten per-step counts.
+- *Transfer 2*, deeparch: `step10` to `xfer2`.
+- *Transfer 3*, xomo: `xfer2` to `xfer3`.
+
+All new lines count, including any settings specific to a domain. The report gives the three
+counts and two ratios: transfer 2 ÷ build, and transfer 3 ÷ build.
+
+**How it is read.** This is one hand-written ladder, so there is one
+observation per number and `same` cannot be applied. As with T7 in section
+7, the numbers are described and are not counted in any win condition, and
+no cutoff is set. The two predictions, stated now:
+
+- *Timm:* the machinery built for smells is reused, so each ratio is well
+  below 1, and transfer 3 is no larger than transfer 2, because xomo can
+  also reuse what deeparch added.
+- *The rival:* each domain is a new problem, so each ratio is near 1: a
+  second domain costs about as much as building the first.
+
+**What this cannot show.** Greg knows all three domains while he builds
+smells. Code written with deeparch and xomo in mind would raise the build
+count and lower the transfer counts, which flatters Timm. This is one reason
+no verdict is drawn from these numbers. The report states the limit beside
+the transfer table (#28).
+
+**The LLM arms.** T1 to T6 get no transfer measure. Each trial is a fresh
+ladder on one domain, by design. A cross-domain LLM arm would be a new
+treatment and several hundred more calls. The report says that the
+evidence for transfer comes from T7 only.
