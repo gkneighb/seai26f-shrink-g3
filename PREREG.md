@@ -86,8 +86,8 @@ session persistence, no settings sources, a replaced system prompt, and no
 
 Every script ends with a line `RESULT ` followed by JSON. The full formats,
 command lines and formulas are in `harness/README.md`; this section lists
-what Greg and Taylor confirm before `step0`. Greg confirmed every rule
-below on 2026-11-14; Taylor's review is still to come.
+what Greg and Taylor confirmed before `step0`. Greg confirmed every rule
+below on 2026-11-14, and Taylor on 2026-11-15 (#14), both unchanged.
 
 **Constants.** Label budget 12. Remember asks for 5 rows. Guess hides the
 goals of 50 rows. Spot plants 5 rows and asks for 5; in smells each planted row has 8 inputs
