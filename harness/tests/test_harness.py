@@ -1,7 +1,7 @@
 """The harness around the scorer: how a script is run, the automatic checks,
 the preflight, and the library merge. No LLM call is made.
 Run: python3 -m pytest -q harness/tests"""
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, shutil, stat, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -85,6 +85,21 @@ def test_identical_files_across_trials_are_found():
     shutil.rmtree(base)
 
 
+def test_rmtree_removes_read_only_files_and_trial_files_are_utf8():
+    """On Windows git marks its objects read-only and shutil.rmtree left the trial's .git behind; and files were
+    written in the platform's encoding. Both must behave the same everywhere."""
+    d = tempfile.mkdtemp()
+    f = os.path.join(d, "sub", "objects", "x")
+    os.makedirs(os.path.dirname(f)); open(f, "w").write("x"); os.chmod(f, stat.S_IREAD)
+    ladder.rmtree(os.path.join(d, "sub"))
+    assert not os.path.exists(os.path.join(d, "sub"))
+    ladder.rmtree(os.path.join(d, "sub")); ladder.rmtree(os.path.join(d, "never-there"), strict=False)   # no error
+    p = os.path.join(d, "reply.txt")
+    ladder.write_text(p, "a \u2265 b \u2192 c")
+    assert open(p, "rb").read() == "a \u2265 b \u2192 c".encode("utf-8") and ladder.read_text(p) == "a \u2265 b \u2192 c"
+    shutil.rmtree(d)
+
+
 def test_preflight_reads_checksums_versions_and_requirements():
     bad = ladder.preflight()
     assert not [b for b in bad if "checksum" in b or "pins" in b], bad
@@ -103,17 +118,24 @@ def test_ezr_library_settings_and_override():
     assert {k: t[k] for k in want} == want
     t = the({"EZR_SETTINGS": '{"few": 64, "p": 1, "nonesuch": 9}'})
     assert t["few"] == 64 and t["p"] == 1 and "nonesuch" not in t and t["budget"] == 12
+    sys.path.insert(0, os.path.join(ROOT, "harness"))
     import ezr
-    assert callable(ezr.Tbl.label) and ezr.Tbl.label is ezr.Tbl5.label   # one function, replaceable for tuning
+    t = ezr.Tbl([["a", "B-"], ["x", "?"], ["y", "?"]])          # label is the hook for an oracle: one
+    t.model = lambda xs, n: [7.0]                               # function, fed by tbl.model, and replaceable
+    assert t.disty(t.rows[0]) >= 0 and t.rows[0][1] == 7.0 and t.rows[1][1] == "?"
+    old, ezr.Tbl.label = ezr.Tbl.label, lambda self, row: row.__setitem__(1, self.cols.y[0].add(9.0)) or row
+    try: t.disty(t.rows[1])
+    finally: ezr.Tbl.label = old
+    assert t.rows[1][1] == 9.0
 
 
-def test_ezr_library_passes_the_homework_tests():
-    hw = os.path.expanduser("~/csc591/homework")
-    if not os.path.isdir(hw):
-        print("skipped: the homework folder is not on this machine"); return
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "harness", "check_ezr.py")], capture_output=True, text=True)
-    assert r.returncode == 0 and r.stdout.count("PASS") == 6, r.stdout + r.stderr
-
+def test_ezr_library_gives_the_answers_of_the_lua_it_was_ported_from():
+    """harness/check_ezr.py runs the Lua and the Python on the same file and seeds and compares every line."""
+    if not shutil.which("lua"):
+        print("skipped: lua is not installed on this machine"); return
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "harness", "check_ezr.py"), "--quick"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0 and ": 0 differ" in r.stdout, r.stdout + r.stderr
 
 
 FAKE = """import csv, json, sys

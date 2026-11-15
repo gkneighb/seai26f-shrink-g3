@@ -15,9 +15,9 @@ Use a Python with the packages in `requirements.txt`.
 | `aggregate.py` | Tables, `same` on every pair, and one chart per domain, into `results/` |
 | `reexec.py` | Runs saved scripts again, optionally under other library settings (the tuning step) |
 | `stats.py` | The course's `same` (Cohen's d, Cliff's delta, Kolmogorov–Smirnov), ported from `ezr.lua` |
-| `build_ezr.py`, `check_ezr.py` | Build `ezr.py` from the homework ports in `homework/`; run the homework's tests against it |
-| `homework/` | The sources `ezr.py` is built from: `eg0/rand.py`, `eg1`–`eg6` and the `auto93.csv` their tests read. Copies of Greg's course homework; not used by any trial |
-| `ezr.py` | The library given to T5 and T6. Generated; do not edit |
+| `ezr.py` | The library given to T5 and T6: a Python port of `ezr-lua/ezr-verbose.lua` |
+| `ezr-lua/` | What `ezr.py` was ported from and is checked against: the class's `ezr.lua` and `ezr-lib.lua`, Taylor's long-hand rewrite `ezr-verbose.lua`, the class's sample data `auto93.csv`, and the two trace programs. Not used by any trial |
+| `check_ezr.py` | Runs the Lua and `ezr.py` on the same files and seeds and compares every line (needs `lua`) |
 | `tests/` | Tests of the instrument: `python3 -m pytest -q harness/tests` |
 
 ## Command lines
@@ -141,6 +141,53 @@ measured by the scorer over the input columns.
 
 Input columns are those that are not goals and do not end in a capital `X`.
 In xomo, `AAX`, `BX` and `PRX` are ignored as shipped.
+
+## The ezr library (T5, T6)
+
+`harness/ezr.py` is copied into the working directory of every T5 and T6
+trial, and its full source is in the prompt, with the sentence "Use it:
+import from it rather than rewriting what it already does."
+
+Where it comes from:
+
+1. `ezr-lua/ezr.lua` and `ezr-lua/ezr-lib.lua`: the class's library, byte
+   for byte ((c) 2026 Tim Menzies, MIT licence).
+2. `ezr-lua/ezr-verbose.lua`: a long-hand rewrite of `ezr.lua` with
+   descriptive names and a comment on every function, supplied by Taylor.
+   Same public names, same behaviour.
+3. `ezr.py`: a port of (2), and of the parts of `ezr-lib.lua` it uses, made
+   by an LLM (Claude Code) on 2026-11-15. Every class, function, method and
+   field keeps its Lua name. Positions count from 0. The Lua's command-line
+   parser, demo runner and data-folder search are not ported.
+
+It holds columns, tables, distances, halving and the cluster tree, active
+learning (`acquire`, `acquirer`), cuts and the decision tree, the holdout
+rig and the statistics. It does not hold the class's `ezr-apps.lua`, which
+has skills already built on the library.
+
+Three things the experiment relies on:
+
+- **The label budget.** The options text reads `budget=12`, the
+  experiment's budget, where `ezr.lua` has 50.
+- **Settings can be changed at run time** without editing a saved script:
+  JSON in the `EZR_SETTINGS` environment variable (or `ezr_settings.json`
+  beside the file) replaces any setting already named in `the`. This is how
+  saved T5/T6 scripts are re-executed under other settings (`reexec.py
+  --settings`).
+- **`Tbl.label` is one function**, fed by `tbl.model` and replaceable, so
+  an oracle can be wired in without touching a saved script.
+
+How it is checked: `python3 harness/check_ezr.py` runs `trace.lua` on the
+Lua and `trace.py` on the port, on four files (the class's `auto93.csv` and
+the three working data files) and five seeds, against both `ezr-verbose.lua`
+and the original `ezr.lua`: 40 runs, about 6,600 lines of output, compared
+to 9 significant figures. Result on 2026-11-15: no line differs, apart from
+about 20 that differ only where Lua itself has no fixed answer (the order
+in which `pairs` visits a dictionary, which changes from one Lua run to the
+next). Those are two equal cuts on a two-valued symbol column, which are
+one split named from either side, and the mode of tied symbols. Python uses
+first-seen order there. Five bugs planted in the port one at a time were
+each caught.
 
 ## Random baseline, and the smells ceiling
 

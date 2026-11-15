@@ -52,9 +52,20 @@ three MOOT datasets, why these three. Facts are in `README.md` and
 
 1. **Datasets.** smells (`misc/multiLabel`), deeparch (`systems/deeparch`),
    xomo (`process/xomo_osp2`).
-2. **ezr for T5/T6.** A working Python port of ezr.lua, merged from Greg's
-   homework `eg1`–`eg6` plus the random-number helper from `eg0`, imported by
-   the generated scripts. Lecturer by email, Nov 11: "whatever works for you."
+2. **ezr for T5/T6.** `harness/ezr.py`, a Python port of the class's
+   `ezr.lua`, imported by the generated scripts. An LLM (Claude Code) ported
+   it on 2026-11-15 from a long-hand rewrite of `ezr.lua` with descriptive
+   names (`harness/ezr-lua/ezr-verbose.lua`); `harness/check_ezr.py` runs
+   the Lua and the Python on the same data and seeds and finds the same
+   answers. It replaced, before `step0` and before any trial outside a
+   pilot, a port merged from Greg's homework. Lecturer by email, Nov 11, on
+   which ezr to use: "whatever works for you."
+   The prompt tells the model to use it: "Use it: import from it rather than
+   rewriting what it already does." In a pilot on 2026-11-15 the wording was
+   "You may import it", and T5 imported nothing from the library in ten
+   steps; the wording was changed before `step0`. The scikit-learn arms keep
+   "You may use numpy and scikit-learn": their pilot scripts used them in
+   every step.
 3. **No-reuse arms (T1, T3, T5)** see only the requirement, not earlier skills.
 4. **Reuse arms (T2, T4, T6)** see the files for skills 1..i and are told to
    reuse them.
@@ -69,8 +80,8 @@ three MOOT datasets, why these three. Facts are in `README.md` and
 9. **T7.** Greg builds the base inside the ladder, and it is counted. Same
    RESULT line, same scoring code.
 10. **Label budget.** Twelve, for choose and race, in all three domains. The
-    library copy given to T5/T6 has `budget=12` in place of the homework's
-    50: the budget is a constant of the experiment, not a tuning knob.
+    library given to T5/T6 has `budget=12` in place of `ezr.lua`'s 50: the
+    budget is a constant of the experiment, not a tuning knob.
 11. **Extras.** One-shot arms (T8–T10) are a switch, off by default. No
     revise arm, no Lua arm.
 12. **ezr tuning.** Planned per domain after the first run: random picks of
