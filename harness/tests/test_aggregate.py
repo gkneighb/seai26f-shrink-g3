@@ -1,8 +1,10 @@
 """aggregate.py on made-up rows: % per step sums to 100, every pair gets a
 `same` verdict for lines and for quality, T7 shows as pending without tags,
 T7's per-step lines are smells' only, the transfer table reads the tags, and
-the reuse share counts steps 2-10 of the reuse arms, and the section 8
-quality verdict uses steps 2-10 without smells' choose and race.
+the reuse share counts steps 2-10 of the reuse arms, the section 8
+quality verdict uses steps 2-10 without smells' choose and race, and the
+section 7 lines verdict, the combined verdict and the overall verdict
+follow PREREG's tables row by row.
 Run: python3 -m pytest -q harness/tests"""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -69,8 +71,9 @@ def test_transfer_table():
 def test_transfer_counts_come_from_the_tags(tmp_path, monkeypatch):
     """A made-up repo: one line per step, then 3 lines for xfer2 and 2 for xfer3; lines outside machine/ don't count."""
     import subprocess
-    def g(*a): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
-                              cwd=tmp_path, check=True, capture_output=True)
+    def g(*a): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",   # a global
+                               "-c", "tag.gpgsign=false", "-c", "commit.gpgsign=false", *a],  # signing config
+                              cwd=tmp_path, check=True, capture_output=True)                   # would fail `git tag`
     def grow(path, n, tag):
         f = tmp_path / path; f.parent.mkdir(exist_ok=True)
         with open(f, "a") as h: h.write("x\n" * n)
@@ -132,3 +135,67 @@ def test_quality_verdict_ignores_smells_choose_and_race_and_step_1():
 def test_quality_verdict_pending_without_all_pairs():
     L, s, p = aggregate.domain_report("smells", fake(("T1", "T2")), None)
     assert s["quality_verdict"]["verdict"] == "pending" and list(s["quality_verdict"]["pairs"]) == ["T2 vs T1"]
+    assert s["lines_verdict"]["verdict"] == "pending" and s["verdict"] == "pending"
+
+
+def test_lines_verdict_directions():
+    fewer = lambda t, i, r: r.randint(10, 30) if t in ("T2", "T4", "T6") else r.randint(80, 100)
+    L, s = aggregate.lines_verdict("smells", qual_of(fewer))
+    assert s["verdict"] == "Timm wins" and set(s["pairs"].values()) == {"for Timm"}
+    more = lambda t, i, r: 110 - fewer(t, i, r)
+    assert aggregate.lines_verdict("smells", qual_of(more))[1]["verdict"] == "rival wins"
+    same = lambda t, i, r: 20 + i * 7 % 10                  # every arm identical: factoring bought nothing
+    L, s = aggregate.lines_verdict("smells", qual_of(same))
+    assert s["verdict"] == "rival wins" and set(s["pairs"].values()) == {"SAME"}
+    one = lambda t, i, r: fewer(t, i, r) if t in ("T2", "T1") else same(t, i, r)   # one pair for, two SAME
+    assert aggregate.lines_verdict("smells", qual_of(one))[1]["verdict"] == "mixed"
+    split = lambda t, i, r: (fewer if t in ("T2", "T1", "T4", "T3") else more)(t, i, r)  # two for, one against
+    assert aggregate.lines_verdict("smells", qual_of(split))[1]["verdict"] == "mixed"
+
+
+def test_lines_verdict_uses_steps_2_to_10():
+    # the reuse arms write less only at step 1, which has nothing to reuse
+    first = lambda t, i, r: 1 if t in ("T2", "T4", "T6") and i == 0 else 20 + i * 7 % 10
+    assert aggregate.lines_verdict("smells", qual_of(first))[1]["verdict"] == "rival wins"
+
+
+def test_combined_verdict_is_symmetric():
+    """PREREG section 8's table, every row: quality can turn either side's win into mixed, never make one."""
+    c = aggregate.combined
+    assert c("Timm wins", "for Timm") == c("Timm wins", "neither") == "Timm wins"
+    assert c("Timm wins", "against Timm") == "mixed"
+    assert c("rival wins", "against Timm") == c("rival wins", "neither") == "rival wins"
+    assert c("rival wins", "for Timm") == "mixed"
+    assert c("mixed", "for Timm") == c("mixed", "against Timm") == c("mixed", "neither") == "mixed"
+    assert c("pending", "for Timm") == c("Timm wins", "pending") == "pending"
+
+
+def test_overall_needs_two_of_three_domains():
+    o = aggregate.overall
+    sides = ("Timm wins", "rival wins")
+    assert o(dict(smells="Timm wins", deeparch="Timm wins", xomo="rival wins"), sides, "mixed") == "Timm wins"
+    assert o(dict(smells="Timm wins", deeparch="mixed", xomo="rival wins"), sides, "mixed") == "mixed"
+    assert o(dict(smells="Timm wins", deeparch="Timm wins"), sides, "mixed") == "pending"
+    assert o(dict(smells="for Timm", deeparch="neither", xomo="for Timm"), ("for Timm", "against Timm"),
+             "neither") == "for Timm"
+
+
+def rows_of(dom, lines, qual):
+    """Step records from treat -> trial -> ten values, one dict for lines and one for quality."""
+    return [dict(domain=dom, treat=t, trial=n, step=i + 1, ran=True, valid=True,
+                 lines=lines[t][n][i], quality=qual[t][n][i]) for t in lines for n in lines[t] for i in range(10)]
+
+
+def test_verdict_table():
+    fewer = lambda t, i, r: r.randint(10, 30) if t in ("T2", "T4", "T6") else r.randint(80, 100)
+    better = lambda t, i, r: r.uniform(.7, .9) if t in ("T2", "T4", "T6") else r.uniform(.1, .3)
+    worse = lambda t, i, r: 1 - better(t, i, r)
+    rows = (rows_of("smells", qual_of(fewer), qual_of(better)) + rows_of("deeparch", qual_of(fewer), qual_of(better))
+            + rows_of("xomo", qual_of(fewer), qual_of(worse)))           # xomo: less code, more errors
+    summary = {d: aggregate.domain_report(d, rows, None)[1] for d in aggregate.DOMAINS}
+    assert summary["xomo"]["verdict"] == "mixed" and summary["smells"]["verdict"] == "Timm wins"
+    L, v = aggregate.verdict_report(summary)
+    assert v["overall"] == dict(lines="Timm wins", quality="for Timm", verdict="Timm wins")
+    assert "| xomo | Timm wins | against Timm | **mixed** |" in "\n".join(L)
+    L, v = aggregate.verdict_report({"smells": summary["smells"]})
+    assert v["overall"]["verdict"] == "pending" and "| deeparch | no data | no data | **pending** |" in "\n".join(L)
