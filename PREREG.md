@@ -26,9 +26,28 @@ flat, the rival wins."
 
 ## 2. Domains and data
 
-*(One paragraph, to be written by Greg and Taylor: the three clients, the
-three MOOT datasets, why these three. Facts are in `README.md` and
-`docs/requirements.md`.)*
+Each domain is one client with one dataset from MOOT (github.com/timm/moot,
+MIT licence, downloaded 2026-11-12; untouched copies in `data/raw/`). In
+**smells**, a tech lead reviewing Java pull requests has 445 methods, each
+described by 46 code metrics and two yes/no labels, *long method* and
+*feature envy*; the file marks both as goals to maximise, so the "best"
+rows are the smelliest. In **deeparch**, an ML engineer paying for cloud
+GPU time has twelve two-setting training knobs (batch size, filter count and
+size in three layers, five optimizer settings); the source holds all 4,096
+combinations and one goal, the training bill, lower is better. In **xomo**,
+a project manager planning NASA's Orbital Space Plane guidance software has
+10,000 plans simulated by the XOMO model, varying 18 COCOMO-style project
+factors and size, with four outcomes to minimise together: effort, months,
+defects and risk. The two large files are cut to fixed 1,000-row samples
+(seed 20261113) so every generated script finishes within the time limit;
+no values are changed. We use these three because they differ in the ways
+that could make reuse look better or worse than it is: they come from three
+corners of software engineering (code quality, system configuration,
+project management), and their data take three shapes (two binary labels
+on measured code, one numeric goal over a complete grid of settings, four
+competing goals from a simulation). The win conditions for lines (section
+7) need a side to win at least two of the three domains, so a result that
+depends on one dataset's quirks cannot decide the outcome by itself.
 
 | Domain | Client | Working file | Rows | Goals |
 |---|---|---|---|---|
