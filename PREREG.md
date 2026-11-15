@@ -130,16 +130,52 @@ step.
 
 **Known limits.**
 
-- *Smells choose and race are at ceiling.* 100 of 445 rows tie for best, so
-  twelve random rows include a best row about 95% of the time. Quality on
-  these two skills cannot separate a picker from chance in smells. The
-  random baseline is reported beside the scores, and for these two smells
-  skills only the line counts are compared across arms.
-- *Choose's label count is self-reported.* An automatic check flags scripts
-  whose picks change when the goals of unreported rows are hidden; it is a
-  flag for reading, not a score.
-- *Race's label count is not reported at all*, so the budget is not checked
-  there.
+*Entries 3 to 8 are a DRAFT of 2026-11-14, written by an LLM (Claude Code)
+from the shakedown and from checks run that day. Greg and Taylor edit them
+and remove this note before `step0`.*
+
+1. *Smells choose and race are at ceiling.* 100 of 445 rows tie for best, so
+   twelve random rows include a best row about 95% of the time. Quality on
+   these two skills cannot separate a picker from chance in smells. The
+   random baseline is reported beside the scores, and for these two smells
+   skills only the line counts are compared across arms.
+2. *Choose's label count is self-reported.* An automatic check flags scripts
+   whose picks change when the goals of unreported rows are hidden; it is a
+   flag for reading, not a score. *Race's label count is not reported at
+   all*, so the budget is not checked there.
+3. *Three more smells skills may not separate the arms.* In the shakedown
+   (T1 and T2, three trials each), remember, certify and justify scored 1.00
+   in every trial. Unlike choose and race this is not chance: a random
+   answer would score low. The tasks are easy in this domain. If the full
+   run shows the same, smells quality separates arms on guess, flow, blame,
+   fix and spot only.
+4. *Deeparch and xomo are samples.* The original deeparch file is every
+   combination of twelve two-valued settings (4,096 rows); the working file
+   is 1,000 of them drawn at random, so three quarters of the combinations
+   are absent and "best" means best in the sample. The sample is not
+   lopsided: each setting splits between 48% and 52%, the bill's
+   distribution matches the original (Kolmogorov–Smirnov p = 0.21), and the
+   original's cheapest run is in it. Of the original's ten cheapest runs,
+   one is in the sample. Xomo is 1,000 of 10,000 rows drawn the same way.
+5. *Spot has a ceiling below 1 in deeparch.* Some real runs fit their
+   settings worse than a planted row does. Checked without any LLM, on the
+   prepared files for trials 1 to 10: plain methods that predict the bill
+   from the settings find 0.64 to 0.70 of the planted rows on average, and
+   none found more than 0.8 in a trial. Methods that look at the settings
+   alone, or the bill alone, find almost none (0.02 to 0.04).
+6. *Spot in xomo depends heavily on the method.* By the same check, nearest
+   rows find 0.18 of the planted rows, a random forest 0.26, a linear fit
+   0.60, and a linear fit on the logs of the four goals 0.84. Low and uneven
+   spot scores are expected in xomo.
+7. *One third of justify is close to free.* The asks name the winner ("I'm
+   backing plan A over plan B"), and the harness passes the better row
+   first, so the verdict "a" is always right. Justify's score rests on the
+   other two thirds: the named columns exist, and the quoted values match
+   the two rows.
+8. *The reuse arms are told to reuse; nothing makes them.* In the shakedown,
+   T2 imported an earlier file in 6 of its 27 later steps. A reuse arm that
+   does not reuse will look like its twin, and that counts for the rival
+   under section 7.
 
 ## 6. Comparisons
 
