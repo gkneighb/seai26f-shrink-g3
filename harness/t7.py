@@ -44,7 +44,7 @@ def run_ladder(domain, skill, trial, file=None):
     step = score.SKILLS.index(skill) + 1
     ran, out, key, secs, run = ladder.run_script(os.path.dirname(f), os.path.basename(f), domain, skill,
                                                  trial, step, front=(skill,))
-    ladder.shutil.rmtree(run, ignore_errors=True)
+    ladder.rmtree(run, strict=False)
     return ran, out, score.score(domain, skill, out, key)
 
 

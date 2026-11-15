@@ -31,7 +31,7 @@ holding for every step the prompt, the reply, the script and what it printed,
 plus manifest.json, done.json and history.bundle (the trial's own git history).
 One record per step is appended to results/trials.jsonl (X/trials.jsonl).
 """
-import argparse, datetime, hashlib, importlib.metadata, json, os, platform, re, shutil, subprocess, sys
+import argparse, datetime, hashlib, importlib.metadata, json, os, platform, re, shutil, stat, subprocess, sys
 import tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -77,7 +77,8 @@ CONVENTION = ("Column names decide roles: a name whose first letter is upper cas
 BACKGROUND = {
     "python": "Use only the Python 3 standard library.",
     "sklearn": "You may use numpy and scikit-learn (they are installed) as well as the standard library.",
-    "ezr": "A library, ezr.py, is in the working directory; its full source is below. You may import it.",
+    "ezr": ("A library, ezr.py, is in the working directory; its full source is below. Use it: import from it "
+            "rather than rewriting what it already does."),
 }
 REUSE = ("The scripts for the client's earlier requests are in the working directory; their full source is "
          "below. Reuse them: import from them rather than rewriting what they already do. Write only what "
@@ -123,16 +124,40 @@ def prompt_for(domain, treat, step, prior_files, cwd):
     parts = [f"You are helping {d['client']}. The data is a csv file; its header is:\n{header}\n"
              f"Goals: {d['goals']}.", CONVENTION, BACKGROUND[t["background"]]]
     if t["background"] == "ezr":
-        parts.append("--- ezr.py ---\n" + open(EZR).read() + "--- end ---")
+        parts.append("--- ezr.py ---\n" + read_text(EZR) + "--- end ---")
     if prior_files and t["reuse"]:
         parts.append(REUSE)
         for f in prior_files:
-            parts.append(f"--- {f} ---\n" + open(os.path.join(cwd, f)).read() + "--- end ---")
+            parts.append(f"--- {f} ---\n" + read_text(os.path.join(cwd, f)) + "--- end ---")
     parts.append(f"The client asks: \"{asks(domain)[step]}\"\n\n" + score.output_note(domain, SKILLS[step]))
     return "\n\n".join(parts)
 
 
 # ------------------------------------------------------------------ calling and running
+
+def rmtree(path, strict=True):
+    """Remove a folder, read-only files included: on Windows git marks the files under .git/objects read-only
+    and plain shutil.rmtree cannot delete them. With strict, a delete that still fails stops the run, so no
+    trial carries on over stale files; without it (scratch folders) the failure is ignored."""
+    def writable(func, p, _):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if not os.path.exists(path): return
+    try:
+        shutil.rmtree(path, **({"onexc": writable} if sys.version_info >= (3, 12) else {"onerror": writable}))
+    except OSError:
+        if strict: raise
+
+
+def read_text(path):
+    return open(path, encoding="utf-8").read()
+
+
+def write_text(path, text):
+    """Trial files are UTF-8 on every platform (Windows would otherwise use cp1252 and fail on a character
+    such as an arrow in a reply)."""
+    with open(path, "w", encoding="utf-8") as f: f.write(text)
+
 
 def sh(cmd, cwd, timeout=600, inp=None, env=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, input=inp, env=env)
@@ -222,7 +247,7 @@ def label_check(run, fname, key, out):
         score.write(os.path.join(masked, "data.csv"), header, rows)
         return "ok" if picks_of(masked) == picks else "FLAG: picks change when unreported goals are hidden"
     finally:
-        shutil.rmtree(masked, ignore_errors=True)
+        rmtree(masked, strict=False)
 
 
 # ------------------------------------------------------------------ reproducibility
@@ -289,7 +314,7 @@ def trial(domain, treat, n, base, label=""):
     if os.path.exists(os.path.join(cwd, "done.json")):
         return json.load(open(os.path.join(cwd, "done.json")))
     if STOP.is_set(): return []
-    shutil.rmtree(cwd, ignore_errors=True)       # an unfinished trial is redone from scratch
+    rmtree(cwd)                                  # an unfinished trial is redone from scratch
     os.makedirs(cwd)
     if TREATMENTS[treat]["background"] == "ezr":
         shutil.copy(EZR, os.path.join(cwd, "ezr.py"))
@@ -316,16 +341,16 @@ def trial(domain, treat, n, base, label=""):
             STOP.set()
             print(f"{domain} {treat} trial{n:02d}: the service reported {models}, not {MODEL}; ending the run", flush=True)
             return []
-        open(os.path.join(cwd, f"{fname}.prompt.txt"), "w").write(p)
-        open(os.path.join(cwd, f"{fname}.reply.txt"), "w").write(reply)
+        write_text(os.path.join(cwd, f"{fname}.prompt.txt"), p)
+        write_text(os.path.join(cwd, f"{fname}.reply.txt"), reply)
         code = code_of(reply)
-        open(os.path.join(cwd, fname), "w").write(code)
+        write_text(os.path.join(cwd, fname), code)
         ran, out, key, secs_run, run = run_script(cwd, fname, domain, skill, n, step + 1)
-        open(os.path.join(cwd, f"{fname}.out.txt"), "w").write(out[-20000:])
+        write_text(os.path.join(cwd, f"{fname}.out.txt"), out[-20000:])
         sc = score.score(domain, skill, out, key)
         flags = checks.static(code, TREATMENTS[treat]["background"], prior)
         labels = label_check(run, fname, key, out) if skill == "choose" and sc["valid"] else None
-        shutil.rmtree(run, ignore_errors=True)
+        rmtree(run, strict=False)
         sh(["git", "add", fname], cwd); sh(["git", "commit", "-qm", f"step{step + 1} ask{step + 1}"], cwd)
         sh(["git", "tag", f"step{step + 1}"], cwd)
         numstat = sh(["git", "diff", "--numstat", f"step{step}", f"step{step + 1}", "--", "*.py"], cwd).stdout
@@ -345,7 +370,7 @@ def trial(domain, treat, n, base, label=""):
     # Keep the trial's own git history (tags step0..step10) as one bundle file and
     # drop the nested .git, so the parent repo can commit the generated files.
     sh(["git", "bundle", "create", "history.bundle", "--all"], cwd)
-    shutil.rmtree(os.path.join(cwd, ".git"), ignore_errors=True)
+    rmtree(os.path.join(cwd, ".git"))
     return rows
 
 

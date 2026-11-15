@@ -55,6 +55,12 @@ three MOOT datasets, why these three. Facts are in `README.md` and
 2. **ezr for T5/T6.** A working Python port of ezr.lua, merged from Greg's
    homework `eg1`–`eg6` plus the random-number helper from `eg0`, imported by
    the generated scripts. Lecturer by email, Nov 11: "whatever works for you."
+   The prompt tells the model to use it: "Use it: import from it rather than
+   rewriting what it already does." In a pilot on 2026-11-15 the wording was
+   "You may import it", and T5 imported nothing from the library in ten
+   steps; the wording was changed before `step0`. The scikit-learn arms keep
+   "You may use numpy and scikit-learn": their pilot scripts used them in
+   every step.
 3. **No-reuse arms (T1, T3, T5)** see only the requirement, not earlier skills.
 4. **Reuse arms (T2, T4, T6)** see the files for skills 1..i and are told to
    reuse them.

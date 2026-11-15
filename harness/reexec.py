@@ -26,7 +26,7 @@ def redo_trial(done, settings):
     for r in json.load(open(done)):
         ran, text, key, secs, run = ladder.run_script(cwd, f"ask{r['step']}.py", r["domain"], r["skill"],
                                                       r["trial"], r["step"], env=env)
-        shutil.rmtree(run, ignore_errors=True)
+        ladder.rmtree(run, strict=False)
         sc = score.score(r["domain"], r["skill"], text, key)
         out.append(dict(domain=r["domain"], treat=r["treat"], trial=r["trial"], step=r["step"], skill=r["skill"],
                         lines=r["lines"], ran=ran, valid=sc["valid"], quality=sc["quality"], score_note=sc["note"],

@@ -1,7 +1,7 @@
 """The harness around the scorer: how a script is run, the automatic checks,
 the preflight, and the library merge. No LLM call is made.
 Run: python3 -m pytest -q harness/tests"""
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, shutil, stat, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -83,6 +83,21 @@ def test_identical_files_across_trials_are_found():
     twins, flags, labels = checks.across(base)
     assert list(twins.values()) == [[1, 2]] and flags[("T1", "one line or empty")] == 3
     shutil.rmtree(base)
+
+
+def test_rmtree_removes_read_only_files_and_trial_files_are_utf8():
+    """On Windows git marks its objects read-only and shutil.rmtree left the trial's .git behind; and files were
+    written in the platform's encoding. Both must behave the same everywhere."""
+    d = tempfile.mkdtemp()
+    f = os.path.join(d, "sub", "objects", "x")
+    os.makedirs(os.path.dirname(f)); open(f, "w").write("x"); os.chmod(f, stat.S_IREAD)
+    ladder.rmtree(os.path.join(d, "sub"))
+    assert not os.path.exists(os.path.join(d, "sub"))
+    ladder.rmtree(os.path.join(d, "sub")); ladder.rmtree(os.path.join(d, "never-there"), strict=False)   # no error
+    p = os.path.join(d, "reply.txt")
+    ladder.write_text(p, "a \u2265 b \u2192 c")
+    assert open(p, "rb").read() == "a \u2265 b \u2192 c".encode("utf-8") and ladder.read_text(p) == "a \u2265 b \u2192 c"
+    shutil.rmtree(d)
 
 
 def test_preflight_reads_checksums_versions_and_requirements():
