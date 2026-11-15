@@ -207,6 +207,14 @@ Recorded with each step, never used in a score:
   `ezr` for T5/T6); a file named in the code other than the allowed
   sources; a call that lists directories, starts a process or opens a
   network connection.
+- `llm`: what the service reported the step's reply cost. `calls` (more than
+  1 when a reply had to be asked for again), `cost_usd`, `cost_basis` (as
+  the service names it; `list` is list price, which is not what a
+  subscription account pays), and four token counts: `input_tokens`,
+  `cache_creation_input_tokens`, `cache_read_input_tokens` and
+  `output_tokens`. Input the service cached counts under the two cache
+  fields, so the prompt's size is the sum of the three input counts. Every
+  call is counted, including one whose reply held no code.
 - `label_check` (choose only): the script is run again on the same file,
   then on a copy where every row it did not report as labelled has `?` for
   its goals. If its picks change, it used goals it did not report. A script

@@ -163,8 +163,25 @@ def sh(cmd, cwd, timeout=600, inp=None, env=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, input=inp, env=env)
 
 
+SPEND = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+
+
+def spend_of(j, into):
+    """Add one reply's cost and token counts (from the service's own JSON) to the running record `into`."""
+    into["calls"] += 1
+    into["cost_usd"] = round(into["cost_usd"] + float(j.get("total_cost_usd") or 0), 6)
+    usage = j.get("usage") or {}
+    for k in SPEND: into[k] += int(usage.get(k) or 0)
+    basis = {m.get("costBasis") for m in (j.get("modelUsage") or {}).values() if isinstance(m, dict)} - {None}
+    if basis: into["cost_basis"] = "+".join(sorted(basis | set(filter(None, [into.get("cost_basis")]))))
+    return into
+
+
 def claude(prompt, cwd):
-    """One headless call. Returns (reply text, [model names the service reported])."""
+    """One step's reply. Returns (reply text, [model names the service reported], spend), where spend is what
+    the service said the step cost: calls answered (more than 1 after a retry), cost_usd, and tokens in and
+    out. Recorded for the report; never used in a score or a line count."""
+    spend = dict(calls=0, cost_usd=0.0, cost_basis=None, **{k: 0 for k in SPEND})
     cmd = ["claude", "-p", "--model", MODEL, "--tools", "", "--no-session-persistence",
            "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
            "--system-prompt", SYSTEM, "--output-format", "json"]
@@ -181,9 +198,10 @@ def claude(prompt, cwd):
                 j = json.loads(r.stdout)
                 reply = j.get("result") or ""
                 models = sorted(j.get("modelUsage") or {})
-            except ValueError:
+                spend_of(j, spend)
+            except (ValueError, AttributeError, TypeError):
                 pass
-            if r.returncode == 0 and "```" in reply: return reply, models
+            if r.returncode == 0 and "```" in reply: return reply, models, spend
             err = (r.stderr or reply)[-400:] or "empty reply"
         except subprocess.TimeoutExpired:
             err = "timeout"
@@ -330,7 +348,7 @@ def trial(domain, treat, n, base, label=""):
         p = prompt_for(domain, treat, step, prior, cwd)
         t0 = time.time()
         try:
-            reply, models = claude(p, cwd)
+            reply, models, spend = claude(p, cwd)
         except ClaudeDown as err:
             STOP.set()  # leave this trial without done.json so the next run redoes it from scratch
             print(f"{domain} {treat} trial{n:02d} ask{step + 1}: no reply ({err}); ending the run", flush=True)
@@ -359,7 +377,7 @@ def trial(domain, treat, n, base, label=""):
                          ran=ran, valid=sc["valid"], quality=sc["quality"], score_note=sc["note"],
                          flags=flags, label_check=labels, args=key["args"], prepared_sha256=key["sha256"],
                          script_sha256=hashlib.sha256(code.encode()).hexdigest(),
-                         secs_run=round(secs_run, 2), secs_llm=round(secs_llm, 1), chars=len(reply),
+                         secs_run=round(secs_run, 2), secs_llm=round(secs_llm, 1), chars=len(reply), llm=spend,
                          imports_prior=any(re.search(rf"\bask{i + 1}\b", code) for i in range(step)),
                          imports_ezr=bool(re.search(r"\bezr\b", code))))
         prior.append(fname)

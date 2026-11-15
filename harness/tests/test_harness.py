@@ -153,7 +153,8 @@ def test_a_whole_trial_with_a_stand_in_for_the_llm():
         calls.append(prompt)
         n = len(calls)
         imp = "import ask1" if (n > 1 and "Reuse them" in prompt) else ""
-        return "```python\n" + FAKE.format(n=n, imp=imp) + "```\n", [ladder.MODEL + "-20260101"]
+        return ("```python\n" + FAKE.format(n=n, imp=imp) + "```\n", [ladder.MODEL + "-20260101"],
+                dict(calls=1, cost_usd=0.01 * n, input_tokens=n))
     base = tempfile.mkdtemp()
     try:
         ladder.claude = stand_in
@@ -166,6 +167,7 @@ def test_a_whole_trial_with_a_stand_in_for_the_llm():
     assert all(r["lines"] == 5 for r in rows[1:]) and rows[0]["lines"] == 5     # the library at step0 is not counted
     assert rows[5]["args"] and len(rows[5]["args"]) == 2 and len(rows[7]["args"]) == 1
     assert all(r["imports_prior"] for r in rows[1:]) and not rows[0]["imports_prior"]
+    assert [r["llm"]["cost_usd"] for r in rows[:2]] == [0.01, 0.02] and rows[9]["llm"]["input_tokens"] == 10
     for i in range(1, 11):
         for suffix in ("", ".prompt.txt", ".reply.txt", ".out.txt"):
             assert os.path.exists(os.path.join(d, f"ask{i}.py{suffix}")), (i, suffix)
@@ -185,11 +187,34 @@ def test_a_whole_trial_with_a_stand_in_for_the_llm():
     shutil.rmtree(base)
 
 
+def test_cost_and_tokens_are_read_from_the_reply_and_added_over_retries():
+    """The fields are those of a real `claude -p --output-format json` reply (checked 2026-11-15)."""
+    reply = dict(result="x", total_cost_usd=0.005426, modelUsage={"claude-sonnet-5-5": dict(costBasis="list")},
+                 usage=dict(input_tokens=2, cache_creation_input_tokens=653, cache_read_input_tokens=0, output_tokens=281))
+    spend = dict(calls=0, cost_usd=0.0, cost_basis=None, **{k: 0 for k in ladder.SPEND})
+    ladder.spend_of(reply, spend)
+    assert spend == dict(calls=1, cost_usd=0.005426, cost_basis="list", input_tokens=2,
+                         cache_creation_input_tokens=653, cache_read_input_tokens=0, output_tokens=281)
+    ladder.spend_of(reply, spend)                                     # a retry: both calls were paid for
+    assert spend["calls"] == 2 and spend["cost_usd"] == 0.010852 and spend["output_tokens"] == 562
+    ladder.spend_of({"result": "x"}, spend)                           # a reply without the fields adds a call and no cost
+    assert spend["calls"] == 3 and spend["cost_usd"] == 0.010852 and spend["cost_basis"] == "list"
+    real = ladder.sh
+    try:                                                              # claude() itself: one failed attempt, then a good one
+        answers = [json.dumps(dict(reply, result="no code here")), json.dumps(dict(reply, result="```python\nx = 1\n```"))]
+        ladder.sh = lambda cmd, cwd, **kw: type("R", (), dict(stdout=answers.pop(0), stderr="", returncode=0))()
+        slept, ladder.time.sleep = ladder.time.sleep, lambda s: None
+        text, models, got = ladder.claude("prompt", tempfile.gettempdir())
+    finally:
+        ladder.sh = real; ladder.time.sleep = slept
+    assert "x = 1" in text and models == ["claude-sonnet-5-5"] and got["calls"] == 2 and got["cost_usd"] == 0.010852
+
+
 def test_a_wrong_model_or_a_silent_service_ends_the_run():
     real = ladder.claude
     base = tempfile.mkdtemp()
     try:
-        ladder.claude = lambda p, cwd: ("```python\nx = 1\n```", ["some-other-model"])
+        ladder.claude = lambda p, cwd: ("```python\nx = 1\n```", ["some-other-model"], {})
         assert ladder.trial("smells", "T1", 1, base) == [] and ladder.STOP.is_set()
         ladder.STOP.clear()
         def down(p, cwd): raise ladder.ClaudeDown("empty reply")
