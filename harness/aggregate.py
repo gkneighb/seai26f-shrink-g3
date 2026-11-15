@@ -42,7 +42,8 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 
-T7_HOME = "smells"                                        # the domain the ladder is built on (PREREG s.9)
+REUSE_ARMS = ("T2", "T4", "T6")                           # told to import from earlier steps' scripts
+T7_HOME = "smells"                                       # the domain the ladder is built on (PREREG s.9)
 XFER = (("deeparch", "step10", "xfer2"), ("xomo", "xfer2", "xfer3"))  # transfer: domain, from tag, to tag
 
 
@@ -119,6 +120,7 @@ def domain_report(dom, rows, t7):
     lines = {t: {} for t in order}        # treat -> trial -> [lines per step]
     qual = {t: {} for t in order + ["T7"]}  # treat -> trial -> [quality per step]
     failed = {t: 0 for t in order}; invalid = {t: 0 for t in order}
+    reused = {t: [] for t in REUSE_ARMS}  # treat -> one bool per later step: did it import an earlier file?
     for r in rows:
         if r["domain"] != dom or r["treat"] not in qual: continue
         qual[r["treat"]].setdefault(r["trial"], [0.0] * 10)[r["step"] - 1] = r.get("quality", 0.0)
@@ -126,6 +128,7 @@ def domain_report(dom, rows, t7):
         lines[r["treat"]].setdefault(r["trial"], [0] * 10)[r["step"] - 1] = r["lines"]
         failed[r["treat"]] += not r["ran"]
         invalid[r["treat"]] += not r.get("valid", True)
+        if r["treat"] in reused and r["step"] > 1: reused[r["treat"]].append(bool(r.get("imports_prior")))
     have = [t for t in order if lines[t]]
     if dom != T7_HOME: t7 = None          # the ladder's per-step lines are smells' only
     if t7 is not None:
@@ -178,8 +181,14 @@ def domain_report(dom, rows, t7):
         falls = v == "DIFFERENT" and mean(late) < mean(early)
         sv[f"{t} early vs late"] = "falls" if falls else v
         L.append(f"| {t} | {mean(early):.1f} | {mean(late):.1f} | {v} | {'yes' if falls else 'no'} |")
+    share = {t: mean(v) for t, v in reused.items() if v}
+    L += ["\nDid the reuse arms reuse? Share of steps 2-10 whose script imports an earlier step's file "
+          "(PREREG section 5, known limit 8). A reuse arm that seldom reuses will look like its twin.\n",
+          "| treatment | steps 2-10 | import an earlier file | share |", "|---|---|---|---|"]
+    for t, v in reused.items():
+        if v: L.append(f"| {t} {NAMES[t[-1]]} | {len(v)} | {sum(v)} | {share[t]:.2f} |")
     summary = dict(n=n, means=means, pct={t: pct(means[t]) for t in have}, quality=qmeans,
-                   random_baseline=base, failed=failed, invalid=invalid, same=sv,
+                   random_baseline=base, failed=failed, invalid=invalid, same=sv, reuse_share=share,
                    t7=(f"{T7_HOME} only" if dom != T7_HOME else "pending" if t7 is None else t7),
                    slope={t: slope(means[t][1:]) for t in have})
     return L, summary, {t: pct(means[t]) for t in have}

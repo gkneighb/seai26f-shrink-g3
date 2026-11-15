@@ -209,7 +209,10 @@ and remove this note before `step0`.*
 8. *The reuse arms are told to reuse; nothing makes them.* In the shakedown,
    T2 imported an earlier file in 6 of its 27 later steps. A reuse arm that
    does not reuse will look like its twin, and that counts for the rival
-   under section 7.
+   under section 7. The report gives, for every reuse arm (T2, T4, T6) in
+   every domain, the share of steps 2 to 10 whose script imports an earlier
+   step's file (`harness/aggregate.py`), so a rival result can be read
+   against how much reuse was actually tried.
 
 ## 6. Comparisons
 

@@ -1,6 +1,7 @@
 """aggregate.py on made-up rows: % per step sums to 100, every pair gets a
 `same` verdict for lines and for quality, T7 shows as pending without tags,
-T7's per-step lines are smells' only, and the transfer table reads the tags.
+T7's per-step lines are smells' only, the transfer table reads the tags, and
+the reuse share counts steps 2-10 of the reuse arms.
 Run: python3 -m pytest -q harness/tests"""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -83,3 +84,11 @@ def test_transfer_counts_come_from_the_tags(tmp_path, monkeypatch):
     assert aggregate.t7_transfer() == {"deeparch": 3, "xomo": None}
     grow("machine/xomo.py", 2, "xfer3")
     assert aggregate.t7_transfer() == {"deeparch": 3, "xomo": 2}
+
+
+def test_reuse_share_counts_later_steps_of_reuse_arms_only():
+    rows = fake(("T1", "T2"))
+    for r in rows:   # trial 1 of T2 imports in steps 2-4; step 1 and T1 are set too, and must be ignored
+        r["imports_prior"] = (r["trial"] == 1 and r["step"] <= 4) or r["treat"] == "T1"
+    L, s, p = aggregate.domain_report("smells", rows, None)
+    assert s["reuse_share"] == {"T2": 3 / 27} and "| T2 python, reuse | 27 | 3 | 0.11 |" in "\n".join(L)
