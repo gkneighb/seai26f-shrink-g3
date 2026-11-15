@@ -43,6 +43,8 @@ def git(*a):
 
 
 REUSE_ARMS = ("T2", "T4", "T6")                           # told to import from earlier steps' scripts
+TWINS = (("T2", "T1"), ("T4", "T3"), ("T6", "T5"))        # reuse arm, its no-reuse twin (PREREG s.7, s.8)
+AT_CHANCE = {"smells": ("choose", "race")}                # left out of the quality verdict (PREREG s.5 limit 1)
 T7_HOME = "smells"                                       # the domain the ladder is built on (PREREG s.9)
 XFER = (("deeparch", "step10", "xfer2"), ("xomo", "xfer2", "xfer3"))  # transfer: domain, from tag, to tag
 
@@ -103,6 +105,44 @@ def verdict(a, b):
     """One call to the statistics, so the columns and the verdict agree."""
     a, b = sorted(a), sorted(b)
     return ("SAME" if same(a, b) else "DIFFERENT"), cohen(a, b), cliffs(a, b), ks(a, b)
+
+
+def quality_skills(dom):
+    """Step indices (0-based) that count toward the quality verdict: steps 2-10, less any skill at chance."""
+    return [i for i in range(1, 10) if SKILLS[i] not in AT_CHANCE.get(dom, ())]
+
+
+def quality_verdict(dom, qual):
+    """PREREG section 8 in one domain. qual: treat -> trial -> [quality per step].
+    Returns the report lines and {pairs: {"T2 vs T1": for/against/SAME}, verdict, library}."""
+    keep = quality_skills(dom)
+    pool = {t: [tr[i] for tr in qual.get(t, {}).values() for i in keep] for t in qual}
+    def side(a, b):
+        A, B = pool.get(a, []), pool.get(b, [])
+        if len(A) < 2 or len(B) < 2: return None, A, B
+        v = verdict(A, B)[0]
+        return ("SAME" if v == "SAME" else "for Timm" if mean(A) > mean(B) else "against Timm"), A, B
+    L = [f"\nQuality for the section 8 verdict: steps 2-10, "
+         + (f"without {' and '.join(AT_CHANCE[dom])} (at chance here), " if dom in AT_CHANCE else "")
+         + f"{len(keep)} skills; one value per trial per step.\n",
+         "| pair | n | mean reuse arm | mean twin | `same` | counts |", "|---|---|---|---|---|---|"]
+    pairs = {}
+    for a, b in TWINS:
+        s, A, B = side(a, b)
+        if s is None: continue
+        pairs[f"{a} vs {b}"] = s
+        L.append(f"| {a} vs {b} | {len(A)},{len(B)} | {mean(A):.2f} | {mean(B):.2f} | "
+                 f"{'SAME' if s == 'SAME' else 'DIFFERENT'} | {s if s != 'SAME' else '-'} |")
+    up, down = sum(s == "for Timm" for s in pairs.values()), sum(s == "against Timm" for s in pairs.values())
+    v = ("pending" if len(pairs) < len(TWINS) else "for Timm" if up >= 2 and not down
+         else "against Timm" if down >= 2 and not up else "neither")
+    L.append(f"\nReuse test on quality in {dom}: **{v}** ({up} for, {down} against, of {len(pairs)} pairs)."
+             + (" Pending until all three pairs have data." if v == "pending" else ""))
+    lib, A, B = side("T6", "T2")
+    if lib is not None:
+        L.append(f"Library test on quality, reported and not counted: T6 {mean(A):.2f} vs T2 {mean(B):.2f}, "
+                 f"{'SAME' if lib == 'SAME' else 'DIFFERENT, ' + lib}.")
+    return L, dict(pairs=pairs, verdict=v, library=lib)
 
 
 def pct(m):
@@ -187,8 +227,11 @@ def domain_report(dom, rows, t7):
           "| treatment | steps 2-10 | import an earlier file | share |", "|---|---|---|---|"]
     for t, v in reused.items():
         if v: L.append(f"| {t} {NAMES[t[-1]]} | {len(v)} | {sum(v)} | {share[t]:.2f} |")
+    QL, q8 = quality_verdict(dom, qual)
+    L += QL
     summary = dict(n=n, means=means, pct={t: pct(means[t]) for t in have}, quality=qmeans,
                    random_baseline=base, failed=failed, invalid=invalid, same=sv, reuse_share=share,
+                   quality_verdict=q8,
                    t7=(f"{T7_HOME} only" if dom != T7_HOME else "pending" if t7 is None else t7),
                    slope={t: slope(means[t][1:]) for t in have})
     return L, summary, {t: pct(means[t]) for t in have}

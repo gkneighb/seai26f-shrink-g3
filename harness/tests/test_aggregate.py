@@ -1,7 +1,8 @@
 """aggregate.py on made-up rows: % per step sums to 100, every pair gets a
 `same` verdict for lines and for quality, T7 shows as pending without tags,
 T7's per-step lines are smells' only, the transfer table reads the tags, and
-the reuse share counts steps 2-10 of the reuse arms.
+the reuse share counts steps 2-10 of the reuse arms, and the section 8
+quality verdict uses steps 2-10 without smells' choose and race.
 Run: python3 -m pytest -q harness/tests"""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -92,3 +93,42 @@ def test_reuse_share_counts_later_steps_of_reuse_arms_only():
         r["imports_prior"] = (r["trial"] == 1 and r["step"] <= 4) or r["treat"] == "T1"
     L, s, p = aggregate.domain_report("smells", rows, None)
     assert s["reuse_share"] == {"T2": 3 / 27} and "| T2 python, reuse | 27 | 3 | 0.11 |" in "\n".join(L)
+
+
+def qual_of(level, trials=5, seed=3):
+    """treat -> trial -> ten quality values; level(treat, step_index, rng) gives each value."""
+    r = random.Random(seed)
+    return {t: {n: [level(t, i, r) for i in range(10)] for n in range(1, trials + 1)}
+            for t in ("T1", "T2", "T3", "T4", "T5", "T6")}
+
+
+def test_quality_verdict_skills():
+    assert [aggregate.SKILLS[i] for i in aggregate.quality_skills("smells")] == \
+        ["guess", "certify", "flow", "blame", "justify", "fix", "spot"]
+    assert len(aggregate.quality_skills("deeparch")) == 9 == len(aggregate.quality_skills("xomo"))
+
+
+def test_quality_verdict_directions():
+    hi = lambda t, i, r: r.uniform(.7, .9) if t in ("T2", "T4", "T6") else r.uniform(.1, .3)
+    L, s = aggregate.quality_verdict("deeparch", qual_of(hi))
+    assert s["verdict"] == "for Timm" and set(s["pairs"].values()) == {"for Timm"}
+    lo = lambda t, i, r: 1 - hi(t, i, r)
+    L, s = aggregate.quality_verdict("deeparch", qual_of(lo))
+    assert s["verdict"] == "against Timm" and s["library"] == "SAME"
+    same = lambda t, i, r: (i * 7 % 10) / 10            # every arm identical
+    L, s = aggregate.quality_verdict("deeparch", qual_of(same))
+    assert s["verdict"] == "neither" and set(s["pairs"].values()) == {"SAME"}
+
+
+def test_quality_verdict_ignores_smells_choose_and_race_and_step_1():
+    # the reuse arms are better only on step 1, choose and race; everything else is identical
+    better = lambda t, i, r: 1.0 if t in ("T2", "T4", "T6") and i in (0, 6, 9) else (i * 7 % 10) / 10
+    L, s = aggregate.quality_verdict("smells", qual_of(better))
+    assert s["verdict"] == "neither" and "without choose and race" in "\n".join(L)
+    L, s = aggregate.quality_verdict("deeparch", qual_of(better))   # choose and race count here
+    assert s["pairs"]["T2 vs T1"] != "SAME"
+
+
+def test_quality_verdict_pending_without_all_pairs():
+    L, s, p = aggregate.domain_report("smells", fake(("T1", "T2")), None)
+    assert s["quality_verdict"]["verdict"] == "pending" and list(s["quality_verdict"]["pairs"]) == ["T2 vs T1"]
