@@ -9,7 +9,7 @@ this file.
 | Part | Written by | Status |
 |---|---|---|
 | `machine/` (the hand-written ladder, treatment T7, tags `step1`–`step10`) | Greg Neighbors, by hand | not started; no LLM writes or edits anything in this folder |
-| `docs/requirements.md` | drafted by an LLM (Claude) from the data | reviewed by Taylor Brown for #8 on 2026-11-15, with an LLM (Claude Code) checking the asks, glossary and figures against the data; Greg Neighbors reviews the change; lecturer approval pending (#9) |
+| `docs/requirements.md` | drafted by an LLM (Claude) from the data | reviewed by Taylor Brown for #8 on 2026-11-15, with an LLM (Claude Code) checking the asks, glossary and figures against the data; Greg Neighbors reviews the change; approved verbally by the lecturer, see `docs/approval.md` (#9) |
 | `PREREG.md` | outline by an LLM (Claude Code); hypotheses copied verbatim from the assignment | outline only; Greg and Taylor write the final wording and the win conditions |
 | `GOALPOSTS.md`, this file | LLM (Claude Code) wrote the headers and this table | entries are added by whoever makes the change |
 | `harness/ladder.py`, `harness/score.py`, `harness/checks.py`, `harness/aggregate.py`, `harness/reexec.py`, `harness/t7.py`, `harness/check_ezr.py`, `harness/ezr-lua/trace.lua`, `harness/ezr-lua/trace.py` | LLM (Claude Code, Nov 13), ported from the earlier repo's instrument (also LLM-written, Nov 11) under `BUILD-INSTRUCTIONS.md` | instrument code: it measures the experiment and is not part of any treatment |
