@@ -286,7 +286,7 @@ def preflight():
             if os.path.exists(os.path.join(d, name)): bad.append(f"{os.path.join(d, name)} exists; the reset rule forbids it")
         if os.path.dirname(d) == d: break
         d = os.path.dirname(d)
-    if not os.path.exists(EZR): bad.append("harness/ezr.py is missing; run harness/build_ezr.py")
+    if not os.path.exists(EZR): bad.append("harness/ezr.py is missing")
     for dom in DOMAINS:
         try: asks(dom)
         except (OSError, ValueError) as e: bad.append(str(e))
