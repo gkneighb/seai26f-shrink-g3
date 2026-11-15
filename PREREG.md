@@ -149,9 +149,60 @@ quality. A difference is reported only when `same` says there is one.
 
 ## 7. Win conditions for lines
 
-*(To be written by Greg and Taylor before `step0`: what result on new lines
-per step makes the Timm hypothesis win, what makes the rival win, and what
-counts as mixed, per domain and overall.)*
+**DRAFT, 2026-11-14.** Greg chose the rules below; the wording was drafted
+by an LLM (Claude Code) from his choices. Greg and Taylor edit it and remove
+this paragraph before `step0`.
+
+All tests are on raw new lines per step, steps 2 to 10 (step 1 has nothing
+to reuse), one value per trial per step. A failed step still counts its
+lines. "DIFFERENT" and "SAME" are the verdicts of `same` (section 6); the
+direction is read from the two means. No other threshold is used.
+
+**The reuse test (primary).** Each reuse arm against its no-reuse twin,
+which writes the same skills in the same order: T2 against T1, T4 against
+T3, T6 against T5. A pair is *for Timm* if `same` says DIFFERENT and the
+reuse arm's mean is lower. It is *against Timm* if `same` says DIFFERENT and
+the reuse arm's mean is higher.
+
+In one domain:
+
+- **Timm wins** if at least two of the three pairs are for Timm and none is
+  against.
+- **The rival wins** if no pair is for Timm.
+- **Mixed** is anything else.
+
+Overall: a side wins if it wins at least two of the three domains. Anything
+else is mixed.
+
+**The falling check (supporting).** Within each arm, steps 6 to 10 against
+steps 2 to 5. Timm predicts that a reuse arm falls (DIFFERENT, later steps
+lower) and its twin does not. This is reported beside the reuse test and
+does not change its verdict, because the skills differ in size whoever
+writes them: a late step can be large for reasons that have nothing to do
+with reuse. The twin comparison controls for that; this check does not.
+
+**The library test (reported as a second verdict).** The hypothesis also
+says a well-factored library is extended with less new code than a
+monolithic one. We order the three backgrounds, before seeing any data, from
+most to least factored for these ten skills: ezr, then numpy and
+scikit-learn, then the Python standard library. The test is on the two ends,
+among the arms that are told to reuse: T6 against T2.
+
+- **Timm wins** a domain if `same` says DIFFERENT and T6's mean is lower.
+- **The rival wins** a domain if `same` says SAME.
+- **Mixed** if `same` says DIFFERENT and T6's mean is higher.
+
+Overall as above: at least two of three domains. T4 against T2, T6 against
+T4, and the same three pairs among the no-reuse arms are reported and not
+counted.
+
+**T7.** The hand-written ladder is one observation per step, so `same`
+cannot certify a difference. T7 is described (does the line fall, and by how
+much) and is not counted in any rule above.
+
+**What we had seen when this was written.** One shakedown run that is not
+part of the experiment's data: smells, T1 and T2, three trials each. Mean
+new lines per step were 84 (T1) and 79 (T2), and `same` said SAME.
 
 ## 8. Win conditions for quality
 
