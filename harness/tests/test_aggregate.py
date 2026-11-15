@@ -1,14 +1,15 @@
 """aggregate.py on made-up rows: % per step sums to 100, every pair gets a
-`same` verdict for lines and for quality, T7 shows as pending without tags.
+`same` verdict for lines and for quality, T7 shows as pending without tags,
+T7's per-step lines are smells' only, and the transfer table reads the tags.
 Run: python3 -m pytest -q harness/tests"""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import aggregate  # noqa: E402
 
 
-def fake(treats=("T1", "T2", "T3", "T4", "T5", "T6"), trials=3):
+def fake(treats=("T1", "T2", "T3", "T4", "T5", "T6"), trials=3, domain="smells"):
     r = random.Random(1)
-    return [dict(domain="smells", treat=t, trial=n, step=s, lines=r.randint(20, 120), ran=r.random() > .1,
+    return [dict(domain=domain, treat=t, trial=n, step=s, lines=r.randint(20, 120), ran=r.random() > .1,
                  valid=r.random() > .2, quality=r.random())
             for t in treats for n in range(1, trials + 1) for s in range(1, 11)]
 
@@ -44,3 +45,41 @@ def test_t7_lines_are_one_observation_and_its_quality_is_ten():
 def test_t7_quality_without_tags_still_shows():
     L, s, p = aggregate.domain_report("smells", fake(("T1",)) + t7_quality(), None)
     assert "T7" not in p and "T7" in s["quality"] and s["t7"] == "pending"
+
+
+def test_t7_lines_are_smells_only():
+    L, s, p = aggregate.domain_report("deeparch", fake(("T1",), domain="deeparch"), [5] * 10)
+    assert "T7" not in p and "T7" not in s["n"] and s["t7"] == "smells only"
+    assert not any("T7" in k for k in s["same"]) and "see the transfer table" in "\n".join(L)
+
+
+def test_transfer_table():
+    L, s = aggregate.transfer_report([10] * 10, {"deeparch": 40, "xomo": 20})
+    text = "\n".join(L)
+    assert s == dict(build=100, lines={"deeparch": 40, "xomo": 20}, ratio={"deeparch": 0.4, "xomo": 0.2})
+    assert "| deeparch | step10..xfer2 | 40 | 0.40 |" in text and "yes (20 vs 40)" in text
+    L, s = aggregate.transfer_report([10] * 10, {"deeparch": 40, "xomo": None})
+    assert s["ratio"] == {"deeparch": 0.4, "xomo": None} and "| xomo | xfer2..xfer3 | pending |" in "\n".join(L)
+    L, s = aggregate.transfer_report(None, {"deeparch": None, "xomo": None})
+    assert s["build"] is None and "| smells (build) | step0..step10 | pending |" in "\n".join(L)
+
+
+def test_transfer_counts_come_from_the_tags(tmp_path, monkeypatch):
+    """A made-up repo: one line per step, then 3 lines for xfer2 and 2 for xfer3; lines outside machine/ don't count."""
+    import subprocess
+    def g(*a): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                              cwd=tmp_path, check=True, capture_output=True)
+    def grow(path, n, tag):
+        f = tmp_path / path; f.parent.mkdir(exist_ok=True)
+        with open(f, "a") as h: h.write("x\n" * n)
+        g("add", "-A"); g("commit", "-qm", tag); g("tag", tag)
+    g("init", "-q"); g("commit", "-q", "--allow-empty", "-m", "step0"); g("tag", "step0")
+    for i in range(1, 11): grow("machine/m.py", 1, f"step{i}")
+    monkeypatch.setattr(aggregate, "ROOT", str(tmp_path))
+    assert aggregate.t7_lines() == [1] * 10
+    assert aggregate.t7_transfer() == {"deeparch": None, "xomo": None}
+    (tmp_path / "notes.txt").write_text("not counted\n" * 7)
+    grow("machine/deeparch.py", 3, "xfer2")
+    assert aggregate.t7_transfer() == {"deeparch": 3, "xomo": None}
+    grow("machine/xomo.py", 2, "xfer3")
+    assert aggregate.t7_transfer() == {"deeparch": 3, "xomo": 2}

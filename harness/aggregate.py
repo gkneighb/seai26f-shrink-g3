@@ -17,7 +17,12 @@ harness/t7.py). Writes to results/:
     python3 harness/aggregate.py --rows shakedown/trials.jsonl --out shakedown/results
 
 T7's lines come from tags step0..step10 on machine/; until all exist it is
-shown as pending. It is one observation: one ladder, counted once. `same` is
+shown as pending. It is one observation: one ladder, counted once. The
+ladder is built on smells only, so its per-step lines appear in smells'
+tables only. Its transfer to deeparch (step10..xfer2) and xomo
+(xfer2..xfer3) is one count per domain, in the transfer table at the end of
+summary.md, beside the smells build and as a ratio to it (PREREG section 9).
+`same` is
 the course's own (harness/stats.py): Cohen's d, Cliff's delta and
 Kolmogorov-Smirnov must all agree before two samples count as the same.
 """
@@ -37,15 +42,54 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 
+T7_HOME = "smells"                                        # the domain the ladder is built on (PREREG s.9)
+XFER = (("deeparch", "step10", "xfer2"), ("xomo", "xfer2", "xfer3"))  # transfer: domain, from tag, to tag
+
+
+def has_tag(t):
+    return git("rev-parse", "-q", "--verify", f"refs/tags/{t}").returncode == 0
+
+
+def added(a, b):
+    """Raw added lines under machine/ between two tags (git diff --numstat; binary files count 0)."""
+    num = git("diff", "--numstat", a, b, "--", "machine/").stdout
+    return sum(int(l.split()[0]) for l in num.splitlines() if l.split() and l.split()[0].isdigit())
+
+
 def t7_lines():
     """New lines under machine/ between consecutive step tags, or None while any tag is missing."""
-    if any(git("rev-parse", "-q", "--verify", f"refs/tags/step{i}").returncode for i in range(11)):
+    if not all(has_tag(f"step{i}") for i in range(11)):
         return None
-    out = []
-    for i in range(1, 11):
-        num = git("diff", "--numstat", f"step{i-1}", f"step{i}", "--", "machine/").stdout
-        out.append(sum(int(l.split()[0]) for l in num.splitlines() if l.split() and l.split()[0].isdigit()))
-    return out
+    return [added(f"step{i-1}", f"step{i}") for i in range(1, 11)]
+
+
+def t7_transfer():
+    """{domain: new lines from its from-tag to its to-tag}, or None for a domain while either tag is missing."""
+    return {dom: added(a, b) if has_tag(a) and has_tag(b) else None for dom, a, b in XFER}
+
+
+def transfer_report(t7, xfer):
+    """The transfer table. t7: smells' ten per-step counts or None; xfer: t7_transfer()'s dict.
+    Described only, no verdict: one ladder, one observation per number (PREREG section 9)."""
+    build = sum(t7) if t7 is not None else None
+    L = ["\n## Transfer across domains (T7 only)\n",
+         f"New lines under machine/ (raw added lines, git diff --numstat). Build: {T7_HOME}, step0 to step10. "
+         "Each transfer: the lines added to extend the same code to one more domain. One hand-written ladder, "
+         "so one observation per number: described, not tested.\n",
+         "| domain | tags | new lines | ratio to build |", "|---|---|---|---|",
+         f"| {T7_HOME} (build) | step0..step10 | " + ("pending | |" if build is None else f"{build} | 1.00 |")]
+    ratios = {}
+    for dom, a, b in XFER:
+        n = xfer.get(dom)
+        if n is None:
+            L.append(f"| {dom} | {a}..{b} | pending | |"); ratios[dom] = None; continue
+        ratios[dom] = n / build if build else None
+        L.append(f"| {dom} | {a}..{b} | {n} | " + ("" if ratios[dom] is None else f"{ratios[dom]:.2f}") + " |")
+    if all(xfer.get(d) is not None for d, _, _ in XFER):
+        x2, x3 = (xfer[d] for d, _, _ in XFER)
+        L.append(f"\nDid the later transfer cost no more than the earlier one (Timm's prediction)? "
+                 f"{'yes' if x3 <= x2 else 'no'} ({x3} vs {x2}).")
+    return L, dict(build=build, lines=dict(xfer), ratio=ratios)
 
 
 def slope(ys, xs=range(2, 11)):
@@ -83,6 +127,7 @@ def domain_report(dom, rows, t7):
         failed[r["treat"]] += not r["ran"]
         invalid[r["treat"]] += not r.get("valid", True)
     have = [t for t in order if lines[t]]
+    if dom != T7_HOME: t7 = None          # the ladder's per-step lines are smells' only
     if t7 is not None:
         lines["T7"] = {1: t7}; have.append("T7")
     n = {t: len(lines[t]) for t in have}
@@ -97,7 +142,8 @@ def domain_report(dom, rows, t7):
         f, v = (failed[t], invalid[t]) if t != "T7" else ("-", "-")
         L.append(f"| {t} {NAMES[t[-1]]} | {n[t]} | " + " | ".join(f"{x:.0f}" for x in m)
                  + f" | {sum(m):.0f} | {mean(m[1:]):.1f} | {slope(m[1:]):+.1f} | {f} | {v} |")
-    if t7 is None: L.append("| T7 human, reuse | pending | tags step1-step10 not yet on machine/ |")
+    if dom != T7_HOME: L.append(f"| T7 human, reuse | - | built on {T7_HOME} only; see the transfer table |")
+    elif t7 is None: L.append("| T7 human, reuse | pending | tags step1-step10 not yet on machine/ |")
     L += ["\n% of the treatment's total new code, per step (what the histogram plots).\n",
           "| treatment | " + " | ".join(SKILLS) + " |", "|---|" + "---|" * 10]
     for t in have:
@@ -134,7 +180,8 @@ def domain_report(dom, rows, t7):
         L.append(f"| {t} | {mean(early):.1f} | {mean(late):.1f} | {v} | {'yes' if falls else 'no'} |")
     summary = dict(n=n, means=means, pct={t: pct(means[t]) for t in have}, quality=qmeans,
                    random_baseline=base, failed=failed, invalid=invalid, same=sv,
-                   t7="pending" if t7 is None else t7, slope={t: slope(means[t][1:]) for t in have})
+                   t7=(f"{T7_HOME} only" if dom != T7_HOME else "pending" if t7 is None else t7),
+                   slope={t: slope(means[t][1:]) for t in have})
     return L, summary, {t: pct(means[t]) for t in have}
 
 
@@ -155,9 +202,11 @@ def main():
         report += L + [f"\n![{dom}]({dom}.svg)\n"]
         summary[dom] = s
         svg(dom, p, os.path.join(outdir, f"{dom}.svg"))
+    L, summary["transfer"] = transfer_report(t7, t7_transfer())
+    report += L
     open(os.path.join(outdir, "summary.md"), "w").write("\n".join(report) + "\n")
     json.dump(summary, open(os.path.join(outdir, "summary.json"), "w"), indent=1)
-    print(f"wrote {os.path.relpath(outdir, ROOT)}/summary.md, summary.json and {len(summary)} histograms")
+    print(f"wrote {os.path.relpath(outdir, ROOT)}/summary.md, summary.json and {len(summary) - 1} histograms")
 
 
 def svg(dom, pcts, path, w=720, h=360):
