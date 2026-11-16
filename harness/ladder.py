@@ -68,7 +68,9 @@ TREATMENTS = {
 SYSTEM = ("You write one Python 3 script. Reply with exactly one ```python code block and nothing "
           "else: no prose before or after it. The script must run as `python3 <file> <csv> [row numbers]`, "
           "read the data from the csv file named by its first argument, and print its result. Do not "
-          "read any other file except, if provided, the Python files named in the request.")
+          "read any other file except, if provided, the Python files named in the request. Put the work in "
+          "functions and run it only under `if __name__ == \"__main__\":`, so that importing the script does "
+          "nothing.")
 
 CONVENTION = ("Column names decide roles: a name whose first letter is upper case is a number, "
               "otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing "
