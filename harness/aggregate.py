@@ -17,9 +17,19 @@ harness/t7.py). Writes to results/:
     python3 harness/aggregate.py --rows shakedown/trials.jsonl --out shakedown/results
 
 T7's lines come from tags step0..step10 on machine/; until all exist it is
-shown as pending. It is one observation: one ladder, counted once. `same` is
+shown as pending. It is one observation: one ladder, counted once. The
+ladder is built on smells only, so its per-step lines appear in smells'
+tables only. Its transfer to deeparch (step10..xfer2) and xomo
+(xfer2..xfer3) is one count per domain, in the transfer table at the end of
+summary.md, beside the smells build and as a ratio to it (PREREG section 9).
+`same` is
 the course's own (harness/stats.py): Cohen's d, Cliff's delta and
 Kolmogorov-Smirnov must all agree before two samples count as the same.
+
+The verdicts: the reuse test on lines (PREREG section 7) and on quality
+(section 8), each per domain and overall, and the one verdict that combines
+them (section 8: lines decides, quality can veto either side's win). Each
+is pending until every pair, or every domain, it needs has data.
 """
 import argparse, itertools, json, os, subprocess, sys
 
@@ -37,15 +47,58 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 
+REUSE_ARMS = ("T2", "T4", "T6")                           # told to import from earlier steps' scripts
+TWINS = (("T2", "T1"), ("T4", "T3"), ("T6", "T5"))        # reuse arm, its no-reuse twin (PREREG s.7, s.8)
+AT_CHANCE = {"smells": ("choose", "race")}                # left out of the quality verdict (PREREG s.5 limit 1)
+T7_HOME = "smells"                                       # the domain the ladder is built on (PREREG s.9)
+DOMAINS = tuple(score.DATA)                              # the overall verdicts need all three
+XFER = (("deeparch", "step10", "xfer2"), ("xomo", "xfer2", "xfer3"))  # transfer: domain, from tag, to tag
+
+
+def has_tag(t):
+    return git("rev-parse", "-q", "--verify", f"refs/tags/{t}").returncode == 0
+
+
+def added(a, b):
+    """Raw added lines under machine/ between two tags (git diff --numstat; binary files count 0)."""
+    num = git("diff", "--numstat", a, b, "--", "machine/").stdout
+    return sum(int(l.split()[0]) for l in num.splitlines() if l.split() and l.split()[0].isdigit())
+
+
 def t7_lines():
     """New lines under machine/ between consecutive step tags, or None while any tag is missing."""
-    if any(git("rev-parse", "-q", "--verify", f"refs/tags/step{i}").returncode for i in range(11)):
+    if not all(has_tag(f"step{i}") for i in range(11)):
         return None
-    out = []
-    for i in range(1, 11):
-        num = git("diff", "--numstat", f"step{i-1}", f"step{i}", "--", "machine/").stdout
-        out.append(sum(int(l.split()[0]) for l in num.splitlines() if l.split() and l.split()[0].isdigit()))
-    return out
+    return [added(f"step{i-1}", f"step{i}") for i in range(1, 11)]
+
+
+def t7_transfer():
+    """{domain: new lines from its from-tag to its to-tag}, or None for a domain while either tag is missing."""
+    return {dom: added(a, b) if has_tag(a) and has_tag(b) else None for dom, a, b in XFER}
+
+
+def transfer_report(t7, xfer):
+    """The transfer table. t7: smells' ten per-step counts or None; xfer: t7_transfer()'s dict.
+    Described only, no verdict: one ladder, one observation per number (PREREG section 9)."""
+    build = sum(t7) if t7 is not None else None
+    L = ["\n## Transfer across domains (T7 only)\n",
+         f"New lines under machine/ (raw added lines, git diff --numstat). Build: {T7_HOME}, step0 to step10. "
+         "Each transfer: the lines added to extend the same code to one more domain. One hand-written ladder, "
+         "so one observation per number: described, not tested.\n",
+         "| domain | tags | new lines | ratio to build |", "|---|---|---|---|",
+         f"| {T7_HOME} (build) | step0..step10 | " + ("pending | |" if build is None else f"{build} | 1.00 |")]
+    ratios = {}
+    for dom, a, b in XFER:
+        n = xfer.get(dom)
+        if n is None:
+            L.append(f"| {dom} | {a}..{b} | pending | |"); ratios[dom] = None; continue
+        ratios[dom] = n / build if build else None
+        L.append(f"| {dom} | {a}..{b} | {n} | " + ("" if ratios[dom] is None else f"{ratios[dom]:.2f}") + " |")
+    if all(xfer.get(d) is not None for d, _, _ in XFER):
+        x2, x3 = (xfer[d] for d, _, _ in XFER)
+        L.append(f"\nDid the later transfer cost no more than the earlier one (Timm's prediction)? "
+                 f"{'yes' if x3 <= x2 else 'no'} ({x3} vs {x2}).")
+    return L, dict(build=build, lines=dict(xfer), ratio=ratios)
 
 
 def slope(ys, xs=range(2, 11)):
@@ -58,6 +111,105 @@ def verdict(a, b):
     """One call to the statistics, so the columns and the verdict agree."""
     a, b = sorted(a), sorted(b)
     return ("SAME" if same(a, b) else "DIFFERENT"), cohen(a, b), cliffs(a, b), ks(a, b)
+
+
+def quality_skills(dom):
+    """Step indices (0-based) that count toward the quality verdict: steps 2-10, less any skill at chance."""
+    return [i for i in range(1, 10) if SKILLS[i] not in AT_CHANCE.get(dom, ())]
+
+
+def quality_verdict(dom, qual):
+    """PREREG section 8 in one domain. qual: treat -> trial -> [quality per step].
+    Returns the report lines and {pairs: {"T2 vs T1": for/against/SAME}, verdict, library}."""
+    keep = quality_skills(dom)
+    pool = {t: [tr[i] for tr in qual.get(t, {}).values() for i in keep] for t in qual}
+    def side(a, b):
+        A, B = pool.get(a, []), pool.get(b, [])
+        if len(A) < 2 or len(B) < 2: return None, A, B
+        v = verdict(A, B)[0]
+        return ("SAME" if v == "SAME" else "for Timm" if mean(A) > mean(B) else "against Timm"), A, B
+    L = [f"\nQuality for the section 8 verdict: steps 2-10, "
+         + (f"without {' and '.join(AT_CHANCE[dom])} (at chance here), " if dom in AT_CHANCE else "")
+         + f"{len(keep)} skills; one value per trial per step.\n",
+         "| pair | n | mean reuse arm | mean twin | `same` | counts |", "|---|---|---|---|---|---|"]
+    pairs = {}
+    for a, b in TWINS:
+        s, A, B = side(a, b)
+        if s is None: continue
+        pairs[f"{a} vs {b}"] = s
+        L.append(f"| {a} vs {b} | {len(A)},{len(B)} | {mean(A):.2f} | {mean(B):.2f} | "
+                 f"{'SAME' if s == 'SAME' else 'DIFFERENT'} | {s if s != 'SAME' else '-'} |")
+    up, down = sum(s == "for Timm" for s in pairs.values()), sum(s == "against Timm" for s in pairs.values())
+    v = ("pending" if len(pairs) < len(TWINS) else "for Timm" if up >= 2 and not down
+         else "against Timm" if down >= 2 and not up else "neither")
+    L.append(f"\nReuse test on quality in {dom}: **{v}** ({up} for, {down} against, of {len(pairs)} pairs)."
+             + (" Pending until all three pairs have data." if v == "pending" else ""))
+    lib, A, B = side("T6", "T2")
+    if lib is not None:
+        L.append(f"Library test on quality, reported and not counted: T6 {mean(A):.2f} vs T2 {mean(B):.2f}, "
+                 f"{'SAME' if lib == 'SAME' else 'DIFFERENT, ' + lib}.")
+    return L, dict(pairs=pairs, verdict=v, library=lib)
+
+
+def lines_verdict(dom, lines):
+    """PREREG section 7's reuse test in one domain. lines: treat -> trial -> [new lines per step].
+    Steps 2-10, every skill, failed steps included. A pair is for Timm if `same` says DIFFERENT and the
+    reuse arm's mean is lower. Returns the report lines and {pairs, verdict}: Timm wins, rival wins, mixed
+    or pending."""
+    pool = {t: [x for tr in lines.get(t, {}).values() for x in tr[1:]] for pair in TWINS for t in pair}
+    L = ["\nThe reuse test on new lines (PREREG section 7): each reuse arm against its twin, steps 2-10, "
+         "one value per trial per step.\n",
+         "| pair | n | mean reuse arm | mean twin | `same` | counts |", "|---|---|---|---|---|---|"]
+    pairs = {}
+    for a, b in TWINS:
+        A, B = pool[a], pool[b]
+        if len(A) < 2 or len(B) < 2: continue
+        s = "SAME" if verdict(A, B)[0] == "SAME" else "for Timm" if mean(A) < mean(B) else "against Timm"
+        pairs[f"{a} vs {b}"] = s
+        L.append(f"| {a} vs {b} | {len(A)},{len(B)} | {mean(A):.1f} | {mean(B):.1f} | "
+                 f"{'SAME' if s == 'SAME' else 'DIFFERENT'} | {s if s != 'SAME' else '-'} |")
+    up, down = sum(s == "for Timm" for s in pairs.values()), sum(s == "against Timm" for s in pairs.values())
+    v = ("pending" if len(pairs) < len(TWINS) else "Timm wins" if up >= 2 and not down
+         else "rival wins" if not up else "mixed")
+    L.append(f"\nReuse test on lines in {dom}: **{v}** ({up} for, {down} against, of {len(pairs)} pairs)."
+             + (" Pending until all three pairs have data." if v == "pending" else ""))
+    return L, dict(pairs=pairs, verdict=v)
+
+
+def combined(lines_v, quality_v):
+    """PREREG section 8, one verdict from lines and quality: lines decides and quality can veto either side's
+    win, never hand one to anybody. Lines for the rival with quality for Timm is mixed, like the reverse."""
+    if "pending" in (lines_v, quality_v): return "pending"
+    if lines_v == "Timm wins" and quality_v != "against Timm": return "Timm wins"
+    if lines_v == "rival wins" and quality_v != "for Timm": return "rival wins"
+    return "mixed"
+
+
+def overall(per_domain, sides, otherwise):
+    """Across the three domains: a side holds overall if it holds in at least two of them (sections 7, 8).
+    per_domain: {domain: verdict}. Pending while any domain is pending or has no data."""
+    vs = [per_domain.get(d, "pending") for d in DOMAINS]
+    if "pending" in vs: return "pending"
+    return next((s for s in sides if vs.count(s) >= 2), otherwise)
+
+
+def verdict_report(summary):
+    """The verdict table at the end of summary.md, from each domain's summary. Returns (lines, dict)."""
+    doms = {d: summary[d] for d in DOMAINS if d in summary}
+    lv = {d: s["lines_verdict"]["verdict"] for d, s in doms.items()}
+    qv = {d: s["quality_verdict"]["verdict"] for d, s in doms.items()}
+    out = {d: dict(lines=lv[d], quality=qv[d], verdict=combined(lv[d], qv[d])) for d in doms}
+    lo, qo = overall(lv, ("Timm wins", "rival wins"), "mixed"), overall(qv, ("for Timm", "against Timm"), "neither")
+    out["overall"] = dict(lines=lo, quality=qo, verdict=combined(lo, qo))
+    L = ["\n## Verdicts\n",
+         "Lines decides and quality can veto either side's win (PREREG sections 7 and 8). Overall: a side "
+         "holds if it holds in at least two of the three domains; pending while any domain is.\n",
+         "| domain | reuse test on lines | reuse test on quality | verdict |", "|---|---|---|---|"]
+    for d in DOMAINS:
+        o = out.get(d, dict(lines="no data", quality="no data", verdict="pending"))
+        L.append(f"| {d} | {o['lines']} | {o['quality']} | **{o['verdict']}** |")
+    L.append(f"| overall | {lo} | {qo} | **{out['overall']['verdict']}** |")
+    return L, out
 
 
 def pct(m):
@@ -75,6 +227,7 @@ def domain_report(dom, rows, t7):
     lines = {t: {} for t in order}        # treat -> trial -> [lines per step]
     qual = {t: {} for t in order + ["T7"]}  # treat -> trial -> [quality per step]
     failed = {t: 0 for t in order}; invalid = {t: 0 for t in order}
+    reused = {t: [] for t in REUSE_ARMS}  # treat -> one bool per later step: did it import an earlier file?
     for r in rows:
         if r["domain"] != dom or r["treat"] not in qual: continue
         qual[r["treat"]].setdefault(r["trial"], [0.0] * 10)[r["step"] - 1] = r.get("quality", 0.0)
@@ -82,7 +235,9 @@ def domain_report(dom, rows, t7):
         lines[r["treat"]].setdefault(r["trial"], [0] * 10)[r["step"] - 1] = r["lines"]
         failed[r["treat"]] += not r["ran"]
         invalid[r["treat"]] += not r.get("valid", True)
+        if r["treat"] in reused and r["step"] > 1: reused[r["treat"]].append(bool(r.get("imports_prior")))
     have = [t for t in order if lines[t]]
+    if dom != T7_HOME: t7 = None          # the ladder's per-step lines are smells' only
     if t7 is not None:
         lines["T7"] = {1: t7}; have.append("T7")
     n = {t: len(lines[t]) for t in have}
@@ -97,7 +252,8 @@ def domain_report(dom, rows, t7):
         f, v = (failed[t], invalid[t]) if t != "T7" else ("-", "-")
         L.append(f"| {t} {NAMES[t[-1]]} | {n[t]} | " + " | ".join(f"{x:.0f}" for x in m)
                  + f" | {sum(m):.0f} | {mean(m[1:]):.1f} | {slope(m[1:]):+.1f} | {f} | {v} |")
-    if t7 is None: L.append("| T7 human, reuse | pending | tags step1-step10 not yet on machine/ |")
+    if dom != T7_HOME: L.append(f"| T7 human, reuse | - | built on {T7_HOME} only; see the transfer table |")
+    elif t7 is None: L.append("| T7 human, reuse | pending | tags step1-step10 not yet on machine/ |")
     L += ["\n% of the treatment's total new code, per step (what the histogram plots).\n",
           "| treatment | " + " | ".join(SKILLS) + " |", "|---|" + "---|" * 10]
     for t in have:
@@ -132,9 +288,21 @@ def domain_report(dom, rows, t7):
         falls = v == "DIFFERENT" and mean(late) < mean(early)
         sv[f"{t} early vs late"] = "falls" if falls else v
         L.append(f"| {t} | {mean(early):.1f} | {mean(late):.1f} | {v} | {'yes' if falls else 'no'} |")
+    share = {t: mean(v) for t, v in reused.items() if v}
+    L += ["\nDid the reuse arms reuse? Share of steps 2-10 whose script imports an earlier step's file "
+          "(PREREG section 5, known limit 8). A reuse arm that seldom reuses will look like its twin.\n",
+          "| treatment | steps 2-10 | import an earlier file | share |", "|---|---|---|---|"]
+    for t, v in reused.items():
+        if v: L.append(f"| {t} {NAMES[t[-1]]} | {len(v)} | {sum(v)} | {share[t]:.2f} |")
+    LL, l7 = lines_verdict(dom, lines)
+    QL, q8 = quality_verdict(dom, qual)
+    v = combined(l7["verdict"], q8["verdict"])
+    L += LL + QL + [f"\nVerdict in {dom}, lines and quality together (PREREG section 8): **{v}**."]
     summary = dict(n=n, means=means, pct={t: pct(means[t]) for t in have}, quality=qmeans,
-                   random_baseline=base, failed=failed, invalid=invalid, same=sv,
-                   t7="pending" if t7 is None else t7, slope={t: slope(means[t][1:]) for t in have})
+                   random_baseline=base, failed=failed, invalid=invalid, same=sv, reuse_share=share,
+                   lines_verdict=l7, quality_verdict=q8, verdict=v,
+                   t7=(f"{T7_HOME} only" if dom != T7_HOME else "pending" if t7 is None else t7),
+                   slope={t: slope(means[t][1:]) for t in have})
     return L, summary, {t: pct(means[t]) for t in have}
 
 
@@ -155,9 +323,14 @@ def main():
         report += L + [f"\n![{dom}]({dom}.svg)\n"]
         summary[dom] = s
         svg(dom, p, os.path.join(outdir, f"{dom}.svg"))
+    doms = len(summary)
+    L, summary["verdicts"] = verdict_report(summary)
+    report += L
+    L, summary["transfer"] = transfer_report(t7, t7_transfer())
+    report += L
     open(os.path.join(outdir, "summary.md"), "w").write("\n".join(report) + "\n")
     json.dump(summary, open(os.path.join(outdir, "summary.json"), "w"), indent=1)
-    print(f"wrote {os.path.relpath(outdir, ROOT)}/summary.md, summary.json and {len(summary)} histograms")
+    print(f"wrote {os.path.relpath(outdir, ROOT)}/summary.md, summary.json and {doms} histograms")
 
 
 def svg(dom, pcts, path, w=720, h=360):
