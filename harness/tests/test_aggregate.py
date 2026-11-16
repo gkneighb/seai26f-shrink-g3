@@ -4,7 +4,8 @@ T7's per-step lines are smells' only, the transfer table reads the tags, and
 the reuse share counts steps 2-10 of the reuse arms, the section 8
 quality verdict uses steps 2-10 without smells' choose and race, and the
 section 7 lines verdict, the combined verdict and the overall verdict
-follow PREREG's tables row by row.
+follow PREREG's tables row by row, as does section 7's library test (T6
+against T2), a second verdict kept apart from the first.
 Run: python3 -m pytest -q harness/tests"""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -178,6 +179,45 @@ def test_overall_needs_two_of_three_domains():
     assert o(dict(smells="Timm wins", deeparch="Timm wins"), sides, "mixed") == "pending"
     assert o(dict(smells="for Timm", deeparch="neither", xomo="for Timm"), ("for Timm", "against Timm"),
              "neither") == "for Timm"
+
+
+def test_library_verdict_directions():
+    """PREREG section 7's library test: T6 against T2 on new lines. Only DIFFERENT with T6 lower is for Timm;
+    SAME, and DIFFERENT with T6 higher (the wrong way), both count for the rival."""
+    lib = lambda f: aggregate.library_verdict("deeparch", qual_of(f))[1]
+    less = lambda t, i, r: r.randint(10, 30) if t == "T6" else r.randint(80, 100)
+    assert lib(less) == dict(verdict="Timm wins", same="DIFFERENT", direction="T6 lower", n=[45, 45])   # 5 trials x 9
+    more = lambda t, i, r: r.randint(80, 100) if t == "T6" else r.randint(10, 30)
+    assert lib(more) == dict(verdict="rival wins", same="DIFFERENT", direction="T6 higher", n=[45, 45])
+    alike = lambda t, i, r: 20 + i * 7 % 10
+    assert lib(alike)["verdict"] == "rival wins" and lib(alike)["same"] == "SAME"
+    # the other arms do not enter it: T4 and T5 far below everything changes nothing
+    others = lambda t, i, r: 1 if t in ("T4", "T5") else less(t, i, r)
+    assert lib(others)["verdict"] == "Timm wins"
+    # step 1 does not enter it: nine values per trial (n above), and the means are untouched by step 1
+    first = lambda t, i, r: 9999 if t == "T6" and i == 0 else less(t, i, r)
+    assert lib(first)["direction"] == "T6 lower" and lib(first)["verdict"] == "Timm wins"
+    # pending without both arms, and it never changes the combined verdict
+    q = qual_of(less); del q["T2"]
+    L, s = aggregate.library_verdict("deeparch", q)
+    assert s["verdict"] == "pending" and "pending" in L[0]
+
+
+def test_library_verdict_is_reported_apart_from_the_combined_verdict():
+    fewer = lambda t, i, r: r.randint(10, 30) if t in ("T2", "T4", "T6") else r.randint(80, 100)   # T6 like T2
+    lib_for = lambda t, i, r: 5 if t == "T6" else fewer(t, i, r)                                    # T6 far below T2
+    flat = lambda t, i, r: .5
+    rows = (rows_of("smells", qual_of(lib_for), qual_of(flat)) + rows_of("deeparch", qual_of(lib_for), qual_of(flat))
+            + rows_of("xomo", qual_of(fewer), qual_of(flat)))
+    summary = {d: aggregate.domain_report(d, rows, None)[1] for d in aggregate.DOMAINS}
+    assert [summary[d]["library_verdict"]["verdict"] for d in aggregate.DOMAINS] == ["Timm wins", "Timm wins", "rival wins"]
+    L, v = aggregate.verdict_report(summary)
+    assert v["library"] == dict(smells="Timm wins", deeparch="Timm wins", xomo="rival wins", overall="Timm wins")
+    assert v["overall"]["verdict"] == "Timm wins"                      # from the reuse test, untouched by the above
+    text = "\n".join(L)
+    assert "| xomo | rival wins |" in text and "| overall | **Timm wins** |" in text
+    L, v = aggregate.verdict_report({"smells": summary["smells"]})
+    assert v["library"]["overall"] == "pending" and "| deeparch | no data |" in "\n".join(L)
 
 
 def rows_of(dom, lines, qual):
