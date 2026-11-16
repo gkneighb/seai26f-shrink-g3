@@ -232,7 +232,7 @@ def test_a_wrong_model_or_a_silent_service_ends_the_run():
         assert not os.path.exists(os.path.join(base, "smells", "T1", "trial02", "done.json"))
     finally:
         ladder.claude = real; ladder.STOP.clear()
-    shutil.rmtree(base)
+    ladder.rmtree(base)   # a trial that stopped early keeps its .git, which is read-only on Windows
 
 
 if __name__ == "__main__":
