@@ -278,8 +278,60 @@ new lines per step were 84 (T1) and 79 (T2), and `same` said SAME.
 
 ## 8. Win conditions for quality
 
-*(To be written by Greg and Taylor before `step0`: what result on quality
-makes each side win, and how lines and quality combine into one verdict.)*
+**DRAFT, 2026-11-15.** Taylor chose the rules below; the wording was drafted
+by an LLM (Claude Code) from those choices. Greg reviews (#5); remove this
+paragraph before `step0`.
+
+The hypothesis claims less new code *and fewer errors*. Section 7 tests the
+code; this section tests the errors, in the same form, and says how the two
+combine.
+
+**What is scored.** Quality per step, from 0 to 1 (section 5), steps 2 to
+10, one value per trial per step. A step that failed or has no valid RESULT
+scores 0, so errors count against the arm that made them. In smells, choose
+and race are left out (known limit 1: chance alone reaches the ceiling), so
+smells uses seven skills, and deeparch and xomo use all nine. No other
+skill is left out. The other limits in section 5 (skills at 1.00 in smells,
+spot's ceilings in deeparch and xomo, justify's free third) affect every
+arm alike. They make SAME more likely, not a wrong direction, and are
+reported, not corrected for.
+
+**The reuse test on quality.** The same pairs as section 7: T2 against T1,
+T4 against T3, T6 against T5. A pair is *for Timm* if `same` says DIFFERENT
+and the reuse arm's mean quality is higher. It is *against Timm* if `same`
+says DIFFERENT and the reuse arm's mean is lower.
+
+In one domain:
+
+- **For Timm** if at least two of the three pairs are for Timm and none is
+  against.
+- **Against Timm** if at least two pairs are against Timm and none is for.
+- **Neither** is anything else, including all three SAME.
+
+Overall: for or against Timm if it holds in at least two of the three
+domains; otherwise neither.
+
+**One verdict from lines and quality.** The lines verdict decides and
+quality can veto it, for either side:
+
+- **Timm wins** if the reuse test on lines (section 7) goes to Timm overall
+  and quality is not against Timm overall.
+- **The rival wins** if the reuse test on lines goes to the rival overall
+  and quality is not for Timm overall.
+- **Mixed** is anything else: lines mixed; less code bought with more
+  errors (lines for Timm, quality against); or no less code but fewer
+  errors (lines for the rival, quality for Timm).
+
+Quality alone cannot give Timm a win: with several skills near ceiling, a
+quality verdict of "neither" is the expected outcome and is no evidence
+either way. The verdict is given per domain by the same rule, and overall.
+
+**Library test on quality (reported, not counted).** T6 against T2 on
+quality is reported per domain beside section 7's library verdict, with the
+direction and `same`'s verdict. It does not change that verdict or the one
+above.
+
+**T7.** As in section 7, T7's quality is described and is not counted.
 
 ## 9. Transfer across domains
 
