@@ -60,12 +60,37 @@ def test_t7_lines_are_smells_only():
 def test_transfer_table():
     L, s = aggregate.transfer_report([10] * 10, {"deeparch": 40, "xomo": 20})
     text = "\n".join(L)
-    assert s == dict(build=100, lines={"deeparch": 40, "xomo": 20}, ratio={"deeparch": 0.4, "xomo": 0.2})
+    unscored = {"step10": None, "xfer2": None, "xfer3": None}
+    assert s == dict(build=100, lines={"deeparch": 40, "xomo": 20}, ratio={"deeparch": 0.4, "xomo": 0.2},
+                     quality=unscored)
     assert "| deeparch | step10..xfer2 | 40 | 0.40 |" in text and "yes (20 vs 40)" in text
     L, s = aggregate.transfer_report([10] * 10, {"deeparch": 40, "xomo": None})
     assert s["ratio"] == {"deeparch": 0.4, "xomo": None} and "| xomo | xfer2..xfer3 | pending |" in "\n".join(L)
     L, s = aggregate.transfer_report(None, {"deeparch": None, "xomo": None})
     assert s["build"] is None and "| smells (build) | step0..step10 | pending |" in "\n".join(L)
+
+
+def test_quality_at_each_tag(tmp_path, monkeypatch):
+    """PREREG section 9: the ladder is scored at step10, xfer2 and xfer3, earlier domains again each time.
+    A domain shows '-' before the ladder handles it, 'pending' until that tag is scored, then its mean."""
+    import json
+    L, s = aggregate.transfer_report(None, {"deeparch": None, "xomo": None})
+    text = "\n".join(L)
+    assert "| step10 | pending | - | - |" in text and "| xfer3 | pending | pending | pending |" in text
+    monkeypatch.setattr(aggregate, "ROOT", str(tmp_path)); (tmp_path / "results").mkdir()
+    def scored(tag, levels, invalid=()):
+        rows = [dict(domain=d, treat="T7", trial=n, step=i, quality=q, valid=(d, i) not in invalid, tag=tag)
+                for d, q in levels.items() for n in (1, 2) for i in range(1, 11)]
+        (tmp_path / "results" / f"t7-{tag}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    scored("step10", dict(smells=.8))
+    scored("xfer2", dict(smells=.6, deeparch=.5), invalid={("deeparch", 4)})     # smells fell after the transfer
+    q = aggregate.t7_quality_at_tags()
+    assert q["xfer3"] is None and round(q["step10"]["smells"]["mean"], 2) == .8 and q["step10"]["smells"]["steps"] == 20
+    assert q["xfer2"]["deeparch"]["invalid"] == 2 and "xomo" not in q["xfer2"]
+    text = "\n".join(aggregate.transfer_report(None, {"deeparch": None, "xomo": None}, q)[0])
+    assert "| step10 | 0.80 | - | - |" in text
+    assert "| xfer2 | 0.60 | 0.50 (2 of 20 steps without a valid RESULT) | - |" in text
+    assert "| xfer3 | pending | pending | pending |" in text
 
 
 def test_transfer_counts_come_from_the_tags(tmp_path, monkeypatch):

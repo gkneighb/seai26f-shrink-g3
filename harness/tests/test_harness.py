@@ -235,6 +235,50 @@ def test_a_wrong_model_or_a_silent_service_ends_the_run():
     ladder.rmtree(base)   # a trial that stopped early keeps its .git, which is read-only on Windows
 
 
+def test_t7_is_scored_as_it_stood_at_a_tag():
+    """`t7.py --tag` reads machine/ out of git at the tag: the working tree is neither used nor changed, the
+    domains are the ones the ladder handles at that tag, and each record carries the tag and its commit."""
+    import t7
+    tmp = tempfile.mkdtemp(prefix="shrink-test-")
+    def g(*a): return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                                      "-c", "tag.gpgsign=false", "-c", "commit.gpgsign=false", *a],
+                                     cwd=tmp, check=True, capture_output=True, text=True).stdout.strip()
+    entry = os.path.join(tmp, "machine", "m.py")
+    def ladder_is(body, tag=None):
+        os.makedirs(os.path.dirname(entry), exist_ok=True)
+        with open(entry, "w") as f: f.write(body)
+        if tag: g("add", "-A"); g("commit", "-qm", tag); g("tag", tag)
+    g("init", "-q")
+    ladder_is('print("RESULT {}")\n', "step10")                  # runs; its answer is not valid for any skill
+    at10 = g("rev-parse", "HEAD")
+    ladder_is('import sys; sys.exit(3)\n', "xfer2")              # a later state that does not run at all
+    ladder_is('print("uncommitted work in progress")\n')         # the working tree, which must not be scored
+    real, env = t7.ROOT, os.environ.pop("LADDER", None)
+    t7.ROOT = tmp
+    try:
+        assert t7.TAGS == {"step10": ("smells",), "xfer2": ("smells", "deeparch"),
+                           "xfer3": ("smells", "deeparch", "xomo")}
+        rows, name = t7.score_ladder(trials=1, tag="step10")
+        assert name == "t7-step10.jsonl" and len(rows) == 10 and {r["domain"] for r in rows} == {"smells"}
+        assert all(r["ran"] and not r["valid"] and r["quality"] == 0 for r in rows)   # step10's file was the one run
+        assert {(r["tag"], r["commit"]) for r in rows} == {("step10", at10)}
+        assert [json.loads(l) for l in open(os.path.join(tmp, "results", "t7-step10.jsonl"))] == rows
+        rows, name = t7.score_ladder(trials=1, tag="xfer2")
+        assert len(rows) == 20 and [r["domain"] for r in rows[::10]] == ["smells", "deeparch"]   # smells again
+        assert not any(r["ran"] for r in rows)
+        assert open(entry).read() == 'print("uncommitted work in progress")\n'
+        assert g("status", "--porcelain", "--", "machine") == "M machine/m.py"         # and git's view of it too
+        assert t7.domains_for("xfer2", "deeparch") == ["deeparch"]
+        assert t7.domains_for("step10", "all") == t7.domains_for(None, None) == list(t7.TAGS["xfer3"])
+        for bad in (lambda: t7.score_ladder(trials=1, tag="xfer3"), lambda: t7.domains_for(None, "smels")):
+            try: bad(); assert False, "should have raised"
+            except (FileNotFoundError, ValueError): pass
+    finally:
+        t7.ROOT = real
+        if env is not None: os.environ["LADDER"] = env
+    ladder.rmtree(tmp)
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"): f(); print("ok", k)

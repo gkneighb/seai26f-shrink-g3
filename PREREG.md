@@ -361,6 +361,18 @@ under `machine/`, between tags. Three numbers:
 All new lines count, including any settings specific to a domain. The report gives the three
 counts and two ratios: transfer 2 ÷ build, and transfer 3 ÷ build.
 
+**Quality at each tag.** The ladder tests only check that each skill runs
+and prints a valid RESULT line, so a transfer could pass them and still
+answer badly. The ladder is therefore scored, with the same scoring code as
+every other treatment (`harness/t7.py --tag`, ten trials), as it stood at
+three tags: at `step10` on smells; at `xfer2` on deeparch, and on smells
+again; at `xfer3` on xomo, and on smells and deeparch again. Scoring an
+earlier domain again shows whether a later transfer harmed it. The report
+gives mean quality per domain at each tag beside the line counts. A
+transfer with few new lines and clearly lower quality than the build is
+reported as that, in words. No cutoff is set, and quality here changes no
+count and no verdict.
+
 **How it is read.** This is one hand-written ladder, so there is one
 observation per number and `same` cannot be applied. As with T7 in section
 7, the numbers are described and are not counted in any win condition, and
