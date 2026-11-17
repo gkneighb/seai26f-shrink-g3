@@ -345,13 +345,17 @@ def s_remember(domain, res, key):
 def s_guess(domain, res, key):
     """Also returns, for every hidden row in key["hidden"] order, the error of the guess and of guessing the
     mean: the absolute error as a share of the goal's spread, averaged over the goals. These are the
-    per-row numbers `same` can compare between treatments; the quality does not use them."""
+    per-row numbers `same` can compare between treatments; the quality does not use them.
+    row_mre and mean_mre are the same two lists in the lecturer's measure, |guess - actual| / |actual|,
+    averaged over the goals. They are None where a goal's actual value is ever 0 (smells: yes/no goals)."""
     header, rows = _load(domain)
     g = res.get("guesses")
     if not isinstance(g, dict): return None, "guesses: not an object"
     gs, hidden = goal_ix(header), key["hidden"]
     seen = [i for i in range(len(rows)) if i not in set(hidden)]
     qs, row_err, row_base = [], [0.0] * len(hidden), [0.0] * len(hidden)
+    mre, mre_base = [0.0] * len(hidden), [0.0] * len(hidden)
+    defined = all(num(r[c]) != 0 for r in rows for c in gs)          # a relative error needs a non-zero actual
     for c in gs:
         mean = sum(num(rows[i][c]) for i in seen) / len(seen)
         vals = [num(r[c]) for r in rows]
@@ -364,9 +368,12 @@ def s_guess(domain, res, key):
             e, b = abs((p if p is not None else mean) - truth), abs(mean - truth)   # no guess: scored as the mean
             err += e; base += b
             row_err[k] += e / spread / len(gs); row_base[k] += b / spread / len(gs)
+            if defined: mre[k] += e / abs(truth) / len(gs); mre_base[k] += b / abs(truth) / len(gs)
         qs.append(max(0.0, 1 - err / base) if base else 0.0)
     return (sum(qs) / len(qs), f"{len(g)} guesses for {len(hidden)} hidden rows",
-            dict(row_errors=[round(x, 6) for x in row_err], mean_errors=[round(x, 6) for x in row_base]))
+            dict(row_errors=[round(x, 6) for x in row_err], mean_errors=[round(x, 6) for x in row_base],
+                 row_mre=[round(x, 6) for x in mre] if defined else None,
+                 mean_mre=[round(x, 6) for x in mre_base] if defined else None))
 
 
 def split_mask(domain):

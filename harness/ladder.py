@@ -396,6 +396,7 @@ def trial(domain, treat, n, base, label=""):
         rows.append(dict(domain=domain, treat=treat, trial=n, step=step + 1, skill=skill, lines=added,
                          ran=ran, valid=sc["valid"], quality=sc["quality"], score_note=sc["note"],
                          row_errors=sc.get("row_errors"), mean_errors=sc.get("mean_errors"),
+                         row_mre=sc.get("row_mre"), mean_mre=sc.get("mean_mre"),
                          flags=flags, label_check=labels, args=key["args"], prepared_sha256=key["sha256"],
                          script_sha256=hashlib.sha256(code.encode()).hexdigest(),
                          secs_run=round(secs_run, 2), secs_llm=round(secs_llm, 1), chars=len(reply), llm=spend,

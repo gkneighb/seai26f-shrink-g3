@@ -114,6 +114,13 @@ def test_guess_truth_scores_one_and_no_guess_scores_zero():
         errs = score.score(dom, "guess", "RESULT " + json.dumps({"guesses": one}), key)["row_errors"]
         assert abs(errs[3] - 0.5 / len(gs)) < 1e-6 and sum(errs) == errs[3]             # off by half a spread, one goal
         assert "row_errors" not in score.score(dom, "remember", 'RESULT {"best": [0, 1, 2, 3, 4]}', key)
+        if dom == "smells":                                           # goals are 0 or 1: |actual| is often 0
+            assert right["row_mre"] is None and none["mean_mre"] is None
+        else:                                                         # the lecturer's measure, per hidden row
+            assert right["row_mre"] == [0.0] * n and none["row_mre"] == none["mean_mre"] and min(none["mean_mre"]) >= 0
+            double = {str(j): {h[k]: 2 * float(rows[j][k]) for k in gs} for j in key["hidden"]}
+            got = score.score(dom, "guess", "RESULT " + json.dumps({"guesses": double}), key)["row_mre"]
+            assert all(abs(x - 1.0) < 1e-6 for x in got)              # twice the actual value is 100% off
         shutil.rmtree(d)
 
 
