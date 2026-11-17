@@ -55,3 +55,13 @@ it was caught. (The assignment: "zero caught errors reads as zero checking.")
    show that `BX` is ignored too. Caught in the #8 review by checking the
    doc against the data file. Corrected, with each column's correlation to
    the four outcomes.
+5. 2026-11-17, `harness/ezr.py`, the straight port of `ezr.lua` (written by
+   an LLM): the port copied the Lua's naming, where `NUM`, `SYM` and `TBL`
+   are the classes and `Num`, `Sym` and `Tbl` are functions that build
+   them. In Python the natural test `isinstance(c, Num)` then raises an
+   error, because `Num` is a function. The port's checker did not catch
+   this: it compares output with the Lua, line for line, and all 6,578
+   lines matched. Caught by reading a failed step in the three-domain
+   sample (deeparch, T5, flow), whose script made exactly that test. The
+   sample was a labelled pretest, not a trial, so no trial data is
+   affected.
