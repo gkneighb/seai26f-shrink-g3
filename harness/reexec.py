@@ -30,6 +30,7 @@ def redo_trial(done, settings):
         sc = score.score(r["domain"], r["skill"], text, key)
         out.append(dict(domain=r["domain"], treat=r["treat"], trial=r["trial"], step=r["step"], skill=r["skill"],
                         lines=r["lines"], ran=ran, valid=sc["valid"], quality=sc["quality"], score_note=sc["note"],
+                        row_errors=sc.get("row_errors"), mean_errors=sc.get("mean_errors"),
                         settings=settings or None, secs_run=round(secs, 2),
                         same_file=key["sha256"] == r.get("prepared_sha256"),
                         was=dict(ran=r["ran"], valid=r["valid"], quality=r["quality"])))

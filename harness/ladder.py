@@ -339,7 +339,7 @@ def manifest(domain, treat, n, label, reported, cwd=None):
                 python=v["python"], numpy=v["numpy"], scikit_learn=v["scikit-learn"],
                 machine=platform.node(), platform=platform.platform(),
                 date=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                switches=dict(oneshot=ONESHOT, budget=score.BUDGET, hidden=score.N_HIDDEN, planted=score.N_PLANTED),
+                switches=dict(oneshot=ONESHOT, budget=score.BUDGET, test_share=score.TEST_SHARE, planted=score.N_PLANTED),
                 data_sha256=sha(os.path.join(ROOT, score.DATA[domain])),
                 ezr_sha256=sha(EZR) if TREATMENTS[treat]["background"] == "ezr" else None,
                 reset=reset_record(cwd or ROOT))
@@ -395,6 +395,7 @@ def trial(domain, treat, n, base, label=""):
         added = sum(int(l.split()[0]) for l in numstat.splitlines() if l.split() and l.split()[0].isdigit())
         rows.append(dict(domain=domain, treat=treat, trial=n, step=step + 1, skill=skill, lines=added,
                          ran=ran, valid=sc["valid"], quality=sc["quality"], score_note=sc["note"],
+                         row_errors=sc.get("row_errors"), mean_errors=sc.get("mean_errors"),
                          flags=flags, label_check=labels, args=key["args"], prepared_sha256=key["sha256"],
                          script_sha256=hashlib.sha256(code.encode()).hexdigest(),
                          secs_run=round(secs_run, 2), secs_llm=round(secs_llm, 1), chars=len(reply), llm=spend,

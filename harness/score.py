@@ -39,7 +39,7 @@ DATA = {"smells": "data/smells.csv", "deeparch": "data/deeparch.csv", "xomo": "d
 
 BUDGET = 12        # labels for choose and race, all three domains
 N_BEST = 5         # remember: rows asked for
-N_HIDDEN = 50      # guess: rows whose goals are hidden
+TEST_SHARE = 0.2   # guess: the share of the rows whose goals are hidden (the test set)
 N_PLANTED = 5      # spot: rows planted, and rows asked for
 N_ODD = 8          # spot, smells: inputs of a planted row that are set far out of range
 N_FACTORS = 6      # blame: factors scored
@@ -231,7 +231,7 @@ def prepare(domain, skill, trial, step, outdir):
     key = dict(domain=domain, skill=skill, trial=trial, step=step, args=[])
     out_header, out = header, rows
     if skill == "guess":
-        hide = sorted(r.sample(range(len(rows)), min(N_HIDDEN, len(rows) // 4)))
+        hide = sorted(r.sample(range(len(rows)), round(TEST_SHARE * len(rows))))
         for i in hide:
             for g in goal_ix(header): out[i][g] = "?"
         key.update(hidden=hide)
@@ -325,12 +325,12 @@ def score(domain, skill, out, key):
     if res is None:
         return dict(valid=False, quality=0.0, note="no RESULT line that parses")
     try:
-        q, note = SCORERS[skill](domain, res, key)
+        q, note, *detail = SCORERS[skill](domain, res, key)
     except Exception as e:                       # a malformed RESULT is invalid, never a harness crash
         return dict(valid=False, quality=0.0, note=f"bad RESULT: {type(e).__name__}: {e}"[:200])
     if q is None:
         return dict(valid=False, quality=0.0, note=note)
-    return dict(valid=True, quality=round(max(0.0, min(1.0, q)), 4), note=note)
+    return dict(valid=True, quality=round(max(0.0, min(1.0, q)), 4), note=note, **(detail[0] if detail else {}))
 
 
 def s_remember(domain, res, key):
@@ -343,23 +343,30 @@ def s_remember(domain, res, key):
 
 
 def s_guess(domain, res, key):
+    """Also returns, for every hidden row in key["hidden"] order, the error of the guess and of guessing the
+    mean: the absolute error as a share of the goal's spread, averaged over the goals. These are the
+    per-row numbers `same` can compare between treatments; the quality does not use them."""
     header, rows = _load(domain)
     g = res.get("guesses")
     if not isinstance(g, dict): return None, "guesses: not an object"
     gs, hidden = goal_ix(header), key["hidden"]
     seen = [i for i in range(len(rows)) if i not in set(hidden)]
-    qs = []
+    qs, row_err, row_base = [], [0.0] * len(hidden), [0.0] * len(hidden)
     for c in gs:
         mean = sum(num(rows[i][c]) for i in seen) / len(seen)
+        vals = [num(r[c]) for r in rows]
+        spread = (max(vals) - min(vals)) or 1.0
         err = base = 0.0
-        for i in hidden:
+        for k, i in enumerate(hidden):
             truth = num(rows[i][c])
             p = g.get(str(i))
             p = num(p.get(header[c])) if isinstance(p, dict) else None
-            err += abs((p if p is not None else mean) - truth)   # no guess: scored as the mean
-            base += abs(mean - truth)
+            e, b = abs((p if p is not None else mean) - truth), abs(mean - truth)   # no guess: scored as the mean
+            err += e; base += b
+            row_err[k] += e / spread / len(gs); row_base[k] += b / spread / len(gs)
         qs.append(max(0.0, 1 - err / base) if base else 0.0)
-    return sum(qs) / len(qs), f"{len(g)} guesses for {len(hidden)} hidden rows"
+    return (sum(qs) / len(qs), f"{len(g)} guesses for {len(hidden)} hidden rows",
+            dict(row_errors=[round(x, 6) for x in row_err], mean_errors=[round(x, 6) for x in row_base]))
 
 
 def split_mask(domain):

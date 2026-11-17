@@ -100,7 +100,20 @@ def test_guess_truth_scores_one_and_no_guess_scores_zero():
         assert score.score(dom, "guess", "RESULT " + json.dumps({"guesses": g}), key)["quality"] == 1.0
         assert score.score(dom, "guess", "RESULT " + json.dumps({"guesses": {}}), key)["quality"] == 0.0
         hidden = score.read(os.path.join(d, "data.csv"))[1]
-        assert sum(all(r[c] == "?" for c in gs) for r in hidden) == len(key["hidden"]) == 50
+        n = round(0.2 * len(rows))                                    # the test set: one row in five
+        assert sum(all(r[c] == "?" for c in gs) for r in hidden) == len(key["hidden"]) == n
+        assert key["hidden"] == score.prepare(dom, "guess", 1, 2, d)["hidden"]            # the same rows each time
+        right = score.score(dom, "guess", "RESULT " + json.dumps({"guesses": g}), key)
+        none = score.score(dom, "guess", "RESULT " + json.dumps({"guesses": {}}), key)
+        assert right["row_errors"] == [0.0] * n and len(right["mean_errors"]) == n       # one number per hidden row
+        assert none["row_errors"] == none["mean_errors"] and max(none["mean_errors"]) > 0  # no guess is the mean
+        assert all(0 <= x <= 1 for x in none["mean_errors"])                              # a share of the spread
+        one = dict(g); i = key["hidden"][3]; c = gs[0]
+        lo, hi = min(float(r[c]) for r in rows), max(float(r[c]) for r in rows)
+        one[str(i)] = dict(g[str(i)], **{h[c]: float(rows[i][c]) + (hi - lo) / 2})
+        errs = score.score(dom, "guess", "RESULT " + json.dumps({"guesses": one}), key)["row_errors"]
+        assert abs(errs[3] - 0.5 / len(gs)) < 1e-6 and sum(errs) == errs[3]             # off by half a spread, one goal
+        assert "row_errors" not in score.score(dom, "remember", 'RESULT {"best": [0, 1, 2, 3, 4]}', key)
         shutil.rmtree(d)
 
 

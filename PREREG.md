@@ -124,7 +124,11 @@ what Greg and Taylor confirmed before `step0`. Greg confirmed every rule
 below on 2026-11-14, and Taylor on 2026-11-15 (#14), both unchanged.
 
 **Constants.** Label budget 12. Remember asks for 5 rows. Guess hides the
-goals of 50 rows. Spot plants 5 rows and asks for 5; in smells each planted row has 8 inputs
+goals of one row in five, the test set (89 rows in smells, 200 in deeparch
+and in xomo); every treatment gets the same rows in the same trial. (It was
+50 rows when Greg and Taylor confirmed this section; changed 2026-11-17
+after the lecturer asked for an 80% train, 20% test split, and to be
+confirmed again by both.) Spot plants 5 rows and asks for 5; in smells each planted row has 8 inputs
 set far out of range. Blame scores at most 6
 factors. Fix is judged by the 5 nearest real rows; a changed number matches
 a real value within 5% of the column's spread. A quoted number matches the
