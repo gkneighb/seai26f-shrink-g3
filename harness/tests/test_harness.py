@@ -123,9 +123,9 @@ def test_ezr_library_settings_and_override():
     t = ezr.Tbl([["a", "B-"], ["x", "?"], ["y", "?"]])          # label is the hook for an oracle: one
     t.model = lambda xs, n: [7.0]                               # function, fed by tbl.model, and replaceable
     assert t.disty(t.rows[0]) >= 0 and t.rows[0][1] == 7.0 and t.rows[1][1] == "?"
-    old, ezr.Tbl.label = ezr.Tbl.label, lambda self, row: row.__setitem__(1, self.cols.y[0].add(9.0)) or row
+    old, ezr.TBL.label = ezr.TBL.label, lambda self, row: row.__setitem__(1, self.cols.y[0].add(9.0)) or row
     try: t.disty(t.rows[1])
-    finally: ezr.Tbl.label = old
+    finally: ezr.TBL.label = old
     assert t.rows[1][1] == 9.0
 
 

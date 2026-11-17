@@ -19,9 +19,9 @@ ix = {id(r): i for i, r in enumerate(tbl.rows)}
 ids = lambda rows: [ix[id(r)] for r in rows]
 
 out("rows", [len(tbl.rows), len(tbl.cols.x), len(tbl.cols.y)])
-for c in tbl.cols.all: out("col", [c.at, c.name, "sym" if isinstance(c, ezr.Sym) else "num", c.n, c.div()])
+for c in tbl.cols.all: out("col", [c.at, c.name, "sym" if isinstance(c, ezr.SYM) else "num", c.n, c.div()])
 for c in tbl.cols.all:
-    if isinstance(c, ezr.Num): out("mid", [c.at, c.mid()])
+    if isinstance(c, ezr.NUM): out("mid", [c.at, c.mid()])
 tot = 0
 for i, r in enumerate(tbl.rows):
     d = tbl.disty(r); tot += d
