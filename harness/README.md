@@ -20,6 +20,29 @@ Use a Python with the packages in `requirements.txt`.
 | `check_ezr.py` | Runs the Lua and `ezr.py` on the same files and seeds and compares every line (needs `lua`) |
 | `tests/` | Tests of the instrument: `python3 -m pytest -q harness/tests` |
 
+## Which script is which skill
+
+Generated scripts are named by ask number, not by skill, so that the
+filename a reuse arm sees does not name the technique. `askN.py` answers
+ask N in `docs/requirements.md` and is tagged `stepN`.
+
+| Script | Skill |
+|---|---|
+| `ask1.py` | remember |
+| `ask2.py` | guess |
+| `ask3.py` | certify |
+| `ask4.py` | flow |
+| `ask5.py` | blame |
+| `ask6.py` | justify |
+| `ask7.py` | choose |
+| `ask8.py` | fix |
+| `ask9.py` | spot |
+| `ask10.py` | race |
+
+Beside each script in a trial folder: `askN.py.prompt.txt` (the prompt
+sent), `askN.py.reply.txt` (the full reply) and `askN.py.out.txt` (what the
+script printed when run).
+
 ## Command lines
 
 A generated script (T1–T6) is run as
