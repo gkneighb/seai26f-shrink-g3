@@ -73,11 +73,16 @@ depends on one dataset's quirks cannot decide the outcome by itself.
    xomo (`process/xomo_osp2`).
 2. **ezr for T5/T6.** `harness/ezr.py`, a Python port of the class's
    `ezr.lua`, imported by the generated scripts. An LLM (Claude Code) ported
-   it on 2026-11-15 from a long-hand rewrite of `ezr.lua` with descriptive
-   names (`harness/ezr-lua/ezr-verbose.lua`); `harness/check_ezr.py` runs
+   it straight from `ezr.lua` on 2026-11-17, one function at a time, with
+   the Lua's names, comments and algorithms; `harness/check_ezr.py` runs
    the Lua and the Python on the same data and seeds and finds the same
-   answers. It replaced, before `step0` and before any trial outside a
-   pilot, a port merged from Greg's homework. Lecturer by email, Nov 11, on
+   answers. Each of the Lua's class and constructor pairs (`NUM` and `Num`,
+   and so on) is one Python class, so that `isinstance(c, Num)` works. It
+   replaced, before `step0` and before any trial outside a pilot or a
+   labelled sample, a port of 2026-11-15 made from a long-hand rewrite of
+   `ezr.lua` (`harness/ezr-lua/ezr-verbose.lua`), so that T5 and T6 are
+   given the class's own code and not a rewrite of it; that port had
+   replaced one merged from Greg's homework. Lecturer by email, Nov 11, on
    which ezr to use: "whatever works for you."
    The prompt tells the model to use it: "Use it: import from it rather than
    rewriting what it already does." In a pilot on 2026-11-15 the wording was

@@ -11,8 +11,8 @@ budgets, three decision trees (dumped and printed), every pruning, the
 holdout rig, labelling through a model, forgetting, and the statistics. The
 two outputs are compared line by line, numbers to 9 significant figures.
 
-It is run against both Lua libraries: ezr-verbose.lua, the long-hand rewrite
-the port was made from, and ezr.lua, the class's original.
+It is run against both Lua libraries: ezr.lua, the class's original, which
+the port was made from, and ezr-verbose.lua, a long-hand rewrite of it.
 
 Lua itself does not give one answer in three places, and lines that differ
 only there are counted apart and not as failures:

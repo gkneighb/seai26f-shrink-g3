@@ -10,9 +10,14 @@ same answers as the Lua (harness/check_ezr.py compares the two).
 What Python forced:
   - Positions count from 0: a column's `at`, a row's cells, list
     indexes. (rand(n) still returns an int in 1..n.)
-  - NUM, SYM, COLS, TBL, NODE and TREE are the classes; Num, Sym,
-    Cols, Tbl, Node and Tree build them, as in the Lua. A class's
-    methods sit together in its body; the Lua groups them by topic.
+  - In the Lua, NUM, SYM, COLS, TBL, NODE and TREE are the classes
+    and Num, Sym, Cols, Tbl, Node and Tree are functions that build
+    them. Here each pair is one Python class, named Num, Sym, Col,
+    Cols, Tbl, Node, Tree and The, so `isinstance(c, Num)` works;
+    the Lua's upper-case names are kept as other names for the same
+    classes. `new(kl, **fields)` is the Lua's `new`. Tree takes one
+    more argument, `lvl`, its depth. A class's methods sit together
+    in its body; the Lua groups them by topic.
   - A field the Lua leaves nil is None here.
   - The Lua's list verbs (new, iter, push, map, kap, slice, copy,
     sum, sorted) are Python built-ins, slices and comprehensions.
@@ -63,11 +68,18 @@ DOWN = "▼"
 # a reading aid, not a check: `list` is a Python list, `dict` a
 # Python dict.
 
-# `Obj(**fields) -> Obj`   (the Lua's `new`)
-# A bag of fields that prints itself with `show`.
+# `Obj` -- the parent of every class here: a bag of fields that
+# prints itself with `show`.
 class Obj:
-  def __init__(i, **d): i.__dict__.update(d)
   def __repr__(i): return show(i)
+
+# `new(kl:class, **fields) -> kl`
+# An object of class kl holding exactly these fields; kl's own
+# constructor is not run.
+def new(kl, **d):
+  i = object.__new__(kl)
+  i.__dict__.update(d)
+  return i
 
 # `thing(s:str) -> num|bool|str`
 # String to number, bool, or string.
@@ -91,16 +103,15 @@ def csv(file):
 # One flat table of options, parsed out of the help string that
 # documents them, so the manual and the defaults cannot drift
 # apart.
-class THE(Obj): pass
 
-# `The(s:str) -> THE`
+# `The(s:str) -> The`
 # Settings from the `k=v` words in a string; only the ones after
 # whitespace.
-def The(s):
-  i = THE(_help=s)
-  for k, v in re.findall(r"\s([A-Za-z][A-Za-z0-9]*)=(\S+)", " " + s):
-    setattr(i, k, thing(v))
-  return i
+class The(Obj):
+  def __init__(i, s):
+    i._help = s
+    for k, v in re.findall(r"\s([A-Za-z][A-Za-z0-9]*)=(\S+)", " " + s):
+      setattr(i, k, thing(v))
 
 the = The(help)
 
@@ -214,33 +225,28 @@ def show(t):
   return str(t)
 
 ### columns ----------------------------------------------------
-# Every column is a NUM or a SYM, picked by the first letter of
+# Every column is a Num or a Sym, picked by the first letter of
 # its name, and both answer the same five questions: add, mid,
 # div, norm, dist. Nothing downstream asks which kind it is
-# holding. Read `col` as "a NUM or a SYM", `row` as "a list of
+# holding. Read `col` as "a Num or a Sym", `row` as "a list of
 # cells, one per column".
 
 # `Col(name:str, at:int) -> col`
-# Column kind from the first letter: lowercase makes a SYM,
-# uppercase a NUM.
-def Col(name, at):
-  return (Sym if "a" <= name[:1] <= "z" else Num)(name, at)
+# Column kind from the first letter: lowercase makes a Sym,
+# uppercase a Num. Col is also the parent class of both, so
+# `isinstance(c, Col)` is true of any column.
+class Col(Obj):
+  def __new__(kl, name=None, at=None):
+    if kl is Col: kl = Sym if "a" <= name[:1] <= "z" else Num
+    return object.__new__(kl)
 
-# `Num(name?:str, at?:int) -> NUM`
-# Summary of a numeric column. A trailing "-" in the name means
-# the goal is to minimize it.
-def Num(name=None, at=None):
-  name = name or ""
-  return NUM(at=at or 0, name=name, n=0, mu=0, m2=0,
-             heaven=0 if name.endswith("-") else 1)
-
-# `Sym(name?:str, at?:int) -> SYM`
+# `Sym(name?:str, at?:int) -> Sym`
 # Summary of a symbolic column: just the counts.
-def Sym(name=None, at=None):
-  return SYM(at=at or 0, name=name or "", n=0, has={})
+class Sym(Col):
+  def __init__(i, name=None, at=None):
+    i.at, i.name, i.n, i.has = at or 0, name or "", 0, {}
 
-class SYM(Obj):
-  # `SYM.add(v:any, inc?:int) -> any`
+  # `Sym.add(v:any, inc?:int) -> any`
   # Update the symbol counts. `inc` can be -1, which forgets v.
   def add(i, v, inc=1):
     if v == "?": return v
@@ -249,7 +255,7 @@ class SYM(Obj):
     if i.has[v] <= 0: del i.has[v]
     return v
 
-  # `SYM.mid() -> any`
+  # `Sym.mid() -> any`
   # Center: the mode.
   def mid(i):
     hi, out = -1, None
@@ -257,7 +263,7 @@ class SYM(Obj):
       if n > hi: hi, out = n, k
     return out
 
-  # `SYM.div() -> num`
+  # `Sym.div() -> num`
   # Diversity: entropy of the counts.
   def div(i):
     def f(n):
@@ -265,7 +271,7 @@ class SYM(Obj):
       return -p * log(p) / log(2)
     return sum(f(n) for n in i.has.values())
 
-  # `SYM.norm(v:any) -> any`
+  # `Sym.norm(v:any) -> any`
   # Syms have no cdf, so v comes back untouched.
   def norm(i, v): return v
 
@@ -273,7 +279,7 @@ class SYM(Obj):
   ## An unknown cell says yes to everything, so no row is ever
   ## lost.
 
-  # `SYM.holds(x:any, v:any) -> bool`
+  # `Sym.holds(x:any, v:any) -> bool`
   # Symbols split by equality.
   def holds(i, x, v): return x == "?" or x == v
 
@@ -282,8 +288,8 @@ class SYM(Obj):
   ## one pass over sorted data score every possible split (see
   ## `cuts`) without rebuilding anything.
 
-  # `SYM - SYM -> SYM`
-  # tot - v: a new SYM holding what is left of the counts.
+  # `Sym - Sym -> Sym`
+  # tot - v: a new Sym holding what is left of the counts.
   def __sub__(i, j):
     out = Sym(i.name, i.at)
     for k, v in i.has.items():
@@ -291,16 +297,16 @@ class SYM(Obj):
       if n > 0: out.has[k] = n; out.n = out.n + n
     return out
 
-  # `SYM.reset()` -- back to empty.
+  # `Sym.reset()` -- back to empty.
   def reset(i): i.n, i.has = 0, {}
 
-  # `SYM.dist(a:any, b:any) -> num`
+  # `Sym.dist(a:any, b:any) -> num`
   # Gap between two symbols; 0..1.
   def dist(i, a, b):
     if a == "?" and b == "?": return 1
     return 1 if a != b else 0
 
-  # `SYM.cuts(xy:list, tot:col, acc:fun, best:fun)`
+  # `Sym.cuts(xy:list, tot:col, acc:fun, best:fun)`
   # One cut per key; each is offered to `best`.
   def cuts(c, xy, tot, acc, best):
     d = {}
@@ -312,8 +318,15 @@ class SYM(Obj):
         if big(v.n, len(xy)):
           best([val(v, tot - v), c.at, k])
 
-class NUM(Obj):
-  # `NUM.add(v:num, inc?:int) -> num`
+# `Num(name?:str, at?:int) -> Num`
+# Summary of a numeric column. A trailing "-" in the name means
+# the goal is to minimize it.
+class Num(Col):
+  def __init__(i, name=None, at=None):
+    i.at, i.name, i.n, i.mu, i.m2 = at or 0, name or "", 0, 0, 0
+    i.heaven = 0 if i.name.endswith("-") else 1
+
+  # `Num.add(v:num, inc?:int) -> num`
   # One-pass update of mu and m2, forwards (inc=1) or in reverse
   # (inc=-1).
   def add(i, v, inc=1):
@@ -323,40 +336,40 @@ class NUM(Obj):
     i.mu = i.mu + inc * d / (i.n or TINY)   # n is 0 once all is forgotten
     i.m2 = i.m2 + inc * d * (v - i.mu); return v
 
-  # `NUM.mid() -> num`
+  # `Num.mid() -> num`
   # Center: the mean.
   def mid(i): return i.mu
 
-  # `NUM.div() -> num`
+  # `Num.div() -> num`
   # Diversity: standard deviation.
   def div(i):
     return 0 if i.n < 2 else sqrt(max(i.m2, 0) / (i.n - 1))
 
-  # `NUM.norm(v:num) -> num`
+  # `Num.norm(v:num) -> num`
   # v's cdf, via a logistic; 0..1.
   def norm(i, v):
     if v == "?": return v
     z = (v - i.mu) / (i.div() + TINY)
     return 1 / (1 + exp(-1.702 * max(-3, min(3, z))))
 
-  # `NUM.holds(x:num, v:num) -> bool`
+  # `Num.holds(x:num, v:num) -> bool`
   # Numbers split at a threshold.
   def holds(i, x, v): return x == "?" or x <= v
 
-  # `NUM - NUM -> NUM`
-  # tot - v: a new NUM holding what is left.
+  # `Num - Num -> Num`
+  # tot - v: a new Num holding what is left.
   def __sub__(i, j):
     n = i.n - j.n
     if n < 1: return Num(i.name, i.at)
     d = j.mu - i.mu
-    return NUM(name=i.name, at=i.at, heaven=i.heaven,
+    return new(Num, name=i.name, at=i.at, heaven=i.heaven,
                n=n, mu=(i.n*i.mu - j.n*j.mu) / n,
                m2=max(0, i.m2 - j.m2 - d*d*i.n*j.n/n))
 
-  # `NUM.reset()` -- back to empty.
+  # `Num.reset()` -- back to empty.
   def reset(i): i.n, i.mu, i.m2 = 0, 0, 0
 
-  # `NUM.dist(a:num, b:num) -> num`
+  # `Num.dist(a:num, b:num) -> num`
   # Gap between two numbers; 0..1. An unknown cell is pushed to
   # whichever end is further away.
   def dist(i, a, b):
@@ -366,7 +379,7 @@ class NUM(Obj):
     if b == "?": b = 0 if a > 0.5 else 1
     return abs(a - b)
 
-  # `NUM.cuts(xy:list, tot:col, acc:fun, best:fun)`
+  # `Num.cuts(xy:list, tot:col, acc:fun, best:fun)`
   # Cuts between each distinct, sorted x. One pass: the left
   # summary grows, the right is `tot` minus it.
   def cuts(c, xy, tot, acc, best):
@@ -378,47 +391,48 @@ class NUM(Obj):
         best([val(here, tot - here), c.at, p[0]])
 
 ### tables -----------------------------------------------------
-# A TBL is rows plus the column summaries those rows built. Row 1
+# A Tbl is rows plus the column summaries those rows built. Row 1
 # of any source is the header, and the header alone decides each
 # column's kind and role.
 
-# `Tbl(src:list|iterator) -> TBL`
-# Fold rows into fresh columns; row 1 is the header.
-def Tbl(src):
-  src = iter(src)
-  return adds(src, TBL(rows=[], cols=Cols(next(src))))
-
-# `Cols(names:list) -> COLS`
+# `Cols(names:list) -> Cols`
 # Sort the header names into their roles: a trailing "!" is the
 # class, "+" or "-" a goal, "X" is ignored, the rest are the x
 # (independent) columns.
-def Cols(names):
-  all, x, y, klass = [], [], [], None
-  for at, s in enumerate(names):
-    all.append(Col(s, at))
-    if   s.endswith("!"): klass = all[at]
-    elif s.endswith(("+", "-")): y.append(all[at])
-    elif s[-1:] != "X": x.append(all[at])
-  return COLS(names=names, all=all, x=x, y=y, klass=klass)
+class Cols(Obj):
+  def __init__(i, names):
+    all, x, y, klass = [], [], [], None
+    for at, s in enumerate(names):
+      all.append(Col(s, at))
+      if   s.endswith("!"): klass = all[at]
+      elif s.endswith(("+", "-")): y.append(all[at])
+      elif s[-1:] != "X": x.append(all[at])
+    i.names, i.all, i.x, i.y, i.klass = names, all, x, y, klass
 
-class COLS(Obj):
-  # `COLS.add(row:row, inc?:int) -> row`
+  # `Cols.add(row:row, inc?:int) -> row`
   # Fold a row into every column.
   def add(i, row, inc=1):
     for c in i.all: c.add(row[c.at], inc)
     return row
 
-class TBL(Obj):
+# `Tbl(src:list|iterator) -> Tbl`
+# Fold rows into fresh columns; row 1 is the header.
+class Tbl(Obj):
   mid = model = None
 
-  # `TBL.add(row:row) -> row`
+  def __init__(i, src):
+    src = iter(src)
+    i.rows, i.cols = [], Cols(next(src))
+    adds(src, i)
+
+  # `Tbl.add(row:row) -> row`
   # Keep the row; update the summaries.
   def add(i, row):
     i.rows.append(i.cols.add(row))
     i.mid = None
     return row
 
-  # `TBL.clone(rows?:list) -> TBL`
+  # `Tbl.clone(rows?:list) -> Tbl`
   # Same header, fresh summaries. Clones of a live model stay
   # live, so labels still arrive on demand.
   def clone(i, rows=None):
@@ -426,13 +440,13 @@ class TBL(Obj):
     u.model = i.model
     return u
 
-  # `TBL.mids() -> row`
+  # `Tbl.mids() -> row`
   # Centroid of this table: every column's middle, cached.
   def mids(i):
     i.mid = i.mid or [c.mid() for c in i.cols.all]
     return i.mid
 
-  # `TBL.sub(row:row) -> row`
+  # `Tbl.sub(row:row) -> row`
   # Forget a row. All resets happen here, so an emptied table
   # ends up with genuinely fresh columns, not drifted ones.
   def sub(i, row):
@@ -450,13 +464,13 @@ class TBL(Obj):
   ## heaven (0 = best). `disty` is also the seam where an
   ## external model gets asked for a label.
 
-  # `TBL.distx(row1:row, row2:row) -> num`
+  # `Tbl.distx(row1:row, row2:row) -> num`
   # Gap over the x columns; 0..1.
   def distx(i, row1, row2):
     return minkowski(i.cols.x,
                      lambda c: c.dist(row1[c.at], row2[c.at]))
 
-  # `TBL.label(row:row) -> row`
+  # `Tbl.label(row:row) -> row`
   # Ask `i.model` for this row's goals, then fold them in.
   def label(i, row):
     f = i.model([row[c.at] for c in i.cols.x], len(i.cols.y))
@@ -464,7 +478,7 @@ class TBL(Obj):
       row[y.at] = y.add(f[j])
     return row
 
-  # `TBL.disty(row:row) -> num`
+  # `Tbl.disty(row:row) -> num`
   # Gap to heaven; 0 = best. Rows born "?" get labelled on
   # demand, right here.
   def disty(i, row):
@@ -473,7 +487,7 @@ class TBL(Obj):
     return minkowski(i.cols.y,
                      lambda y: abs(y.norm(row[y.at]) - y.heaven))
 
-  # `TBL.Y() -> fun`
+  # `Tbl.Y() -> fun`
   # disty as a first-class key function, for keysort and map.
   def Y(i): return lambda r: i.disty(r)
 
@@ -481,7 +495,7 @@ class TBL(Obj):
   ## projection per split, no centroids, no matrix: cheap enough
   ## to run on a pool nobody has labelled yet.
 
-  # `TBL.poles(rows:list, lo?:row, hi?:row) -> fun, row, row`
+  # `Tbl.poles(rows:list, lo?:row, hi?:row) -> fun, row, row`
   # Find two far poles and return the projector that ranks any
   # row between them, best pole first.
   def poles(i, rows, lo=None, hi=None):
@@ -495,7 +509,7 @@ class TBL(Obj):
     return (lambda r: (i.distx(lo, r)**2 + c*c
                        - i.distx(hi, r)**2) / (2*c)), lo, hi
 
-  # `TBL.halve(rows?:list) -> row, row, list, list`
+  # `Tbl.halve(rows?:list) -> row, row, list, list`
   # Split on the far poles, best half first.
   def halve(i, rows=None):
     rows = rows or i.rows
@@ -511,7 +525,7 @@ class TBL(Obj):
   ## reshuffles and goes again, anchored at the best and worst
   ## labels seen so far.
 
-  # `TBL.acquire(rows:list, cap:int, lab:list, lo?:row,
+  # `Tbl.acquire(rows:list, cap:int, lab:list, lo?:row,
   # hi?:row) -> list`
   # One sweep: spend up to `the.more` labels per round, then
   # keep the `the.keepf` fraction of the pool nearest the good
@@ -530,7 +544,7 @@ class TBL(Obj):
                :max(1, floor(the.keepf * len(rows)))]
     return lab
 
-  # `TBL.acquirer(cap:int) -> list`
+  # `Tbl.acquirer(cap:int) -> list`
   # Sweep until the budget is spent or no sweep makes progress.
   # Returns the labelled rows, best first.
   def acquirer(i, cap):
@@ -548,20 +562,20 @@ class TBL(Obj):
   ## values most purifies some y summary. All candidates feed
   ## one `least` reducer; no cut lists are ever built.
 
-  # `TBL.cuts(rows:list, c:col, Y:fun, acc:fun, best:fun)`
+  # `Tbl.cuts(rows:list, c:col, Y:fun, acc:fun, best:fun)`
   # Column c feeds its splits to `best`, skipping "?" cells.
   def cuts(i, rows, c, Y, acc, best):
     xy = [[r[c.at], Y(r)] for r in rows if r[c.at] != "?"]
     tot = adds([p[1] for p in xy], acc())
     c.cuts(xy, tot, acc, best)
 
-  # `TBL.bestcut(rows:list, Y:fun, acc:fun, best:fun) -> list?`
+  # `Tbl.bestcut(rows:list, Y:fun, acc:fun, best:fun) -> list?`
   # Champion cut over all x columns, as [val, at, v].
   def bestcut(i, rows, Y, acc, best):
     for c in i.cols.x: i.cuts(rows, c, Y, acc, best)
     return best()
 
-  # `TBL.divide(rows:list, c:col, v:any) -> list, list`
+  # `Tbl.divide(rows:list, c:col, v:any) -> list, list`
   # Rows that hold c<=v (or c==v), and rows that do not.
   def divide(i, rows, c, v):
     yes, no = [], []
@@ -574,7 +588,7 @@ class TBL(Obj):
   ## `holdout` makes the method earn its grade on rows it never
   ## saw.
 
-  # `TBL.wins(rows?:list) -> fun`
+  # `Tbl.wins(rows?:list) -> fun`
   # Grader: row -> percent of the gap to the pool best that was
   # closed. Closed to [-100,100]; 100 = the pool best, 0 = no
   # better than the median row.
@@ -584,7 +598,7 @@ class TBL(Obj):
     return lambda r: max(-100, min(100,
       100*(1 - (i.disty(r) - lo) / (b4 - lo + TINY))))
 
-  # `TBL.holdout(how?:fun) -> row`
+  # `Tbl.holdout(how?:fun) -> row`
   # Label the train half via `how`, grow a tree, use it to rank
   # the unseen test half, then label the best `the.check` of
   # that ranking and return the winner.
@@ -600,7 +614,7 @@ class TBL(Obj):
     top   = keysort(test, lambda r: t.leaf(i, r))[:the.check]
     return keysort(top, i.Y())[0]
 
-# `adds(src?:list|iterator, i?:col|TBL) -> col|TBL`
+# `adds(src?:list|iterator, i?:col|Tbl) -> col|Tbl`
 # Fold a list or an iterator into a summary; a Num by default.
 def adds(src=None, i=None):
   i = i or Num()
@@ -614,24 +628,23 @@ def minkowski(cols, f):
   for c in cols: n, d = n + 1, d + f(c) ** the.p
   return (d / n) ** (1 / the.p)
 
-# `Node(tbl:TBL, rows?:list) -> NODE`
+# `Node(tbl:Tbl, rows?:list) -> Node`
 # Tree of halves, halving until a node is too small to bother
 # splitting.
-def Node(tbl, rows=None):
-  def recurse(rows):
-    node = NODE(here=tbl.clone(rows))
-    if len(rows) >= 2 * the.stop:
-      a, b, lo, hi = tbl.halve(rows)
-      node.a, node.b = a, b
-      if len(lo) > 0 and len(hi) > 0:
-        node.lo, node.hi = recurse(lo), recurse(hi)
-    return node
-  return recurse(rows or tbl.rows)
-
-class NODE(Obj):
+class Node(Obj):
   a = b = lo = hi = None
 
-  # `NODE.leaf(row:row) -> NODE`
+  def __init__(i, tbl, rows=None):
+    rows   = rows or tbl.rows
+    i.here = tbl.clone(rows)
+    if len(rows) >= 2 * the.stop:
+      a, b, lo, hi = tbl.halve(rows)
+      i.a, i.b = a, b
+      if len(lo) > 0 and len(hi) > 0:
+        i.lo = Node(tbl, lo)
+        i.hi = Node(tbl, hi)
+
+  # `Node.leaf(row:row) -> Node`
   # Walk a row down to its leaf, going to whichever pole is
   # nearer at each level.
   def leaf(i, row):
@@ -654,17 +667,21 @@ def big(lo, n):
 # Recursive best-cut trees over the discretizer above, plus
 # walk/sides: visit every pruning of a grown tree.
 
-# `Tree(tbl:TBL, rows:list, Y?:fun, acc?:fun) -> TREE`
+# `Tree(tbl:Tbl, rows:list, Y?:fun, acc?:class, lvl?:int) -> Tree`
 # Grow to `the.maxd`, splitting on the best cut each time. Each
 # node carries its rows, its loss, and the best loss anywhere
-# below it.
-def Tree(tbl, rows, Y=None, acc=None):
-  def recurse(rows, lvl):
-    ys = adds([Y(r) for r in rows], acc())
-    t  = TREE(mu=ys.mid(), leafs=1,
-              here=tbl.clone(rows),
-              loss=ys.div() if isinstance(ys, SYM) else ys.mid())
-    t.val = t.loss
+# below it. `lvl` is this node's depth; callers leave it out.
+class Tree(Obj):
+  at = v = yes = no = mu = loss = None
+
+  def __init__(t, tbl, rows, Y=None, acc=None, lvl=0):
+    Y   = Y or tbl.Y()
+    acc = acc or Num
+    ys  = adds([Y(r) for r in rows], acc())
+    t.mu, t.leafs = ys.mid(), 1
+    t.here = tbl.clone(rows)
+    t.loss = ys.div() if isinstance(ys, Sym) else ys.mid()
+    t.val  = t.loss
     if len(rows) >= 2*the.leaf and lvl < the.maxd:
       b = tbl.bestcut(rows, Y, acc, least())
       if b:
@@ -672,42 +689,35 @@ def Tree(tbl, rows, Y=None, acc=None):
         yes, no = tbl.divide(rows, c, b[2])
         if len(yes) > 0 and len(no) > 0:
           t.at, t.v = b[1], b[2]
-          t.yes   = recurse(yes, lvl+1)
-          t.no    = recurse(no,  lvl+1)
+          t.yes   = Tree(tbl, yes, Y, acc, lvl+1)
+          t.no    = Tree(tbl, no,  Y, acc, lvl+1)
           t.val   = min(t.yes.val, t.no.val)
           t.leafs = t.yes.leafs + t.no.leafs
-    return t
-  Y   = Y or tbl.Y()
-  acc = acc or Num
-  return recurse(rows, 0)
 
-class TREE(Obj):
-  at = v = yes = no = mu = loss = None
-
-  # `TREE.leafed() -> TREE`
+  # `Tree.leafed() -> Tree`
   # x, collapsed to one leaf.
   def leafed(x):
-    return TREE(mu=x.mu, loss=x.loss,
-                val=x.loss, leafs=1, here=x.here)
+    return new(Tree, mu=x.mu, loss=x.loss,
+               val=x.loss, leafs=1, here=x.here)
 
-  # `TREE.walk(fun:fun)`
+  # `Tree.walk(fun:fun)`
   # Call fun on every pruning of tree t.
   def walk(t, fun):
     if t.at is None: return fun(t)
     t.yes.sides(lambda yes:
       t.no.sides(lambda no:
-        fun(TREE(at=t.at, v=t.v, here=t.here,
-                 yes=yes, no=no,
-                 val=min(yes.val, no.val),
-                 leafs=yes.leafs + no.leafs))))
+        fun(new(Tree, at=t.at, v=t.v, here=t.here,
+                yes=yes, no=no,
+                val=min(yes.val, no.val),
+                leafs=yes.leafs + no.leafs))))
 
-  # `TREE.sides(fun:fun)`
+  # `Tree.sides(fun:fun)`
   # t as one leaf, then all of t's prunings.
   def sides(t, fun):
     fun(t.leafed())
     if t.at is not None: t.walk(fun)
 
-  # `TREE.leaf(tbl:TBL, row:row) -> num`
+  # `Tree.leaf(tbl:Tbl, row:row) -> num`
   # Walk a row to its leaf; the leaf's mean is the guess.
   def leaf(t, tbl, row):
     while t.at is not None:
@@ -719,7 +729,7 @@ class TREE(Obj):
   ## under its own header column; tree structure trails on the
   ## right.
 
-  # `TREE.leaves(fun:fun)`
+  # `Tree.leaves(fun:fun)`
   # Call fun on every leaf below t.
   def leaves(t, fun):
     if t.at is not None:
@@ -727,12 +737,12 @@ class TREE(Obj):
       t.no.leaves(fun)
     else: fun(t)
 
-  # `TREE.gstr() -> str`
+  # `Tree.gstr() -> str`
   # This node's goal means, as aligned columns.
   def gstr(t):
     return "".join("%9s" % show(g.mid()) for g in t.here.cols.y)
 
-  # `TREE.show(tbl:TBL)`
+  # `Tree.show(tbl:Tbl)`
   # Print the whole tree. The best and worst leaves are marked
   # UP and DOWN. Siblings print lower `mu` first, so the best
   # branch is always the one above.
@@ -750,8 +760,8 @@ class TREE(Obj):
         c   = tbl.cols.all[t.at]
         say = lambda op: c.name + op + show(t.v)
         pre = pre + ("" if txt == "" else "|  ")
-        a = [t.yes, " == " if isinstance(c, SYM) else " <= "]
-        b = [t.no,  " ~= " if isinstance(c, SYM) else " >  "]
+        a = [t.yes, " == " if isinstance(c, Sym) else " <= "]
+        b = [t.no,  " ~= " if isinstance(c, Sym) else " >  "]
         if b[0].mu < a[0].mu: a, b = b, a     # best first
         recurse(a[0], pre, say(a[1]))
         recurse(b[0], pre, say(b[1]))
@@ -824,6 +834,11 @@ def ranks(d, big=None):
     if rank == 0: win.append(k)
     out[k] = rank
   return {"winners": win, "ranks": out}
+
+### the Lua's class names --------------------------------------
+# Other names for the classes above, so code written against the
+# Lua's spelling still runs.
+NUM, SYM, COLS, TBL, NODE, TREE, THE = Num, Sym, Cols, Tbl, Node, Tree, The
 
 ### the end ----------------------------------------------------
 srand(the.seed)   # default stream; callers may reseed later

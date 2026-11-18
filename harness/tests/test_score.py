@@ -58,7 +58,7 @@ def test_prompts_carry_no_method_and_no_row_number():
 
 def test_ezr_prompt_carries_the_library_with_budget_12():
     p = ladder.prompt_for("smells", "T5", 0, [], tempfile.gettempdir())
-    assert "--- ezr.py ---" in p and "class TBL(" in p and "def acquirer(" in p and "budget=12 " in p
+    assert "--- ezr.py ---" in p and "class Tbl(" in p and "def acquirer(" in p and "budget=12 " in p
     assert "Use it: import from it rather than rewriting what it already does." in p   # an instruction, not an
     assert "You may import it" not in p                                               # offer: the pilot's T5 used none
     assert "Reuse them" not in ladder.prompt_for("smells", "T5", 3, ["ask1.py"], tempfile.gettempdir())

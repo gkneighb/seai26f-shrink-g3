@@ -19,9 +19,9 @@ ix = {id(r): i for i, r in enumerate(tbl.rows)}
 ids = lambda rows: [ix[id(r)] for r in rows]
 
 out("rows", [len(tbl.rows), len(tbl.cols.x), len(tbl.cols.y)])
-for c in tbl.cols.all: out("col", [c.at, c.name, "sym" if isinstance(c, ezr.SYM) else "num", c.n, c.div()])
+for c in tbl.cols.all: out("col", [c.at, c.name, "sym" if isinstance(c, ezr.Sym) else "num", c.n, c.div()])
 for c in tbl.cols.all:
-    if isinstance(c, ezr.NUM): out("mid", [c.at, c.mid()])
+    if isinstance(c, ezr.Num): out("mid", [c.at, c.mid()])
 tot = 0
 for i, r in enumerate(tbl.rows):
     d = tbl.disty(r); tot += d
@@ -46,12 +46,13 @@ out("halve-hi", ids(b)[:30])
 
 ezr.srand(seed)
 root = ezr.Node(tbl)
-sizes = []
+sizes, poles = [], []   # poles: every split's two poles, top down, good half first
 def visit(n):
-    if n.lo: visit(n.lo); visit(n.hi)
+    if n.lo: poles.extend([ix[id(n.a)], ix[id(n.b)]]); visit(n.lo); visit(n.hi)
     else: sizes.append(len(n.here.rows))
 visit(root)
 out("node-leaves", sizes)
+out("node-poles", poles)
 out("node-leaf-of", [len(root.leaf(r).here.rows) for r in tbl.rows[:40]])
 
 for budget in (12, 30):
