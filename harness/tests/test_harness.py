@@ -279,6 +279,14 @@ def test_t7_is_scored_as_it_stood_at_a_tag():
     ladder.rmtree(tmp)
 
 
+def test_every_arm_is_asked_for_a_script_that_can_be_imported():
+    """In the shakedown all 60 scripts ended with a bare main() call, so importing one ran it again and a reuse
+    arm could not import from an earlier step. The system prompt, which all six arms share, asks for a guard."""
+    assert 'if __name__ == "__main__":' in ladder.SYSTEM and "importing the script does nothing" in ladder.SYSTEM
+    assert "reuse" not in ladder.SYSTEM.lower() and "later" not in ladder.SYSTEM.lower()   # no hint to the no-reuse arms
+    assert ladder.claude_cmd().count(ladder.SYSTEM) == 1                                   # one prompt, every arm
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"): f(); print("ok", k)

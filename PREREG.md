@@ -90,6 +90,17 @@ depends on one dataset's quirks cannot decide the outcome by itself.
    reuse them.
 5. **Prompts** hold the client's one-line ask verbatim, the header
    convention and an output note. No method words. No row numbers.
+   The system prompt, the same for all six arms, ends: "Put the work in
+   functions and run it only under `if __name__ == "__main__":`, so that
+   importing the script does nothing." It was added on 2026-11-15, before
+   `step0`. In the shakedown all 60 scripts ended with a bare `main()`
+   call, so importing one ran it again; the six T2 steps counted as
+   importing an earlier file were working around that (silencing the
+   re-run, or parsing what it printed). In a pilot with the sentence (T2
+   and T6 on smells, one trial each), 20 of 20 scripts had the guard, T2
+   imported an earlier step in 9 of 9 later steps and T6 in 7 of 9. The
+   sentence says nothing about reuse and is given to every arm, so twins
+   still differ only as decisions 3 and 4 say.
 6. **Quality.** Per step: `ran`, `valid`, `quality` (0 to 1), scored against
    the data.
 7. **Counting.** Raw added lines from `git diff --numstat` between per-trial
@@ -164,7 +175,7 @@ step.
 
 **Known limits.**
 
-*Entries 3 to 8 are a DRAFT of 2026-11-14, written by an LLM (Claude Code)
+*Entries 3 to 9 are a DRAFT of 2026-11-14 (entry 9: 2026-11-15), written by an LLM (Claude Code)
 from the shakedown and from checks run that day. Greg and Taylor edit them
 and remove this note before `step0`.*
 
@@ -213,6 +224,17 @@ and remove this note before `step0`.*
    every domain, the share of steps 2 to 10 whose script imports an earlier
    step's file (`harness/aggregate.py`), so a rival result can be read
    against how much reuse was actually tried.
+9. *The reuse arms differ from their twins in two ways, not one.* T2, T4
+   and T6 are shown the earlier scripts and told to reuse them; T1, T3 and
+   T5 are shown nothing (section 3). The assignment can be read either way:
+   it says "In every treatment the game is the same: to get skill i+1,
+   supply the background library, the code for skills 1..i, and the
+   one-line requirement", and it also says the no-reuse arms "ask an LLM
+   for each skill cold, one fresh prompt per skill". We follow the second.
+   So a difference between a reuse arm and its twin shows the effect of
+   seeing the earlier code together with being told to reuse it; this
+   design cannot separate the two. The lecturer approved this reading on
+   2026-11-17.
 
 ## 6. Comparisons
 

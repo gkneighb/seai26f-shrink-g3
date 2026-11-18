@@ -32,8 +32,10 @@ Kolmogorov-Smirnov must all agree before two samples count as the same.
 
 The verdicts: the reuse test on lines (PREREG section 7) and on quality
 (section 8), each per domain and overall, and the one verdict that combines
-them (section 8: lines decides, quality can veto either side's win). Each
-is pending until every pair, or every domain, it needs has data.
+them (section 8: lines decides, quality can veto either side's win). The
+library test on lines (section 7, T6 against T2) is a second verdict, given
+per domain and overall and kept apart from the first. Each is pending until
+every pair, or every domain, it needs has data.
 """
 import argparse, itertools, json, os, subprocess, sys
 
@@ -53,6 +55,7 @@ def git(*a):
 
 REUSE_ARMS = ("T2", "T4", "T6")                           # told to import from earlier steps' scripts
 TWINS = (("T2", "T1"), ("T4", "T3"), ("T6", "T5"))        # reuse arm, its no-reuse twin (PREREG s.7, s.8)
+LIBRARY = ("T6", "T2")                                    # most against least factored, both told to reuse (s.7)
 AT_CHANCE = {"smells": ("choose", "race")}                # left out of the quality verdict (PREREG s.5 limit 1)
 T7_HOME = "smells"                                       # the domain the ladder is built on (PREREG s.9)
 DOMAINS = tuple(score.DATA)                              # the overall verdicts need all three
@@ -213,6 +216,24 @@ def lines_verdict(dom, lines):
     return L, dict(pairs=pairs, verdict=v)
 
 
+def library_verdict(dom, lines):
+    """PREREG section 7's library test in one domain, a second verdict beside the reuse test: T6 (ezr) against
+    T2 (the standard library), both told to reuse, on new lines, steps 2-10. Timm wins if `same` says DIFFERENT
+    and T6's mean is lower. The rival wins if it says SAME, or DIFFERENT with T6 higher: the better-factored
+    library needed as much new code, or more. Returns the report lines and {verdict, same, direction, n}."""
+    a, b = LIBRARY
+    A, B = ([x for tr in lines.get(t, {}).values() for x in tr[1:]] for t in LIBRARY)
+    if len(A) < 2 or len(B) < 2:
+        return ([f"\nLibrary test on lines in {dom} (PREREG section 7): **pending** until {a} and {b} have data."],
+                dict(verdict="pending", same=None, direction=None, n=[len(A), len(B)]))
+    sv = verdict(A, B)[0]
+    way = f"{a} lower" if mean(A) < mean(B) else f"{a} higher" if mean(A) > mean(B) else "equal means"
+    v = "Timm wins" if sv == "DIFFERENT" and mean(A) < mean(B) else "rival wins"
+    return ([f"\nLibrary test on lines in {dom} (PREREG section 7, a second verdict; steps 2-10): "
+             f"{a} {mean(A):.1f} vs {b} {mean(B):.1f} (n = {len(A)}, {len(B)}), {sv}, {way}: **{v}**."],
+            dict(verdict=v, same=sv, direction=way, n=[len(A), len(B)]))
+
+
 def combined(lines_v, quality_v):
     """PREREG section 8, one verdict from lines and quality: lines decides and quality can veto either side's
     win, never hand one to anybody. Lines for the rival with quality for Timm is mixed, like the reverse."""
@@ -246,6 +267,11 @@ def verdict_report(summary):
         o = out.get(d, dict(lines="no data", quality="no data", verdict="pending"))
         L.append(f"| {d} | {o['lines']} | {o['quality']} | **{o['verdict']}** |")
     L.append(f"| overall | {lo} | {qo} | **{out['overall']['verdict']}** |")
+    lib = {d: s["library_verdict"]["verdict"] for d, s in doms.items()}
+    out["library"] = dict(lib, overall=overall(lib, ("Timm wins", "rival wins"), "mixed"))
+    L += ["\nThe library test on lines, a second verdict (PREREG section 7): T6 against T2, steps 2-10. It does "
+          "not change the verdict above.\n", "| domain | library test on lines |", "|---|---|"]
+    L += [f"| {d} | {lib.get(d, 'no data')} |" for d in DOMAINS] + [f"| overall | **{out['library']['overall']}** |"]
     return L, out
 
 
@@ -332,12 +358,13 @@ def domain_report(dom, rows, t7):
     for t, v in reused.items():
         if v: L.append(f"| {t} {NAMES[t[-1]]} | {len(v)} | {sum(v)} | {share[t]:.2f} |")
     LL, l7 = lines_verdict(dom, lines)
+    BL, lib = library_verdict(dom, lines)
     QL, q8 = quality_verdict(dom, qual)
     v = combined(l7["verdict"], q8["verdict"])
-    L += LL + QL + [f"\nVerdict in {dom}, lines and quality together (PREREG section 8): **{v}**."]
+    L += LL + QL + [f"\nVerdict in {dom}, lines and quality together (PREREG section 8): **{v}**."] + BL
     summary = dict(n=n, means=means, pct={t: pct(means[t]) for t in have}, quality=qmeans,
                    random_baseline=base, failed=failed, invalid=invalid, same=sv, reuse_share=share,
-                   lines_verdict=l7, quality_verdict=q8, verdict=v,
+                   lines_verdict=l7, quality_verdict=q8, verdict=v, library_verdict=lib,
                    t7=(f"{T7_HOME} only" if dom != T7_HOME else "pending" if t7 is None else t7),
                    slope={t: slope(means[t][1:]) for t in have})
     return L, summary, {t: pct(means[t]) for t in have}
