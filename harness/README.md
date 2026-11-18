@@ -11,7 +11,7 @@ Use a Python with the packages in `requirements.txt`.
 | `ladder.py` | One trial = a fresh directory and git repository; ten `claude -p` calls, one per ask; each reply saved, run, scored, committed and tagged `stepN` |
 | `score.py` | The output note for each ask, the file each ask is run on, and the 0–1 quality score |
 | `checks.py` | Automatic checks on the generated scripts (no LLM) |
-| `t7.py` | Runs the hand-written ladder on the same prepared files and scores it |
+| `t7.py` | Runs the hand-written ladder on the same prepared files and scores it. `--tag step10` (or `xfer2`, `xfer3`) scores it as it stood at that tag, read out of git, into `results/t7-<tag>.jsonl`; `--domain` picks domains |
 | `aggregate.py` | Tables, `same` on every pair, and one chart per domain, into `results/` |
 | `reexec.py` | Runs saved scripts again, optionally under other library settings (the tuning step) |
 | `stats.py` | The course's `same` (Cohen's d, Cliff's delta, Kolmogorov–Smirnov), ported from `ezr.lua` |

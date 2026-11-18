@@ -22,6 +22,10 @@ ladder is built on smells only, so its per-step lines appear in smells'
 tables only. Its transfer to deeparch (step10..xfer2) and xomo
 (xfer2..xfer3) is one count per domain, in the transfer table at the end of
 summary.md, beside the smells build and as a ratio to it (PREREG section 9).
+Under it, the ladder's mean quality in each domain at step10, xfer2 and
+xfer3 (results/t7-<tag>.jsonl, from harness/t7.py --tag), so a transfer
+that is cheap in lines but answers badly, or that harms an earlier domain,
+shows.
 `same` is
 the course's own (harness/stats.py): Cohen's d, Cliff's delta and
 Kolmogorov-Smirnov must all agree before two samples count as the same.
@@ -56,6 +60,7 @@ AT_CHANCE = {"smells": ("choose", "race")}                # left out of the qual
 T7_HOME = "smells"                                       # the domain the ladder is built on (PREREG s.9)
 DOMAINS = tuple(score.DATA)                              # the overall verdicts need all three
 XFER = (("deeparch", "step10", "xfer2"), ("xomo", "xfer2", "xfer3"))  # transfer: domain, from tag, to tag
+T7_TAGS = tuple((t, DOMAINS[:k]) for k, t in enumerate(("step10", "xfer2", "xfer3"), 1))  # tag, domains scored at it
 
 
 def has_tag(t):
@@ -80,9 +85,25 @@ def t7_transfer():
     return {dom: added(a, b) if has_tag(a) and has_tag(b) else None for dom, a, b in XFER}
 
 
-def transfer_report(t7, xfer):
-    """The transfer table. t7: smells' ten per-step counts or None; xfer: t7_transfer()'s dict.
-    Described only, no verdict: one ladder, one observation per number (PREREG section 9)."""
+def t7_quality_at_tags():
+    """{tag: {domain: {mean, steps, invalid}}} from results/t7-<tag>.jsonl, or None for a tag not yet scored."""
+    out = {}
+    for tag, _ in T7_TAGS:
+        path = os.path.join(ROOT, "results", f"t7-{tag}.jsonl")
+        if not os.path.exists(path): out[tag] = None; continue
+        rows = [json.loads(l) for l in open(path)]
+        out[tag] = {}
+        for d in DOMAINS:
+            q = [r.get("quality") or 0.0 for r in rows if r["domain"] == d]
+            if q: out[tag][d] = dict(mean=mean(q), steps=len(q),
+                                     invalid=sum(not r.get("valid", True) for r in rows if r["domain"] == d))
+    return out
+
+
+def transfer_report(t7, xfer, quality=None):
+    """The transfer table. t7: smells' ten per-step counts or None; xfer: t7_transfer()'s dict; quality:
+    t7_quality_at_tags()'s dict. Described only, no verdict and no cutoff: one ladder, one observation per
+    number (PREREG section 9)."""
     build = sum(t7) if t7 is not None else None
     L = ["\n## Transfer across domains (T7 only)\n",
          f"New lines under machine/ (raw added lines, git diff --numstat). Build: {T7_HOME}, step0 to step10. "
@@ -101,7 +122,23 @@ def transfer_report(t7, xfer):
         x2, x3 = (xfer[d] for d, _, _ in XFER)
         L.append(f"\nDid the later transfer cost no more than the earlier one (Timm's prediction)? "
                  f"{'yes' if x3 <= x2 else 'no'} ({x3} vs {x2}).")
-    return L, dict(build=build, lines=dict(xfer), ratio=ratios)
+    quality = quality or {t: None for t, _ in T7_TAGS}
+    L += ["\nQuality of the ladder at each tag: mean quality (0..1) over the ten skills and the trials, from "
+          "`harness/t7.py --tag`. A domain is scored from the tag at which the ladder first handles it, and "
+          "again at each later tag, so a transfer that harms an earlier domain shows. The ladder tests only "
+          "check that each skill runs and prints a valid RESULT; this is the check that it still answers well. "
+          "Described, not tested, and no cutoff is set.\n",
+          "| tag | " + " | ".join(DOMAINS) + " |", "|---|" + "---|" * len(DOMAINS)]
+    for tag, doms in T7_TAGS:
+        got = quality.get(tag)
+        cells = []
+        for d in DOMAINS:
+            if d not in doms: cells.append("-")
+            elif got is None or d not in got: cells.append("pending")
+            else: cells.append(f"{got[d]['mean']:.2f}" + (f" ({got[d]['invalid']} of {got[d]['steps']} steps "
+                                                           "without a valid RESULT)" if got[d]["invalid"] else ""))
+        L.append(f"| {tag} | " + " | ".join(cells) + " |")
+    return L, dict(build=build, lines=dict(xfer), ratio=ratios, quality=quality)
 
 
 def slope(ys, xs=range(2, 11)):
@@ -353,7 +390,7 @@ def main():
     doms = len(summary)
     L, summary["verdicts"] = verdict_report(summary)
     report += L
-    L, summary["transfer"] = transfer_report(t7, t7_transfer())
+    L, summary["transfer"] = transfer_report(t7, t7_transfer(), t7_quality_at_tags())
     report += L
     open(os.path.join(outdir, "summary.md"), "w").write("\n".join(report) + "\n")
     json.dump(summary, open(os.path.join(outdir, "summary.json"), "w"), indent=1)
