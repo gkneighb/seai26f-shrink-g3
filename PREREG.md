@@ -164,7 +164,7 @@ step.
 
 **Known limits.**
 
-*Entries 3 to 8 are a DRAFT of 2026-11-14, written by an LLM (Claude Code)
+*Entries 3 to 9 are a DRAFT of 2026-11-14 (entry 9: 2026-11-15), written by an LLM (Claude Code)
 from the shakedown and from checks run that day. Greg and Taylor edit them
 and remove this note before `step0`.*
 
@@ -213,6 +213,17 @@ and remove this note before `step0`.*
    every domain, the share of steps 2 to 10 whose script imports an earlier
    step's file (`harness/aggregate.py`), so a rival result can be read
    against how much reuse was actually tried.
+9. *The reuse arms differ from their twins in two ways, not one.* T2, T4
+   and T6 are shown the earlier scripts and told to reuse them; T1, T3 and
+   T5 are shown nothing (section 3). The assignment can be read either way:
+   it says "In every treatment the game is the same: to get skill i+1,
+   supply the background library, the code for skills 1..i, and the
+   one-line requirement", and it also says the no-reuse arms "ask an LLM
+   for each skill cold, one fresh prompt per skill". We follow the second.
+   So a difference between a reuse arm and its twin shows the effect of
+   seeing the earlier code together with being told to reuse it; this
+   design cannot separate the two. The lecturer approved this reading on
+   2026-11-17.
 
 ## 6. Comparisons
 
