@@ -24,7 +24,7 @@ def test_scripts_run_on_data_csv_with_row_numbers_as_arguments():
     ran, out, key, secs, run = ladder.run_script(d, "ask6.py", "deeparch", "justify", 2, 6)
     res = score.result(out)
     assert ran and res["argv"] == ["data.csv"] + [str(n) for n in key["args"]] and len(key["args"]) == 2
-    assert res["files"] == ["ask1.py", "ask6.py", "data.csv"] and res["n"] == 1000
+    assert res["files"] == ["ask1.py", "ask6.py", "data.csv"] and res["n"] == 800   # the training rows
     shutil.rmtree(run)
     ran, out, key, secs, run = ladder.run_script(d, "ask6.py", "smells", "fix", 2, 8)
     assert score.result(out)["argv"] == ["data.csv", str(key["row"])]

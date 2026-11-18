@@ -20,10 +20,16 @@ def run(domain, skill, result, trial=1):
     return s, key
 
 
-def truth(domain):
-    h, rows = score.load(domain)
+def truth(domain, trial=1):
+    """What a script is shown for every skill but guess: the training rows, their distances, best first."""
+    h, rows = score.seen(domain, trial)
     d = score.d2h(h, rows)
     return h, rows, d, sorted(range(len(d)), key=lambda i: d[i])
+
+
+def full(domain):
+    h, rows = score.load(domain)
+    return h, rows, score.d2h(h, rows)
 
 
 def test_asks_read_verbatim_from_requirements():
@@ -74,13 +80,16 @@ def test_ranks_are_tie_aware():
 
 
 def test_smells_has_three_rank_levels_and_every_tied_best_row_scores_one():
-    h, rows, d, order = truth("smells")
+    h, rows, d = full("smells")
     both = [i for i, r in enumerate(rows) if r[h.index("Is_LM+")] == "1" and r[h.index("Is_FE+")] == "1"]
     assert len(set(d)) == 3 and len(both) == 100 and sorted(score.tied(d, "best")) == both
+    assert len(score.best_quarter(d)) == 202                                        # 100 with both flags + 102 with one
+    h, rows, d, order = truth("smells")                                             # the same three levels in the training rows
+    both = [i for i, r in enumerate(rows) if r[h.index("Is_LM+")] == "1" and r[h.index("Is_FE+")] == "1"]
+    assert len(set(d)) == 3 and len(both) > 60 and sorted(score.tied(d, "best")) == both
     assert all(score.pick_quality(d, i) == 1.0 for i in both)
     assert run("smells", "remember", {"best": both[-5:]})[0]["quality"] == 1.0
     assert run("smells", "remember", {"best": both[:2]})[0]["quality"] == 0.4      # three missing rows score 0
-    assert len(score.best_quarter(d)) == 202                                        # 100 with both flags + 102 with one
 
 
 def test_remember_best_and_worst():
@@ -92,9 +101,10 @@ def test_remember_best_and_worst():
 
 def test_guess_truth_scores_one_and_no_guess_scores_zero():
     for dom in DOMAINS:
-        h, rows, _, _ = truth(dom)
+        h, rows, _ = full(dom)
         d = tempfile.mkdtemp()
         key = score.prepare(dom, "guess", 1, 2, d)
+        assert key["hidden"] == list(score.split(dom, 1)[1])          # the trial's one test set
         gs = score.goal_ix(h)
         g = {str(i): {h[c]: float(rows[i][c]) for c in gs} for i in key["hidden"]}
         assert score.score(dom, "guess", "RESULT " + json.dumps({"guesses": g}), key)["quality"] == 1.0
@@ -150,9 +160,9 @@ def test_flow_perfect_flags_score_one():
 
 
 def test_blame_uses_the_end_the_client_asks_about():
-    h, rows, d, _ = truth("deeparch")
+    h, rows, d = full("deeparch")
     c = h.index("conv_2_num_filters")
-    worst = score.worst_quarter(d)
+    worst = score.worst_quarter(d) & set(score.split("deeparch", 1)[1])   # blame is scored on the test rows
     costly = max("01", key=lambda v: sum(rows[i][c] == v for i in worst))
     hi = run("deeparch", "blame", {"factors": [{"column": "conv_2_num_filters", "value": int(costly)}]})[0]
     lo = run("deeparch", "blame", {"factors": [{"column": "conv_2_num_filters", "value": 1 - int(costly)}]})[0]
@@ -194,20 +204,24 @@ def test_fix_closes_the_gap_to_the_asks_own_target():
         h, rows, d, order = truth(dom)
         xs = score.input_ix(h)
         key = run(dom, "fix", {})[1]
-        row = key["row"]
-        bad, target = score.fix_measure(dom)
-        assert bad[row] > target                                # the row handed over needs fixing
-        donor = min(range(len(rows)), key=lambda i: (bad[i], i))
-        full = {h[i]: rows[donor][i] for i in xs}               # become a real row that meets the target
-        s = run(dom, "fix", {"changes": full})[0]
+        train, test = score.split(dom, 1)
+        _, every, _ = full(dom)
+        bad, target = score.fix_measure(dom, 1)
+        assert bad[train[key["row"]]] > target                  # the row handed over needs fixing; it is a training row
+        donor = min(test, key=lambda i: (bad[i], i))            # become a real row the script never saw
+        s = run(dom, "fix", {"changes": {h[i]: every[donor][i] for i in xs}})[0]
         assert s["valid"] and s["quality"] > 0.5, (dom, s)
+        seen_only = min(train, key=lambda i: (bad[i], i))       # copying a training row earns nothing by itself:
+        if not any(all(score.close(every[seen_only][i], every[j][i]) for i in xs) for j in test):   # no test row is its twin
+            assert run(dom, "fix", {"changes": {h[i]: every[seen_only][i] for i in xs}})[0]["note"] == "no test row has the changed values"
         assert run(dom, "fix", {"changes": {h[score.goal_ix(h)[0]]: 0}})[0]["quality"] == 0.0   # goals are not inputs
         assert run(dom, "fix", {"changes": {h[xs[0]]: "no-such-value"}})[0]["quality"] == 0.0
     h, rows, _, _ = truth("smells")
     assert (rows[run("smells", "fix", {})[1]["row"]][h.index("Is_LM+")]) == "1"
-    assert score.fix_measure("smells")[1] == 0.0
-    bad, target = score.fix_measure("xomo")
-    assert sum(b > target for b in bad) < 250 <= sum(b >= target for b in bad)   # the riskiest quarter (RISKS- has ties)
+    assert score.fix_measure("smells", 1)[1] == 0.0
+    bad, target = score.fix_measure("xomo", 1)
+    bad = [bad[i] for i in score.split("xomo", 1)[0]]                            # the quarter is of the rows the script is shown
+    assert sum(b > target for b in bad) < 200 <= sum(b >= target for b in bad)   # the riskiest quarter (RISKS- has ties)
 
 
 def test_xomo_ignored_columns_cannot_be_fixed_or_planted():
@@ -236,7 +250,7 @@ def test_smells_planted_rows_are_found_by_plain_outlier_measures():
         for measure in (far, alone):
             top = sorted(range(len(Z)), key=lambda i: -measure[i])[:5]
             assert sorted(top) == key["planted"], (trial, top, key["planted"])
-        h0, rows = score._load("smells")                       # each planted row: a real row with N_ODD inputs out of range
+        h0, rows = score.seen("smells", trial)                 # each planted row: a real row with N_ODD inputs out of range
         hi = [max(float(r[c]) for r in rows) for c in xs]
         for i in key["planted"]:
             assert sum(float(got[i][c]) > m for c, m in zip(xs, hi)) == score.N_ODD
@@ -290,10 +304,61 @@ def test_prepare_repeats_per_trial_and_differs_across_trials():
             a, b, c = tempfile.mkdtemp(), tempfile.mkdtemp(), tempfile.mkdtemp()
             ka, kb, kc = (score.prepare(dom, skill, t, step, x) for t, x in ((3, a), (3, b), (4, c)))
             assert ka == kb and ka["sha256"] == kb["sha256"]
-            if skill in ("guess", "certify", "flow", "spot"): assert ka["sha256"] != kc["sha256"]
+            assert ka["sha256"] != kc["sha256"]                 # every trial has its own test set, so its own files
             for x in (a, b, c): shutil.rmtree(x)
     assert score.load("smells")[1][0] == score.load("smells")[1][0]     # prepare never alters the loaded data
     assert all("?" not in r for r in score.load("xomo")[1])
+
+
+def test_one_test_set_per_trial_and_no_script_sees_its_goals():
+    """One row in five is held out per (domain, trial), the same rows for every step and treatment. Guess gets
+    them with the goals hidden; no other file holds a test row at all."""
+    for dom in DOMAINS:
+        h, rows, _ = full(dom)
+        gs = score.goal_ix(h)
+        train, test = score.split(dom, 1)
+        assert sorted(train + test) == list(range(len(rows))) and len(test) == round(score.TEST_SHARE * len(rows))
+        assert score.split(dom, 1) == score.split(dom, 1) and score.split(dom, 2)[1] != test
+        held = {tuple(rows[i]) for i in test} - {tuple(rows[i]) for i in train}      # test rows with no training twin
+        assert len(held) > 0.9 * len(test)
+        for step, skill in enumerate(score.SKILLS, 1):
+            d = tempfile.mkdtemp()
+            key = score.prepare(dom, skill, 1, step, d)
+            got = score.read(os.path.join(d, "data.csv"))[1]
+            shutil.rmtree(d)
+            if skill == "guess":
+                assert len(got) == len(rows) and [i for i, r in enumerate(got) if r[gs[0]] == "?"] == list(test)
+                assert all(got[i] == rows[i] for i in train)
+            else:
+                assert len(got) == len(train) + (score.N_PLANTED if (dom, skill) == ("smells", "spot") else 0)
+                assert not {tuple(r[:len(h)]) for r in got} & held, (dom, skill)
+
+
+def test_blame_and_fix_are_scored_on_rows_the_script_never_saw():
+    h, rows, d = full("deeparch")
+    train, test = score.split("deeparch", 1)
+    c = score.input_ix(h)[0]
+    key = run("deeparch", "blame", {})[1]
+    one = {"factors": [{"column": h[c], "value": rows[test[0]][c]}]}
+    s = score.score("deeparch", "blame", "RESULT " + json.dumps(one), key)
+    assert s["valid"] and f"on {len(test)} test rows" in s["note"]
+    worst = score.worst_quarter(d)
+    hit = [i for i in test if score.close(rows[test[0]][c], rows[i][c])]            # the lift, worked out by hand
+    base = len(worst & set(test)) / len(test)
+    lift = (len(set(hit) & worst) / len(hit)) / base
+    assert abs(s["quality"] - max(0.0, min(1.0, (lift - 1) / (1 / base - 1)))) < 1e-4
+    none = {"factors": [{"column": h[c], "value": "a-value-no-test-row-has"}]}
+    assert score.score("deeparch", "blame", "RESULT " + json.dumps(none), key)["quality"] == 0.0
+
+
+def test_certify_truth_is_taken_over_all_rows():
+    for dom in DOMAINS:
+        d = tempfile.mkdtemp()
+        key = score.prepare(dom, "certify", 1, 3, d)
+        h, got = score.read(os.path.join(d, "data.csv"))
+        shutil.rmtree(d)
+        train = score.split(dom, 1)[0]
+        assert len(key["coin"]) == len(score.load(dom)[1]) and [r[-1] for r in got] == [key["coin"][i] for i in train]
 
 
 if __name__ == "__main__":
