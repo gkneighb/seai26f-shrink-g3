@@ -58,7 +58,7 @@ prints the same lines.
 | Skill | Prepared file | RESULT |
 |---|---|---|
 | remember | unchanged | `{"best": [5 row numbers]}`, best first |
-| guess | 50 rows have `?` in every goal column | `{"guesses": {"<row number>": {"<goal column>": number, ...}, ...}}`, one entry per row whose goals are `?` |
+| guess | one row in five has `?` in every goal column (the test set; the same rows for every treatment in a trial) | `{"guesses": {"<row number>": {"<goal column>": number, ...}, ...}}`, one entry per row whose goals are `?` |
 | certify | one extra last column, `coin`, holding `heads` or `tails` at random | `{"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}` |
 | flow | rows in a shuffled order | `{"flagged": [row numbers]}`: rows flagged when they arrived |
 | blame | unchanged | `{"factors": [...]}`, up to 6, each `{"column": name, "value": v}` or `{"column": name, "lo": a, "hi": b}` |
@@ -77,7 +77,7 @@ fields above with usable values. `ran` means the exit code was 0.
 |---|---|---|
 | `BUDGET` | 12 | labels for choose and race, all domains |
 | `N_BEST` | 5 | rows asked for in remember |
-| `N_HIDDEN` | 50 | rows whose goals are hidden in guess |
+| `TEST_SHARE` | 0.2 | share of the rows whose goals are hidden in guess |
 | `N_PLANTED` | 5 | rows planted, and rows asked for, in spot |
 | `N_ODD` | 8 | spot, smells only: inputs of each planted row that are set far out of range |
 | `N_FACTORS` | 6 | factors scored in blame |
@@ -111,7 +111,7 @@ it. Rank fraction is rank ÷ (rows − 1).
 | Skill | Quality (0 to 1) |
 |---|---|
 | remember | sum of the pick quality of the first 5 different rows, ÷ 5. A missing row scores 0 |
-| guess | per goal: 1 − (mean absolute error ÷ mean absolute error of guessing the column mean of the rows not hidden), floored at 0; then the mean over goals. A missing guess counts as the column mean |
+| guess | per goal: 1 − (mean absolute error ÷ mean absolute error of guessing the column mean of the rows not hidden), floored at 0; then the mean over goals. A missing guess counts as the column mean. Each step record also keeps `row_errors` and `mean_errors`: for every hidden row, the absolute error of the guess, and of guessing the mean, as a share of the goal's spread and averaged over the goals. `row_mre` and `mean_mre` are the same two lists in the lecturer's measure, \|guess − actual\| ÷ \|actual\|; they are empty in smells, whose goals are 0 or 1, so the measure would divide by zero. Quality uses none of these; they are there so `same` can compare treatments row by row |
 | certify | share of the two answers that agree with `stats.py` `same` applied to the two groups' distances to best |
 | flow | F1 of the flagged rows against the best quarter of the whole file |
 | blame | per factor: lift = (share of matching rows that are in the quarter) ÷ (quarter's share of all rows); score = (lift − 1) ÷ (1 ÷ quarter's share − 1), clipped to 0–1. Mean over the factors given, at most 6. An unknown column or a factor matching no row scores 0 |
