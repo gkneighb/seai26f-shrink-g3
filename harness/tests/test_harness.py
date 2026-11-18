@@ -279,6 +279,16 @@ def test_t7_is_scored_as_it_stood_at_a_tag():
     ladder.rmtree(tmp)
 
 
+def test_the_last_code_block_in_a_reply_is_the_script():
+    """In the sample of 2026-11-17 one reply held a two-line false start and then the corrected script; the
+    first block was kept and the step failed. The last block is the model's answer, for every arm."""
+    one = "```python\nprint(1)\n```"
+    assert ladder.code_of(one) == ladder.code_of("Here it is:\n" + one + "\nDone.") == "print(1)\n"
+    assert ladder.code_of("```python\nimport x\n```\nWait, corrected:\n```python\nprint(2)\n```\n") == "print(2)\n"
+    assert ladder.code_of("```py\na = 1\n```\n```\nb = 2\n\n```") == "b = 2\n"          # any fence counts
+    assert ladder.code_of("print(3)") == "print(3)\n"                                     # no fence: the reply itself
+
+
 def test_every_arm_is_asked_for_a_script_that_can_be_imported():
     """In the shakedown all 60 scripts ended with a bare main() call, so importing one ran it again and a reuse
     arm could not import from an earlier step. The system prompt, which all six arms share, asks for a guard."""

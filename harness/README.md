@@ -8,7 +8,7 @@ Use a Python with the packages in `requirements.txt`.
 
 | File | What it does |
 |---|---|
-| `ladder.py` | One trial = a fresh directory and git repository; ten `claude -p` calls, one per ask; each reply saved, run, scored, committed and tagged `stepN` |
+| `ladder.py` | One trial = a fresh directory and git repository; ten `claude -p` calls, one per ask; each reply saved, its code block (the last, if it holds more than one) run, scored, committed and tagged `stepN` |
 | `score.py` | The output note for each ask, the file each ask is run on, and the 0–1 quality score |
 | `checks.py` | Automatic checks on the generated scripts (no LLM) |
 | `t7.py` | Runs the hand-written ladder on the same prepared files and scores it. `--tag step10` (or `xfer2`, `xfer3`) scores it as it stood at that tag, read out of git, into `results/t7-<tag>.jsonl`; `--domain` picks domains |

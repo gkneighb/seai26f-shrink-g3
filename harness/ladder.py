@@ -236,8 +236,10 @@ def claude(prompt, cwd):
 
 
 def code_of(reply):
-    m = re.search(r"```(?:python|py)?\s*\n(.*?)```", reply, re.S)
-    return (m.group(1) if m else reply).rstrip() + "\n"
+    """The script in a reply: its last code block. The system prompt asks for exactly one; when a reply holds
+    more, the later one is the model correcting itself, so it is the one saved and run (PREREG decision 5)."""
+    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", reply, re.S)
+    return (blocks[-1] if blocks else reply).rstrip() + "\n"
 
 
 def run_script(trial_dir, fname, domain, skill, trial, step, env=None, front=()):

@@ -106,6 +106,16 @@ depends on one dataset's quirks cannot decide the outcome by itself.
    imported an earlier step in 9 of 9 later steps and T6 in 7 of 9. The
    sentence says nothing about reuse and is given to every arm, so twins
    still differ only as decisions 3 and 4 say.
+   The system prompt also asks for "exactly one" code block. When a reply
+   holds more than one, the harness saves and runs the last, for every arm
+   (`code_of` in `harness/ladder.py`). Until 2026-11-18 it kept the first.
+   In the three-domain sample of 2026-11-17, a labelled pretest, one reply
+   in 180 (xomo, T5, race) held a two-line false start and then the
+   corrected script; the two lines were run and the step failed. A later
+   block is the model correcting itself, so the last is taken as its
+   answer. Greg chose this on 2026-11-18, before `step0`; the full reply
+   is kept beside every script (`askN.py.reply.txt`), so each case can be
+   counted and read.
 6. **Quality.** Per step: `ran`, `valid`, `quality` (0 to 1), scored against
    the data.
 7. **Counting.** Raw added lines from `git diff --numstat` between per-trial
