@@ -222,7 +222,8 @@ and remove this note before `step0`.*
    for each skill cold, one fresh prompt per skill". We follow the second.
    So a difference between a reuse arm and its twin shows the effect of
    seeing the earlier code together with being told to reuse it; this
-   design cannot separate the two.
+   design cannot separate the two. The lecturer approved this reading on
+   2026-11-17.
 
 ## 6. Comparisons
 
