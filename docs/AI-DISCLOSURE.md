@@ -15,8 +15,8 @@ this file.
 | `harness/ladder.py`, `harness/score.py`, `harness/checks.py`, `harness/aggregate.py`, `harness/reexec.py`, `harness/t7.py`, `harness/check_ezr.py`, `harness/ezr-lua/trace.lua`, `harness/ezr-lua/trace.py` | LLM (Claude Code, Nov 13), ported from the earlier repo's instrument (also LLM-written, Nov 11) under `BUILD-INSTRUCTIONS.md` | instrument code: it measures the experiment and is not part of any treatment |
 | `harness/stats.py` | LLM port, line for line, of the course's `same` in `ezr.lua` | instrument code |
 | `harness/ezr-lua/ezr.lua`, `harness/ezr-lua/ezr-lib.lua`, `harness/ezr-lua/auto93.csv` | Tim Menzies, for the course (MIT licence); copied byte for byte | the original library and its sample data; reference only, not used by any trial |
-| `harness/ezr-lua/ezr-verbose.lua` | a long-hand rewrite of `ezr.lua` by Taylor Brown, written by hand; an LLM (Claude, in the claude.ai chat) suggested the long-hand names and wrote or polished the comments | what `harness/ezr.py` was ported from |
-| `harness/ezr.py` | LLM (Claude Code, Nov 15): a port of `ezr-verbose.lua` to Python; `budget` set to 12 | the library given to T5 and T6. Checked by `harness/check_ezr.py`, which runs the Lua and the Python on the same data and seeds: 40 runs, about 6,600 lines, none differing except where Lua's own dictionary order is undefined |
+| `harness/ezr-lua/ezr-verbose.lua` | a long-hand rewrite of `ezr.lua` by Taylor Brown, written by hand; an LLM (Claude, in the claude.ai chat) suggested the long-hand names and wrote or polished the comments | what the first `harness/ezr.py` (Nov 15) was ported from; `harness/check_ezr.py` still runs against it |
+| `harness/ezr.py` | LLM (Claude Code, Nov 17): a straight port of `ezr.lua` to Python, one function at a time; `budget` set to 12. It replaced an LLM port of `ezr-verbose.lua` (Nov 15) | the library given to T5 and T6. Checked by `harness/check_ezr.py`, which runs the Lua and the Python on the same data and seeds: 40 runs, about 6,600 lines, none differing except where Lua's own dictionary order is undefined |
 | `harness/tests/`, `tests/` | LLM (Claude Code) | tests of the instrument, and behaviour-only tests of the ladder |
 | `harness/README.md`, `requirements.txt`, `.gitignore` | LLM (Claude Code) | tooling |
 | `data/make_samples.py`, the Data section of `README.md` | LLM-drafted, run and committed by Greg | tooling |
@@ -55,3 +55,20 @@ it was caught. (The assignment: "zero caught errors reads as zero checking.")
    show that `BX` is ignored too. Caught in the #8 review by checking the
    doc against the data file. Corrected, with each column's correlation to
    the four outcomes.
+5. 2026-11-17, `harness/ezr.py`, the straight port of `ezr.lua` (written by
+   an LLM): the port copied the Lua's naming, where `NUM`, `SYM` and `TBL`
+   are the classes and `Num`, `Sym` and `Tbl` are functions that build
+   them. In Python the natural test `isinstance(c, Num)` then raises an
+   error, because `Num` is a function. The port's checker did not catch
+   this: it compares output with the Lua, line for line, and all 6,578
+   lines matched. Caught by reading a failed step in the three-domain
+   sample (deeparch, T5, flow), whose script made exactly that test. The
+   sample was a labelled pretest, not a trial, so no trial data is
+   affected. Fixed 2026-11-18, before `step0`: each pair is now one Python
+   class named `Num`, `Sym`, `Tbl` and so on, with the upper-case names
+   kept as other names for the same classes. The new file gives the same
+   output as the old one and as the Lua. While checking the fix, a second
+   gap in the checker was found and closed: it compared only the leaf
+   sizes of the cluster tree, so a port that built the two halves in the
+   wrong order would have passed; it now compares the two poles of every
+   split.

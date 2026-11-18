@@ -46,12 +46,13 @@ out("halve-hi", ids(b)[:30])
 
 ezr.srand(seed)
 root = ezr.Node(tbl)
-sizes = []
+sizes, poles = [], []   # poles: every split's two poles, top down, good half first
 def visit(n):
-    if n.lo: visit(n.lo); visit(n.hi)
+    if n.lo: poles.extend([ix[id(n.a)], ix[id(n.b)]]); visit(n.lo); visit(n.hi)
     else: sizes.append(len(n.here.rows))
 visit(root)
 out("node-leaves", sizes)
+out("node-poles", poles)
 out("node-leaf-of", [len(root.leaf(r).here.rows) for r in tbl.rows[:40]])
 
 for budget in (12, 30):

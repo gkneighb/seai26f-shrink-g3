@@ -59,9 +59,13 @@ out("halve-hi", ezr.slice(ids(b), 1, 30))
 ezr.srand(seed)
 local root = ezr.Node(tbl)
 local sizes = {}
-local function visit(n) if n.lo then visit(n.lo); visit(n.hi) else sizes[#sizes + 1] = #n.here.rows end end
+local poles = {}   -- every split's two poles, top down, good half first
+local function visit(n)
+  if n.lo then poles[#poles + 1] = ix[n.a]; poles[#poles + 1] = ix[n.b]; visit(n.lo); visit(n.hi)
+  else sizes[#sizes + 1] = #n.here.rows end end
 visit(root)
 out("node-leaves", sizes)
+out("node-poles", poles)
 local where = {}
 for i = 1, math.min(40, #tbl.rows) do where[i] = #root:leaf(tbl.rows[i]).here.rows end
 out("node-leaf-of", where)

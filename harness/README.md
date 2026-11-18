@@ -15,8 +15,8 @@ Use a Python with the packages in `requirements.txt`.
 | `aggregate.py` | Tables, `same` on every pair, and one chart per domain, into `results/` |
 | `reexec.py` | Runs saved scripts again, optionally under other library settings (the tuning step) |
 | `stats.py` | The course's `same` (Cohen's d, Cliff's delta, Kolmogorov–Smirnov), ported from `ezr.lua` |
-| `ezr.py` | The library given to T5 and T6: a Python port of `ezr-lua/ezr-verbose.lua` |
-| `ezr-lua/` | What `ezr.py` was ported from and is checked against: the class's `ezr.lua` and `ezr-lib.lua`, Taylor's long-hand rewrite `ezr-verbose.lua`, the class's sample data `auto93.csv`, and the two trace programs. Not used by any trial |
+| `ezr.py` | The library given to T5 and T6: a Python port of the class's `ezr-lua/ezr.lua` |
+| `ezr-lua/` | What `ezr.py` was ported from and is checked against: the class's `ezr.lua` and `ezr-lib.lua`, the class's sample data `auto93.csv`, and the two trace programs. Also Taylor's long-hand rewrite `ezr-verbose.lua`, which the first port was made from and the check still runs against. Not used by any trial |
 | `check_ezr.py` | Runs the Lua and `ezr.py` on the same files and seeds and compares every line (needs `lua`) |
 | `tests/` | Tests of the instrument: `python3 -m pytest -q harness/tests` |
 
@@ -175,13 +175,25 @@ Where it comes from:
 
 1. `ezr-lua/ezr.lua` and `ezr-lua/ezr-lib.lua`: the class's library, byte
    for byte ((c) 2026 Tim Menzies, MIT licence).
-2. `ezr-lua/ezr-verbose.lua`: a long-hand rewrite of `ezr.lua` with
+2. `ezr.py`: a straight port of (1), `ezr.lua` and the parts of
+   `ezr-lib.lua` it uses, one function at a time, made by an LLM (Claude
+   Code) on 2026-11-17. Functions, methods, fields, comments and algorithms
+   are the Lua's. Positions count from 0. The Lua's command-line parser,
+   demo runner and data-folder search are not ported.
+3. `ezr-lua/ezr-verbose.lua`: a long-hand rewrite of `ezr.lua` with
    descriptive names and a comment on every function, supplied by Taylor.
-   Same public names, same behaviour.
-3. `ezr.py`: a port of (2), and of the parts of `ezr-lib.lua` it uses, made
-   by an LLM (Claude Code) on 2026-11-15. Every class, function, method and
-   field keeps its Lua name. Positions count from 0. The Lua's command-line
-   parser, demo runner and data-folder search are not ported.
+   Same public names, same behaviour. The first `ezr.py` (2026-11-15) was a
+   port of this file; the straight port replaced it before `step0`, so that
+   T5 and T6 are given the class's own code and not a rewrite of it.
+
+One difference from the Lua in naming. In the Lua, `NUM`, `SYM`, `COLS`,
+`TBL`, `NODE` and `TREE` are the classes and `Num`, `Sym`, `Cols`, `Tbl`,
+`Node` and `Tree` are functions that build them. In `ezr.py` each pair is
+one Python class (`Num`, `Sym`, `Cols`, `Tbl`, `Node`, `Tree`, and `Col`
+and `The`), so that `isinstance(c, Num)` works; the upper-case names are
+kept as other names for the same classes. The port first copied the Lua's
+split, and a generated script that made that test failed
+(`docs/AI-DISCLOSURE.md`, error 5).
 
 It holds columns, tables, distances, halving and the cluster tree, active
 learning (`acquire`, `acquirer`), cuts and the decision tree, the holdout
@@ -204,13 +216,15 @@ How it is checked: `python3 harness/check_ezr.py` runs `trace.lua` on the
 Lua and `trace.py` on the port, on four files (the class's `auto93.csv` and
 the three working data files) and five seeds, against both `ezr-verbose.lua`
 and the original `ezr.lua`: 40 runs, about 6,600 lines of output, compared
-to 9 significant figures. Result on 2026-11-15: no line differs, apart from
+to 9 significant figures. Result on 2026-11-18: no line differs, apart from
 about 20 that differ only where Lua itself has no fixed answer (the order
 in which `pairs` visits a dictionary, which changes from one Lua run to the
 next). Those are two equal cuts on a two-valued symbol column, which are
 one split named from either side, and the mode of tied symbols. Python uses
 first-seen order there. Five bugs planted in the port one at a time were
-each caught.
+each caught; one of them (the two halves of a cluster built in the other
+order) was missed until, on 2026-11-18, the traces were made to record the
+two poles of every split in the cluster tree and not only the leaf sizes.
 
 ## Random baseline, and the smells ceiling
 
