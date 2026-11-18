@@ -90,6 +90,17 @@ depends on one dataset's quirks cannot decide the outcome by itself.
    reuse them.
 5. **Prompts** hold the client's one-line ask verbatim, the header
    convention and an output note. No method words. No row numbers.
+   The system prompt, the same for all six arms, ends: "Put the work in
+   functions and run it only under `if __name__ == "__main__":`, so that
+   importing the script does nothing." It was added on 2026-11-15, before
+   `step0`. In the shakedown all 60 scripts ended with a bare `main()`
+   call, so importing one ran it again; the six T2 steps counted as
+   importing an earlier file were working around that (silencing the
+   re-run, or parsing what it printed). In a pilot with the sentence (T2
+   and T6 on smells, one trial each), 20 of 20 scripts had the guard, T2
+   imported an earlier step in 9 of 9 later steps and T6 in 7 of 9. The
+   sentence says nothing about reuse and is given to every arm, so twins
+   still differ only as decisions 3 and 4 say.
 6. **Quality.** Per step: `ran`, `valid`, `quality` (0 to 1), scored against
    the data.
 7. **Counting.** Raw added lines from `git diff --numstat` between per-trial
