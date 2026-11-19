@@ -3,8 +3,34 @@
 **OUTLINE, not final.** Drafted by an LLM (Claude Code) on 2026-11-13 from the
 assignment and the settled design decisions. Greg Neighbors and Taylor Brown
 write the final wording, fill in the win conditions, and remove this
-paragraph. The file is final before the tag `step0`; after that, every design
-change is logged in `GOALPOSTS.md`.
+paragraph before the first trial that counts.
+
+**What is fixed, and what may change.** The claim is fixed: the two
+hypotheses (section 1), what is counted (settled decision 7), and the win
+conditions (sections 7 and 8). It is final once the notes marked DRAFT are
+removed, and before the first trial that counts toward a result.
+
+The instrument is not frozen. The prompts, the scoring, the library given
+to T5 and T6 and the checks, all under `harness/`, may change after that,
+because runs expose faults: the labelled sample of 2026-11-17 exposed four.
+Three rules hold in place of a freeze:
+
+1. Every change to the instrument or the design is logged in
+   `GOALPOSTS.md`, in the same commit: the date, what changed, why, and
+   what was run again because of it.
+2. Every number in the report comes from trials run under one harness
+   commit, named in the report. Each trial's `manifest.json` records the
+   commit it ran under.
+3. Earlier runs are kept and labelled. No generated file is edited or
+   deleted, and within a run a failed step stays failed and is counted.
+
+A change to the scoring or to the prepared files needs no new model call:
+the saved scripts are run again (`harness/reexec.py`). A change to a prompt
+or to the library needs new trials.
+
+The tag `step0` marks one thing only: `machine/` is empty there, so the
+hand-written ladder's count starts from nothing. It does not freeze the
+harness or this file.
 
 ## 1. Hypotheses
 
@@ -125,9 +151,10 @@ depends on one dataset's quirks cannot decide the outcome by itself.
 9. **T7.** Greg builds the base inside the ladder, and it is counted. Same
    RESULT line, same scoring code. The ladder runs on smells (`step1` to
    `step10`) and is then extended to deeparch (`xfer2`) and xomo (`xfer3`);
-   see section 9. T7's per-step line counts exist for smells only. The rule
-   that nothing outside `machine/` is committed on `main` runs from `step1`
-   to `xfer3`.
+   see section 9. T7's per-step line counts exist for smells only. Lines
+   are counted under `machine/` alone (`git diff --numstat`, between tags,
+   `-- machine/`), so commits to other folders between `step1` and `xfer3`
+   do not change the count and are allowed.
 10. **Label budget.** Twelve, for choose and race, in all three domains. The
     library given to T5/T6 has `budget=12` in place of `ezr.lua`'s 50: the
     budget is a constant of the experiment, not a tuning knob.
@@ -196,7 +223,7 @@ step.
 
 *Entries 3 to 9 are a DRAFT of 2026-11-14 (entry 9: 2026-11-15), written by an LLM (Claude Code)
 from the shakedown and from checks run that day. Greg and Taylor edit them
-and remove this note before `step0`.*
+and remove this note before the first trial that counts.*
 
 1. *Smells choose and race are at ceiling.* 100 of 445 rows tie for best, so
    twelve random rows include a best row about 95% of the time. Quality on
@@ -265,7 +292,7 @@ quality. A difference is reported only when `same` says there is one.
 
 **DRAFT, 2026-11-14.** Greg chose the rules below; the wording was drafted
 by an LLM (Claude Code) from his choices. Greg and Taylor edit it and remove
-this paragraph before `step0`.
+this paragraph before the first trial that counts.
 
 All tests are on raw new lines per step, steps 2 to 10 (step 1 has nothing
 to reuse), one value per trial per step. A failed step still counts its
@@ -324,7 +351,7 @@ new lines per step were 84 (T1) and 79 (T2), and `same` said SAME.
 
 **DRAFT, 2026-11-15.** Taylor chose the rules below; the wording was drafted
 by an LLM (Claude Code) from those choices. Greg reviews (#5); remove this
-paragraph before `step0`.
+paragraph before the first trial that counts.
 
 The hypothesis claims less new code *and fewer errors*. Section 7 tests the
 code; this section tests the errors, in the same form, and says how the two
