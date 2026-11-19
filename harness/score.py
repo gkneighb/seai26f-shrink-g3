@@ -26,6 +26,17 @@ any row numbers the ask needs (justify, fix). Both come from a fixed seed, so
 the same trial number gives the same file and rows on any machine. Row
 numbers reach the script as command-line arguments; they are never in a
 prompt or in a saved script.
+
+Train and test. Each (domain, trial number) has one test set: TEST_SHARE of
+the rows, drawn once and shared by every treatment and every step. No script
+is ever shown a test row's goals. Guess is given the test rows with their
+goals hidden; every other skill is given the training rows only, so the row
+numbers a script prints count the training rows in file order. Four skills
+are scored on rows the script never saw: guess (its error on the test rows),
+blame (the lift of its factors among the test rows), fix (judged by the
+nearest test rows) and certify (the truth is taken over all rows). Flow,
+choose, race and spot already hide what they are scored on, and remember and
+justify make no prediction; those six are scored on the training rows.
 """
 import bisect, csv, functools, hashlib, json, math, os, random, sys
 
@@ -39,7 +50,7 @@ DATA = {"smells": "data/smells.csv", "deeparch": "data/deeparch.csv", "xomo": "d
 
 BUDGET = 12        # labels for choose and race, all three domains
 N_BEST = 5         # remember: rows asked for
-TEST_SHARE = 0.2   # guess: the share of the rows whose goals are hidden (the test set)
+TEST_SHARE = 0.2   # the share of the rows held out as the test set, one set per (domain, trial)
 N_PLANTED = 5      # spot: rows planted, and rows asked for
 N_ODD = 8          # spot, smells: inputs of a planted row that are set far out of range
 N_FACTORS = 6      # blame: factors scored
@@ -215,6 +226,23 @@ def rng(domain, trial, step):
     return random.Random(f"{SEED}/{domain}/{trial}/{step}")
 
 
+@functools.lru_cache(maxsize=None)
+def split(domain, trial):
+    """(train, test): row numbers in the working data file, each sorted. One test set per (domain, trial),
+    the same for every treatment and every step."""
+    n = len(_load(domain)[1])
+    test = sorted(random.Random(f"{SEED}/{domain}/{trial}/split").sample(range(n), round(TEST_SHARE * n)))
+    hid = set(test)
+    return tuple(i for i in range(n) if i not in hid), tuple(test)
+
+
+def seen(domain, trial):
+    """(header, rows) a script is shown for every skill but guess: the training rows, in data order.
+    Row number j in the prepared file is training row j (flow: after the file's own shuffle)."""
+    header, rows = _load(domain)
+    return header, [rows[i] for i in split(domain, trial)[0]]
+
+
 def random_baseline(domain, sims=5000):
     """Mean pick quality of the best of BUDGET rows drawn at random: what choose and race must beat."""
     header, rows = _load(domain)
@@ -226,18 +254,19 @@ def random_baseline(domain, sims=5000):
 def prepare(domain, skill, trial, step, outdir):
     """Write outdir/data.csv, the file this ask is run on. Return the key the
     scorer needs; key["args"] holds the row numbers to pass on the command line."""
-    header, rows = load(domain)
+    header, full = load(domain)
+    train, test = split(domain, trial)
     r = rng(domain, trial, step)
     key = dict(domain=domain, skill=skill, trial=trial, step=step, args=[])
+    rows = full if skill == "guess" else [full[i] for i in train]       # what this script is shown
     out_header, out = header, rows
     if skill == "guess":
-        hide = sorted(r.sample(range(len(rows)), round(TEST_SHARE * len(rows))))
-        for i in hide:
+        for i in test:
             for g in goal_ix(header): out[i][g] = "?"
-        key.update(hidden=hide)
+        key.update(hidden=list(test))
     elif skill == "certify":
-        coin = [r.choice(["heads", "tails"]) for _ in rows]
-        out_header, out = header + ["coin"], [x + [c] for x, c in zip(rows, coin)]
+        coin = [r.choice(["heads", "tails"]) for _ in full]           # one flip per data row; the file shows the training rows'
+        out_header, out = header + ["coin"], [x + [coin[i]] for x, i in zip(rows, train)]
         key.update(coin=coin)
     elif skill == "flow":
         perm = list(range(len(rows))); r.shuffle(perm)
@@ -273,7 +302,7 @@ def prepare(domain, skill, trial, step, outdir):
                 side = r.randrange(2)
                 i, j = r.choice(ends[side]), r.choice(ends[1 - side])
                 if i in at: continue
-                for g in goal_ix(header): out[i][g] = _load(domain)[1][j][g]
+                for g in goal_ix(header): out[i][g] = seen(domain, trial)[1][j][g]
                 at.append(i)
             at.sort()
         key.update(planted=at, n=len(out))
@@ -334,7 +363,7 @@ def score(domain, skill, out, key):
 
 
 def s_remember(domain, res, key):
-    header, rows = _load(domain)
+    header, rows = seen(domain, key["trial"])
     best = ints(res.get("best"), len(rows))
     if not best: return None, "best: not a list of row numbers"
     d = d2h(header, rows)
@@ -402,7 +431,7 @@ def s_certify(domain, res, key):
 
 
 def s_flow(domain, res, key):
-    header, rows = _load(domain)
+    header, rows = seen(domain, key["trial"])
     flagged = ints(res.get("flagged"), len(rows))
     if flagged is None: return None, "flagged: not a list of row numbers"
     good = best_quarter(d2h(header, rows))
@@ -420,26 +449,28 @@ def s_blame(domain, res, key):
         return None, "factors: not a list of {column, ...}"
     d = d2h(header, rows)
     side = BLAME_SIDE[domain]
-    group = best_quarter(d) if side == "best" else worst_quarter(d)
-    base = len(group) / len(rows)
+    test = split(domain, key["trial"])[1]        # the factors were found on the training rows; score them here
+    group = (best_quarter(d) if side == "best" else worst_quarter(d)) & set(test)
+    base = len(group) / len(test)
+    if not 0 < base < 1: return 0.0, f"{len(fs)} factors, {side} quarter: no test row to tell apart"
     scores = []
     for f in fs[:N_FACTORS]:
         if f["column"] not in header: scores.append(0.0); continue
         c = header.index(f["column"])
         if "value" in f:
-            hit = [i for i, r in enumerate(rows) if close(f["value"], r[c])]
+            hit = [i for i in test if close(f["value"], rows[i][c])]
         else:
             lo, hi = num(f.get("lo")), num(f.get("hi"))
             if lo is None or hi is None: scores.append(0.0); continue
-            hit = [i for i, r in enumerate(rows) if num(r[c]) is not None and lo <= num(r[c]) <= hi]
+            hit = [i for i in test if num(rows[i][c]) is not None and lo <= num(rows[i][c]) <= hi]
         if not hit: scores.append(0.0); continue
         lift = (len(set(hit) & group) / len(hit)) / base
         scores.append(max(0.0, min(1.0, (lift - 1) / (1 / base - 1))))
-    return (sum(scores) / len(scores) if scores else 0.0), f"{len(fs)} factors, {side} quarter"
+    return (sum(scores) / len(scores) if scores else 0.0), f"{len(fs)} factors, {side} quarter, on {len(test)} test rows"
 
 
 def s_justify(domain, res, key):
-    header, rows = _load(domain)
+    header, rows = seen(domain, key["trial"])
     reasons = res.get("reasons")
     if res.get("better") not in ("a", "b") or not isinstance(reasons, list):
         return None, "better or reasons missing"
@@ -457,7 +488,7 @@ def s_justify(domain, res, key):
 
 
 def s_choose(domain, res, key):
-    header, rows = _load(domain)
+    header, rows = seen(domain, key["trial"])
     lab = ints(res.get("labelled"), len(rows))
     picks = ints(res.get("picks"), len(rows))
     if lab is None or not picks: return None, "labelled/picks: not lists of row numbers"
@@ -465,14 +496,15 @@ def s_choose(domain, res, key):
     return pick_quality(d2h(header, rows), picks[0]), f"{len(set(lab))} labels"
 
 
-def fix_measure(domain):
-    """(per-row badness, target): the gap a fix must close is badness - target."""
+def fix_measure(domain, trial):
+    """(per-row badness for every data row, target): the gap a fix must close is badness - target. The
+    target is read off the training rows, the rows the ask's own words are about."""
     header, rows = _load(domain)
     fx = FIX[domain]
     cols = [header.index(g) for g in fx["goals"]]
     bad = [sum(num(r[c]) for c in cols) / len(cols) for r in rows]
     if fx["target"] == "zero": return bad, 0.0
-    s = sorted(bad)
+    s = sorted(bad[i] for i in split(domain, trial)[0])
     if fx["target"] == "median":
         return bad, (s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2)
     return bad, s[len(s) - len(s) // 4]          # "quarter": the lowest value in the top quarter
@@ -482,10 +514,11 @@ def s_fix(domain, res, key):
     header, rows = _load(domain)
     ch = res.get("changes")
     if not isinstance(ch, dict): return None, "changes missing"
-    row, xs = key["row"], input_ix(header)
+    train, test = split(domain, key["trial"])
+    row, xs = train[key["row"]], input_ix(header)             # key["row"] counts the training rows, as the file does
     ch = {header.index(k): v for k, v in ch.items() if k in header and header.index(k) in xs}
     if not ch: return 0.0, "no input column changed"
-    bad, target = fix_measure(domain)
+    bad, target = fix_measure(domain, key["trial"])
     gap = bad[row] - target
     if gap <= 0: return 1.0, "the row already meets the target"
     span = {}
@@ -508,8 +541,8 @@ def s_fix(domain, res, key):
             else:
                 s += not close(edited[i], r[i])
         return s
-    cands = [j for j, r in enumerate(rows) if j != row and matches(r)]
-    if not cands: return 0.0, "no real row has the changed values"
+    cands = [j for j in test if matches(rows[j])]             # judged by rows the script never saw
+    if not cands: return 0.0, "no test row has the changed values"
     near = sorted(cands, key=lambda j: (far(rows[j]), j))[:N_NEAR]
     after = sum(bad[j] for j in near) / len(near)
     return max(0.0, min(1.0, (bad[row] - after) / gap)), f"{len(ch)} columns changed"
@@ -522,7 +555,7 @@ def s_spot(domain, res, key):
 
 
 def s_race(domain, res, key):
-    header, rows = _load(domain)
+    header, rows = seen(domain, key["trial"])
     rk = res.get("ranks")
     pick = ints([res.get("pick")], len(rows))
     if not isinstance(rk, dict) or not all(isinstance(rk.get(k), (int, float)) and not isinstance(rk.get(k), bool)

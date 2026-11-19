@@ -57,9 +57,9 @@ where `<skill>` is one of remember, guess, certify, flow, blame, justify,
 choose, fix, spot, race. Both run in a scratch directory that holds only the
 Python files (the trial's, or copies of `machine/*.py`) and `data.csv`.
 
-`data.csv` is the file the harness prepared for that ask. It is the working
-data file with the changes listed below, and it has the same name for every
-ask. Rows are numbered from 0 in the order they appear in that file; the
+`data.csv` is the file the harness prepared for that ask. It is the
+training rows of the working data file (guess: every row) with the changes
+listed below, and it has the same name for every ask. Rows are numbered from 0 in the order they appear in that file; the
 header line is not a row.
 
 Row numbers are extra arguments, and only two skills get them:
@@ -80,16 +80,45 @@ prints the same lines.
 
 | Skill | Prepared file | RESULT |
 |---|---|---|
-| remember | unchanged | `{"best": [5 row numbers]}`, best first |
-| guess | one row in five has `?` in every goal column (the test set; the same rows for every treatment in a trial) | `{"guesses": {"<row number>": {"<goal column>": number, ...}, ...}}`, one entry per row whose goals are `?` |
-| certify | one extra last column, `coin`, holding `heads` or `tails` at random | `{"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}` |
-| flow | rows in a shuffled order | `{"flagged": [row numbers]}`: rows flagged when they arrived |
-| blame | unchanged | `{"factors": [...]}`, up to 6, each `{"column": name, "value": v}` or `{"column": name, "lo": a, "hi": b}` |
-| justify | unchanged | `{"better": "a" or "b", "reasons": [{"column": name, "a": value in row a, "b": value in row b}, ...]}` |
-| choose | unchanged | `{"labelled": [row numbers whose goals were looked at], "picks": [row numbers, best first]}` |
-| fix | unchanged | `{"changes": {"<input column>": new value, ...}}` |
-| spot | 5 planted rows (below) | `{"strange": [5 row numbers]}`, strangest first |
-| race | unchanged | `{"ranks": {"picker": int, "random": int, "best": int}, "pick": row number}`; rank 0 is best, ties share a rank |
+| remember | the training rows | `{"best": [5 row numbers]}`, best first |
+| guess | every row; the test rows have `?` in every goal column | `{"guesses": {"<row number>": {"<goal column>": number, ...}, ...}}`, one entry per row whose goals are `?` |
+| certify | the training rows, with one extra last column, `coin`, holding `heads` or `tails` at random | `{"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}` |
+| flow | the training rows in a shuffled order | `{"flagged": [row numbers]}`: rows flagged when they arrived |
+| blame | the training rows | `{"factors": [...]}`, up to 6, each `{"column": name, "value": v}` or `{"column": name, "lo": a, "hi": b}` |
+| justify | the training rows | `{"better": "a" or "b", "reasons": [{"column": name, "a": value in row a, "b": value in row b}, ...]}` |
+| choose | the training rows | `{"labelled": [row numbers whose goals were looked at], "picks": [row numbers, best first]}` |
+| fix | the training rows | `{"changes": {"<input column>": new value, ...}}` |
+| spot | the training rows, with 5 planted rows (below) | `{"strange": [5 row numbers]}`, strangest first |
+| race | the training rows | `{"ranks": {"picker": int, "random": int, "best": int}, "pick": row number}`; rank 0 is best, ties share a rank |
+
+## Train and test
+
+Each (domain, trial number) has one test set: `TEST_SHARE` of the rows of
+the working data file, drawn with the seed `SEED/<domain>/<trial>/split`
+(`score.split`). It is the same for every treatment and every step of that
+trial, and differs from trial to trial. The working data files do not
+change.
+
+| | smells | deeparch | xomo |
+|---|---:|---:|---:|
+| Rows | 445 | 1,000 | 1,000 |
+| Training rows | 356 | 800 | 800 |
+| Test rows | 89 | 200 | 200 |
+
+No script is shown a test row's goals. Guess gets every row with the test
+rows' goals hidden. Every other skill gets the training rows only, so the
+row numbers a script prints, and the row numbers passed to justify and fix,
+count the training rows in file order.
+
+| Scored on | Skills |
+|---|---|
+| the test rows | guess (its error on them); blame (lift among them); fix (the nearest of them that have the changed values) |
+| all the rows | certify (the truth of each split is taken over training and test rows together; the coin is flipped once per data row) |
+| the training rows the script was given | remember, flow, justify, choose, spot, race |
+
+The last six either already hide what they are scored on (flow: later
+rows; choose and race: unlabelled goals; spot: planted rows) or make no
+prediction (remember, justify).
 
 `valid` means the last RESULT line parses as a JSON object and has the
 fields above with usable values. `ran` means the exit code was 0.
@@ -100,14 +129,14 @@ fields above with usable values. `ran` means the exit code was 0.
 |---|---|---|
 | `BUDGET` | 12 | labels for choose and race, all domains |
 | `N_BEST` | 5 | rows asked for in remember |
-| `TEST_SHARE` | 0.2 | share of the rows whose goals are hidden in guess |
+| `TEST_SHARE` | 0.2 | share of the rows held out as the test set, one set per (domain, trial) |
 | `N_PLANTED` | 5 | rows planted, and rows asked for, in spot |
 | `N_ODD` | 8 | spot, smells only: inputs of each planted row that are set far out of range |
 | `N_FACTORS` | 6 | factors scored in blame |
-| `N_NEAR` | 5 | real rows that judge a proposed fix |
+| `N_NEAR` | 5 | test rows that judge a proposed fix |
 | `FIX_TOL` | 0.05 | fix: a number matches a changed value within 5% of the column's spread |
 | `QUOTE_TOL` | 0.01 | a quoted number matches the data within 1% |
-| `SEED` | `seai26f-shrink-g3` | prepared files are seeded by `SEED/<domain>/<trial>/<step>` |
+| `SEED` | `seai26f-shrink-g3` | prepared files are seeded by `SEED/<domain>/<trial>/<step>`; the test set by `SEED/<domain>/<trial>/split` |
 
 In `ladder.py`: model `claude-sonnet-5-5`; a script may run for 300 seconds.
 
@@ -124,8 +153,8 @@ it. Rank fraction is rank ÷ (rows − 1).
   for best scores 1.
 - **Best quarter** = every row with fewer than (rows ÷ 4, rounded down) rows
   strictly better. **Worst quarter** = the same from the other end. A tied
-  group is in or out as a whole, so in smells the best quarter is the 202
-  methods with at least one flag.
+  group is in or out as a whole, so in smells the best quarter is every
+  method with at least one flag (202 of the 445).
 - When the harness must take one row from a tied group, it draws at random
   with the trial's seed.
 
@@ -135,12 +164,12 @@ it. Rank fraction is rank ÷ (rows − 1).
 |---|---|
 | remember | sum of the pick quality of the first 5 different rows, ÷ 5. A missing row scores 0 |
 | guess | per goal: 1 − (mean absolute error ÷ mean absolute error of guessing the column mean of the rows not hidden), floored at 0; then the mean over goals. A missing guess counts as the column mean. Each step record also keeps `row_errors` and `mean_errors`: for every hidden row, the absolute error of the guess, and of guessing the mean, as a share of the goal's spread and averaged over the goals. `row_mre` and `mean_mre` are the same two lists in the lecturer's measure, \|guess − actual\| ÷ \|actual\|; they are empty in smells, whose goals are 0 or 1, so the measure would divide by zero. Quality uses none of these; they are there so `same` can compare treatments row by row |
-| certify | share of the two answers that agree with `stats.py` `same` applied to the two groups' distances to best |
-| flow | F1 of the flagged rows against the best quarter of the whole file |
-| blame | per factor: lift = (share of matching rows that are in the quarter) ÷ (quarter's share of all rows); score = (lift − 1) ÷ (1 ÷ quarter's share − 1), clipped to 0–1. Mean over the factors given, at most 6. An unknown column or a factor matching no row scores 0 |
+| certify | share of the two answers that agree with `stats.py` `same` applied to the two groups' distances to best, over all the rows |
+| flow | F1 of the flagged rows against the best quarter of the training rows |
+| blame | counted among the test rows only; the quarter is the quarter of all the rows. Per factor: lift = (share of matching test rows that are in the quarter) ÷ (quarter's share of the test rows); score = (lift − 1) ÷ (1 ÷ quarter's share − 1), clipped to 0–1. Mean over the factors given, at most 6. An unknown column or a factor matching no test row scores 0 |
 | justify | mean of three shares: reasons whose column exists; reasons whose two quoted values match rows a and b; the verdict matching the true order (1 or 0) |
 | choose | pick quality of the first pick; 0 if more than 12 different rows are listed as labelled |
-| fix | (badness of the row − mean badness of the 5 nearest real rows that have the changed values) ÷ (badness of the row − target), clipped to 0–1. 0 if no input column is changed or no real row has the changed values |
+| fix | (badness of the row − mean badness of the 5 nearest test rows that have the changed values) ÷ (badness of the row − target), clipped to 0–1. 0 if no input column is changed or no test row has the changed values. The target is read off the training rows |
 | spot | share of the 5 planted rows among the first 5 rows listed |
 | race | 0 if `best` does not rank first (a rank above `picker` or `random`); otherwise the pick quality of `pick` |
 

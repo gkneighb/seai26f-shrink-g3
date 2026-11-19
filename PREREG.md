@@ -176,16 +176,69 @@ command lines and formulas are in `harness/README.md`; this section lists
 what Greg and Taylor confirmed before `step0`. Greg confirmed every rule
 below on 2026-11-14, and Taylor on 2026-11-15 (#14), both unchanged.
 
-**Constants.** Label budget 12. Remember asks for 5 rows. Guess hides the
-goals of one row in five, the test set (89 rows in smells, 200 in deeparch
-and in xomo); every treatment gets the same rows in the same trial. (It was
-50 rows when Greg and Taylor confirmed this section; changed 2026-11-17
-after the lecturer asked for an 80% train, 20% test split, and to be
-confirmed again by both.) Spot plants 5 rows and asks for 5; in smells each planted row has 8 inputs
+**Constants.** Label budget 12. Remember asks for 5 rows. One row in five is
+the test set (89 rows in smells, 200 in deeparch and in xomo; see "Train and
+test" below). Spot plants 5 rows and asks for 5; in smells each planted row has 8 inputs
 set far out of range. Blame scores at most 6
-factors. Fix is judged by the 5 nearest real rows; a changed number matches
+factors. Fix is judged by the 5 nearest test rows; a changed number matches
 a real value within 5% of the column's spread. A quoted number matches the
 data within 1%. A script may run for 300 seconds.
+
+**Train and test.** Each trial of each domain has one test set: one row in
+five, drawn at random from the working data file with a seed made from the
+domain and the trial number. It is the same for all ten skills and all
+treatments in that trial, and different in every trial. The working data
+files themselves do not change: the two 1,000-row samples stay fixed, and
+only the split varies from trial to trial. No script is ever shown a test
+row's goals.
+
+- *Guess* is given every row, with the goals of the test rows hidden, and is
+  scored on its guesses for them.
+- *The other nine skills* are given the training rows only (356 in smells,
+  800 in deeparch and in xomo).
+- *Blame, fix and certify* are scored on rows the script was not shown:
+  blame by the lift of its factors among the test rows; fix by the nearest
+  test rows that have the changed values; certify against the truth taken
+  over all the rows.
+- *Flow, choose, race and spot* already hide what they are scored on (later
+  rows, unlabelled goals, planted rows), and *remember and justify* make no
+  prediction. Those six are scored on the training rows they were given.
+
+History: when Greg and Taylor confirmed this section, guess hid 50 rows and
+no other skill held any back. On 2026-11-17, after the lecturer asked for an
+80% train, 20% test split, guess was changed to hide one row in five. On
+2026-11-19, before `step0`, Greg extended the split to all ten skills, so
+that the data differs from trial to trial for every skill; before that, five
+skills (remember, blame, justify, choose, race) were given the identical
+file in every trial. Both changes are to be confirmed again by Greg and
+Taylor.
+
+What the change did to the scores was checked before it was adopted, without
+new model calls: the 180 saved scripts of the 2026-11-17 sample (a labelled
+pretest) were re-executed under both harnesses, each for two trial numbers,
+720 runs in all, every one giving a valid answer. Mean quality over the 18 scripts per
+skill (six treatments, three domains):
+
+| Skill | No split, trial 1 | No split, trial 2 | Split, trial 1 | Split, trial 2 |
+|---|---:|---:|---:|---:|
+| remember | 1.00 | 1.00 | 1.00 | 1.00 |
+| guess | 0.64 | 0.64 | 0.65 | 0.62 |
+| certify | 0.89 | 0.89 | 0.89 | 0.89 |
+| flow | 0.66 | 0.68 | 0.67 | 0.68 |
+| blame | 0.38 | 0.38 | 0.38 | 0.37 |
+| justify | 1.00 | 1.00 | 1.00 | 1.00 |
+| choose | 0.95 | 0.95 | 0.89 | 0.92 |
+| fix | 0.78 | 0.78 | 0.82 | 0.88 |
+| spot | 0.46 | 0.44 | 0.47 | 0.50 |
+| race | 0.93 | 0.93 | 0.90 | 0.93 |
+| all | 0.77 | 0.77 | 0.77 | 0.78 |
+
+Scores on the unseen rows are no lower than on the seen ones, so the sample
+shows no sign that the saved scripts were fitted to the rows they were
+scored on. Fix and spot move by up to 0.09 and 0.12 per script from one
+draw to the next, which is spread the repeats will now show. These scripts
+were written against the whole file, so this is a check of the scoring and
+not a trial.
 
 **Ranking.** Each goal is normalised 0 to 1; a row's distance to best is its
 root-mean-square distance from the ideal point, direction taken from the
@@ -198,12 +251,12 @@ quarter is every row with fewer than a quarter of the rows strictly better
 |---|---|
 | remember | mean pick quality of the five rows named |
 | guess | 1 − MAE ÷ MAE of guessing the column mean, floored at 0, averaged over goals |
-| certify | share of two answers (the named split; a planted coin split) agreeing with the course's `same` |
-| flow | F1 of the rows flagged on arrival against the best quarter of the whole file |
-| blame | mean lift of each factor in the quarter asked about, scaled to 0–1 (smells: best quarter; deeparch, xomo: worst quarter) |
+| certify | share of two answers (the named split; a planted coin split) agreeing with the course's `same` applied to all the rows, test rows included |
+| flow | F1 of the rows flagged on arrival against the best quarter of the file the script was given |
+| blame | mean lift of each factor in the quarter asked about, measured among the test rows, scaled to 0–1 (smells: best quarter; deeparch, xomo: worst quarter) |
 | justify | faithfulness: named columns exist, quoted values match the two rows, verdict matches the true order |
 | choose | pick quality of the first pick; 0 if more than twelve rows were labelled |
-| fix | share of the gap to the ask's own target that is closed, judged by the nearest real rows that have the changed values (targets: smells, neither flag; deeparch, the median bill; xomo, below the riskiest quarter's threshold on `RISKS-`) |
+| fix | share of the gap to the ask's own target that is closed, judged by the nearest test rows that have the changed values (targets: smells, neither flag; deeparch, the median bill; xomo, below the riskiest quarter's threshold on `RISKS-`) |
 | spot | recall of the planted rows (smells: a copy of a real method with 8 inputs between one and two spreads above the column's largest value; deeparch, xomo: outcomes that do not fit the settings) |
 | race | 0 unless the true best ranks first; then the picker's pick quality |
 
@@ -215,8 +268,8 @@ row with both flags against a row with neither). Fix row: worst-ranked
 their numbers as command-line arguments.
 
 **How T7 is scored.** Through the same path: the harness prepares the same
-files for trial numbers 1 to 10 and scores the ladder's RESULT lines with
-the same code. T7 has ten quality scores per skill and one line count per
+files for trial numbers 1 to 10, with the same test sets, and scores the
+ladder's RESULT lines with the same code. T7 has ten quality scores per skill and one line count per
 step.
 
 **Known limits.**
