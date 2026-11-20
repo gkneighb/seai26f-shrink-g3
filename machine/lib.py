@@ -1,11 +1,131 @@
 from csv import reader
+from math import sqrt
+
+
+class NumColumn:
+    """A numeric column: count, mean and sum_sq_dev, kept by Welford's method."""
+
+    def __init__(self, name="", position=0):
+        self.position = position
+        self.name = name
+        self.lo = 1e32
+        self.hi = -1e32
+        self.count = 0
+        self.mean = 0
+        self.sum_sq_dev = 0
+        self.ideal = 0 if name.endswith("-") else 1
+
+    def add(self, value):
+        """Add a number, skips ? and words."""
+        if value == "?": return value
+        if not is_number(value): return value
+        self.lo = min(self.lo, value)
+        self.hi = max(self.hi, value)
+        self.count += 1
+        delta = value - self.mean
+        self.mean +=  delta / self.count
+        self.sum_sq_dev +=  delta * (value - self.mean)
+        return value
+
+    def spread(self):
+        """Diversity: the standard deviation."""
+        if self.count < 2:
+            return 0
+        return sqrt(max(self.sum_sq_dev, 0) / (self.count - 1))
+
+    def normalize(self, value):
+        """Scale a value to 0..1 with min-to-max. "?" comes back as "?"."""
+        if value == "?":
+            return value
+        return (value - self.lo) / (self.hi - self.lo + 1e-32)
+
+    def distance(self, a, b):
+        """Gap between two cells; 0..1. Words: 0 if equal, else 1.
+        A missing number is as far as possible from the other one."""
+        if (a != "?" and not is_number(a)) or (b != "?" and not is_number(b)):
+            return 1 if a != b else 0
+
+        if a == "?" and b == "?":
+            return 1
+        a, b = self.normalize(a), self.normalize(b)
+        if a == "?":
+            a = 0 if b > 0.5 else 1
+        if b == "?":
+            b = 0 if a > 0.5 else 1
+        return abs(a - b)
+
+
+class Columns:
+    """Header names sorted into roles. Suffixes decide the role: `+`/`-` are goals,
+     `X` is ignored, and everything else is an input."""
+
+    def __init__(self, names):
+        self.names = names
+        self.all = []
+        self.inputs = []
+        self.goals = []
+        for position, name in enumerate(names):
+            self.all.append(NumColumn(name, position))
+            if name[-1] in "+-":
+                self.goals.append(self.all[-1])
+            elif name[-1] != "X":
+                self.inputs.append(self.all[-1])
+
+    def add(self, row):
+        """Fold a row into every column"""
+        for column in self.all:
+            column.add(row[column.position])
+        return row
+
+
+class Table:
+    """Rows, plus the column summaries those rows built."""
+
+    def __init__(self, rows):
+        """The first row is the header; the rest are data."""
+        rows = iter(rows)
+        self.rows = []
+        self.columns = Columns(next(rows))
+        for row in rows:
+            self.add(row)
+
+    def add(self, row):
+        """Keep the row and update the column summaries."""
+        self.rows.append(self.columns.add(row))
+        return row
+
+    def ideal_distance(self, row):
+        """Gap between a row's goals and the ideal. 0 is best. """
+        return minkowski(self.columns.goals,
+                         lambda goal: "?" if row[goal.position] == "?"
+                         else abs(goal.normalize(row[goal.position]) - goal.ideal))
+
+    def input_distance(self, row1, row2):
+        """Gap between two rows over the input columns; 0..1."""
+        return minkowski(self.columns.inputs,
+        lambda column: column.distance(row1[column.position],row2[column.position]))
+
+
+def minkowski(columns, column_gap):
+    """Root mean square of column_gap over the columns.
+    A "?" gap is skipped; 1.0 if none are left."""
+    total, count = 0, 0
+    for column in columns:
+        gap = column_gap(column)
+        if gap == "?":
+            continue
+        count += 1
+        total += gap ** 2
+    if count == 0:
+        return 1.0
+    return (total / count) ** 0.5
 
 
 def ingest_csv_data(path):
     """
     Read a CSV file into a list of rows. The first row is the header.
     Blank lines are skipped. Each data cell becomes an int, a float, a
-    word, or "?" for a missing value. Row n of the data is data[n + 1].
+    word, or "?" for a missing value.
     """
     data = []
     with open(path, "r", newline="") as f:
@@ -32,88 +152,6 @@ def coerce(cell):
     return cell
 
 
-def sort_data(data):
-    """
-    Group the column positions by what the header name ends in:
-      +  a goal to maximise
-      -  a goal to minimise
-      X  skipped
-      anything else is an input
-    Returns (inputs, maximise, minimise, skip), each a list of positions,
-    so no column name is ever written in the code.
-    """
-    inputs, maximise, minimise, skip = [], [], [], []
-    for i, name in enumerate(data[0]):
-        if name.endswith("+"):
-            maximise.append(i)
-        elif name.endswith("-"):
-            minimise.append(i)
-        elif name.endswith("X"):
-            skip.append(i)
-        else:
-            inputs.append(i)
-    return inputs, maximise, minimise, skip
-
-
 def is_number(value):
+    """True for an int or a float."""
     return isinstance(value, (int, float))
-
-
-def summarize_columns(data):
-    """
-    Find lo, hi and mean for each numeric column that is not skipped.
-    Missing values ("?") are left out. Columns holding words are not
-    summarised. The result is keyed by column name.
-    """
-    _, _, _, skip = sort_data(data)
-    summary = {}
-    for i, name in enumerate(data[0]):
-        if i in skip:
-            continue
-        values = [row[i] for row in data[1:] if row[i] != "?"]
-        if not values or not all(is_number(v) for v in values):
-            continue
-        summary[name] = {
-            "lo": min(values),
-            "hi": max(values),
-            "mean": sum(values) / len(values),
-        }
-    return summary
-
-
-def norm(summary, value):
-    """
-    Scale a value to 0..1 with (v - lo) / (hi - lo). The tiny number
-    stops a divide by zero when a column never changes.
-    """
-    return (value - summary["lo"]) / (summary["hi"] - summary["lo"] + 1e-32)
-
-
-def distance2best(data):
-    """
-    Return one distance per row: how far the row is from the best
-    possible row. For each goal, take (1 - norm(v))^2 for a + goal or
-    norm(v)^2 for a - goal. Average over the goals the row has (a "?"
-    goal is skipped) and take the square root. This matches the
-    scorer's d2h formula. A row with no known goals gets 1.0, the worst.
-    """
-    _, maximise, minimise, _ = sort_data(data)
-    if not maximise and not minimise:
-        return [0.0] * len(data[1:])
-    summary = summarize_columns(data)
-    header = data[0]
-    distances = []
-    for row in data[1:]:
-        d2, used = 0, 0
-        for i in maximise:
-            if row[i] == "?":
-                continue
-            d2 += (1 - norm(summary[header[i]], row[i])) ** 2
-            used += 1
-        for i in minimise:
-            if row[i] == "?":
-                continue
-            d2 += norm(summary[header[i]], row[i]) ** 2
-            used += 1
-        distances.append((d2 / used) ** 0.5 if used else 1.0)
-    return distances
