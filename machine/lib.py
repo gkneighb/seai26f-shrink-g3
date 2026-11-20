@@ -94,6 +94,10 @@ class Table:
         self.rows.append(self.columns.add(row))
         return row
 
+    def has_goals(self, row):
+        """True if the row has any goals."""
+        return any(row[column.position] != "?" for column in self.columns.goals)
+
     def ideal_distance(self, row):
         """Gap between a row's goals and the ideal. 0 is best. """
         return minkowski(self.columns.goals,
@@ -105,6 +109,17 @@ class Table:
         return minkowski(self.columns.inputs,
         lambda column: column.distance(row1[column.position],row2[column.position]))
 
+    def nearest_rows(self, row, rows=None):
+        """The rows (default: all of them), nearest to `row` first."""
+        return sorted(self.rows if rows is None else rows,
+                    key=lambda other: self.input_distance(row, other))
+
+    def guess_goals(self, row, known, k=5):
+        """Guess the goals of a row, using mean of each goal over the k nearest rows."""
+        neighbors = self.nearest_rows(row, known)[:k]
+        return {goal.name: sum(n[goal.position] for n in neighbors) / len(neighbors) 
+          for goal in self.columns.goals}
+    
 
 def minkowski(columns, column_gap):
     """Root mean square of column_gap over the columns.
