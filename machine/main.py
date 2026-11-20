@@ -13,20 +13,14 @@ def remember(file, *_):
     Print the five rows closest to the best possible row, then a RESULT
     line with their row numbers. Ties go to the lower row number.
     """
-    data = lib.ingest_csv_data(file)
-    if len(data) < 2:
-        result(best=[])
-        return
-
-    distances = lib.distance2best(data)
-    ranked = sorted(range(len(distances)), key=lambda i: (distances[i], i))
+    table = lib.Table(lib.ingest_csv_data(file))
+    distances = [table.ideal_distance(row) for row in table.rows]
+    ranked = sorted(range(len(distances)), key=lambda i: distances[i])
     five = ranked[:5]
 
-    _, maximise, minimise, _ = lib.sort_data(data)
-    goal_positions = maximise + minimise
     for number in five:
-        row = data[number + 1]
-        values = {data[0][i]: row[i] for i in goal_positions}
+        row = table.rows[number]
+        values = {column.name: row[column.position] for column in table.columns.goals}
         print(f"row {number}: distance={distances[number]:.6g}, goals={values}")
     result(best=five)
 
