@@ -106,7 +106,7 @@ class Table:
         return None
 
     def ideal_distance(self, row, goals=None):
-        """Gap between a row's goals and the ideal; 0 is best. 
+        """Gap between a row's goals and the ideal; 0 is best.
         goals limits it to some goal columns; the default is all of them."""
         goals = self.columns.goals if goals is None else goals
         return minkowski(goals,
@@ -128,6 +128,19 @@ class Table:
         neighbors = self.nearest_rows(row, known)[:k]
         return {goal.name: sum(n[goal.position] for n in neighbors) / len(neighbors)
           for goal in self.columns.goals}
+
+    def quarter_edge(self, worst=False, goals=None):
+        """The distance to best that a quarter of the rows are at or under;
+        with worst, at or over. goals limits it to some goal columns."""
+        distances = sorted((self.ideal_distance(row, goals) for row in self.rows),
+                        reverse=worst)
+        return distances[len(distances) // 4]
+
+    def estimate_distance(self, row, k=5, goals=None):
+        """The average distance to best of the k nearest rows to row;
+        goals limits it to some goal columns."""
+        neighbors = self.nearest_rows(row)[:k]
+        return sum(self.ideal_distance(n, goals) for n in neighbors) / len(neighbors)
 
 
 def minkowski(columns, column_gap):
