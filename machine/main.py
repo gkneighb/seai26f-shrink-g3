@@ -76,7 +76,20 @@ def certify(file, *_):
     result(named=named, coin=coin)
 
 
-SKILLS = {"remember": remember, "guess": guess, "certify": certify}
+def flow(file, *_):
+    """Rows arrive in order; flag the ones expected in the best quarter."""
+    data = lib.ingest_csv_data(file)
+    seen = lib.Table([data[0]])
+    flagged = []
+    for number, row in enumerate(data[1:]):
+        if len(seen.rows) >= 10 and seen.estimate_distance(row) <= seen.quarter_edge():
+            flagged.append(number)
+        seen.add(row)
+    print(f"Flagged {len(flagged)} of {len(data) - 1} rows as likely in the best quarter.")
+    result(flagged=flagged)
+
+
+SKILLS = {"remember": remember, "guess": guess, "certify": certify, "flow": flow}
 
 
 if __name__ == "__main__":
