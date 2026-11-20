@@ -98,9 +98,18 @@ class Table:
         """True if the row has any goals."""
         return any(row[column.position] != "?" for column in self.columns.goals)
 
-    def ideal_distance(self, row):
-        """Gap between a row's goals and the ideal. 0 is best. """
-        return minkowski(self.columns.goals,
+    def cell(self, row, name):
+        """The value of a cell in a row by name"""
+        for column in self.columns.all:
+            if column.name == name:
+                return row[column.position]
+        return None
+
+    def ideal_distance(self, row, goals=None):
+        """Gap between a row's goals and the ideal; 0 is best. 
+        goals limits it to some goal columns; the default is all of them."""
+        goals = self.columns.goals if goals is None else goals
+        return minkowski(goals,
                          lambda goal: "?" if row[goal.position] == "?"
                          else abs(goal.normalize(row[goal.position]) - goal.ideal))
 
@@ -117,9 +126,9 @@ class Table:
     def guess_goals(self, row, known, k=5):
         """Guess the goals of a row, using mean of each goal over the k nearest rows."""
         neighbors = self.nearest_rows(row, known)[:k]
-        return {goal.name: sum(n[goal.position] for n in neighbors) / len(neighbors) 
+        return {goal.name: sum(n[goal.position] for n in neighbors) / len(neighbors)
           for goal in self.columns.goals}
-    
+
 
 def minkowski(columns, column_gap):
     """Root mean square of column_gap over the columns.
@@ -134,6 +143,73 @@ def minkowski(columns, column_gap):
     if count == 0:
         return 1.0
     return (total / count) ** 0.5
+
+
+def summarize(values, column=None):
+    """Fold a list or an iterator into a column summary (a NumColumn by default)."""
+    column = NumColumn() if column is None else column
+    for value in values:
+        column.add(value)
+    return column
+
+
+def cohens_d(xs, ys):
+    """Gap between the MEANS, in pooled standard deviations."""
+    x_summary = summarize(xs)
+    y_summary = summarize(ys)
+    n = x_summary.count
+    m = y_summary.count
+    pooled_sd = sqrt(((n - 1) * x_summary.spread() ** 2
+                      + (m - 1) * y_summary.spread() ** 2) / (n + m - 2))
+    return abs(x_summary.mean - y_summary.mean) / (pooled_sd + 1e-32)
+
+
+def kolmogorov_smirnov(xs, ys):
+    """Widest gap between the two cdfs, in critical units: over 1.36
+    means different at the 95% level. Two pointers walk the merged
+    values once, so it is linear, not quadratic."""
+    x_count = len(xs)
+    y_count = len(ys)
+    widest = 0
+    x_seen = 0
+    y_seen = 0
+    while x_seen < x_count and y_seen < y_count:
+        value = min(xs[x_seen], ys[y_seen])
+        while x_seen < x_count and xs[x_seen] == value:
+            x_seen += 1
+        while y_seen < y_count and ys[y_seen] == value:
+            y_seen += 1
+        widest = max(widest, abs(x_seen / x_count - y_seen / y_count))
+    return widest / ((x_count + y_count) / (x_count * y_count)) ** 0.5
+
+
+def cliffs_delta(xs, ys):
+    """How lopsided the pairwise comparisons are; 0..1. `below` counts
+    ys under x, `at_or_below` counts ys at or under x; both only
+    advance, so the n*m pairs are tallied in n+m steps."""
+    greater = 0
+    less = 0
+    below = 0
+    at_or_below = 0
+    for x in xs:
+        while below < len(ys) and ys[below] < x:
+            below += 1
+            at_or_below = below
+        while at_or_below < len(ys) and ys[at_or_below] == x:
+            at_or_below += 1
+        greater += below
+        less += len(ys) - at_or_below
+    return abs(greater - less) / (len(xs) * len(ys))
+
+
+def statistically_same(xs, ys, cohen_limit=.35, ks_limit=1.36,
+                       cliffs_limit=.195):
+    """No real difference only if all three tests agree."""
+    sorted_xs = sorted(xs)
+    sorted_ys = sorted(ys)
+    return (cohens_d(sorted_xs, sorted_ys) <= cohen_limit
+            and cliffs_delta(sorted_xs, sorted_ys) <= cliffs_limit
+            and kolmogorov_smirnov(sorted_xs, sorted_ys) <= ks_limit)
 
 
 def ingest_csv_data(path):
