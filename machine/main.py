@@ -24,8 +24,18 @@ def remember(file, *_):
         print(f"row {number}: distance={distances[number]:.6g}, goals={values}")
     result(best=five)
 
+def guess(file, *_):
+    """Print the guesses for every row whose goals are ?, then a RESULT line with the guesses."""
+    table = lib.Table(lib.ingest_csv_data(file))
+    known = [row for row in table.rows if table.has_goals(row)]
+    guesses = {number: table.guess_goals(row, known)
+               for number, row in enumerate(table.rows)
+               if not table.has_goals(row)}
+    for number, goals in guesses.items():
+        print(f"row {number}: {goals}")
+    result(guesses=guesses)                   
 
-SKILLS = {"remember": remember}
+SKILLS = {"remember": remember, "guess": guess}
 
 
 if __name__ == "__main__":
