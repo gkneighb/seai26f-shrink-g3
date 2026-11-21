@@ -54,6 +54,19 @@ class NumColumn:
             b = 0 if a > 0.5 else 1
         return abs(a - b)
 
+    def __sub__(self, other):
+        """What is left of self after taking away other; lo and hi are not kept."""
+        remaining = self.count - other.count
+        if remaining < 1:
+            return NumColumn(self.name, self.position)
+        delta = other.mean - self.mean
+        result = NumColumn(self.name, self.position)
+        result.count = remaining
+        result.mean = (self.count*self.mean - other.count*other.mean) / remaining
+        result.sum_sq_dev = max(0, self.sum_sq_dev - other.sum_sq_dev
+                                - delta*delta*self.count*other.count/remaining)
+        return result
+
 
 class Columns:
     """Header names sorted into roles. Suffixes decide the role: `+`/`-` are goals,
@@ -142,6 +155,27 @@ class Table:
         neighbors = self.nearest_rows(row)[:k]
         return sum(self.ideal_distance(n, goals) for n in neighbors) / len(neighbors)
 
+    def quarter_marks(self, worst=False, goals=None):
+        """True for each row in the best quarter (with worst, the worst); False otherwise."""
+        edge = self.quarter_edge(worst, goals)
+        distances = [self.ideal_distance(row, goals) for row in self.rows]
+        return [(d >= edge) if worst else (d <= edge) for d in distances]
+
+    def best_cut(self, column, ys, leaf=3):
+        """The best "at or under" cut of column for separating ys, as (score, value); None if none."""
+        pairs = sorted((row[column.position], y) for row, y in zip(self.rows, ys)
+                    if row[column.position] != "?")
+        whole = summarize(y for _, y in pairs)
+        near, best = NumColumn(), None
+        for seen, (x, y) in enumerate(pairs, 1):
+            near.add(y)
+            if (seen < len(pairs) and x != pairs[seen][0]
+                    and leaf <= seen <= len(pairs) - leaf):
+                score = cut_score(near, whole - near)
+                if best is None or score < best[0]:
+                    best = (score, x)
+        return best
+
 
 def minkowski(columns, column_gap):
     """Root mean square of column_gap over the columns.
@@ -156,6 +190,12 @@ def minkowski(columns, column_gap):
     if count == 0:
         return 1.0
     return (total / count) ** 0.5
+
+
+def cut_score(left, right):
+    """The size-weighted spread of the two sides of a cut; lower is better."""
+    return ((left.spread() * left.count + right.spread() * right.count)
+            / (left.count + right.count + 1e-32))
 
 
 def summarize(values, column=None):
