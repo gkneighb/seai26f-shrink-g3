@@ -41,7 +41,8 @@ def guess(file, *_):
 CLIENTS = {
     "Is_LM+": {"name": "smells",
     "says": "LOC_method is above 50",
-    "claim": lambda table, row: table.cell(row, "LOC_method") > 50},
+    "claim": lambda table, row: table.cell(row, "LOC_method") > 50,
+    "blame": "best"},
 }
 
 
@@ -89,7 +90,36 @@ def flow(file, *_):
     result(flagged=flagged)
 
 
-SKILLS = {"remember": remember, "guess": guess, "certify": certify, "flow": flow}
+def blame(file, *_):
+    """Which inputs set the client's quarter apart? Ranks each input by its best cut;
+    prints up to six ranges, the clearest first."""
+    table = lib.Table(lib.ingest_csv_data(file))
+    client = client_of(table)
+    if client is None:
+        print("No client is recorded for this data.")
+        return
+    marks = table.quarter_marks(worst=client["blame"] == "worst")
+    cuts = []
+    for column in table.columns.inputs:
+        cut = table.best_cut(column, marks)
+        if cut is not None:
+            cuts.append((cut[0], column, cut[1]))
+    best_six = sorted(cuts, key=lambda c: c[0])[:6]
+    factors = []
+    for score, column, value in best_six:
+        pairs = [(row[column.position], mark) for row, mark in zip(table.rows, marks)
+             if row[column.position] != "?"]
+        under = [p for p in pairs if p[0] <= value]
+        over = [p for p in pairs if p[0] > value]
+        side = max(under, over, key=lambda s: sum(m for _, m in s) / len(s))
+        xs = [x for x, _ in side]
+        factors.append({"column": column.name, "lo": min(xs), "hi": max(xs)})
+    for factor in factors:
+        print(f"{factor['column']}: {factor['lo']} to {factor['hi']}")
+    result(factors=factors)
+
+
+SKILLS = {"remember": remember, "guess": guess, "certify": certify, "flow": flow, "blame": blame}
 
 
 if __name__ == "__main__":
