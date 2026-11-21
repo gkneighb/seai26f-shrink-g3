@@ -178,7 +178,8 @@ class Table:
         return [(d >= edge) if worst else (d <= edge) for d in distances]
 
     def best_cut(self, column, ys, leaf=3):
-        """The best "at or under" cut of column for separating ys, as (score, value); None if none."""
+        """The best "at or under" cut of column for separating ys,
+         as (score, value); None if none."""
         pairs = sorted((row[column.position], y) for row, y in zip(self.rows, ys)
                     if row[column.position] != "?")
         whole = summarize(y for _, y in pairs)
@@ -191,6 +192,13 @@ class Table:
                 if best is None or score < best[0]:
                     best = (score, x)
         return best
+
+    def widest_gaps(self, row1, row2):
+        """The input columns where two rows differ, farthest apart first.."""
+        gaps = [(column.distance(row1[column.position], row2[column.position]), column)
+                for column in self.columns.inputs]
+        return [column for gap, column in sorted(gaps, key=lambda g: g[0], reverse=True)
+                if gap > 0]
 
 
 def minkowski(columns, column_gap):

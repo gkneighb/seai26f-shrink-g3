@@ -123,7 +123,25 @@ def blame(file, *_):
     result(factors=factors)
 
 
-SKILLS = {"remember": remember, "guess": guess, "certify": certify, "flow": flow, "blame": blame}
+def justify(file, a, b):
+    """Which of rows a and b is nearer the ideal? Gives the goals,
+    then the inputs where the two rows are farthest apart, ranked by how far apart."""
+    table = lib.Table(lib.ingest_csv_data(file))
+    row_a = table.rows[a]
+    row_b = table.rows[b]
+    columns = table.columns.goals + table.widest_gaps(row_a, row_b)[:4]
+    better = "a" if table.ideal_distance(row_a) <= table.ideal_distance(row_b) else "b"
+    reasons = [{"column": column.name, "a": row_a[column.position], "b": row_b[column.position]}
+        for column in columns]
+    nearer, farther = (a, b) if better == 'a' else (b, a)
+    print(f"Row {nearer} is nearer the ideal than row {farther}.")
+    for reason in reasons:
+        print(f"{reason['column']}: a={reason['a']}, b={reason['b']}")
+    result(better=better, reasons=reasons)
+
+
+SKILLS = {"remember": remember, "guess": guess, "certify": certify,
+    "flow": flow, "blame": blame, "justify": justify}
 
 
 if __name__ == "__main__":
