@@ -47,7 +47,9 @@ CLIENTS = {
     "Is_LM+": {"name": "smells",
     "says": "LOC_method is above 50",
     "claim": lambda table, row: table.cell(row, "LOC_method") > 50,
-    "blame": "best"},
+    "blame": "best",
+    "fix": lambda table: [all(row[g.position] == 0 for g in table.columns.goals)
+                     for row in table.rows]},
 }
 
 
@@ -152,9 +154,28 @@ def choose(file, *_):
         print(f"row {number}: {goals}")
     result(labelled=pool.bought, picks=picks)
 
+def fix(file, number, size=1):
+    """The smallest change to one input that gets the row to the client's target."""
+    table = lib.Table(lib.ingest_csv_data(file))
+    client = client_of(table)
+    if client is None:
+        print("No target is recorded for this data.")
+        return
+    row = table.rows[number]
+    good = [r for r, mark in zip(table.rows, client["fix"](table)) if mark]
+    if not good:
+        print("No row meets the target.")
+        result(changes={})
+        return
+    near = table.nearest_rows(row, good)[0]
+    columns = table.widest_gaps(row, near)[:size]
+    for c in columns:
+        print(f"Change {c.name} from {row[c.position]} to {near[c.position]}.")
+    result(changes={c.name: near[c.position] for c in columns})
+
 
 SKILLS = {"remember": remember, "guess": guess, "certify": certify,
-    "flow": flow, "blame": blame, "justify": justify, "choose": choose}
+    "flow": flow, "blame": blame, "justify": justify, "choose": choose, "fix": fix}
 
 
 if __name__ == "__main__":
