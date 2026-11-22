@@ -149,10 +149,11 @@ class Table:
                         reverse=worst)
         return distances[len(distances) // 4]
 
-    def estimate_distance(self, row, k=5, goals=None):
+    def estimate_distance(self, row, k=5, goals=None, rows=None):
         """The average distance to best of the k nearest rows to row;
-        goals limits it to some goal columns."""
-        neighbors = self.nearest_rows(row)[:k]
+        goals limits it to some goal columns;
+        rows limits the neighbors to those rows (the default is all of them)."""
+        neighbors = self.nearest_rows(row, rows)[:k]
         return sum(self.ideal_distance(n, goals) for n in neighbors) / len(neighbors)
 
     def quarter_marks(self, worst=False, goals=None):
@@ -183,6 +184,39 @@ class Table:
                 for column in self.columns.inputs]
         return [column for gap, column in sorted(gaps, key=lambda g: g[0], reverse=True)
                 if gap > 0]
+
+
+class Pool:
+    """A table whose goals stay hidden until a row is bought."""
+
+    def __init__(self, data):
+        self.truth = data[1:]
+        self.table = Table([data[0]])
+        self.bought = []
+        hidden = {goal.position for goal in self.table.columns.goals}
+        for row in self.truth:
+            self.table.add(["?" if i in hidden else cell for i, cell in enumerate(row)])
+
+    def buy(self, number):
+        """Reveal row number's goals and feed them to the goal columns; returns the row."""
+        row = self.table.rows[number]
+        for goal in self.table.columns.goals:
+            row[goal.position] = goal.add(self.truth[number][goal.position])
+        self.bought.append(number)
+        return row
+
+    def pick(self, budget, rng, start=4, k=3):
+        """Spend budget labels, guided by neighbors; return the bought row numbers, best first."""
+        for number in rng.sample(range(len(self.truth)), start):
+            self.buy(number)
+        while len(self.bought) < budget:
+            known = [self.table.rows[n] for n in self.bought]
+            rest = [n for n in range(len(self.truth)) if n not in self.bought]
+            best = min(rest, key=lambda n: self.table.estimate_distance(
+                self.table.rows[n], k, rows=known))
+            self.buy(best)
+        return sorted(self.bought, key=lambda n: self.table.ideal_distance(
+            self.table.rows[n]))
 
 
 def minkowski(columns, column_gap):

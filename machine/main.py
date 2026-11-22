@@ -1,4 +1,5 @@
 import json
+import random
 import sys
 import lib
 
@@ -136,8 +137,20 @@ def justify(file, a, b):
     result(better=better, reasons=reasons)
 
 
+def choose(file, *_):
+    """Look at only 12 rows' goals, chosen by the picker; print them best first."""
+    pool = lib.Pool(lib.ingest_csv_data(file))
+    picks = pool.pick(12, random.Random(1))
+    print(f"Review these {len(picks)} rows, best first:")
+    for number in picks:
+        row = pool.table.rows[number]
+        goals = {goal.name: row[goal.position] for goal in pool.table.columns.goals}
+        print(f"row {number}: {goals}")
+    result(labelled=pool.bought, picks=picks)
+
+
 SKILLS = {"remember": remember, "guess": guess, "certify": certify,
-    "flow": flow, "blame": blame, "justify": justify}
+    "flow": flow, "blame": blame, "justify": justify, "choose": choose}
 
 
 if __name__ == "__main__":
