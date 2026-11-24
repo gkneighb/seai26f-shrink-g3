@@ -13,6 +13,7 @@ Use a Python with the packages in `requirements.txt`.
 | `checks.py` | Automatic checks on the generated scripts (no LLM) |
 | `t7.py` | Runs the hand-written ladder on the same prepared files and scores it. `--tag step10` (or `xfer2`, `xfer3`) scores it as it stood at that tag, read out of git, into `results/t7-<tag>.jsonl`; `--domain` picks domains |
 | `aggregate.py` | Tables, `same` on every pair, and one chart per domain, into `results/` |
+| `semantic.py` | The same saved answers measured in the client's own units, beside a baseline (bills, person-months, methods caught), into `results/semantic.jsonl` and `results/semantic.md`. Makes no model calls and changes no score |
 | `reexec.py` | Runs saved scripts again, optionally under other library settings (the tuning step) |
 | `stats.py` | The course's `same` (Cohen's d, Cliff's delta, Kolmogorov–Smirnov), ported from `ezr.lua` |
 | `ezr.py` | The library given to T5 and T6: a Python port of the class's `ezr-lua/ezr.lua` |
