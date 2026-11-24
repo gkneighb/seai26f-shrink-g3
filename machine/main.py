@@ -167,6 +167,35 @@ def spot(file, *_):
     result(strange=strange)
 
 
+def race(file, *_):
+    """Compare repeated picker and random choices with the true best row."""
+    data = lib.ingest_csv_data(file)
+    table = lib.Table(data)
+    picker = []
+    random_twelve = []
+    for seed in range(1, 21):
+        picks = lib.Pool(data).pick(12, random.Random(seed))
+        picker.append(table.ideal_distance(table.rows[picks[0]]))
+
+        rng = random.Random(1000 + seed)
+        sample = rng.sample(range(len(table.rows)), 12)
+        random_twelve.append(min(table.ideal_distance(table.rows[number])
+                                 for number in sample))
+
+    best = min(table.ideal_distance(row) for row in table.rows)
+    lists = {"picker": picker,
+             "random": random_twelve,
+             "best": [best] * 20}
+    ranks = lib.rank_lists(lists)
+    chosen = lib.Pool(data).pick(12, random.Random(1))[0]
+
+    for name in ("picker", "random", "best"):
+        values = sorted(lists[name])
+        median = values[len(values) // 2]
+        print(f"{name}: rank={ranks[name]}, median_distance={median:.6g}")
+    result(ranks=ranks, pick=chosen)
+
+
 def fix(file, number, size=1):
     """The smallest change to one input that gets the row to the client's target."""
     table = lib.Table(lib.ingest_csv_data(file))
@@ -200,7 +229,7 @@ def fix(file, number, size=1):
 
 SKILLS = {"remember": remember, "guess": guess, "certify": certify,
     "flow": flow, "blame": blame, "justify": justify, "choose": choose,
-    "spot": spot, "fix": fix}
+    "spot": spot, "race": race, "fix": fix}
 
 
 if __name__ == "__main__":
