@@ -155,6 +155,18 @@ def choose(file, *_):
     result(labelled=pool.bought, picks=picks)
 
 
+def spot(file, *_):
+    """Print the five rows farthest from every other row by input distance."""
+    table = lib.Table(lib.ingest_csv_data(file))
+    distances = [table.distance_to_nearest_other(row) for row in table.rows]
+    ranked = sorted(range(len(distances)),
+                    key=lambda number: (-distances[number], number))
+    strange = ranked[:5]
+    for number in strange:
+        print(f"row {number}: distance={distances[number]:.6g}")
+    result(strange=strange)
+
+
 def fix(file, number, size=1):
     """The smallest change to one input that gets the row to the client's target."""
     table = lib.Table(lib.ingest_csv_data(file))
@@ -187,7 +199,8 @@ def fix(file, number, size=1):
 
 
 SKILLS = {"remember": remember, "guess": guess, "certify": certify,
-    "flow": flow, "blame": blame, "justify": justify, "choose": choose, "fix": fix}
+    "flow": flow, "blame": blame, "justify": justify, "choose": choose,
+    "spot": spot, "fix": fix}
 
 
 if __name__ == "__main__":
