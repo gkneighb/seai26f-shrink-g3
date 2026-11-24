@@ -50,6 +50,11 @@ CLIENTS = {
     "blame": "best",
     "fix": lambda table: [all(row[g.position] == 0 for g in table.columns.goals)
                      for row in table.rows]},
+    "Aws-theano-": {"name": "deeparch",
+    "says": "batch size drives the bill",
+    "claim": lambda table, row: table.cell(row, "batch_size") == 1,
+    "blame": "worst",
+    "fix": lambda table: table.quarter_marks(share=0.5)},
 }
 
 
