@@ -163,12 +163,12 @@ class Table:
                 cuts.append((cut[0], column.position, column))
         return [column for _, _, column in sorted(cuts, key=lambda c: (c[0], c[1]))]
 
-    def quarter_edge(self, worst=False, goals=None):
+    def quarter_edge(self, worst=False, goals=None, share=0.25):
         """The distance to best that a quarter of the rows are at or under;
         with worst, at or over. goals limits it to some goal columns."""
         distances = sorted((self.ideal_distance(row, goals) for row in self.rows),
                         reverse=worst)
-        return distances[len(distances) // 4]
+        return distances[int(len(distances) * share)]
 
     def estimate_distance(self, row, k=5, goals=None, rows=None):
         """The average distance to best of the k nearest rows to row;
@@ -177,9 +177,9 @@ class Table:
         neighbors = self.nearest_rows(row, rows)[:k]
         return sum(self.ideal_distance(n, goals) for n in neighbors) / len(neighbors)
 
-    def quarter_marks(self, worst=False, goals=None):
+    def quarter_marks(self, worst=False, goals=None, share=0.25):
         """True for each row in the best quarter (with worst, the worst); False otherwise."""
-        edge = self.quarter_edge(worst, goals)
+        edge = self.quarter_edge(worst, goals, share)
         distances = [self.ideal_distance(row, goals) for row in self.rows]
         return [(d >= edge) if worst else (d <= edge) for d in distances]
 
