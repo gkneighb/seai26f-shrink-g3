@@ -154,6 +154,7 @@ def choose(file, *_):
         print(f"row {number}: {goals}")
     result(labelled=pool.bought, picks=picks)
 
+
 def fix(file, number, size=1):
     """The smallest change to one input that gets the row to the client's target."""
     table = lib.Table(lib.ingest_csv_data(file))
@@ -162,16 +163,27 @@ def fix(file, number, size=1):
         print("No target is recorded for this data.")
         return
     row = table.rows[number]
-    good = [r for r, mark in zip(table.rows, client["fix"](table)) if mark]
+    marks = client["fix"](table)
+    good = [r for r, mark in zip(table.rows, marks) if mark]
     if not good:
         print("No row meets the target.")
         result(changes={})
         return
-    near = table.nearest_rows(row, good)[0]
-    columns = table.widest_gaps(row, near)[:size]
-    for c in columns:
-        print(f"Change {c.name} from {row[c.position]} to {near[c.position]}.")
-    result(changes={c.name: near[c.position] for c in columns})
+    nears = table.nearest_rows(row, good)[:5]
+    changes = {}
+    for c in table.relevant_inputs([int(mark) for mark in marks]):
+        values = sorted(n[c.position] for n in nears)
+        middle = values[len(values) // 2]
+        if c.distance(row[c.position], middle) > 0:
+            changes[c.name] = middle
+        if len(changes) == size:
+            break
+    if not changes:
+        near = nears[0]
+        changes = {c.name: near[c.position] for c in table.widest_gaps(row, near)[:size]}
+    for name, value in changes.items():
+        print(f"Change {name} from {table.cell(row, name)} to {value}.")
+    result(changes=changes)
 
 
 SKILLS = {"remember": remember, "guess": guess, "certify": certify,
