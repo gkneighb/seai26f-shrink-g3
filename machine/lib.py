@@ -136,6 +136,11 @@ class Table:
         return sorted(self.rows if rows is None else rows,
                     key=lambda other: self.input_distance(row, other))
 
+    def distance_to_nearest_other(self, row):
+        """Distance from a row to its nearest row with a different identity."""
+        return min(self.input_distance(row, other)
+                   for other in self.rows if other is not row)
+
     def guess_goals(self, row, known, k=5, columns=None):
         """Guess a row's goals from its k nearest known rows, measured over columns
         (default: all inputs); the mean of each goal, rounded if it is only ever 0 or 1."""
