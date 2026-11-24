@@ -30,7 +30,11 @@ def guess(file, *_):
     """Print the guesses for every row whose goals are ?, then a RESULT line with the guesses."""
     table = lib.Table(lib.ingest_csv_data(file))
     known = [row for row in table.rows if table.has_goals(row)]
-    guesses = {number: table.guess_goals(row, known)
+    ranker = lib.Table([table.columns.names] + known)
+    ys = [ranker.ideal_distance(row) for row in ranker.rows]
+    top = {column.position for column in ranker.relevant_inputs(ys)[:5]}
+    columns = [column for column in table.columns.inputs if column.position in top] or None
+    guesses = {number: table.guess_goals(row, known, columns=columns)
                for number, row in enumerate(table.rows)
                if not table.has_goals(row)}
     for number, goals in guesses.items():

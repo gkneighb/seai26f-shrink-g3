@@ -136,11 +136,27 @@ class Table:
         return sorted(self.rows if rows is None else rows,
                     key=lambda other: self.input_distance(row, other))
 
-    def guess_goals(self, row, known, k=5):
-        """Guess the goals of a row, using mean of each goal over the k nearest rows."""
-        neighbors = self.nearest_rows(row, known)[:k]
-        return {goal.name: sum(n[goal.position] for n in neighbors) / len(neighbors)
-          for goal in self.columns.goals}
+    def guess_goals(self, row, known, k=5, columns=None):
+        """Guess a row's goals from its k nearest known rows, measured over columns
+        (default: all inputs); the mean of each goal, rounded if it is only ever 0 or 1."""
+        columns = self.columns.inputs if columns is None else columns
+        neighbors = sorted(known, key=lambda other: minkowski(
+            columns, lambda c: c.distance(row[c.position], other[c.position])))[:k]
+        guesses = {}
+        for goal in self.columns.goals:
+            mean = sum(n[goal.position] for n in neighbors) / len(neighbors)
+            yes_no = all(r[goal.position] in (0, 1) for r in known)
+            guesses[goal.name] = round(mean) if yes_no else mean
+        return guesses
+
+    def relevant_inputs(self, ys):
+        """Input columns, the one whose best cut separates ys most cleanly first."""
+        cuts = []
+        for column in self.columns.inputs:
+            cut = self.best_cut(column, ys)
+            if cut is not None:
+                cuts.append((cut[0], column.position, column))
+        return [column for _, _, column in sorted(cuts, key=lambda c: (c[0], c[1]))]
 
     def quarter_edge(self, worst=False, goals=None):
         """The distance to best that a quarter of the rows are at or under;
