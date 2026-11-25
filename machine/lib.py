@@ -328,6 +328,22 @@ def statistically_same(xs, ys, cohen_limit=.35, ks_limit=1.36,
             and kolmogorov_smirnov(sorted_xs, sorted_ys) <= ks_limit)
 
 
+def rank_lists(lists):
+    """Rank distance lists, smaller medians first and ties sharing a rank."""
+    ranked = sorted(lists, key=lambda name:
+                    sorted(lists[name])[len(lists[name]) // 2])
+    ranks = {}
+    head = None
+    rank = -1
+    for name in ranked:
+        values = sorted(lists[name])
+        if head is None or not statistically_same(sorted(lists[head]), values):
+            rank += 1
+            head = name
+        ranks[name] = rank
+    return ranks
+
+
 def ingest_csv_data(path):
     """
     Read a CSV file into a list of rows. The first row is the header.
