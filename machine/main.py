@@ -183,9 +183,9 @@ def race(file, *_):
                                  for number in sample))
 
     best = min(table.ideal_distance(row) for row in table.rows)
-    lists = {"picker": picker,
-             "random": random_twelve,
-             "best": [best] * 20}
+    lists = {"best": [best] * 20,
+            "picker": picker,
+            "random": random_twelve}
     ranks = lib.rank_lists(lists)
     chosen = lib.Pool(data).pick(12, random.Random(1))[0]
 
