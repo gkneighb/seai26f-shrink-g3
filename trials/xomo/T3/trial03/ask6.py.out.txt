@@ -1,0 +1,8 @@
+Plan a is preferred (overall distance to ideal: a=0.105, b=0.390; lower is better).
+Reasons:
+ - EFFORT-: plan a has 437.3 vs 1264.676 (lower is better)
+ - MONTHS-: plan a has 19.857 vs 28.596 (lower is better)
+ - KLOC: plan a 76.767 vs plan b 106.334 (across projects, higher values go with worse overall outcomes)
+ - SCED: plan a 2.999 vs plan b 2.513 (across projects, higher values go with better overall outcomes)
+ - PMAT: plan a 2.817 vs plan b 2.279 (across projects, higher values go with better overall outcomes)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1264.676"}, {"column": "MONTHS-", "a": "19.857", "b": "28.596"}, {"column": "KLOC", "a": "76.767", "b": "106.334"}, {"column": "SCED", "a": "2.999", "b": "2.513"}, {"column": "PMAT", "a": "2.817", "b": "2.279"}]}

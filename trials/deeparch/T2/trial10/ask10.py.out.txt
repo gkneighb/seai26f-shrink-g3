@@ -1,0 +1,5 @@
+Picker looked at 12 rows and chose row 511 (bill 1.0569)
+Best of 12 random rows: row 597 (bill 31.5967)
+Cheapest config ever seen: row 569 (bill 1.0452)
+Ranks (0 is best): {"best": 0, "picker": 0, "random": 1}
+RESULT {"ranks": {"best": 0, "picker": 0, "random": 1}, "pick": 511}

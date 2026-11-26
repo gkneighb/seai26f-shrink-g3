@@ -1,0 +1,6 @@
+Metric: Aws-theano- (lower is better)
+Picker (12 labelled): best 12.88441086, median 35.29080439; chose row 683
+Random 12: best 3.144414902, median 32.48609829
+Cheapest ever: row 571, 1.045173168
+Ranks (0 best, ties share): {'best': 0, 'random': 1, 'picker': 2}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 683}

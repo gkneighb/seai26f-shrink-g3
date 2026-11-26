@@ -1,0 +1,8 @@
+Comparing plan A (row 114) with plan B (row 683) on the goals (all to be minimised unless marked +).
+Overall normalised loss (0 best, 1 worst; mean over goals): A = 0.068, B = 0.331.
+Plan A is the better plan. Reasons:
+- EFFORT-: plan a is better (plan a = 437.3, plan b = 758.464).
+- DEFECTS-: plan a is better (plan a = 4912.834, plan b = 13805.015).
+- RISKS-: plan a is better (plan a = 1.072, plan b = 4.021).
+Points in favour of the other plan: MONTHS-.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "758.464"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13805.015"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}]}

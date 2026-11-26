@@ -1,0 +1,6 @@
+Comparison by best smell count (Is_LM+ + Is_FE+) found; rank 0 is best, ties share a rank.
+Picker's twelve (rows [123, 272, 165, 0, 167, 101, 150, 153, 36, 183, 68, 262]): best value 2, rank 0
+Random twelve (rows [20, 111, 132, 155, 183, 197, 207, 215, 244, 248, 261, 298]): best value 2, rank 0
+Worst offender in whole codebase (row 0): value 2, rank 0
+Picker's single top pick: row 123
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 123}

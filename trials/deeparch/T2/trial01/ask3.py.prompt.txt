@@ -1,0 +1,162 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = list(r)
+    return header, rows
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal = header.index("Aws-theano-")
+    vals = []
+    for i, row in enumerate(rows):
+        if len(row) <= goal:
+            continue
+        v = row[goal].strip()
+        if v == "?" or v == "":
+            continue
+        try:
+            x = float(v)
+        except ValueError:
+            continue
+        if x != x:
+            continue
+        vals.append((x, i))
+    vals.sort()
+    n = len(vals)
+    xs = [v for v, _ in vals]
+    if n:
+        med = xs[n // 2]
+        q1 = xs[n // 4]
+        q3 = xs[(3 * n) // 4]
+        print("Rows with valid bill: %d" % n)
+        print("Median bill: %g, Q1: %g, Q3: %g" % (med, q1, q3))
+        print("Cheapest configs (lowest training bill):")
+        for x, i in vals[:5]:
+            print("row %d: bill %g | %s" % (i, x, ",".join(rows[i])))
+    best = [i for _, i in vals[:5]]
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+import math
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def num(s):
+    s = s.strip()
+    if s == "" or s == "?":
+        return None
+    try:
+        x = float(s)
+    except ValueError:
+        return None
+    if x != x:
+        return None
+    return x
+
+
+def build(header, rows):
+    gi = header.index(GOAL)
+    feats = [j for j, h in enumerate(header) if j != gi and not h.endswith("X")]
+    cols = {}
+    for j in feats:
+        vs = [num(r[j]) for r in rows if len(r) > j]
+        vs = [v for v in vs if v is not None]
+        if vs:
+            m = sum(vs) / len(vs)
+            sd = math.sqrt(sum((v - m) ** 2 for v in vs) / len(vs)) or 1.0
+        else:
+            m, sd = 0.0, 1.0
+        cols[j] = (m, sd)
+    return gi, feats, cols
+
+
+def vec(row, feats, cols):
+    out = []
+    for j in feats:
+        v = num(row[j]) if len(row) > j else None
+        m, sd = cols[j]
+        out.append(0.0 if v is None else (v - m) / sd)
+    return out
+
+
+def predict(x, train, k=5):
+    ds = []
+    for t, y in train:
+        d = math.sqrt(sum((a - b) ** 2 for a, b in zip(x, t)))
+        ds.append((d, y))
+    ds.sort(key=lambda p: p[0])
+    nb = ds[:k]
+    w = [1.0 / (d + 1e-6) for d, _ in nb]
+    return sum(wi * y for wi, (_, y) in zip(w, nb)) / sum(w)
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi, feats, cols = build(header, rows)
+    if len(sys.argv) > 2:
+        targets = [int(a) for a in sys.argv[2:] if a.lstrip("-").isdigit()]
+    else:
+        targets = [i for i, r in enumerate(rows)
+                   if len(r) > gi and r[gi].strip() == "?"]
+    tset = set(targets)
+    train = []
+    for i, r in enumerate(rows):
+        if i in tset or len(r) <= gi:
+            continue
+        y = num(r[gi])
+        if y is None:
+            continue
+        train.append((vec(r, feats, cols), y))
+    guesses = {}
+    if train:
+        ys = sorted(y for _, y in train)
+        med = ys[len(ys) // 2]
+    else:
+        med = 0.0
+    for i in targets:
+        if i < 0 or i >= len(rows):
+            continue
+        x = vec(rows[i], feats, cols)
+        g = predict(x, train) if train else med
+        guesses[str(i)] = {GOAL: g}
+        print("row %d: guessed training bill %.4g" % (i, g))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Everyone says batch size drives the bill. Does the data agree?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where batch_size is 1, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

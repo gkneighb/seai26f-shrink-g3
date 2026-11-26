@@ -1,0 +1,75 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def find_goal(header):
+    for i, h in enumerate(header):
+        if h.endswith("-") and h[:1].isupper():
+            return i
+    return len(header) - 1
+
+
+def parse(rows, gi):
+    vals = []
+    for idx, r in enumerate(rows):
+        if gi >= len(r):
+            continue
+        s = r[gi].strip()
+        if s == "?" or s == "":
+            continue
+        try:
+            v = float(s)
+        except ValueError:
+            continue
+        if v != v:
+            continue
+        vals.append((idx, v))
+    return vals
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi = find_goal(header)
+    vals = parse(rows, gi)
+    vals.sort(key=lambda t: t[1])
+    n = len(vals)
+    vs = [v for _, v in vals]
+    median = vs[n // 2] if n else float("nan")
+    print(f"Goal column: {header[gi]} (lower is better); {n} rows with valid values")
+    print(f"Median bill: {median:.4f}; min: {vs[0]:.4f}; max: {vs[-1]:.4f}")
+    top = vals[:5]
+    print("Cheapest configs (row number: bill):")
+    for idx, v in top:
+        print(f"  row {idx}: {v:.4f}")
+        print("    " + ", ".join(f"{h}={x}" for h, x in zip(header[:gi], rows[idx][:gi])))
+    print("RESULT " + json.dumps({"best": [i for i, _ in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Guess the bill for this config before I hit launch."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

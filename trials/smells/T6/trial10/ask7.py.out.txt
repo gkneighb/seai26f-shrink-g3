@@ -1,0 +1,4 @@
+Twelve methods to deep-review (row numbers, worst suspected first),
+ranked from code metrics only, no goal values were looked at:
+ [0, 78, 125, 64, 218, 15, 254, 160, 163, 242, 56, 275]
+RESULT {"labelled": [], "picks": [0, 78, 125, 64, 218, 15, 254, 160, 163, 242, 56, 275]}

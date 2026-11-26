@@ -1,0 +1,9 @@
+Bad plans = worst quarter by combined normalised EFFORT-, MONTHS-, DEFECTS-, RISKS-.
+Factors that best separate bad plans from the rest (most important first):
+  PMAT {'lo': 1.006, 'hi': 2.05425}: matches 280 plans, separation=0.48
+  SCED {'lo': 1.0, 'hi': 1.9994999999999998}: matches 400 plans, separation=0.43
+  LTEx {'lo': 2.002, 'hi': 2.968}: matches 400 plans, separation=0.29
+  KLOC {'lo': 99.185, 'hi': 124.734}: matches 400 plans, separation=0.23
+  TIME {'lo': 4.27315, 'hi': 5.995}: matches 440 plans, separation=0.15
+  RUSE {'lo': 2.7720000000000002, 'hi': 3.8961}: matches 440 plans, separation=0.15
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.05425}, {"column": "SCED", "lo": 1.0, "hi": 1.9994999999999998}, {"column": "LTEx", "lo": 2.002, "hi": 2.968}, {"column": "KLOC", "lo": 99.185, "hi": 124.734}, {"column": "TIME", "lo": 4.27315, "hi": 5.995}, {"column": "RUSE", "lo": 2.7720000000000002, "hi": 3.8961}]}

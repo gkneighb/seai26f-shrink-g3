@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (robust z-score of residual from an additive model):
+row 612: score 9.55, residual 92.54
+row 27: score 8.49, residual 82.22
+row 416: score 8.01, residual -77.62
+row 135: score 7.76, residual -75.18
+row 795: score 7.31, residual -70.79
+RESULT {"strange": [612, 27, 416, 135, 795]}

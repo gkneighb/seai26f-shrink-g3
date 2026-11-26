@@ -1,0 +1,7 @@
+Smelliest methods (Is_LM+ and Is_FE+ both high), review these first:
+row 81: Is_LM+=1 Is_FE+=1 LOC=1134 CYCLO=248
+row 34: Is_LM+=1 Is_FE+=1 LOC=673 CYCLO=53
+row 18: Is_LM+=1 Is_FE+=1 LOC=646 CYCLO=39
+row 239: Is_LM+=1 Is_FE+=1 LOC=576 CYCLO=55
+row 348: Is_LM+=1 Is_FE+=1 LOC=441 CYCLO=89
+RESULT {"best": [81, 34, 18, 239, 348]}

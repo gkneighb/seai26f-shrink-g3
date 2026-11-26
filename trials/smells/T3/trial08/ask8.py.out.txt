@@ -1,0 +1,8 @@
+Row 57: Is_LM+=1, Is_FE+=1
+Model risk now 0.99; target below 0.50
+Change ATFD_method: 13 -> 0
+Change LOC_method: 132 -> 1
+Change CYCLO_method: 24 -> 1
+Change LAA_method: 0.176471 -> 0.663
+Predicted risk after change: 0.43
+RESULT {"changes": {"ATFD_method": 0, "LOC_method": 1, "CYCLO_method": 1, "LAA_method": 0.663}}

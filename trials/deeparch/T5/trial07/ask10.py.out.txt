@@ -1,0 +1,6 @@
+rows: 800
+cheapest config ever seen: row 564, bill 1.045173168
+picker (12 labels) median bill: 3.144414902, chosen row 507, bill 30.72110868
+random 12 median best bill: 3.1194911
+ranks (0 best): {'best': 0, 'random': 1, 'picker': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 507}

@@ -1,0 +1,6 @@
+Score = combined normalised distance to ideal over effort, months, defects, risk (lower is better).
+Picker: looked at the goals of at most 12 rows; best found is row 505, score 0.1208 (its 12 looked-at rows average 0.3060).
+Random: best of 12 random rows, median over 200 draws 0.2134 (range 0.1058 to 0.3539); average score of a random row 0.4036.
+Best in the whole set: row 103, score 0.1058.
+Ranks (0 is best; scores within 0.05 count as the same): {'best': 0, 'picker': 0, 'random': 1}
+RESULT {"ranks": {"best": 0, "picker": 0, "random": 1}, "pick": 505}

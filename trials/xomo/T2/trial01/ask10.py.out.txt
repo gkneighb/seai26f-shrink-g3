@@ -1,0 +1,6 @@
+Comparing by distance from the ideal (lower is better, goals normalised over the whole set), taking the best row each method finds.
+Picker (looked at goals of 12 rows): best row 46, distance=0.1500
+Random 12 (500 repeated draws): median best distance=0.2200, range 0.1035..0.4077
+True best in whole set: row 110, distance=0.1035
+Ranks (0 best, ties share a rank): picker=1, random=1, best=0
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 1}, "pick": 46}

@@ -1,0 +1,10 @@
+Row 53 score 23.64; row 275 score 0.25.
+Row 53 is the smellier method (row 53); the other is less likely to be flagged.
+What to act on (metrics where the flagged method is higher):
+  Is_LM+: row 53 = 1, row 275 = 0
+  Is_FE+: row 53 = 1, row 275 = 0
+  CDISP_method: row 53 = 1, row 275 = 0
+  MAXNESTING_method: row 53 = 8, row 275 = 2
+  FANOUT_method: row 53 = 10, row 275 = 0
+Reduce size, complexity, nesting and access to foreign data in the flagged method (split it, move logic to the class whose data it uses).
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": "1", "b": "0"}, {"column": "Is_FE+", "a": "1", "b": "0"}, {"column": "CDISP_method", "a": "1", "b": "0"}, {"column": "MAXNESTING_method", "a": "8", "b": "2"}, {"column": "FANOUT_method", "a": "10", "b": "0"}]}

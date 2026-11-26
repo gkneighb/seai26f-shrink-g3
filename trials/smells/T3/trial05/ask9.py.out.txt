@@ -1,0 +1,8 @@
+Most unusual methods (anomaly analysis over numeric metrics, isolation forest + robust deviation):
+row 160: anomaly score 0.632
+row 256: anomaly score 0.619
+row 194: anomaly score 0.606
+row 197: anomaly score 0.594
+row 334: anomaly score 0.572
+Rows with extreme size/complexity/attribute-access metrics are candidates for generated code.
+RESULT {"strange": [160, 256, 194, 197, 334]}

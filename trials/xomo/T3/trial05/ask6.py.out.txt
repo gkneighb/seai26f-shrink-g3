@@ -1,0 +1,9 @@
+Plan A is recommended (mean normalised goal score a=0.078, b=0.355; lower is better).
+- RISKS-: plan a = 1.072, plan b = 4.021; plan a is better on this goal.
+- EFFORT-: plan a = 437.3, plan b = 1023.402; plan a is better on this goal.
+- MONTHS-: plan a = 19.857, plan b = 22.087; plan a is better on this goal.
+- DEFECTS-: plan a = 4912.834, plan b = 7781.761; plan a is better on this goal.
+- SCED: plan a = 2.999, plan b = 1.992; across the data, higher SCED lowers the overall cost/risk score, which favours plan a.
+- LTEx: plan a = 3.536, plan b = 2.096; across the data, higher LTEx lowers the overall cost/risk score, which favours plan a.
+- TIME: plan a = 3.19, plan b = 5.403; across the data, higher TIME raises the overall cost/risk score, which favours plan a.
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "EFFORT-", "a": "437.3", "b": "1023.402"}, {"column": "MONTHS-", "a": "19.857", "b": "22.087"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7781.761"}, {"column": "SCED", "a": "2.999", "b": "1.992"}, {"column": "LTEx", "a": "3.536", "b": "2.096"}, {"column": "TIME", "a": "3.19", "b": "5.403"}]}

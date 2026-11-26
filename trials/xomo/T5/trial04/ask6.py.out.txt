@@ -1,0 +1,8 @@
+Plan A = row 106, plan B = row 650.
+Distance to ideal over all goals (0 = best): A 0.104, B 0.491.
+The data supports backing plan A.
+- RISKS-: plan A 1.072 vs plan B 4.021 (lower is better); the better plan is A.
+- EFFORT-: plan A 437.3 vs plan B 1091.088 (lower is better); the better plan is A.
+- MONTHS-: plan A 19.857 vs plan B 22.889 (lower is better); the better plan is A.
+- DEFECTS-: plan A 4912.834 vs plan B 6693.447 (lower is better); the better plan is A.
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": 1.072, "b": 4.021}, {"column": "EFFORT-", "a": 437.3, "b": 1091.088}, {"column": "MONTHS-", "a": 19.857, "b": 22.889}, {"column": "DEFECTS-", "a": 4912.834, "b": 6693.447}]}

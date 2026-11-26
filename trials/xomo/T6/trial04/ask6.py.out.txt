@@ -1,0 +1,10 @@
+Plan A is backed over plan B.
+Distance to heaven (0 = ideal): row 106 = 0.1, row 650 = 0.49
+  EFFORT- (goal): row 106 = 437.3, row 650 = 1091.088
+  MONTHS- (goal): row 106 = 19.857, row 650 = 22.889
+  DEFECTS- (goal): row 106 = 4912.834, row 650 = 6693.447
+  RISKS- (goal): row 106 = 1.072, row 650 = 4.021
+  SCED (input): row 106 = 2.999, row 650 = 1.228
+  RESL (input): row 106 = 2.815, row 650 = 1.298
+  AEXP (input): row 106 = 2.213, row 650 = 2.935
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1091.088"}, {"column": "MONTHS-", "a": "19.857", "b": "22.889"}, {"column": "DEFECTS-", "a": "4912.834", "b": "6693.447"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "SCED", "a": "2.999", "b": "1.228"}, {"column": "RESL", "a": "2.815", "b": "1.298"}, {"column": "AEXP", "a": "2.213", "b": "2.935"}]}

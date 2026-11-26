@@ -1,0 +1,9 @@
+Why are expensive runs expensive? Knob settings tied to higher Aws-theano-
+bill range 1.055..170.8, median 46.82
+conv_2_num_filters == 1: 384 runs, mean bill 82.09 vs 31.07 otherwise (effect 0.647)
+conv_1_num_filters == 1: 397 runs, mean bill 74.91 vs 36.49 otherwise (effect 0.487)
+conv_3_num_filters == 1: 384 runs, mean bill 67.63 vs 44.42 otherwise (effect 0.294)
+conv_3_filter_size == 1: 395 runs, mean bill 65.36 vs 46 otherwise (effect 0.246)
+conv_2_filter_size == 1: 396 runs, mean bill 65.09 vs 46.21 otherwise (effect 0.239)
+log_beta_2 == 0: 387 runs, mean bill 58.21 vs 53.08 otherwise (effect 0.065)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_2", "value": 0}]}

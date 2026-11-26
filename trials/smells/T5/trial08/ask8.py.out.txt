@@ -1,0 +1,5 @@
+Row 57: Is_LM+=1 Is_FE+=1
+Smallest change found (learned from similar methods in the data):
+  ATFD_method: 13 -> 4
+  NOAV_method: 36 -> 11
+RESULT {"changes": {"ATFD_method": 4, "NOAV_method": 11}}

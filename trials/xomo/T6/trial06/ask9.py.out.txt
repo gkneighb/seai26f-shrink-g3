@@ -1,0 +1,7 @@
+Plans whose goals least fit their inputs (vs. 5 nearest similar plans):
+row 748: strangeness 2.96  EFFORT-=2482.014 (expected ~1.29e+03), MONTHS-=35.061 (expected ~27), DEFECTS-=13242.116 (expected ~1.37e+04), RISKS-=1.072 (expected ~1.91)
+row 347: strangeness 2.83  EFFORT-=695.248 (expected ~910), MONTHS-=19.344 (expected ~24.6), DEFECTS-=22573.651 (expected ~8.28e+03), RISKS-=5.898 (expected ~1.75)
+row 130: strangeness 2.67  EFFORT-=1552.736 (expected ~1.01e+03), MONTHS-=25.789 (expected ~24), DEFECTS-=24872.426 (expected ~9.68e+03), RISKS-=5.898 (expected ~2.42)
+row 537: strangeness 2.43  EFFORT-=1544.419 (expected ~1.16e+03), MONTHS-=25.724 (expected ~23.2), DEFECTS-=33002.198 (expected ~1.59e+04), RISKS-=4.558 (expected ~4.77)
+row 298: strangeness 2.35  EFFORT-=1156.286 (expected ~1.55e+03), MONTHS-=22.802 (expected ~26.5), DEFECTS-=25276.831 (expected ~1.04e+04), RISKS-=5.362 (expected ~3.77)
+RESULT {"strange": [748, 347, 130, 537, 298]}

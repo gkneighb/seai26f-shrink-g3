@@ -1,0 +1,9 @@
+Bad plans = worst quarter by distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS- (200 bad, 600 other).
+What bad plans have in common (most important first):
+  PMAT in 1.006..2.264: 136 of 200 bad plans vs 205 of 600 others (score 0.34)
+  KLOC in 98.567..124.855: 155 of 200 bad plans vs 268 of 600 others (score 0.33)
+  DATA in 3.605..4.991: 135 of 200 bad plans vs 247 of 600 others (score 0.26)
+  LTEx in 2.0..2.987: 142 of 200 bad plans vs 282 of 600 others (score 0.24)
+  SCED in 1.001..1.967: 126 of 200 bad plans vs 254 of 600 others (score 0.21)
+  RUSE in 2.914..4.0: 131 of 200 bad plans vs 290 of 600 others (score 0.17)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.264}, {"column": "KLOC", "lo": 98.567, "hi": 124.855}, {"column": "DATA", "lo": 3.605, "hi": 4.991}, {"column": "LTEx", "lo": 2.0, "hi": 2.987}, {"column": "SCED", "lo": 1.001, "hi": 1.967}, {"column": "RUSE", "lo": 2.914, "hi": 4.0}]}

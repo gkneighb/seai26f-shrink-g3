@@ -1,0 +1,9 @@
+Rows: 356; smelly (LM+ or FE+): 164 (46.1%)
+Metrics that best separate smelly methods:
+  NOAV_method in [12, 162]: 175 methods, 92.0% smelly (base 46.1%)
+  CYCLO_method in [9, 150]: 143 methods, 96.5% smelly (base 46.1%)
+  MAXNESTING_method in [5, 11]: 124 methods, 98.4% smelly (base 46.1%)
+  LOC_method in [37.8, 722]: 157 methods, 92.4% smelly (base 46.1%)
+  CINT_method in [6, 77]: 129 methods, 96.1% smelly (base 46.1%)
+  NOLV_method in [9, 141]: 144 methods, 93.1% smelly (base 46.1%)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12.0, "hi": 162.0}, {"column": "CYCLO_method", "lo": 9.0, "hi": 150.0}, {"column": "MAXNESTING_method", "lo": 5.0, "hi": 11.0}, {"column": "LOC_method", "lo": 37.80000000000001, "hi": 722.0}, {"column": "CINT_method", "lo": 6.0, "hi": 77.0}, {"column": "NOLV_method", "lo": 9.0, "hi": 141.0}]}

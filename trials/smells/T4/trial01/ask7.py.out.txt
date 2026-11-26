@@ -1,0 +1,14 @@
+Twelve methods to deep-review first (ranked by size/complexity and data-access-to-foreign-classes metrics; no goal values were consulted):
+  row 267: score=1.669
+  row 65: score=1.658
+  row 0: score=1.655
+  row 161: score=1.646
+  row 12: score=1.626
+  row 265: score=1.604
+  row 55: score=1.590
+  row 49: score=1.590
+  row 8: score=1.565
+  row 14: score=1.564
+  row 145: score=1.563
+  row 90: score=1.556
+RESULT {"labelled": [], "picks": [267, 65, 0, 161, 12, 265, 55, 49, 8, 14, 145, 90]}

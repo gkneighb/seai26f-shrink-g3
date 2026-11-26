@@ -1,0 +1,10 @@
+Plan A (row 110) distance from ideal: 0.113; plan B (row 535) distance from ideal: 0.398 (lower is better).
+Recommendation: plan A is the better plan (row 110).
+Reasons:
+  - EFFORT- is lower (437.3 vs 797.57)
+  - MONTHS- is lower (19.857 vs 20.434)
+  - RISKS- is lower (1.072 vs 4.558)
+  - SCED is higher (2.999 vs 1.181), which goes with better plans in this data
+  - TIME is lower (3.19 vs 5.793), which goes with better plans in this data
+  - LTEx is higher (3.536 vs 2.982), which goes with better plans in this data
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "797.57"}, {"column": "MONTHS-", "a": "19.857", "b": "20.434"}, {"column": "RISKS-", "a": "1.072", "b": "4.558"}, {"column": "SCED", "a": "2.999", "b": "1.181"}, {"column": "TIME", "a": "3.19", "b": "5.793"}, {"column": "LTEx", "a": "3.536", "b": "2.982"}]}

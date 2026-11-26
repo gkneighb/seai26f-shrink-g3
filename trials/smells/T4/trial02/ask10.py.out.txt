@@ -1,0 +1,5 @@
+Picker: looked at the labels of 12 top-ranked methods and chose row 81 (smell score 2).
+Random: best of 12 random rows is row 107 (smell score 2).
+Best in whole codebase: row 81 (smell score 2).
+Ranks (0 is best, ties share a rank): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 81}

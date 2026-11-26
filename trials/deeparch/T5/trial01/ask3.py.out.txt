@@ -1,0 +1,8 @@
+batch_size==1: n=414 median=46.24817967
+batch_size!=1: n=386 median=46.86000204
+cohen=0.140 cliffs=0.064 ks=2.349
+batch size vs bill: DIFFERENT
+coin heads n=376 tails n=424
+cohen=0.028 cliffs=0.030 ks=0.807
+coin check: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

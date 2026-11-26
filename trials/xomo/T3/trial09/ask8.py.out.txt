@@ -1,0 +1,4 @@
+Row 136: RISKS- = 5.898; riskiest-quarter cutoff = 4.558; model estimate = 5.898
+Change PMAT: 1.032 -> 2.04164
+Estimated RISKS- after change: 4.558 (cutoff 4.558)
+RESULT {"changes": {"PMAT": 2.0416363636363637}}

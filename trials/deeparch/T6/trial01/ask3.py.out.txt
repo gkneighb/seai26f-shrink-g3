@@ -1,0 +1,12 @@
+batch_size==1 vs others: n=414 vs n=386
+  mean bill: 56.96 vs 51.44
+  median bill: 46.25 vs 46.86
+  cohen=0.140 cliffs=0.064 ks=2.349
+  verdict: DIFFERENT
+coin heads vs tails: n=376 vs n=424
+  mean bill: 54.89 vs 53.77
+  median bill: 46.69 vs 46.17
+  cohen=0.028 cliffs=0.030 ks=0.807
+  verdict: SAME
+Answer: batch size 1 vs others is DIFFERENT
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

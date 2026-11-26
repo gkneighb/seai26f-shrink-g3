@@ -1,0 +1,15 @@
+Twelve runs to buy (cheapest known bill first), column Aws-theano-:
+  row 209: bill 1.054672718
+  row 506: bill 1.056939363
+  row 771: bill 1.243577719
+  row 13: bill 2.72942996
+  row 477: bill 15.0259707
+  row 540: bill 29.1516757
+  row 90: bill 31.0839932
+  row 719: bill 31.38354826
+  row 12: bill 36.53444147
+  row 26: bill 104.5537789
+  row 98: bill 104.7794642
+  row 27: bill 123.1542816
+Recommended cheapest setup: row 209
+RESULT {"labelled": [12, 13, 26, 27, 90, 98, 209, 477, 506, 540, 719, 771], "picks": [209, 506, 771, 13, 477, 540, 90, 719, 12, 26, 98, 27]}

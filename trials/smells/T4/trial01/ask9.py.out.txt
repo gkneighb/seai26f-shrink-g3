@@ -1,0 +1,8 @@
+Five methods least like the rest of the codebase (unsupervised outlier score over the metric columns; goal columns not used):
+  row 33: score=1.986 LOC=7 CYCLO=2 ATFD=0 NOP=1
+  row 48: score=1.978 LOC=7 CYCLO=1 ATFD=0 NOP=81
+  row 160: score=1.945 LOC=406 CYCLO=127 ATFD=0 NOP=4
+  row 25: score=1.945 LOC=77 CYCLO=7 ATFD=10 NOP=1
+  row 0: score=1.923 LOC=391 CYCLO=54 ATFD=42 NOP=6
+These are statistical outliers; unusual shape may hint at generated code, but that needs a manual look.
+RESULT {"strange": [33, 48, 160, 25, 0]}

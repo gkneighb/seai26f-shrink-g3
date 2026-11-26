@@ -1,0 +1,10 @@
+Plan a is better: distance to heaven a=0.104, b=0.655 (lower is better)
+ - EFFORT-: 437.3 beats 1152.382
+ - MONTHS-: 19.857 beats 27.281
+ - DEFECTS-: 4912.834 beats 13040.389
+ - KLOC: 76.767 vs 123.948 (higher across the data goes with worse outcomes)
+ - TIME: 3.19 vs 5.304 (higher across the data goes with worse outcomes)
+ - RESL: 2.815 vs 1.676 (lower across the data goes with better outcomes)
+ - SCED: 2.999 vs 2.378 (lower across the data goes with better outcomes)
+ - ETAT: 4.238 vs 2.884 (lower across the data goes with better outcomes)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": 437.3, "b": 1152.382}, {"column": "MONTHS-", "a": 19.857, "b": 27.281}, {"column": "DEFECTS-", "a": 4912.834, "b": 13040.389}, {"column": "KLOC", "a": 76.767, "b": 123.948}, {"column": "TIME", "a": 3.19, "b": 5.304}, {"column": "RESL", "a": 2.815, "b": 1.676}, {"column": "SCED", "a": 2.999, "b": 2.378}, {"column": "ETAT", "a": 4.238, "b": 2.884}]}

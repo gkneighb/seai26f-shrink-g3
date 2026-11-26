@@ -1,0 +1,10 @@
+Row 290 goals: Is_LM+=1, Is_FE+=1
+Row 302 goals: Is_LM+=0, Is_FE+=0
+Row 290 is the better (more smelly) method for the client's purpose.
+Metrics that most separate the two methods (weighted by model importance):
+  LOC_method: row 290 = 177, row 302 = 4
+  MAXNESTING_method: row 290 = 7, row 302 = 1
+  CINT_method: row 290 = 20, row 302 = 0
+  NOAV_method: row 290 = 35, row 302 = 3
+Author action: reduce the metrics above in the flagged method (split long/complex logic, cut foreign-data access and coupling).
+RESULT {"better": "a", "reasons": [{"column": "LOC_method", "a": "177", "b": "4"}, {"column": "MAXNESTING_method", "a": "7", "b": "1"}, {"column": "CINT_method", "a": "20", "b": "0"}, {"column": "NOAV_method", "a": "35", "b": "3"}]}

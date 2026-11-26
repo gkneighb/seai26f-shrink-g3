@@ -1,0 +1,10 @@
+Bad plans = worst quarter overall (mean percentile rank across effort, months, defects, risk).
+Bad rows: 200 of 800 (base rate 0.25)
+Features most common among bad plans:
+  PMAT in [1.006, 2.281]: 41% of matching plans are bad (338 plans)
+  KLOC in [98.361, 124.927]: 35% of matching plans are bad (422 plans)
+  TIME in [4.514, 5.995]: 34% of matching plans are bad (384 plans)
+  LTEx in [2, 3.236]: 31% of matching plans are bad (511 plans)
+  SCED in [1, 2.203]: 31% of matching plans are bad (476 plans)
+  DATA in [3.253, 4.991]: 31% of matching plans are bad (468 plans)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.281}, {"column": "KLOC", "lo": 98.361, "hi": 124.927}, {"column": "TIME", "lo": 4.514, "hi": 5.995}, {"column": "LTEx", "lo": 2.0, "hi": 3.236}, {"column": "SCED", "lo": 1.0, "hi": 2.203}, {"column": "DATA", "lo": 3.253, "hi": 4.991}]}

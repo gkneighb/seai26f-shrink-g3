@@ -1,0 +1,9 @@
+Score = normalised distance to ideal over goals (0 best, lower is better)
+Rows in data set: 800; median score 0.378
+picker (12 inspected)  row 519 score 0.159  EFFORT-=600.355, MONTHS-=22.067, DEFECTS-=4433.96, RISKS-=1.072
+random (best of 12)    row 483 score 0.186  EFFORT-=723.448, MONTHS-=22.903, DEFECTS-=3209.508, RISKS-=1.072
+true best              row 114 score 0.100  EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+Picker inspected rows: [447, 519, 757, 453, 761, 292, 152, 720, 416, 758, 786, 111]
+Random rows: [137, 582, 782, 64, 261, 120, 507, 779, 460, 483, 667, 388]
+Ranks (0 best, ties shared): {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 519}

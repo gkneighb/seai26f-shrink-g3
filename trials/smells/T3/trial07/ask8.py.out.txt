@@ -1,0 +1,6 @@
+Row 2: Is_LM+=1.0, Is_FE+=1.0
+Change LOC_method from 176 to 1
+Change ATFD_method from 6 to 0
+Change CYCLO_method from 41 to 3
+This is the smallest change found that the models predict clears both Is_LM+ and Is_FE+.
+RESULT {"changes": {"LOC_method": 1, "ATFD_method": 0, "CYCLO_method": 3}}

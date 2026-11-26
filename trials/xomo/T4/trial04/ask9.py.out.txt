@@ -1,0 +1,7 @@
+Plans whose goals least fit what their settings predict (out-of-bag random forest residuals, strangest first):
+row 181: oddness=187269555164546227203949461504.00; most off on RISKS-
+row 488: oddness=89527989577719869278949212160.00; most off on RISKS-
+row 109: oddness=88670843491301688393045377024.00; most off on RISKS-
+row 178: oddness=42401849374848565806387691520.00; most off on RISKS-
+row 779: oddness=42401849374848284331410980864.00; most off on RISKS-
+RESULT {"strange": [181, 488, 109, 178, 779]}

@@ -1,0 +1,8 @@
+Methods farthest from the codebase's typical (centroid) method,
+measured over the non-goal columns (possible generated/odd code):
+  row 207  distance 0.3297
+  row 267  distance 0.3260
+  row 142  distance 0.3203
+  row 334  distance 0.3023
+  row 124  distance 0.2900
+RESULT {"strange": [207, 267, 142, 334, 124]}

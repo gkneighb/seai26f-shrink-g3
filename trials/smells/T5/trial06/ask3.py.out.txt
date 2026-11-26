@@ -1,0 +1,10 @@
+LOC_method > 50 vs <= 50
+  >50 n=146, <=50 n=210
+  Is_LM+: rate >50=0.904 <=50=0 -> different
+  Is_FE+: rate >50=0.582 <=50=0.114 -> different
+Data supports senior dev
+coin check
+  heads n=174, tails n=182
+  Is_LM+: rate heads=0.397 tails=0.346 -> same
+  Is_FE+: rate heads=0.305 tails=0.308 -> same
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

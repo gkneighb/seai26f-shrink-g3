@@ -1,0 +1,14 @@
+Looked at the bill of 12 configs; recommended runs, cheapest first:
+  row 505: bill 1.057
+  row 691: bill 1.074
+  row 534: bill 1.094
+  row 127: bill 1.115
+  row 135: bill 2.698
+  row 511: bill 28.96
+  row 168: bill 31.28
+  row 117: bill 31.35
+  row 515: bill 36.97
+  row 781: bill 46.36
+  row 755: bill 48.47
+  row 130: bill 104.2
+RESULT {"labelled": [781, 511, 117, 534, 130, 168, 691, 755, 505, 135, 515, 127], "picks": [505, 691, 534, 127, 135, 511, 168, 117, 515, 781, 755, 130]}

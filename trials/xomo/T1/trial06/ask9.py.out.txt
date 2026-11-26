@@ -1,0 +1,8 @@
+Rows whose numbers fit their plan worst (goal values inconsistent with
+the plan's inputs, plus unusual inputs):
+  row 130: score 16.63 (goal misfit 16.35, input oddity 0.55)
+  row 347: score 13.66 (goal misfit 13.27, input oddity 0.79)
+  row 748: score 11.88 (goal misfit 11.51, input oddity 0.74)
+  row 537: score 11.26 (goal misfit 10.99, input oddity 0.56)
+  row 153: score 9.48 (goal misfit 9.18, input oddity 0.61)
+RESULT {"strange": [130, 347, 748, 537, 153]}

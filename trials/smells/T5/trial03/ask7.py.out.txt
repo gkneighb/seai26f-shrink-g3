@@ -1,0 +1,14 @@
+Twelve methods to deep-review (best first):
+  row 272 (labelled, goals sum=2)
+  row 123 (labelled, goals sum=2)
+  row 0 (labelled, goals sum=2)
+  row 68 (labelled, goals sum=2)
+  row 220 (labelled, goals sum=2)
+  row 14 (labelled, goals sum=2)
+  row 271 (labelled, goals sum=2)
+  row 16 (labelled, goals sum=2)
+  row 126 (labelled, goals sum=2)
+  row 57 (labelled, goals sum=2)
+  row 167 (labelled, goals sum=2)
+  row 111 (labelled, goals sum=1)
+RESULT {"labelled": [0, 14, 16, 57, 68, 111, 123, 126, 167, 220, 271, 272], "picks": [272, 123, 0, 68, 220, 14, 271, 16, 126, 57, 167, 111]}

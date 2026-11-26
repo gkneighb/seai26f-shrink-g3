@@ -1,0 +1,7 @@
+Comparison by combined distance to ideal (lower is better):
+Picker (examined 12 rows): chose row 652, distance=0.2999
+Random 12 rows: best of them is row 13, distance=0.2434
+True best row in the whole set: row 105, distance=0.1045
+Picker's 12 examined vs random 12 (all rows): p=0.7882, Cliff's delta=-0.069 -> SAME
+Ranks (0 best, ties share): picker=1, random=1, best=0
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 652}

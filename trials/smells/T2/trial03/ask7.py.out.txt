@@ -1,0 +1,14 @@
+Twelve methods to deep-review (best first), chosen without looking at any smell labels, by combined size, complexity, nesting and coupling (LOC, CYCLO, ATFD, MAXNESTING, FANOUT, CINT, FDP, NOLV) percentile ranks:
+row 272: score=7.83 LOC=394 CYCLO=92 ATFD=52 FANOUT=23
+row 0: score=7.77 LOC=391 CYCLO=54 ATFD=42 FANOUT=18
+row 68: score=7.65 LOC=363 CYCLO=47 ATFD=32 FANOUT=13
+row 123: score=7.60 LOC=345 CYCLO=101 ATFD=35 FANOUT=16
+row 220: score=7.43 LOC=374 CYCLO=87 ATFD=24 FANOUT=8
+row 165: score=7.40 LOC=204 CYCLO=25 ATFD=27 FANOUT=26
+row 167: score=7.34 LOC=289 CYCLO=34 ATFD=16 FANOUT=28
+row 14: score=7.34 LOC=413 CYCLO=89 ATFD=19 FANOUT=11
+row 215: score=7.29 LOC=192 CYCLO=43 ATFD=8 FANOUT=14
+row 271: score=7.28 LOC=223 CYCLO=49 ATFD=35 FANOUT=7
+row 279: score=7.24 LOC=150 CYCLO=38 ATFD=15 FANOUT=17
+row 262: score=7.20 LOC=381 CYCLO=150 ATFD=41 FANOUT=6
+RESULT {"labelled": [], "picks": [272, 0, 68, 123, 220, 165, 167, 14, 215, 271, 279, 262]}

@@ -1,0 +1,11 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

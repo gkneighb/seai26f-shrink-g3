@@ -1,0 +1,14 @@
+Looked at 12 of 800 setups; recommended runs, cheapest first:
+row 704  Aws-theano- = 4.359889507
+row 767  Aws-theano- = 12.63528872
+row 403  Aws-theano- = 13.54362798
+row 630  Aws-theano- = 14.66002011
+row 477  Aws-theano- = 15.0259707
+row 379  Aws-theano- = 16.1065681
+row 311  Aws-theano- = 16.54128766
+row 793  Aws-theano- = 30.91070604
+row 754  Aws-theano- = 31.86034179
+row 90  Aws-theano- = 69.62121153
+row 644  Aws-theano- = 105.4530828
+row 357  Aws-theano- = 170.1067212
+RESULT {"labelled": [767, 357, 793, 644, 311, 630, 379, 403, 477, 704, 90, 754], "picks": [704, 767, 403, 630, 477, 379, 311, 793, 754, 90, 644, 357]}

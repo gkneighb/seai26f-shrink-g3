@@ -1,0 +1,13 @@
+Row a = 103, row b = 317
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Goal score (higher is better): a=2.0, b=0.0
+Row a (103) is the more smelly one (flagged more strongly).
+Main differences the author can act on (largest standardized gaps):
+  Number_constructor_DefaultConstructor_methods: a=1 b=0 (gap 3.66 std devs)
+  MAXNESTING_method: a=9 b=1 (gap 3.02 std devs)
+  FDP_method: a=7 b=0 (gap 2.83 std devs)
+  CFNAMM_method: a=16 b=0 (gap 1.90 std devs)
+  FANOUT_method: a=9 b=0 (gap 1.88 std devs)
+Reduce size, complexity, nesting and foreign-data access in the flagged method to remove the smell.
+RESULT {"better": "a", "reasons": [{"column": "Number_constructor_DefaultConstructor_methods", "a": "1", "b": "0"}, {"column": "MAXNESTING_method", "a": "9", "b": "1"}, {"column": "FDP_method", "a": "7", "b": "0"}, {"column": "CFNAMM_method", "a": "16", "b": "0"}, {"column": "FANOUT_method", "a": "9", "b": "0"}]}

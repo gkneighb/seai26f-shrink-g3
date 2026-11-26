@@ -1,0 +1,14 @@
+Recommended methods for deep review (best first):
+- row 78: known smell count 2 (heuristic 32.26)
+- row 163: known smell count 2 (heuristic 28.10)
+- row 242: known smell count 2 (heuristic 26.59)
+- row 306: known smell count 2 (heuristic 25.71)
+- row 271: known smell count 2 (heuristic 25.38)
+- row 12: known smell count 2 (heuristic 25.09)
+- row 196: known smell count 2 (heuristic 24.25)
+- row 148: known smell count 2 (heuristic 23.96)
+- row 11: known smell count 2 (heuristic 23.80)
+- row 316: known smell count 2 (heuristic 23.61)
+- row 134: known smell count 2 (heuristic 23.35)
+- row 186: known smell count 2 (heuristic 22.98)
+RESULT {"labelled": [78, 163, 242, 306, 271, 12, 196, 148, 11, 316, 134, 186], "picks": [78, 163, 242, 306, 271, 12, 196, 148, 11, 316, 134, 186]}

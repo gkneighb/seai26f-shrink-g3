@@ -1,0 +1,6 @@
+SCED median: 2.026
+Relaxed (SCED > median): n=399 mean risk=1.509
+Others: n=401 mean risk=4.516
+Relaxed vs other schedules: DIFFERENT
+Coin check (heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

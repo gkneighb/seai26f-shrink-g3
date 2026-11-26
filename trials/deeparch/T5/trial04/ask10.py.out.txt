@@ -1,0 +1,6 @@
+Goal: Aws-theano- (bill, lower is better); 800 rows, budget 12
+picker  rank 1  median 2.843  min 1.045  max 31.17
+random  rank 1  median 4.36  min 1.045  max 31.82
+best    rank 0  median 1.045  min 1.045  max 1.045
+picker chose row 709 (bill 4.36); true best row 571 (bill 1.045)
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 709}

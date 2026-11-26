@@ -1,0 +1,9 @@
+Row 256 is the stronger smell candidate compared with row 257 (known smell flags: a=2, b=0; size/complexity/coupling heuristic: a=1.728, b=0.205).
+Metrics that most distinguish smelly methods, and how the two rows differ:
+  NOAV_method: row 256 = 28, row 257 = 1
+  CYCLO_method: row 256 = 25, row 257 = 1
+  LOC_method: row 256 = 122, row 257 = 4
+  MAXNESTING_method: row 256 = 6, row 257 = 1
+  NOLV_method: row 256 = 16, row 257 = 0
+To act: reduce method length, complexity, nesting and the use of foreign data/classes in the flagged method.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "28", "b": "1"}, {"column": "CYCLO_method", "a": "25", "b": "1"}, {"column": "LOC_method", "a": "122", "b": "4"}, {"column": "MAXNESTING_method", "a": "6", "b": "1"}, {"column": "NOLV_method", "a": "16", "b": "0"}]}

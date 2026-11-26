@@ -1,0 +1,7 @@
+Smelliest methods (both Is_LM+ and Is_FE+ preferred), best first:
+row 71: d2h=0.086 LM=1 FE=1
+row 16: d2h=0.086 LM=1 FE=1
+row 239: d2h=0.086 LM=1 FE=1
+row 254: d2h=0.086 LM=1 FE=1
+row 328: d2h=0.086 LM=1 FE=1
+RESULT {"best": [71, 16, 239, 254, 328]}

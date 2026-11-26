@@ -1,0 +1,6 @@
+Row 428: recorded bill 170.7705431, model estimate 155.4928, typical (median) bill 46.7987
+Smallest knob change predicted to bring the bill under typical:
+conv_1_num_filters -> 0
+conv_2_num_filters -> 0
+Estimated bill after change: 32.8993
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

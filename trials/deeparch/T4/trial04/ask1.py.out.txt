@@ -1,0 +1,8 @@
+800 configs with a bill; median 46.52, Q1 30.92, Q3 70.67
+Cheapest configs (row, bill):
+  row 571: 1.045
+  row 200: 1.055
+  row 505: 1.057
+  row 378: 1.06
+  row 376: 1.063
+RESULT {"best": [571, 200, 505, 378, 376]}

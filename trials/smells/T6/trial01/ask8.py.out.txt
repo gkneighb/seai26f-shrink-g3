@@ -1,0 +1,5 @@
+Row 222: flagged score 2.0 (model estimate 2.00).
+Smallest change predicted to un-flag it (model estimate now 0.00):
+  CYCLO_method: 18 -> 13
+  LAA_method: 0.076923 -> 0.3
+RESULT {"changes": {"CYCLO_method": 13, "LAA_method": 0.3}}

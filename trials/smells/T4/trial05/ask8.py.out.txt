@@ -1,0 +1,6 @@
+Smallest change to un-flag row 10 (model-based estimate):
+  CYCLO_method: 17 -> 8
+  LOC_method: 143 -> 54
+  ATFD_method: 19 -> 2
+  LAA_method: 0 -> 0.7444
+RESULT {"changes": {"CYCLO_method": 8, "LOC_method": 54, "ATFD_method": 2, "LAA_method": 0.7444}}

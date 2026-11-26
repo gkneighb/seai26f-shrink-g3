@@ -1,0 +1,7 @@
+Goal: Aws-theano- (lower is better)
+Rows considered: 800
+Our picker (looked at 12 rows): row 425, bill 13.0483
+Best of 12 random configs: row 579, bill 1.04517
+Cheapest config ever seen: row 579, bill 1.04517
+Ranks (0 = best): {'picker': 1, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 1, "random": 0, "best": 0}, "pick": 425}

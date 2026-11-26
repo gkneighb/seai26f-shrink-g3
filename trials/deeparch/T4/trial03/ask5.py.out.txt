@@ -1,0 +1,7 @@
+Why runs are expensive (Aws-theano-, 800 runs, overall mean 56.3903):
+  conv_2_num_filters [value=1]: n=387, mean bill 82.6509 vs 31.7830 elsewhere (t=23.4)
+  conv_1_num_filters [value=1]: n=405, mean bill 75.0057 vs 37.3036 elsewhere (t=15.5)
+  conv_3_num_filters [value=1]: n=387, mean bill 69.5623 vs 44.0476 elsewhere (t=9.6)
+  conv_3_filter_size [value=1]: n=390, mean bill 66.2225 vs 47.0378 elsewhere (t=7.0)
+  conv_2_filter_size [value=1]: n=400, mean bill 65.3670 vs 47.4137 elsewhere (t=6.6)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

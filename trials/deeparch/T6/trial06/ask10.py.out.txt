@@ -1,0 +1,5 @@
+Picker: chose row 556; median bill over repeats 12.88
+Random 12: median of best-of-12 bill 2.654
+True best: row 579, bill 1.045
+Ranks (0 best, ties shared): {'best': 0, 'random': 1, 'picker': 2}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 556}

@@ -1,0 +1,5 @@
+Row 147: RISKS- = 5.898; riskiest quarter starts at RISKS- >= 4.558
+Smallest change suggested (estimated from a linear model fitted to the data):
+  SCED: 1.214 -> 1.806
+Estimated RISKS- after change: 4.556
+RESULT {"changes": {"SCED": 1.806}}

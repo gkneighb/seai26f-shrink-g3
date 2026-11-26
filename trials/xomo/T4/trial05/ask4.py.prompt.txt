@@ -1,0 +1,226 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys, csv, json
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = [x for x in r if x]
+    return header, rows
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goals = [i for i, h in enumerate(header) if h.endswith("-")]
+    ignore = {i for i, h in enumerate(header) if h.endswith("X")}
+    data = []
+    for row in rows:
+        v = []
+        for i in goals:
+            try:
+                v.append(float(row[i]))
+            except (ValueError, IndexError):
+                v.append(None)
+        data.append(v)
+    n = len(goals)
+    cols = []
+    for j in range(n):
+        vals = [d[j] for d in data if d[j] is not None]
+        lo, hi = min(vals), max(vals)
+        cols.append((lo, hi if hi > lo else lo + 1))
+    scores = []
+    for k, d in enumerate(data):
+        s = 0.0
+        for j in range(n):
+            if d[j] is None:
+                x = 1.0
+            else:
+                x = (d[j] - cols[j][0]) / (cols[j][1] - cols[j][0])
+            s += x * x
+        scores.append((s ** 0.5 / n ** 0.5, k))
+    scores.sort()
+    best = [k for _, k in scores[:5]]
+    print("Top 5 plans (lowest normalized distance to ideal across effort, months, defects, risks):")
+    for s, k in scores[:5]:
+        print("row", k, "score %.4f" % s, dict(zip([header[i] for i in goals], data[k])))
+    print("RESULT " + json.dumps({"best": best}))
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys, json
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+from ask1 import load
+
+
+def tofloat(s):
+    try:
+        return float(s)
+    except (ValueError, TypeError):
+        return None
+
+
+def build_features(header, rows):
+    cols = [i for i, h in enumerate(header)
+            if not h.endswith("X") and not h.endswith("-") and not h.endswith("+")]
+    numeric = [i for i in cols if header[i][0].isupper()]
+    symbolic = [i for i in cols if not header[i][0].isupper()]
+    cats = {i: sorted({r[i] for r in rows if i < len(r) and r[i] != "?"}) for i in symbolic}
+    raw = []
+    for r in rows:
+        f = []
+        for i in numeric:
+            f.append(tofloat(r[i]) if i < len(r) else None)
+        for i in symbolic:
+            v = r[i] if i < len(r) else "?"
+            for c in cats[i]:
+                f.append(1.0 if v == c else 0.0)
+        raw.append(f)
+    X = np.array([[np.nan if v is None else v for v in f] for f in raw], dtype=float)
+    if X.size:
+        med = np.nanmedian(np.where(np.isfinite(X), X, np.nan), axis=0)
+        med = np.where(np.isfinite(med), med, 0.0)
+        idx = np.where(~np.isfinite(X))
+        X[idx] = med[idx[1]]
+    return X
+
+
+def guess(path, wanted=None):
+    header, rows = load(path)
+    goals = [i for i, h in enumerate(header) if h.endswith("-")]
+    X = build_features(header, rows)
+    Y = []
+    for r in rows:
+        Y.append([tofloat(r[i]) if i < len(r) else None for i in goals])
+    if wanted is None:
+        targets = [k for k, y in enumerate(Y) if all(v is None for v in y)]
+    else:
+        targets = [k for k in wanted if 0 <= k < len(rows)]
+    tset = set(targets)
+    train = [k for k, y in enumerate(Y)
+             if k not in tset and all(v is not None for v in y)]
+    out = {}
+    if not targets:
+        return header, goals, out
+    if train:
+        Xt = X[train]
+        Yt = np.array([Y[k] for k in train], dtype=float)
+        model = RandomForestRegressor(n_estimators=300, random_state=1, n_jobs=1)
+        model.fit(Xt, Yt)
+        pred = model.predict(X[targets])
+    else:
+        pred = np.zeros((len(targets), len(goals)))
+    for t, p in zip(targets, pred):
+        out[str(t)] = {header[g]: round(float(v), 4) for g, v in zip(goals, p)}
+    return header, goals, out
+
+
+def main():
+    path = sys.argv[1]
+    wanted = None
+    if len(sys.argv) > 2:
+        wanted = [int(a) for a in sys.argv[2:]]
+    header, goals, out = guess(path, wanted)
+    print("Guessed goals (random forest trained on costed plans):")
+    for k, g in out.items():
+        print("row", k, g)
+    print("RESULT " + json.dumps({"guesses": out}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys, json
+import numpy as np
+from scipy.stats import mannwhitneyu
+from ask1 import load
+from ask2 import tofloat
+
+
+def compare(a, b):
+    a = np.array(a, dtype=float)
+    b = np.array(b, dtype=float)
+    if len(a) < 2 or len(b) < 2:
+        return "SAME", 1.0, 0.0
+    if np.all(a == a[0]) and np.all(b == a[0]):
+        return "SAME", 1.0, 0.0
+    u, p = mannwhitneyu(a, b, alternative="two-sided")
+    delta = 2.0 * u / (len(a) * len(b)) - 1.0
+    verdict = "DIFFERENT" if (p < 0.05 and abs(delta) >= 0.147) else "SAME"
+    return verdict, float(p), float(delta)
+
+
+def analyse(path):
+    header, rows = load(path)
+    ri = header.index("RISKS-")
+    si = header.index("SCED")
+    ci = header.index("coin") if "coin" in header else None
+    risk = [tofloat(r[ri]) if ri < len(r) else None for r in rows]
+    sced = [tofloat(r[si]) if si < len(r) else None for r in rows]
+    sv = [s for s in sced if s is not None]
+    med = float(np.median(sv))
+    hi, lo = [], []
+    for k in range(len(rows)):
+        if risk[k] is None or sced[k] is None:
+            continue
+        (hi if sced[k] > med else lo).append(risk[k])
+    named = compare(hi, lo)
+    coin = ("SAME", 1.0, 0.0)
+    ch = ct = []
+    if ci is not None:
+        ch, ct = [], []
+        for k, r in enumerate(rows):
+            if risk[k] is None or ci >= len(r):
+                continue
+            v = r[ci].strip().lower()
+            if v == "heads":
+                ch.append(risk[k])
+            elif v == "tails":
+                ct.append(risk[k])
+        coin = compare(ch, ct)
+    return med, hi, lo, named, ch, ct, coin
+
+
+def mean(x):
+    return float(np.mean(x)) if len(x) else float("nan")
+
+
+def main():
+    path = sys.argv[1]
+    med, hi, lo, named, ch, ct, coin = analyse(path)
+    print("SCED median: %.4f" % med)
+    print("Relaxed half (SCED > median): n=%d, mean RISKS- %.4f" % (len(hi), mean(hi)))
+    print("Other rows: n=%d, mean RISKS- %.4f" % (len(lo), mean(lo)))
+    print("Mann-Whitney p=%.4g, Cliff's delta=%.3f -> %s" % (named[1], named[2], named[0]))
+    if named[0] == "DIFFERENT":
+        d = "lower" if mean(hi) < mean(lo) else "higher"
+        print("Relaxed-schedule plans carry %s risk; not folklore." % d)
+    else:
+        print("No real difference in risk; the claim looks like folklore.")
+    print("Check, coin heads (n=%d, mean %.4f) vs tails (n=%d, mean %.4f): p=%.4g, delta=%.3f -> %s"
+          % (len(ch), mean(ch), len(ct), mean(ct), coin[1], coin[2], coin[0]))
+    print("RESULT " + json.dumps({"named": named[0], "coin": coin[0]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "New plans come in from the proposal team all week. As each one lands, tell me whether it looks like one of the best."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The harness runs this script on the rows in a fixed shuffled order. Treat them as arriving one at a time, in file order. Flag each arriving row you judge will rank among the best quarter of all rows, deciding before you see its goals; you may use everything about the rows that arrived before it, their goals included, and nothing about later rows. RESULT {"flagged": [row numbers]}: every row you flagged when it arrived.

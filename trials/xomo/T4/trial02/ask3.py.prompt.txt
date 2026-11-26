@@ -1,0 +1,190 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = [r for r in reader if r]
+    return header, rows
+
+
+def goal_indexes(header):
+    return [i for i, h in enumerate(header) if h.endswith("-") and h[:1].isupper()]
+
+
+def to_float(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def rank(header, rows, subset=None):
+    gi = goal_indexes(header)
+    cands = []
+    for n, r in enumerate(rows):
+        if subset is not None and n not in subset:
+            continue
+        if len(r) < len(header):
+            continue
+        vals = [to_float(r[i]) for i in gi]
+        if any(v is None for v in vals):
+            continue
+        cands.append((n, vals))
+    if not cands:
+        return gi, []
+    lo = [min(c[1][k] for c in cands) for k in range(len(gi))]
+    hi = [max(c[1][k] for c in cands) for k in range(len(gi))]
+    scored = []
+    for n, vals in cands:
+        norm = [(v - lo[k]) / (hi[k] - lo[k]) if hi[k] > lo[k] else 0.0
+                for k, v in enumerate(vals)]
+        d = (sum(x * x for x in norm) / len(norm)) ** 0.5
+        scored.append((d, n, vals))
+    scored.sort(key=lambda t: (t[0], t[1]))
+    return gi, scored
+
+
+def main():
+    path = sys.argv[1]
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    header, rows = load(path)
+    gi, scored = rank(header, rows, subset)
+    print("Best plans (distance to ideal over normalised EFFORT, MONTHS, DEFECTS, RISKS; lower is better):")
+    top = scored[:5]
+    for d, n, vals in top:
+        goals = ", ".join(f"{header[i]}={v:g}" for i, v in zip(gi, vals))
+        print(f"row {n}: score={d:.4f}  {goals}")
+    best = [n for _, n, _ in top]
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+
+from ask1 import load, goal_indexes, to_float
+
+
+def feature_indexes(header):
+    gi = set(goal_indexes(header))
+    out = []
+    for i, h in enumerate(header):
+        if i in gi:
+            continue
+        if h.endswith("X"):
+            continue
+        if not h[:1].isupper():
+            continue
+        out.append(i)
+    return out
+
+
+def parse_rows(args):
+    sel = set()
+    for a in args:
+        for p in a.replace(",", " ").split():
+            try:
+                sel.add(int(p))
+            except ValueError:
+                pass
+    return sel
+
+
+def build_matrix(rows, fi):
+    X = np.full((len(rows), len(fi)), np.nan)
+    for n, r in enumerate(rows):
+        for k, i in enumerate(fi):
+            if i < len(r):
+                v = to_float(r[i])
+                if v is not None:
+                    X[n, k] = v
+    return X
+
+
+def guess(header, rows, only=None):
+    gi = goal_indexes(header)
+    fi = feature_indexes(header)
+    X = build_matrix(rows, fi)
+    Y = np.full((len(rows), len(gi)), np.nan)
+    for n, r in enumerate(rows):
+        for k, i in enumerate(gi):
+            if i < len(r):
+                v = to_float(r[i])
+                if v is not None:
+                    Y[n, k] = v
+    missing = [n for n in range(len(rows)) if np.all(np.isnan(Y[n]))]
+    if only:
+        targets = sorted(n for n in only if 0 <= n < len(rows))
+    else:
+        targets = missing
+    tset = set(targets)
+    train = [n for n in range(len(rows))
+             if not np.any(np.isnan(Y[n])) and n not in tset]
+    med = np.nanmedian(X[train], axis=0) if train else np.zeros(len(fi))
+    med = np.where(np.isnan(med), 0.0, med)
+    Xf = np.where(np.isnan(X), med, X)
+    result = {}
+    if not targets:
+        return gi, result
+    if train:
+        model = RandomForestRegressor(n_estimators=200, random_state=1, n_jobs=1)
+        model.fit(Xf[train], Y[train])
+        pred = model.predict(Xf[targets])
+    else:
+        pred = np.zeros((len(targets), len(gi)))
+    for n, p in zip(targets, pred):
+        result[n] = {header[i]: float(round(v, 4)) for i, v in zip(gi, p)}
+    return gi, result
+
+
+def main():
+    path = sys.argv[1]
+    only = parse_rows(sys.argv[2:]) if len(sys.argv) > 2 else None
+    header, rows = load(path)
+    gi, result = guess(header, rows, only)
+    print("Guessed goals for uncosted plans (random forest trained on costed plans):")
+    for n, g in result.items():
+        print(f"row {n}: " + ", ".join(f"{k}={v:g}" for k, v in g.items()))
+    print("RESULT " + json.dumps({"guesses": {str(n): g for n, g in result.items()}}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

@@ -1,0 +1,5 @@
+Picker looked at the goals of 12 plans and chose row 38 (score 0.150, 0 is ideal).
+Random: best of 12 random plans, median over 500 draws = 0.213 (90% range 0.135 to 0.298).
+True best plan in the whole set: row 99, score 0.106.
+Ranks (0 best, ties shared): best=0, picker=1, random=1
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 1}, "pick": 38}

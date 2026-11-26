@@ -1,0 +1,5 @@
+Row 222: Is_LM+=1 Is_FE+=1
+Target region: 70 similar methods, 0% flagged.
+Change NOAV_method: 57 -> 11
+Change ATFD_method: 12 -> 4
+RESULT {"changes": {"NOAV_method": 11, "ATFD_method": 4}}

@@ -1,0 +1,31 @@
+    n   d2h   Is_LM+   Is_FE+
+  356  0.57     0.37     0.31  
+  138  0.28     0.95     0.61  CYCLO_method >  10
+   46  0.09        1        1  |  FDP_method >  4
+▲   4  0.09        1        1  |  |  NOP_method <= 0
+   42  0.09        1        1  |  |  NOP_method >  0
+▲   4  0.09        1        1  |  |  |  NOP_method <= 1
+▲  38  0.09        1        1  |  |  |  NOP_method >  1
+   92  0.38     0.92     0.41  |  FDP_method <= 4
+   58  0.28      0.9     0.66  |  |  ATFD_method >  2
+   43  0.20     0.86     0.86  |  |  |  LAA_method <= 0.59
+   15  0.51        1     0.07  |  |  |  LAA_method >  0.59
+   34  0.55     0.97        0  |  |  ATFD_method <= 2
+   31  0.54        1        0  |  |  |  CM_method <= 2
+    3  0.62     0.67        0  |  |  |  CM_method >  2
+  218  0.75        0     0.11  CYCLO_method <= 10
+   27  0.57        0     0.93  |  ATFD_method >  4
+   24  0.56        0        1  |  |  LAA_method <= 0.29
+    5  0.56        0        1  |  |  |  NOP_method <= 0
+   19  0.56        0        1  |  |  |  NOP_method >  0
+    3  0.70        0     0.33  |  |  LAA_method >  0.29
+  191  0.77     0.01        0  |  ATFD_method <= 4
+    3  0.69     0.33        0  |  |  CYCLO_method >  7
+  188  0.77        0        0  |  |  CYCLO_method <= 7
+▼  57  0.77        0        0  |  |  |  NOP_method <= 0
+▼ 131  0.77        0        0  |  |  |  NOP_method >  0
+best leaf: d2h=0.086 rows=4
+{'column': 'CYCLO_method', 'lo': 11, 'hi': 248}
+{'column': 'FDP_method', 'lo': 5, 'hi': 14}
+{'column': 'NOP_method', 'value': 0}
+RESULT {"factors": [{"column": "CYCLO_method", "lo": 11, "hi": 248}, {"column": "FDP_method", "lo": 5, "hi": 14}, {"column": "NOP_method", "value": 0}]}

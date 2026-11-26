@@ -1,0 +1,9 @@
+Score = normalised distance to the ideal over goals (0 is best, lower is better).
+Rows considered: 800
+picker  row 738   score 0.1742 rank 2
+        EFFORT-=679.051, MONTHS-=22.139, DEFECTS-=4375.003, RISKS-=1.072
+random  row 776   score 0.1253 rank 1
+        EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072
+best    row 112   score 0.1045 rank 0
+        EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 738}

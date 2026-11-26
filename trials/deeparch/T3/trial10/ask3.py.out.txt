@@ -1,0 +1,5 @@
+Goal: Aws-theano- (training bill, lower is better).
+batch_size=1 vs others: batch=1 n=416 mean=58.82 median=46.75 | other n=384 mean=53.21 median=47.51 | rank permutation p=0.09405 -> SAME
+The data does not show a clear batch-size-1 effect on the bill.
+coin heads vs tails: heads n=375 mean=57.52 median=47.15 | tails n=425 mean=54.9 median=46.84 | rank permutation p=0.3791 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

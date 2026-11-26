@@ -1,0 +1,12 @@
+Rows whose bill is least consistent with their settings (robust additive model, residual in robust sigmas):
+row 181: bill=1.102 expected=99.18 residual=-98.08 score=8.92
+row 503: bill=1.237 expected=96.01 residual=-94.77 score=8.62
+row 420: bill=8.41 expected=87.69 residual=-79.28 score=7.21
+row 14: bill=104.4 expected=26.63 residual=+77.8 score=7.08
+row 111: bill=30.16 expected=96.27 residual=-66.11 score=6.01
+row 582: bill=117.2 expected=51.44 residual=+65.72 score=5.98
+row 734: bill=32.53 expected=95.89 residual=-63.36 score=5.76
+row 437: bill=170.2 expected=108.4 residual=+61.78 score=5.62
+row 793: bill=169.3 expected=108.1 residual=+61.22 score=5.57
+row 351: bill=169.5 expected=108.4 residual=+61.15 score=5.56
+RESULT {"strange": [181, 503, 420, 14, 111]}

@@ -1,0 +1,7 @@
+Plans whose goals least fit what similar plans achieve (most strange first):
+row 285: misfit=0.4676
+row 767: misfit=0.4433
+row 381: misfit=0.3974
+row 403: misfit=0.3952
+row 133: misfit=0.3919
+RESULT {"strange": [285, 767, 381, 403, 133]}

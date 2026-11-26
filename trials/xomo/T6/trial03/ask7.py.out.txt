@@ -1,0 +1,4 @@
+Send these 12 plans for full cost review (best first):
+325 688 569 470 518 747 694 315 76 788 646 182
+Chosen by active learning: only 12 plans had their goals examined.
+RESULT {"labelled": [694, 788, 569, 76, 315, 470, 518, 182, 688, 747, 325, 646], "picks": [325, 688, 569, 470, 518, 747, 694, 315, 76, 788, 646, 182]}

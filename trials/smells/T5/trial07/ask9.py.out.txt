@@ -1,0 +1,7 @@
+Strangest methods (mean x-distance to the rest of the codebase):
+  row 267  distance 0.401
+  row 220  distance 0.383
+  row 75  distance 0.372
+  row 334  distance 0.365
+  row 126  distance 0.356
+RESULT {"strange": [267, 220, 75, 334, 126]}

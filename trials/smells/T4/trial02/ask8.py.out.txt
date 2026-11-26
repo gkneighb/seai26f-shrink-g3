@@ -1,0 +1,7 @@
+Row 155: actual labels Is_LM+=1.0, Is_FE+=1.0; model smell probability 0.99
+Smallest change that should un-flag it (Is_LM+ and Is_FE+ both 0):
+  LOC_method: 208 -> 0
+  ATFD_method: 7 -> 2
+  CYCLO_method: 44 -> 0
+  NOAV_method: 36 -> 0
+RESULT {"changes": {"LOC_method": 0, "ATFD_method": 2, "CYCLO_method": 0, "NOAV_method": 0}}

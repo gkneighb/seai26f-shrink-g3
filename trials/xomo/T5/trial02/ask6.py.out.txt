@@ -1,0 +1,9 @@
+Plan A is row 110, plan B is row 447.
+Distance to the ideal (all goals at their best; 0 is perfect, lower is better):
+  plan A: 0.1   plan B: 0.65
+Plan A is closer to the ideal, so it is the better plan.
+
+In favour: MONTHS is better under plan A (A=19.857, B=27.446; lower is better).
+In favour: EFFORT is better under plan A (A=437.3, B=1244.587; lower is better).
+In favour: DEFECTS is better under plan A (A=4912.834, B=11263.393; lower is better).
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.446"}, {"column": "EFFORT-", "a": "437.3", "b": "1244.587"}, {"column": "DEFECTS-", "a": "4912.834", "b": "11263.393"}]}

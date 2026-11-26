@@ -1,0 +1,10 @@
+Row 9: smell labels ['1', '1'], model smell score 1.99
+Row 306: smell labels ['0', '0'], model smell score 0.17
+Row a is the more smelly method (higher is better for the client).
+Main differences driving this (what the author can act on):
+  ATFD_method: row a = 23, row b = 0
+  FDP_method: row a = 7, row b = 0
+  NOAV_method: row a = 76, row b = 9
+  CINT_method: row a = 25, row b = 0
+  NOLV_method: row a = 42, row b = 5
+RESULT {"better": "a", "reasons": [{"column": "ATFD_method", "a": "23", "b": "0"}, {"column": "FDP_method", "a": "7", "b": "0"}, {"column": "NOAV_method", "a": "76", "b": "9"}, {"column": "CINT_method", "a": "25", "b": "0"}, {"column": "NOLV_method", "a": "42", "b": "5"}]}

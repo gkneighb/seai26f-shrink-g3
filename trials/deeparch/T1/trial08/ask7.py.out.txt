@@ -1,0 +1,15 @@
+Recommended twelve runs (row numbers, cheapest expected first):
+  row 3: measured bill 13.1888
+  row 10: measured bill 13.6314
+  row 631: measured bill 14.2410
+  row 103: measured bill 14.5225
+  row 546: measured bill 14.7388
+  row 751: predicted bill 17.6676
+  row 500: predicted bill 18.9253
+  row 41: predicted bill 19.1921
+  row 295: predicted bill 20.0959
+  row 143: predicted bill 20.2338
+  row 58: predicted bill 21.1375
+  row 720: predicted bill 21.4918
+Cheapest setup found: row 3
+RESULT {"labelled": [3, 5, 10, 29, 42, 103, 320, 400, 546, 631, 660, 755], "picks": [3, 10, 631, 103, 546, 751, 500, 41, 295, 143, 58, 720]}

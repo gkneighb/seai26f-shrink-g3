@@ -1,0 +1,15 @@
+Twelve methods to deep-review (best first), ranked from code metrics only
+(long-method signals: size, complexity, nesting; feature-envy signals: foreign data access):
+row 267: score=4.43
+row 101: score=4.09
+row 33: score=3.53
+row 298: score=3.45
+row 0: score=3.34
+row 180: score=3.26
+row 239: score=3.23
+row 158: score=3.20
+row 16: score=3.19
+row 307: score=3.06
+row 254: score=2.83
+row 330: score=2.56
+RESULT {"labelled": [], "picks": [267, 101, 33, 298, 0, 180, 239, 158, 16, 307, 254, 330]}

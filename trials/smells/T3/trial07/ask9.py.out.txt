@@ -1,0 +1,9 @@
+Most unusual methods (compared to the rest of the codebase), strangest first:
+row 220: combined rank score 1.992, isolation 0.646, mahalanobis 327.9
+row 139: combined rank score 1.983, isolation 0.614, mahalanobis 334.6
+row 148: combined rank score 1.983, isolation 0.608, mahalanobis 335.1
+row 254: combined rank score 1.983, isolation 0.603, mahalanobis 338.1
+row 318: combined rank score 1.983, isolation 0.624, mahalanobis 314.5
+Unusual methods are those with extreme size/complexity/coupling or unusual class structure;
+very large, flat or repetitive profiles may indicate generated code.
+RESULT {"strange": [220, 139, 148, 254, 318]}

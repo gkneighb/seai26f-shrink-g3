@@ -1,0 +1,14 @@
+Send these 12 plans for review, best first (row numbers from 0):
+row 721  d2h=0.0824
+row 217  d2h=0.0859
+row 614  d2h=0.1914
+row 649  d2h=0.2055
+row 608  d2h=0.3309
+row 119  d2h=0.3321
+row 61  d2h=0.4524
+row 782  d2h=0.4526
+row 183  d2h=0.5551
+row 0  d2h=0.5906
+row 153  d2h=0.7035
+row 778  d2h=0.8188
+RESULT {"labelled": [0, 61, 119, 153, 183, 217, 608, 614, 649, 721, 778, 782], "picks": [721, 217, 614, 649, 608, 119, 61, 782, 183, 0, 153, 778]}

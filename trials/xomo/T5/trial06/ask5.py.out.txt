@@ -1,0 +1,9 @@
+Rows: 800, treated as bad: 200
+Bad plans most commonly share:
+  PMAT in 1.006..3.076 (score 0.544)
+  KLOC in 84.026..124.927 (score 0.522)
+  RESL in 1.003..2.805 (score 0.492)
+  ETAT in 1.002..5.516 (score 0.490)
+  DATA in 2.329..4.991 (score 0.487)
+  SCED in 1.0..2.799 (score 0.486)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 3.076}, {"column": "KLOC", "lo": 84.026, "hi": 124.927}, {"column": "RESL", "lo": 1.003, "hi": 2.805}, {"column": "ETAT", "lo": 1.002, "hi": 5.516}, {"column": "DATA", "lo": 2.329, "hi": 4.991}, {"column": "SCED", "lo": 1.0, "hi": 2.799}]}

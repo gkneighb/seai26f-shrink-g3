@@ -1,0 +1,7 @@
+Runs whose bill (Aws-theano-) fits their settings worst (actual vs guess from the 5 most similar other runs)
+row 732: bill=32.52844572, expected about 139.4 (off by 106.8)
+row 427: bill=2.665466309, expected about 103 (off by 100.3)
+row 290: bill=101.1511567, expected about 12.86 (off by 88.29)
+row 420: bill=8.409592867, expected about 89.46 (off by 81.05)
+row 683: bill=169.6221395, expected about 93.52 (off by 76.1)
+RESULT {"strange": [732, 427, 290, 420, 683]}

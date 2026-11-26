@@ -1,0 +1,13 @@
+Goal columns: Is_LM+, Is_FE+
+Row 53 (a): Is_LM+=1, Is_FE+=1
+Row 275 (b): Is_LM+=0, Is_FE+=0
+Model-predicted smell score: a=1.805, b=0.000
+Row 53 (a) is the more smelly method (better for finding smells).
+Metrics that most separate the two methods (weighted by model importance):
+  CYCLO_method: a=50, b=2
+  NOAV_method: a=33, b=1
+  LOC_method: a=244, b=5
+  LAA_method: a=0.333333, b=1
+  ATFD_method: a=4, b=0
+To act: reduce the size, complexity, and foreign-data access shown above (split long methods, cut branching/nesting, move logic next to the data it uses).
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "50", "b": "2"}, {"column": "NOAV_method", "a": "33", "b": "1"}, {"column": "LOC_method", "a": "244", "b": "5"}, {"column": "LAA_method", "a": "0.333333", "b": "1"}, {"column": "ATFD_method", "a": "4", "b": "0"}]}

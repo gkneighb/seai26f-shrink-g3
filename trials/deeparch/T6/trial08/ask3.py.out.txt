@@ -1,0 +1,4 @@
+batch_size==1 vs others (Aws-theano-): n=408 vs 392, mean 58.22 vs 53.09, cohen=0.129 cliffs=0.052 ks=2.238 -> DIFFERENT
+coin heads vs tails: n=373 vs 427, mean 56.34 vs 55.15, cohen=0.030 cliffs=0.020 ks=0.834 -> SAME
+The data agrees: batch size 1 rows have a really different bill.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

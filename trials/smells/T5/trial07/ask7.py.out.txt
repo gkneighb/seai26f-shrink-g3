@@ -1,0 +1,14 @@
+Heuristic ranking (no goal values inspected) of methods most likely to be Long Method / Feature Envy; review these rows, best first:
+row 249 score 1.377 (LM 0.98, FE 0.61)
+row 0 score 1.373 (LM 0.96, FE 0.70)
+row 36 score 1.370 (LM 0.98, FE 0.58)
+row 75 score 1.364 (LM 0.96, FE 0.65)
+row 63 score 1.335 (LM 0.93, FE 0.68)
+row 126 score 1.334 (LM 0.92, FE 0.73)
+row 17 score 1.331 (LM 0.95, FE 0.55)
+row 56 score 1.321 (LM 0.91, FE 0.72)
+row 272 score 1.317 (LM 0.91, FE 0.70)
+row 170 score 1.309 (LM 0.95, FE 0.48)
+row 329 score 1.298 (LM 0.92, FE 0.57)
+row 217 score 1.294 (LM 0.91, FE 0.64)
+RESULT {"labelled": [], "picks": [249, 0, 36, 75, 63, 126, 17, 56, 272, 170, 329, 217]}

@@ -1,0 +1,7 @@
+Row 570 (a) bill: 1.045173168; row 53 (b) bill: 46.86000204.
+Launch row 570: it has the lower training bill than row 53 (lower is better).
+Settings that differ and, across all runs in the data, are associated with the bill:
+- conv_1_num_filters: a=0 (avg bill 37.15 over 411 runs), b=1 (avg bill 74.49 over 389 runs)
+- conv_3_num_filters: a=0 (avg bill 43.81 over 414 runs), b=1 (avg bill 67.63 over 386 runs)
+- conv_1_filter_size: a=0 (avg bill 52.99 over 409 runs), b=1 (avg bill 57.73 over 391 runs)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}]}

@@ -1,0 +1,7 @@
+Scores are normalised distances to the ideal point over EFFORT-, MONTHS-, DEFECTS-, RISKS- (lower is better).
+Picker (examined 12 rows): chose row 771, score=0.2527
+Random 12 rows (best of 12, median over 500 draws): score=0.2103 (10th-90th percentile 0.1340-0.2726)
+Best plan in whole set: row 114, score=0.0996
+Methods closer than 0.0250 are treated as indistinguishable.
+Ranks (0 = best): picker=2, random=1, best=0
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 771}

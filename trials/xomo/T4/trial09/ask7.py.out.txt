@@ -1,0 +1,15 @@
+Looked at the goals of 12 plans, then ranked all 800 plans.
+Recommended plans for full review (best first, score 0 is ideal):
+  row 38: 0.106 (measured)
+  row 334: 0.206 (measured)
+  row 566: 0.254 (measured)
+  row 398: 0.267 (measured)
+  row 528: 0.277 (predicted)
+  row 794: 0.281 (predicted)
+  row 221: 0.283 (predicted)
+  row 348: 0.284 (predicted)
+  row 63: 0.284 (predicted)
+  row 277: 0.286 (predicted)
+  row 300: 0.291 (predicted)
+  row 397: 0.294 (predicted)
+RESULT {"labelled": [766, 640, 427, 52, 676, 293, 474, 398, 609, 334, 566, 38], "picks": [38, 334, 566, 398, 528, 794, 221, 348, 63, 277, 300, 397]}

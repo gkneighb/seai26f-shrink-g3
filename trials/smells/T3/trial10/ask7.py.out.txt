@@ -1,0 +1,14 @@
+Review these 12 methods (row numbers, best first):
+row 78: smells=2, heuristic=38.20
+row 34: smells=2, heuristic=25.23
+row 125: smells=2, heuristic=22.86
+row 242: smells=2, heuristic=22.56
+row 18: smells=2, heuristic=21.12
+row 160: smells=2, heuristic=17.14
+row 0: smells=2, heuristic=17.10
+row 163: smells=2, heuristic=15.45
+row 306: smells=2, heuristic=15.25
+row 254: smells=2, heuristic=15.06
+row 64: smells=2, heuristic=13.90
+row 104: smells=2, heuristic=13.35
+RESULT {"labelled": [78, 34, 125, 242, 18, 160, 0, 163, 306, 254, 64, 104], "picks": [78, 34, 125, 242, 18, 160, 0, 163, 306, 254, 64, 104]}

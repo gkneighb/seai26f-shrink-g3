@@ -1,0 +1,7 @@
+Rows whose goal values (effort, months, defects, risks) disagree most with similar plans, or that are unlike any other plan:
+  row 179: strangeness 8.220
+  row 730: strangeness 6.884
+  row 33: strangeness 6.665
+  row 653: strangeness 6.660
+  row 299: strangeness 6.643
+RESULT {"strange": [179, 730, 33, 653, 299]}

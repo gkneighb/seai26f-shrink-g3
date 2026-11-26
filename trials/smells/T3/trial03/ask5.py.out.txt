@@ -1,0 +1,12 @@
+Rows: 356, smelly (any goal): 163 (45.8%)
+  Is_LM+: 134
+  Is_FE+: 114
+
+Metrics that best separate smelly methods:
+  NOAV_method in [11.416666666666657, 179]: 93.0% smelly inside (172 methods) vs 1.6% outside (gain 0.4172)
+  CYCLO_method in [7, 150]: 94.3% smelly inside (157 methods) vs 7.5% outside (gain 0.3709)
+  LOC_method in [1, 33]: 8.1% smelly inside (197 methods) vs 92.5% outside (gain 0.3515)
+  NOLV_method in [0, 5]: 7.5% smelly inside (187 methods) vs 88.2% outside (gain 0.3246)
+  MAXNESTING_method in [1, 2]: 7.9% smelly inside (189 methods) vs 88.6% outside (gain 0.3243)
+  ATFD_method in [0, 2]: 15.3% smelly inside (216 methods) vs 92.9% outside (gain 0.2872)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 11.416666666666657, "hi": 179}, {"column": "CYCLO_method", "lo": 7, "hi": 150}, {"column": "LOC_method", "lo": 1, "hi": 33}, {"column": "NOLV_method", "lo": 0, "hi": 5}, {"column": "MAXNESTING_method", "lo": 1, "hi": 2}, {"column": "ATFD_method", "lo": 0, "hi": 2}]}

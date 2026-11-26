@@ -1,0 +1,8 @@
+SCED median: 1.9994999999999998
+Relaxed (SCED > median): n=400, Rows below/at median: n=400
+Mean RISKS- relaxed: 1.5145, other: 4.5830
+Relaxed vs other on RISKS-: DIFFERENT
+Check coin heads mean 3.0262 vs tails mean 3.0712
+Coin check: SAME
+The relaxed-schedule plans really differ in risk.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,3 @@
+Rows to train this week (best first): [734, 788, 569, 381, 455, 453, 694, 374, 133, 76, 751, 640]
+Cheapest bill seen among labelled runs: row 734, 2.65467906
+RESULT {"labelled": [788, 569, 133, 694, 76, 734, 381, 751, 455, 640, 374, 453], "picks": [734, 788, 569, 381, 455, 453, 694, 374, 133, 76, 751, 640]}

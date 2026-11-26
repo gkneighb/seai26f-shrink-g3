@@ -1,0 +1,8 @@
+Runs whose training bill is least consistent with what similar settings cost
+(leave-one-out nearest-neighbour prediction, log scale):
+row 150: actual bill 1.092, expected about 64.43 (residual 4.08)
+row 449: actual bill 1.244, expected about 69.55 (residual 4.02)
+row 112: actual bill 106, expected about 6.879 (residual 2.74)
+row 124: actual bill 104.5, expected about 7.302 (residual 2.66)
+row 76: actual bill 2.843, expected about 39.94 (residual 2.64)
+RESULT {"strange": [150, 449, 112, 124, 76]}

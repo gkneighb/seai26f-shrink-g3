@@ -1,0 +1,15 @@
+Looked at 12 runs; recommended runs (cheapest first):
+row 570: bill 1.0452
+row 653: bill 1.0733
+row 378: bill 2.5193
+row 128: bill 2.7032
+row 11: bill 2.7294
+row 516: bill 12.7957
+row 678: bill 12.8015
+row 320: bill 12.9158
+row 182: bill 28.5923
+row 7: bill 31.1317
+row 24: bill 104.5538
+row 0: bill 116.9321
+Cheapest known setup: row 570
+RESULT {"labelled": [0, 182, 7, 11, 24, 378, 128, 320, 678, 516, 653, 570], "picks": [570, 653, 378, 128, 11, 516, 678, 320, 182, 7, 24, 0]}

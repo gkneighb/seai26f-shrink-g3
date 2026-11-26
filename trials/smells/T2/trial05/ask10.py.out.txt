@@ -1,0 +1,7 @@
+Picker's twelve (by size/complexity/coupling): [121, 267, 158, 160, 0, 65, 180, 228, 252, 236, 14, 50]
+Random twelve: [68, 291, 32, 130, 60, 253, 230, 241, 333, 194, 107, 48]
+Picker's best of its twelve: row 121, smell flags=2
+Random twelve's best: row 60, smell flags=2
+Worst offender in the whole codebase: row 0, smell flags=2
+Rank 0 is best; equal results share a rank.
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 121}

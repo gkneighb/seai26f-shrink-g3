@@ -1,0 +1,7 @@
+Smelliest methods (row, Is_LM+, Is_FE+):
+270 1 1
+60 1 1
+119 1 1
+73 1 1
+11 1 1
+RESULT {"best": [270, 60, 119, 73, 11]}

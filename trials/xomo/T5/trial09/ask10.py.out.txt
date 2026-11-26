@@ -1,0 +1,6 @@
+rows: 800, budget: 12, trials: 20
+picker  d2h median 0.21  mean 0.208  rank 1
+random  d2h median 0.253  mean 0.255  rank 2
+best    d2h median 0.09  mean 0.09  rank 0
+picker chose row 64 (d2h 0.375); best in set d2h 0.09
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 64}

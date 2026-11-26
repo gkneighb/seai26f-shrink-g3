@@ -1,0 +1,10 @@
+Row a (actual smell count 2) vs row b (actual smell count 0).
+Row 103 is the stronger smell candidate (more likely long method / feature envy); row 317 is cleaner.
+What the author can act on (metrics that most separate smelly methods and differ here):
+  NOAV_method: row 103 = 48, row 317 = 0
+  CYCLO_method: row 103 = 26, row 317 = 1
+  LOC_method: row 103 = 175, row 317 = 3
+  MAXNESTING_method: row 103 = 9, row 317 = 1
+  NOLV_method: row 103 = 30, row 317 = 0
+Reduce these (shorter, less branching, fewer accesses to foreign data) to lower the flag risk.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "48", "b": "0"}, {"column": "CYCLO_method", "a": "26", "b": "1"}, {"column": "LOC_method", "a": "175", "b": "3"}, {"column": "MAXNESTING_method", "a": "9", "b": "1"}, {"column": "NOLV_method", "a": "30", "b": "0"}]}

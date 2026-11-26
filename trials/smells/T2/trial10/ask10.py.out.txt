@@ -1,0 +1,6 @@
+Comparison of the best smell score (Is_LM+ + Is_FE+) found by each approach:
+  My picker (12 rows, goals of those 12 checked): best row 15, score 2
+  12 random rows: best row 60, score 2
+  Worst offender in the whole codebase: row 0, score 2
+Rank (0 is best, ties share a rank): picker=0, random=0, best=0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 15}

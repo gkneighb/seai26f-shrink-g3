@@ -1,0 +1,271 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import statistics
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = [r for r in reader if r]
+    return header, rows
+
+
+def to_float(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def analyse(path, subset=None):
+    header, rows = load(path)
+    goal_idx = header.index("Aws-theano-")
+    ignore = {i for i, h in enumerate(header) if h.endswith("X")}
+    cand = []
+    for i, r in enumerate(rows):
+        if subset is not None and i not in subset:
+            continue
+        if goal_idx >= len(r):
+            continue
+        v = to_float(r[goal_idx])
+        if v is None:
+            continue
+        cand.append((v, i))
+    cand.sort()
+    vals = [v for v, _ in cand]
+    if not vals:
+        print("No usable rows.")
+        print("RESULT " + json.dumps({"best": []}))
+        return
+    med = statistics.median(vals)
+    mad = statistics.median([abs(v - med) for v in vals]) or 1e-12
+    thr = med - 3 * 1.4826 * mad
+    unusual = [(v, i) for v, i in cand if v < thr]
+    print(f"Rows with a bill: {len(vals)}; median bill {med:.4g}; "
+          f"min {vals[0]:.4g}; max {vals[-1]:.4g}")
+    print(f"Unusually cheap (below median - 3 robust SD = {thr:.4g}): {len(unusual)} rows")
+    print("Cheapest configs (lower is better):")
+    for v, i in cand[:5]:
+        cfg = ", ".join(f"{header[j]}={rows[i][j]}" for j in range(len(header))
+                        if j != goal_idx and j not in ignore and j < len(rows[i]))
+        print(f"  row {i}: bill={v:.4g} | {cfg}")
+    best = [i for _, i in cand[:5]]
+    print("RESULT " + json.dumps({"best": best}))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    analyse(sys.argv[1], subset)
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import json
+import sys
+
+import numpy as np
+
+from ask1 import load, to_float
+
+
+def build(path):
+    header, rows = load(path)
+    goal_idx = header.index("Aws-theano-")
+    ignore = {i for i, h in enumerate(header) if h.endswith("X")}
+    feat = [j for j in range(len(header)) if j != goal_idx and j not in ignore]
+    X, y, idx_train, X_miss, idx_miss = [], [], [], [], []
+    for i, r in enumerate(rows):
+        g = to_float(r[goal_idx]) if goal_idx < len(r) else None
+        x = [to_float(r[j]) if j < len(r) else None for j in feat]
+        if g is None:
+            X_miss.append(x)
+            idx_miss.append(i)
+        else:
+            X.append(x)
+            y.append(g)
+            idx_train.append(i)
+    return header, feat, X, y, X_miss, idx_miss
+
+
+def fill(X, med):
+    return np.array([[med[j] if v is None else v for j, v in enumerate(r)]
+                     for r in X], dtype=float)
+
+
+def guess(path):
+    header, feat, X, y, Xm, idx_miss = build(path)
+    goal = "Aws-theano-"
+    out = {}
+    if not idx_miss:
+        print("No rows need guessing.")
+        print("RESULT " + json.dumps({"guesses": out}))
+        return
+    nf = len(feat)
+    med = []
+    for j in range(nf):
+        col = [r[j] for r in X if r[j] is not None]
+        med.append(float(np.median(col)) if col else 0.0)
+    if len(y) == 0:
+        for i in idx_miss:
+            out[str(i)] = {goal: 0.0}
+    else:
+        ya = np.array(y, dtype=float)
+        if len(y) >= 5:
+            from sklearn.ensemble import RandomForestRegressor
+            model = RandomForestRegressor(n_estimators=300, random_state=0,
+                                          min_samples_leaf=1)
+            model.fit(fill(X, med), ya)
+            preds = model.predict(fill(Xm, med))
+        else:
+            preds = [float(np.mean(ya))] * len(idx_miss)
+        for i, p in zip(idx_miss, preds):
+            out[str(i)] = {goal: float(p)}
+    print(f"Estimated training bill for {len(idx_miss)} config(s) "
+          f"(random forest on {len(y)} known runs):")
+    for i in idx_miss:
+        print(f"  row {i}: {out[str(i)][goal]:.4g}")
+    print("RESULT " + json.dumps({"guesses": out}))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    guess(sys.argv[1])
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import json
+import sys
+
+import numpy as np
+
+from ask1 import load, to_float
+
+
+def compare(a, b, alpha=0.01):
+    a = np.array(a, dtype=float)
+    b = np.array(b, dtype=float)
+    if len(a) < 3 or len(b) < 3:
+        return "SAME", float("nan"), float("nan")
+    from scipy.stats import mannwhitneyu
+    p = float(mannwhitneyu(a, b, alternative="two-sided").pvalue)
+    # permutation test on the difference in means as a second opinion
+    rng = np.random.default_rng(0)
+    allv = np.concatenate([a, b])
+    obs = abs(a.mean() - b.mean())
+    cnt = 0
+    n = 5000
+    for _ in range(n):
+        rng.shuffle(allv)
+        if abs(allv[:len(a)].mean() - allv[len(a):].mean()) >= obs:
+            cnt += 1
+    pp = (cnt + 1) / (n + 1)
+    verdict = "DIFFERENT" if (p < alpha and pp < alpha) else "SAME"
+    return verdict, p, pp
+
+
+def describe(name, a, b, la, lb):
+    for lab, v in ((la, a), (lb, b)):
+        if len(v):
+            print(f"  {name} {lab}: n={len(v)}, mean bill={np.mean(v):.4g}, "
+                  f"median={np.median(v):.4g}")
+        else:
+            print(f"  {name} {lab}: n=0")
+
+
+def analyse(path, subset=None):
+    header, rows = load(path)
+    gi = header.index("Aws-theano-")
+    bi = header.index("batch_size")
+    ci = header.index("coin") if "coin" in header else None
+    g1, g2, h, t = [], [], [], []
+    for i, r in enumerate(rows):
+        if subset is not None and i not in subset:
+            continue
+        if gi >= len(r):
+            continue
+        y = to_float(r[gi])
+        if y is None:
+            continue
+        b = to_float(r[bi]) if bi < len(r) else None
+        if b is not None:
+            (g1 if b == 1 else g2).append(y)
+        if ci is not None and ci < len(r):
+            c = r[ci].strip().lower()
+            if c == "heads":
+                h.append(y)
+            elif c == "tails":
+                t.append(y)
+    vn, p1, q1 = compare(g1, g2)
+    vc, p2, q2 = compare(h, t)
+    print("Batch size 1 vs all other batch sizes (training bill, lower is better):")
+    describe("batch", g1, g2, "size 1", "others")
+    print(f"  Mann-Whitney p={p1:.3g}, permutation p={q1:.3g} -> {vn}")
+    print("Check: coin heads vs tails:")
+    describe("coin", h, t, "heads", "tails")
+    print(f"  Mann-Whitney p={p2:.3g}, permutation p={q2:.3g} -> {vc}")
+    if vn == "DIFFERENT":
+        print("The data agree: batch size 1 runs have a different bill from the rest.")
+    else:
+        print("The data do not show a real difference for batch size 1.")
+    print("RESULT " + json.dumps({"named": vn, "coin": vc}))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    analyse(sys.argv[1], subset)
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Configs get queued all night. Flag the ones likely to be cheap as they come in."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The harness runs this script on the rows in a fixed shuffled order. Treat them as arriving one at a time, in file order. Flag each arriving row you judge will rank among the best quarter of all rows, deciding before you see its goals; you may use everything about the rows that arrived before it, their goals included, and nothing about later rows. RESULT {"flagged": [row numbers]}: every row you flagged when it arrived.

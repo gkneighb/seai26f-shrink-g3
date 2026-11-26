@@ -1,0 +1,6 @@
+batch_size==1 vs others (training bill): n=412 vs 388, median 46.38 vs 46.86, mean 57.83 vs 51.55
+  cohen=0.159 cliffs=0.070 ks=2.368 -> DIFFERENT
+coin heads vs tails (check): n=381 vs 419, median 46.38 vs 46.82, mean 52.19 vs 57.15
+  cohen=0.125 cliffs=0.056 ks=0.965 -> SAME
+The data agrees: batch size 1 rows have a different bill.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

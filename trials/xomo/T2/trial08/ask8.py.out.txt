@@ -1,0 +1,5 @@
+Row 155 has RISKS-=5.898; riskiest quarter starts at 4.558 (200 of 800 rows).
+Model-estimated risk of the current plan: 4.8408
+Change SCED from 1.214 to 1.378.
+Estimated risk after change: 4.0210 (cutoff 4.558); this gets out of the riskiest quarter.
+RESULT {"changes": {"SCED": 1.378}}

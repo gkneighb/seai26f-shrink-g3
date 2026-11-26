@@ -1,0 +1,91 @@
+Guesses for new methods (1 = has smell):
+  row 2: Is_LM+=1, Is_FE+=1  -> both
+  row 3: Is_LM+=0, Is_FE+=0
+  row 5: Is_LM+=0, Is_FE+=0
+  row 15: Is_LM+=0, Is_FE+=0
+  row 16: Is_LM+=1, Is_FE+=1  -> both
+  row 28: Is_LM+=0, Is_FE+=0
+  row 29: Is_LM+=0, Is_FE+=0
+  row 34: Is_LM+=0, Is_FE+=0
+  row 36: Is_LM+=0, Is_FE+=0
+  row 41: Is_LM+=0, Is_FE+=0
+  row 45: Is_LM+=0, Is_FE+=0
+  row 47: Is_LM+=0, Is_FE+=0
+  row 48: Is_LM+=1, Is_FE+=1  -> both
+  row 55: Is_LM+=0, Is_FE+=0
+  row 63: Is_LM+=0, Is_FE+=0
+  row 66: Is_LM+=0, Is_FE+=0
+  row 69: Is_LM+=0, Is_FE+=0
+  row 75: Is_LM+=1, Is_FE+=1  -> both
+  row 76: Is_LM+=0, Is_FE+=0
+  row 80: Is_LM+=1, Is_FE+=1  -> both
+  row 86: Is_LM+=0, Is_FE+=0
+  row 89: Is_LM+=0, Is_FE+=0
+  row 90: Is_LM+=1, Is_FE+=0
+  row 101: Is_LM+=0, Is_FE+=0
+  row 106: Is_LM+=0, Is_FE+=0
+  row 117: Is_LM+=1, Is_FE+=1  -> both
+  row 119: Is_LM+=0, Is_FE+=0
+  row 126: Is_LM+=1, Is_FE+=1  -> both
+  row 138: Is_LM+=0, Is_FE+=0
+  row 143: Is_LM+=0, Is_FE+=1
+  row 145: Is_LM+=0, Is_FE+=0
+  row 149: Is_LM+=1, Is_FE+=0
+  row 150: Is_LM+=1, Is_FE+=0
+  row 157: Is_LM+=0, Is_FE+=1
+  row 158: Is_LM+=0, Is_FE+=0
+  row 181: Is_LM+=1, Is_FE+=1  -> both
+  row 184: Is_LM+=0, Is_FE+=0
+  row 186: Is_LM+=0, Is_FE+=0
+  row 188: Is_LM+=0, Is_FE+=0
+  row 193: Is_LM+=0, Is_FE+=1
+  row 196: Is_LM+=0, Is_FE+=0
+  row 197: Is_LM+=0, Is_FE+=0
+  row 201: Is_LM+=1, Is_FE+=0
+  row 232: Is_LM+=1, Is_FE+=1  -> both
+  row 236: Is_LM+=0, Is_FE+=0
+  row 243: Is_LM+=1, Is_FE+=0
+  row 245: Is_LM+=1, Is_FE+=0
+  row 248: Is_LM+=1, Is_FE+=0
+  row 262: Is_LM+=0, Is_FE+=0
+  row 271: Is_LM+=1, Is_FE+=0
+  row 280: Is_LM+=1, Is_FE+=0
+  row 293: Is_LM+=1, Is_FE+=1  -> both
+  row 294: Is_LM+=0, Is_FE+=0
+  row 297: Is_LM+=0, Is_FE+=0
+  row 304: Is_LM+=1, Is_FE+=0
+  row 305: Is_LM+=0, Is_FE+=0
+  row 306: Is_LM+=1, Is_FE+=1  -> both
+  row 311: Is_LM+=1, Is_FE+=0
+  row 324: Is_LM+=0, Is_FE+=0
+  row 332: Is_LM+=1, Is_FE+=1  -> both
+  row 338: Is_LM+=1, Is_FE+=0
+  row 339: Is_LM+=1, Is_FE+=0
+  row 340: Is_LM+=0, Is_FE+=0
+  row 343: Is_LM+=1, Is_FE+=1  -> both
+  row 344: Is_LM+=0, Is_FE+=1
+  row 348: Is_LM+=1, Is_FE+=1  -> both
+  row 356: Is_LM+=0, Is_FE+=0
+  row 368: Is_LM+=0, Is_FE+=0
+  row 377: Is_LM+=0, Is_FE+=1
+  row 378: Is_LM+=0, Is_FE+=0
+  row 386: Is_LM+=0, Is_FE+=0
+  row 388: Is_LM+=1, Is_FE+=1  -> both
+  row 389: Is_LM+=0, Is_FE+=0
+  row 397: Is_LM+=1, Is_FE+=1  -> both
+  row 401: Is_LM+=0, Is_FE+=1
+  row 403: Is_LM+=0, Is_FE+=0
+  row 405: Is_LM+=0, Is_FE+=0
+  row 406: Is_LM+=0, Is_FE+=1
+  row 412: Is_LM+=0, Is_FE+=0
+  row 415: Is_LM+=1, Is_FE+=1  -> both
+  row 417: Is_LM+=0, Is_FE+=1
+  row 419: Is_LM+=1, Is_FE+=0
+  row 420: Is_LM+=1, Is_FE+=0
+  row 424: Is_LM+=0, Is_FE+=0
+  row 428: Is_LM+=0, Is_FE+=0
+  row 431: Is_LM+=0, Is_FE+=0
+  row 432: Is_LM+=0, Is_FE+=0
+  row 436: Is_LM+=1, Is_FE+=0
+  row 443: Is_LM+=0, Is_FE+=0
+RESULT {"guesses": {"2": {"Is_LM+": 1, "Is_FE+": 1}, "3": {"Is_LM+": 0, "Is_FE+": 0}, "5": {"Is_LM+": 0, "Is_FE+": 0}, "15": {"Is_LM+": 0, "Is_FE+": 0}, "16": {"Is_LM+": 1, "Is_FE+": 1}, "28": {"Is_LM+": 0, "Is_FE+": 0}, "29": {"Is_LM+": 0, "Is_FE+": 0}, "34": {"Is_LM+": 0, "Is_FE+": 0}, "36": {"Is_LM+": 0, "Is_FE+": 0}, "41": {"Is_LM+": 0, "Is_FE+": 0}, "45": {"Is_LM+": 0, "Is_FE+": 0}, "47": {"Is_LM+": 0, "Is_FE+": 0}, "48": {"Is_LM+": 1, "Is_FE+": 1}, "55": {"Is_LM+": 0, "Is_FE+": 0}, "63": {"Is_LM+": 0, "Is_FE+": 0}, "66": {"Is_LM+": 0, "Is_FE+": 0}, "69": {"Is_LM+": 0, "Is_FE+": 0}, "75": {"Is_LM+": 1, "Is_FE+": 1}, "76": {"Is_LM+": 0, "Is_FE+": 0}, "80": {"Is_LM+": 1, "Is_FE+": 1}, "86": {"Is_LM+": 0, "Is_FE+": 0}, "89": {"Is_LM+": 0, "Is_FE+": 0}, "90": {"Is_LM+": 1, "Is_FE+": 0}, "101": {"Is_LM+": 0, "Is_FE+": 0}, "106": {"Is_LM+": 0, "Is_FE+": 0}, "117": {"Is_LM+": 1, "Is_FE+": 1}, "119": {"Is_LM+": 0, "Is_FE+": 0}, "126": {"Is_LM+": 1, "Is_FE+": 1}, "138": {"Is_LM+": 0, "Is_FE+": 0}, "143": {"Is_LM+": 0, "Is_FE+": 1}, "145": {"Is_LM+": 0, "Is_FE+": 0}, "149": {"Is_LM+": 1, "Is_FE+": 0}, "150": {"Is_LM+": 1, "Is_FE+": 0}, "157": {"Is_LM+": 0, "Is_FE+": 1}, "158": {"Is_LM+": 0, "Is_FE+": 0}, "181": {"Is_LM+": 1, "Is_FE+": 1}, "184": {"Is_LM+": 0, "Is_FE+": 0}, "186": {"Is_LM+": 0, "Is_FE+": 0}, "188": {"Is_LM+": 0, "Is_FE+": 0}, "193": {"Is_LM+": 0, "Is_FE+": 1}, "196": {"Is_LM+": 0, "Is_FE+": 0}, "197": {"Is_LM+": 0, "Is_FE+": 0}, "201": {"Is_LM+": 1, "Is_FE+": 0}, "232": {"Is_LM+": 1, "Is_FE+": 1}, "236": {"Is_LM+": 0, "Is_FE+": 0}, "243": {"Is_LM+": 1, "Is_FE+": 0}, "245": {"Is_LM+": 1, "Is_FE+": 0}, "248": {"Is_LM+": 1, "Is_FE+": 0}, "262": {"Is_LM+": 0, "Is_FE+": 0}, "271": {"Is_LM+": 1, "Is_FE+": 0}, "280": {"Is_LM+": 1, "Is_FE+": 0}, "293": {"Is_LM+": 1, "Is_FE+": 1}, "294": {"Is_LM+": 0, "Is_FE+": 0}, "297": {"Is_LM+": 0, "Is_FE+": 0}, "304": {"Is_LM+": 1, "Is_FE+": 0}, "305": {"Is_LM+": 0, "Is_FE+": 0}, "306": {"Is_LM+": 1, "Is_FE+": 1}, "311": {"Is_LM+": 1, "Is_FE+": 0}, "324": {"Is_LM+": 0, "Is_FE+": 0}, "332": {"Is_LM+": 1, "Is_FE+": 1}, "338": {"Is_LM+": 1, "Is_FE+": 0}, "339": {"Is_LM+": 1, "Is_FE+": 0}, "340": {"Is_LM+": 0, "Is_FE+": 0}, "343": {"Is_LM+": 1, "Is_FE+": 1}, "344": {"Is_LM+": 0, "Is_FE+": 1}, "348": {"Is_LM+": 1, "Is_FE+": 1}, "356": {"Is_LM+": 0, "Is_FE+": 0}, "368": {"Is_LM+": 0, "Is_FE+": 0}, "377": {"Is_LM+": 0, "Is_FE+": 1}, "378": {"Is_LM+": 0, "Is_FE+": 0}, "386": {"Is_LM+": 0, "Is_FE+": 0}, "388": {"Is_LM+": 1, "Is_FE+": 1}, "389": {"Is_LM+": 0, "Is_FE+": 0}, "397": {"Is_LM+": 1, "Is_FE+": 1}, "401": {"Is_LM+": 0, "Is_FE+": 1}, "403": {"Is_LM+": 0, "Is_FE+": 0}, "405": {"Is_LM+": 0, "Is_FE+": 0}, "406": {"Is_LM+": 0, "Is_FE+": 1}, "412": {"Is_LM+": 0, "Is_FE+": 0}, "415": {"Is_LM+": 1, "Is_FE+": 1}, "417": {"Is_LM+": 0, "Is_FE+": 1}, "419": {"Is_LM+": 1, "Is_FE+": 0}, "420": {"Is_LM+": 1, "Is_FE+": 0}, "424": {"Is_LM+": 0, "Is_FE+": 0}, "428": {"Is_LM+": 0, "Is_FE+": 0}, "431": {"Is_LM+": 0, "Is_FE+": 0}, "432": {"Is_LM+": 0, "Is_FE+": 0}, "436": {"Is_LM+": 1, "Is_FE+": 0}, "443": {"Is_LM+": 0, "Is_FE+": 0}}}

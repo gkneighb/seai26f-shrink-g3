@@ -1,0 +1,14 @@
+Review these methods (row numbers, best first), ranked by a size/complexity/coupling heuristic (long method + feature envy indicators); no goal values were inspected:
+  row 127: score 11.10
+  row 163: score 10.87
+  row 268: score 10.77
+  row 216: score 10.74
+  row 0: score 10.69
+  row 232: score 10.65
+  row 14: score 10.62
+  row 166: score 10.59
+  row 266: score 10.59
+  row 81: score 10.53
+  row 13: score 10.29
+  row 58: score 10.28
+RESULT {"labelled": [], "picks": [127, 163, 268, 216, 0, 232, 14, 166, 266, 81, 13, 58]}

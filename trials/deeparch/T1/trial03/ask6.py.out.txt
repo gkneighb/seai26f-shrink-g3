@@ -1,0 +1,8 @@
+Comparing row 577 (config a) with row 109 (config b) on Aws-theano- (lower is better).
+Row 577: Aws-theano- = 1.045173168   Row 109: Aws-theano- = 46.99177122
+Launch config a (row 577): it has the lower predicted/observed bill.
+Settings that differ, where the chosen config's value historically goes with a cheaper bill:
+  conv_1_num_filters: a=0 b=1 (chosen value 0: avg bill 37.4 over 395 runs; other value 1: avg bill 74.91 over 405 runs)
+  conv_3_filter_size: a=0 b=1 (chosen value 0: avg bill 47.08 over 410 runs; other value 1: avg bill 66.17 over 390 runs)
+  batch_size: a=0 b=1 (chosen value 0: avg bill 53.52 over 392 runs; other value 1: avg bill 59.15 over 408 runs)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

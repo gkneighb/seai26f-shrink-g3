@@ -1,0 +1,10 @@
+Comparison of three ways of choosing a plan (score = distance from ideal, 0 = best).
+Picker: looked at goals of 8 rows, recommended 12, best of them is row 38.
+Random: best of 12 random rows (median over 200 random draws).
+Best: the single best row in the set (row 112), out of 800 plans.
+way	score	better-than-share-of-plans	rank
+picker	0.3447	63.6%	2
+random	0.2206	94.0%	1
+best	0.1045	100.0%	0
+Rank 0 is best; ways that cannot be told apart share a rank.
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 38}

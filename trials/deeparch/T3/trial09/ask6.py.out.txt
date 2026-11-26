@@ -1,0 +1,8 @@
+Comparison of row 570 (a) and row 53 (b), training bill (lower is better)
+a: 1.045173168   b: 46.86000204
+Launch config A.
+Model-estimated cost change from switching the winner's value to the loser's:
+  conv_1_num_filters: a=0 b=1  (est. +44.46 cost if switched)
+  conv_1_filter_size: a=0 b=1  (est. +13.71 cost if switched)
+  conv_3_num_filters: a=0 b=1  (est. +1.727 cost if switched)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}]}

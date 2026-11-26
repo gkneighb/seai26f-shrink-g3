@@ -1,0 +1,5 @@
+Distance to smelly (0 = smelliest possible; lower is better):
+  my picker (goals of 12 rows looked at): row 102, 0.090, rank 0
+  best of 12 random rows [351, 84, 170, 95, 27, 158, 269, 324, 252, 50, 89, 93]: 0.090, rank 0
+  worst offender in codebase: row 0, 0.090, rank 0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 102}

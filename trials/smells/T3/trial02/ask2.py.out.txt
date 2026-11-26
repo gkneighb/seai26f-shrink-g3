@@ -1,0 +1,91 @@
+Trained on 356 labelled methods; guessing 89 new methods.
+Row 6: neither
+Row 9: neither
+Row 14: both long method and feature envy
+Row 21: both long method and feature envy
+Row 24: neither
+Row 28: neither
+Row 34: neither
+Row 36: neither
+Row 37: neither
+Row 43: neither
+Row 49: neither
+Row 65: neither
+Row 80: both long method and feature envy
+Row 92: long method
+Row 102: neither
+Row 106: neither
+Row 108: neither
+Row 109: neither
+Row 124: neither
+Row 135: both long method and feature envy
+Row 141: long method
+Row 142: long method
+Row 145: neither
+Row 149: long method
+Row 157: feature envy
+Row 165: neither
+Row 168: feature envy
+Row 176: neither
+Row 177: neither
+Row 178: neither
+Row 187: both long method and feature envy
+Row 189: long method
+Row 190: feature envy
+Row 191: neither
+Row 193: feature envy
+Row 198: long method
+Row 205: both long method and feature envy
+Row 206: neither
+Row 213: neither
+Row 215: neither
+Row 220: neither
+Row 221: neither
+Row 225: both long method and feature envy
+Row 230: neither
+Row 231: neither
+Row 241: neither
+Row 243: long method
+Row 246: both long method and feature envy
+Row 248: long method
+Row 249: neither
+Row 260: both long method and feature envy
+Row 261: neither
+Row 264: both long method and feature envy
+Row 272: neither
+Row 275: neither
+Row 277: long method
+Row 282: feature envy
+Row 283: both long method and feature envy
+Row 285: long method
+Row 286: both long method and feature envy
+Row 290: neither
+Row 295: neither
+Row 296: neither
+Row 311: long method
+Row 312: neither
+Row 322: both long method and feature envy
+Row 323: both long method and feature envy
+Row 330: neither
+Row 331: neither
+Row 340: neither
+Row 350: neither
+Row 351: both long method and feature envy
+Row 352: both long method and feature envy
+Row 358: both long method and feature envy
+Row 364: feature envy
+Row 368: neither
+Row 371: both long method and feature envy
+Row 382: neither
+Row 384: both long method and feature envy
+Row 387: neither
+Row 393: neither
+Row 396: neither
+Row 398: neither
+Row 404: neither
+Row 418: neither
+Row 423: neither
+Row 435: neither
+Row 436: long method
+Row 442: neither
+RESULT {"guesses": {"6": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "9": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "14": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "21": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "24": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "28": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "34": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "36": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "37": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "43": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "49": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "65": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "80": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "92": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "102": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "106": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "108": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "109": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "124": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "135": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "141": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "142": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "145": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "149": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "157": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "165": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "168": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "176": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "177": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "178": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "187": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "189": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "190": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "191": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "193": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "198": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "205": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "206": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "213": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "215": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "220": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "221": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "225": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "230": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "231": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "241": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "243": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "246": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "248": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "249": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "260": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "261": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "264": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "272": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "275": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "277": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "282": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "283": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "285": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "286": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "290": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "295": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "296": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "311": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "312": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "322": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "323": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "330": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "331": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "340": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "350": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "351": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "352": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "358": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "364": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "368": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "371": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "382": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "384": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "387": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "393": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "396": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "398": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "404": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "418": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "423": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "435": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "436": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "442": {"Is_LM+": 0.0, "Is_FE+": 0.0}}}

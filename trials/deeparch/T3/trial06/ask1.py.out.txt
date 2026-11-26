@@ -1,0 +1,7 @@
+Cheapest past training configs (lowest bill):
+row 579 bill 1.045173168
+row 207 bill 1.054672718
+row 516 bill 1.056939363
+row 387 bill 1.059725046
+row 114 bill 1.083545923
+RESULT {"best": [579, 207, 516, 387, 114]}

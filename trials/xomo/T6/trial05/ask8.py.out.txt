@@ -1,0 +1,5 @@
+Riskiest-quarter cut-off: RISKS- >= 4.558; this plan: 5.898
+Model-estimated risk of current plan: 4.351
+  change PMAT: 1.032 -> 1.009
+Model-estimated risk after change: 4.351
+RESULT {"changes": {"PMAT": 1.009}}

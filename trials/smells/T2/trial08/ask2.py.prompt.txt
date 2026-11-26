@@ -1,0 +1,88 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def num(v):
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return None
+
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = [row for row in r if row]
+    return header, rows
+
+
+def score_rows(header, rows):
+    goals = [i for i, h in enumerate(header) if h.endswith("+")]
+    ignore = {i for i, h in enumerate(header) if h.endswith("X")}
+    feats = [i for i, h in enumerate(header)
+             if i not in goals and i not in ignore and h[:1].isupper()]
+    # column stats for feature normalisation
+    cols = {}
+    for i in feats:
+        vals = [num(r[i]) for r in rows if i < len(r)]
+        vals = [v for v in vals if v is not None]
+        if vals:
+            cols[i] = (min(vals), max(vals))
+    # smell-related features: size/complexity/coupling
+    names = {"LOC_method", "CYCLO_method", "ATFD_method", "FDP_method",
+             "MAXNESTING_method", "CC_method", "CM_method", "NOLV_method",
+             "FANOUT_method", "CINT_method", "CDISP_method", "NOP_method",
+             "CFNAMM_method", "CLNAMM_method"}
+    use = [i for i in cols if header[i] in names]
+    scores = []
+    for n, r in enumerate(rows):
+        s = 0.0
+        for g in goals:
+            v = num(r[g]) if g < len(r) else None
+            if v:
+                s += 10 * v
+        for i in use:
+            v = num(r[i]) if i < len(r) else None
+            if v is None:
+                continue
+            lo, hi = cols[i]
+            if hi > lo:
+                s += (v - lo) / (hi - lo)
+        scores.append((s, n))
+    scores.sort(key=lambda t: (-t[0], t[1]))
+    return scores, goals
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    scores, goals = score_rows(header, rows)
+    top = scores[:5]
+    print("Smelliest methods (row numbers, score); rows flagged LM+/FE+ rank first, "
+          "ties broken by size/complexity/coupling metrics:")
+    for s, n in top:
+        flags = [header[g] for g in goals
+                 if g < len(rows[n]) and num(rows[n][g])]
+        print(f"row {n}: score {s:.2f} flags {flags}")
+    print("RESULT " + json.dumps({"best": [n for _, n in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "A new method just landed in a PR. Before I read it, guess whether it's a long method, has feature envy, or both."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

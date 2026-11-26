@@ -1,0 +1,7 @@
+Goals summed per method: Is_LM+, Is_FE+
+Rows considered: 356
+Picker looked at goals of 12 rows chosen by a smell heuristic; picked row 75 (value 2.0)
+Best of 12 random rows: row 248 (value 2.0)
+Best row in codebase: row 0 (value 2.0)
+Rank (0 = best): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 75}

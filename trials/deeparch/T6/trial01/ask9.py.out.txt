@@ -1,0 +1,8 @@
+Runs whose bill least fits their settings (vs. similar runs):
+row, actual bill, expected bill, gap
+728 32.52844572 138.8228 106.2943
+112 106.0003526 11.5999 94.4005
+372 28.55793142 113.2174 84.6594
+420 8.409592867 89.2975 80.8879
+124 104.4937372 24.7974 79.6963
+RESULT {"strange": [728, 112, 372, 420, 124]}

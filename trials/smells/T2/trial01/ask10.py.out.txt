@@ -1,0 +1,7 @@
+Picker's twelve (code metrics only): [267, 101, 33, 298, 0, 180, 239, 158, 16, 307, 254, 330]
+Random twelve: [240, 93, 296, 155, 102, 209, 135, 272, 125, 325, 255, 181]
+Picker's chosen row 267: smell flags=2
+Best of random twelve (row 296): smell flags=2
+Worst offender in whole codebase (row 0): smell flags=2
+Ranks (0 is best, ties share a rank): picker=0, random=0, best=0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 267}

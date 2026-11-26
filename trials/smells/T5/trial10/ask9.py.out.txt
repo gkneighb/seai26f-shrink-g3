@@ -1,0 +1,7 @@
+Strangest methods (mean x-distance to a sample of the codebase; higher = more unlike the rest):
+  row 256  score 0.4
+  row 331  score 0.38
+  row 78  score 0.38
+  row 194  score 0.37
+  row 344  score 0.36
+RESULT {"strange": [256, 331, 78, 194, 344]}

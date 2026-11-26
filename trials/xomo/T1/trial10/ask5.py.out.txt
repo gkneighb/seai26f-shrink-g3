@@ -1,0 +1,9 @@
+Bad plans (worst quartile on combined normalised goals): 199 of 800
+Factors most common among bad plans:
+  SCED in [1, 2.014] (score 0.348)
+  PMAT in [1.006, 2.8] (score 0.333)
+  LTEx in [2.002, 3.138] (score 0.272)
+  KLOC in [83.812, 124.734] (score 0.260)
+  TIME in [3.555, 5.995] (score 0.244)
+  RUSE in [2.558, 4] (score 0.225)
+RESULT {"factors": [{"column": "SCED", "lo": 1.0, "hi": 2.014}, {"column": "PMAT", "lo": 1.006, "hi": 2.8}, {"column": "LTEx", "lo": 2.002, "hi": 3.138}, {"column": "KLOC", "lo": 83.812, "hi": 124.734}, {"column": "TIME", "lo": 3.555, "hi": 5.995}, {"column": "RUSE", "lo": 2.558, "hi": 4.0}]}

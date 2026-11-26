@@ -1,0 +1,6 @@
+Distance to ideal (0 = best) over all goals: plan A 0.105, plan B 0.647
+The data supports backing plan A over plan B.
+- MONTHS-: plan A is lower (19.857 versus 27.278); lower is better.
+- EFFORT-: plan A is lower (437.3 versus 1287.125); lower is better.
+- DEFECTS-: plan A is lower (4912.834 versus 10680.94); lower is better.
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.278"}, {"column": "EFFORT-", "a": "437.3", "b": "1287.125"}, {"column": "DEFECTS-", "a": "4912.834", "b": "10680.94"}]}

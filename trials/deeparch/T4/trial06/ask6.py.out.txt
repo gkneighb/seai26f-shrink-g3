@@ -1,0 +1,8 @@
+Row a = 579, row b = 660.
+Bill: row a actual 1.045 (model estimate 1.343); row b actual 46.75 (model estimate 45.46).
+Launch row 579 (option a): lower expected training bill (1.045 vs 46.75).
+Settings that explain the difference (estimated by swapping each setting in a random forest trained on the other runs):
+  conv_1_num_filters: a=0, b=1 (accounts for about 30.6 of bill)
+  conv_3_num_filters: a=0, b=1 (accounts for about 7.65 of bill)
+  batch_size: a=0, b=1 (accounts for about 6.25 of bill)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

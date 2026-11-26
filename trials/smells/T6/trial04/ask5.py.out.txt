@@ -1,0 +1,7 @@
+163 of 356 labelled methods are smelly (goals: Is_LM+, Is_FE+)
+Best (smelliest) leaf: 4 methods, mean distance to smelly 0.088
+Smelly methods are characterised by:
+  NOAV_method in [19, 179]
+  FDP_method in [5, 13]
+  NOP_method in [0, 0]
+RESULT {"factors": [{"column": "NOAV_method", "lo": 19, "hi": 179}, {"column": "FDP_method", "lo": 5, "hi": 13}, {"column": "NOP_method", "lo": 0, "hi": 0}]}

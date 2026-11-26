@@ -1,0 +1,7 @@
+Typical (median) bill: 46.7176
+Row 416: current bill 170.7705 (model estimate 165.2590)
+Smallest recommended change:
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+Expected bill after change: 34.7268 (under 46.7176)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

@@ -1,0 +1,9 @@
+Analysed 361 methods using 46 numeric features.
+Strangest methods (combined isolation forest + Mahalanobis rank):
+  row 40: iso=0.629 maha=18.0; most unusual: Number_final_methods=547 (median 0), Number_package_visibility_methods=274 (median 0), Num_static_attributes=190 (median 1)
+  row 54: iso=0.682 maha=18.0; most unusual: Number_final_not_static_methods=531 (median 0), Number_package_visibility_methods=227 (median 0), Number_not_abstract_not_final_methods=897 (median 9)
+  row 289: iso=0.619 maha=18.1; most unusual: Number_not_abstract_not_final_methods=1043 (median 9), Number_final_static_methods=165 (median 0), ATFD_method=143 (median 1)
+  row 341: iso=0.603 maha=17.2; most unusual: Number_protected_visibility_attributes=217 (median 0), Number_standard_design_methods=1037 (median 8), Num_static_attributes=153 (median 1)
+  row 196: iso=0.595 maha=12.6; most unusual: Number_final_methods=125 (median 0), Num_final_attributes=65 (median 0), Num_final_static_attributes=65 (median 0)
+These rows are structurally unlike the rest (extreme size, complexity or coupling); inspect them to see whether they are generated code.
+RESULT {"strange": [40, 54, 289, 341, 196]}

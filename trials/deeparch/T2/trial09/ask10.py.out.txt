@@ -1,0 +1,5 @@
+Picker looked at 12 rows and chose row 393 (bill 12.88).
+Best of 12 random rows: bill 1.086 (rows [10, 127, 165, 198, 276, 305, 377, 382, 426, 446, 579, 750]).
+Cheapest config in the data: row 570, bill 1.045.
+Ranks (0 is best): {'picker': 2, 'random': 1, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 393}

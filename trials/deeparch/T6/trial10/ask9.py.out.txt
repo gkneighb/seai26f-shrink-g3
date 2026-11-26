@@ -1,0 +1,7 @@
+Runs whose bill least fits their settings (actual vs neighbour-predicted):
+  row 503: bill 1.237, expected about 127.2
+  row 181: bill 1.102, expected about 96.02
+  row 734: bill 32.53, expected about 127.1
+  row 420: bill 8.41, expected about 101.2
+  row 111: bill 30.16, expected about 110.4
+RESULT {"strange": [503, 181, 734, 420, 111]}

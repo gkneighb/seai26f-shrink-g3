@@ -1,0 +1,4 @@
+Row 428: risk 5.898; riskiest quarter starts at 4.558 (200 of 800 plans). Model estimate for current plan: 3.625
+Change ETAT: 5.323 -> 5.322
+Estimated risk after change: 3.625 (gets out of the riskiest quarter).
+RESULT {"changes": {"ETAT": 5.322}}

@@ -1,0 +1,7 @@
+Distance to heaven (0 = best), over 20 trials:
+  picker (<=12 labels): mean 0.0795
+  12 random rows (best of them): mean 0.1022
+  best row in codebase: 0.0795
+Ranks (0 = best): {'best': 0, 'picker': 0, 'random': 0}
+Picker chose row 102
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 102}

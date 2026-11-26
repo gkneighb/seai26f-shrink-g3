@@ -1,0 +1,208 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rd = csv.reader(f)
+        header = [h.strip() for h in next(rd)]
+        rows = [r for r in rd if r]
+    return header, rows
+
+
+def goal_indexes(header):
+    return [i for i, h in enumerate(header) if h.endswith("-") and not h.endswith("X")]
+
+
+def score_rows(header, rows, allowed=None):
+    gi = goal_indexes(header)
+    data = {}
+    for n, r in enumerate(rows):
+        if allowed is not None and n not in allowed:
+            continue
+        try:
+            vals = []
+            for i in gi:
+                v = r[i].strip()
+                if v == "?" or v == "":
+                    raise ValueError
+                vals.append(float(v))
+            data[n] = vals
+        except (ValueError, IndexError):
+            continue
+    if not data:
+        return [], gi, data
+    lo = [min(v[k] for v in data.values()) for k in range(len(gi))]
+    hi = [max(v[k] for v in data.values()) for k in range(len(gi))]
+    scored = []
+    for n, v in data.items():
+        norm = [(v[k] - lo[k]) / (hi[k] - lo[k]) if hi[k] > lo[k] else 0.0
+                for k in range(len(gi))]
+        d = (sum(x * x for x in norm) / len(norm)) ** 0.5
+        scored.append((d, n))
+    scored.sort()
+    return scored, gi, data
+
+
+def main():
+    path = sys.argv[1]
+    allowed = None
+    if len(sys.argv) > 2:
+        try:
+            allowed = set(int(a) for a in sys.argv[2:])
+        except ValueError:
+            allowed = None
+    header, rows = load(path)
+    scored, gi, data = score_rows(header, rows, allowed)
+    print("Plans ranked by closeness to the ideal (minimum) on all of:",
+          ", ".join(header[i] for i in gi))
+    print("Score = normalised root-mean-square distance to ideal (0 is best).")
+    best = [n for _, n in scored[:5]]
+    for d, n in scored[:5]:
+        vals = ", ".join("%s=%g" % (header[i], v) for i, v in zip(gi, data[n]))
+        print("row %d: score %.3f; %s" % (n, d, vals))
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, goal_indexes
+
+
+def num(v):
+    try:
+        return float(v.strip())
+    except (ValueError, AttributeError):
+        return None
+
+
+def feature_indexes(header, gi):
+    return [i for i, h in enumerate(header)
+            if i not in gi and not h.endswith("X") and not h.endswith("+")]
+
+
+def is_missing(v):
+    return v is None or v.strip() in ("?", "")
+
+
+def build(header, rows, gi):
+    train = {}
+    for n, r in enumerate(rows):
+        vals = [num(r[i]) if i < len(r) else None for i in gi]
+        if all(v is not None for v in vals):
+            train[n] = vals
+    return train
+
+
+def col_ranges(rows, fi, header):
+    rng = {}
+    for i in fi:
+        if header[i][:1].isupper():
+            xs = [num(r[i]) for r in rows if i < len(r) and num(r[i]) is not None]
+            if xs:
+                rng[i] = (min(xs), max(xs))
+    return rng
+
+
+def dist(a, b, fi, header, rng):
+    tot = 0.0
+    cnt = 0
+    for i in fi:
+        x = a[i] if i < len(a) else "?"
+        y = b[i] if i < len(b) else "?"
+        if header[i][:1].isupper():
+            if i not in rng:
+                continue
+            p, q = num(x), num(y)
+            if p is None or q is None:
+                d = 1.0
+            else:
+                lo, hi = rng[i]
+                d = abs(p - q) / (hi - lo) if hi > lo else 0.0
+        else:
+            if is_missing(x) or is_missing(y):
+                d = 1.0
+            else:
+                d = 0.0 if x.strip() == y.strip() else 1.0
+        tot += d * d
+        cnt += 1
+    return (tot / cnt) ** 0.5 if cnt else 1.0
+
+
+def guess(header, rows, targets, k=5):
+    gi = goal_indexes(header)
+    fi = feature_indexes(header, gi)
+    train = build(header, rows, gi)
+    rng = col_ranges(rows, fi, header)
+    out = {}
+    for t in targets:
+        cands = []
+        for n, vals in train.items():
+            if n == t:
+                continue
+            cands.append((dist(rows[t], rows[n], fi, header, rng), n))
+        cands.sort()
+        near = cands[:k]
+        g = {}
+        if near:
+            ws = [1.0 / (d + 1e-3) for d, _ in near]
+            sw = sum(ws)
+            for j, i in enumerate(gi):
+                g[header[i]] = round(
+                    sum(w * train[n][j] for w, (_, n) in zip(ws, near)) / sw, 4)
+        else:
+            for i in gi:
+                g[header[i]] = 0
+        out[str(t)] = g
+    return out
+
+
+def find_targets(header, rows, args):
+    gi = goal_indexes(header)
+    if args:
+        try:
+            return [a for a in (int(x) for x in args) if 0 <= a < len(rows)]
+        except ValueError:
+            pass
+    t = []
+    for n, r in enumerate(rows):
+        if gi and all(i < len(r) and r[i].strip() == "?" for i in gi):
+            t.append(n)
+    return t
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    targets = find_targets(header, rows, sys.argv[2:])
+    guesses = guess(header, rows, targets)
+    print("Guesses for unestimated plans (distance-weighted average of the 5 most similar costed plans):")
+    for n, g in guesses.items():
+        print("row %s: %s" % (n, ", ".join("%s=%g" % (k, v) for k, v in g.items())))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

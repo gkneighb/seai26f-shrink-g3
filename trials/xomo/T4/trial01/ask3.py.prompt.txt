@@ -1,0 +1,158 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+import math
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [r for r in rows[1:] if any(c.strip() for c in r)]
+    return header, data
+
+
+def goal_indices(header):
+    return [i for i, h in enumerate(header) if h.endswith("-") and h[:1].isupper()]
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def rank(header, data, subset=None):
+    gi = goal_indices(header)
+    cand = []
+    for n, r in enumerate(data):
+        if subset is not None and n not in subset:
+            continue
+        vals = [to_num(r[i]) if i < len(r) else None for i in gi]
+        if any(v is None for v in vals):
+            continue
+        cand.append((n, vals))
+    if not cand:
+        return gi, []
+    lo = [min(c[1][k] for c in cand) for k in range(len(gi))]
+    hi = [max(c[1][k] for c in cand) for k in range(len(gi))]
+    scored = []
+    for n, vals in cand:
+        norm = [(v - lo[k]) / (hi[k] - lo[k]) if hi[k] > lo[k] else 0.0
+                for k, v in enumerate(vals)]
+        d = math.sqrt(sum(x * x for x in norm) / len(norm))
+        scored.append((d, n, vals))
+    scored.sort()
+    return gi, scored
+
+
+def main():
+    header, data = load(sys.argv[1])
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    gi, scored = rank(header, data, subset)
+    print("Plans closest to the ideal (lowest effort, months, defects, risk together):")
+    print("row  score  " + "  ".join(header[i] for i in gi))
+    for d, n, vals in scored[:5]:
+        print(n, round(d, 4), *[round(v, 2) for v in vals])
+    best = [n for _, n, _ in scored[:5]]
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+import numpy as np
+
+from ask1 import load, goal_indices, to_num
+
+
+def build(header, data):
+    gi = goal_indices(header)
+    feat = [i for i, h in enumerate(header)
+            if i not in gi and not h.endswith("X") and h[:1].isupper()]
+    return gi, feat
+
+
+def vec(row, feat):
+    return [to_num(row[i]) if i < len(row) else None for i in feat]
+
+
+def guess(header, data):
+    gi, feat = build(header, data)
+    train, test = [], []
+    for n, r in enumerate(data):
+        g = [to_num(r[i]) if i < len(r) else None for i in gi]
+        if all(v is None for v in g):
+            test.append(n)
+        elif all(v is not None for v in g):
+            train.append(n)
+    out = {}
+    if not test:
+        return out
+    X = np.array([[np.nan if v is None else v for v in vec(data[n], feat)] for n in train], float)
+    Y = np.array([[to_num(data[n][i]) for i in gi] for n in train], float)
+    Xt = np.array([[np.nan if v is None else v for v in vec(data[n], feat)] for n in test], float)
+    if len(train) == 0:
+        for n in test:
+            out[str(n)] = {header[i]: 0.0 for i in gi}
+        return out
+    med = np.nanmedian(X, axis=0)
+    med = np.where(np.isnan(med), 0.0, med)
+    X = np.where(np.isnan(X), med, X)
+    Xt = np.where(np.isnan(Xt), med, Xt)
+    preds = None
+    try:
+        from sklearn.ensemble import RandomForestRegressor
+        m = RandomForestRegressor(n_estimators=200, random_state=0, min_samples_leaf=2)
+        m.fit(X, Y)
+        preds = m.predict(Xt)
+    except Exception:
+        preds = np.tile(Y.mean(axis=0), (len(test), 1))
+    for k, n in enumerate(test):
+        out[str(n)] = {header[i]: float(preds[k][j]) for j, i in enumerate(gi)}
+    return out
+
+
+def main():
+    header, data = load(sys.argv[1])
+    g = guess(header, data)
+    print("Guessed goals for uncosted plans (random forest trained on costed rows):")
+    for n, d in g.items():
+        print(n, {k: round(v, 2) for k, v in d.items()})
+    print("RESULT " + json.dumps({"guesses": g}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

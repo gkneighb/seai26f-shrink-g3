@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked from code metrics only; no goal values were looked at):
+row 72: long-method signal 0.99, feature-envy signal 0.80
+row 248: long-method signal 0.97, feature-envy signal 0.79
+row 277: long-method signal 0.97, feature-envy signal 0.90
+row 34: long-method signal 0.97, feature-envy signal 0.74
+row 156: long-method signal 0.97, feature-envy signal 0.15
+row 220: long-method signal 0.96, feature-envy signal 0.86
+row 333: long-method signal 0.95, feature-envy signal 0.67
+row 351: long-method signal 0.95, feature-envy signal 0.46
+row 0: long-method signal 0.95, feature-envy signal 0.89
+row 71: long-method signal 0.95, feature-envy signal 0.60
+row 232: long-method signal 0.78, feature-envy signal 0.93
+row 162: long-method signal 0.93, feature-envy signal 0.55
+RESULT {"labelled": [], "picks": [72, 248, 277, 34, 156, 220, 333, 351, 0, 71, 232, 162]}

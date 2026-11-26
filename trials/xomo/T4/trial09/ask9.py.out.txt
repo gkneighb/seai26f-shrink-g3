@@ -1,0 +1,7 @@
+Plans whose goals least fit their inputs (out-of-fold model residuals, higher = stranger):
+  row 594: strangeness 56.38  EFFORT-=747.223, MONTHS-=24.001, DEFECTS-=6131.493, RISKS-=1.072
+  row 124: strangeness 50.59  EFFORT-=605.299, MONTHS-=22.323, DEFECTS-=6083.084, RISKS-=1.072
+  row 587: strangeness 23.63  EFFORT-=1840.423, MONTHS-=25.854, DEFECTS-=12333.687, RISKS-=5.898
+  row 77: strangeness 15.79  EFFORT-=819.931, MONTHS-=24.426, DEFECTS-=6874.611, RISKS-=2.413
+  row 216: strangeness 15.28  EFFORT-=961.19, MONTHS-=21.354, DEFECTS-=14164.358, RISKS-=5.362
+RESULT {"strange": [594, 124, 587, 77, 216]}

@@ -1,0 +1,8 @@
+Strangest methods (outliers vs. the rest of the codebase):
+row 298: score 1.992; most unusual: Number_abstract_methods=17, Number_final_static_methods=135, Number_package_visibility_methods=255, Num_final_static_attributes=192
+row 193: score 1.990; most unusual: Number_final_methods=125, Number_final_static_methods=64, Number_final_not_static_methods=61, Number_static_methods=64
+row 147: score 1.981; most unusual: MeMCL_method=7, Number_protected_visibility_attributes=257, MaMCL_method=8, CC_method=65
+row 80: score 1.981; most unusual: Number_final_static_methods=157, Num_static_not_final_attributes=63, IsStatic_method=3, Number_constructor_DefaultConstructor_methods=2
+row 315: score 1.981; most unusual: IsStatic_type=3, Number_protected_visibility_methods=141, CM_method=57, Number_constructor_DefaultConstructor_methods=2
+Extreme sizes/complexity with unusual structure may suggest generated code.
+RESULT {"strange": [298, 193, 147, 80, 315]}

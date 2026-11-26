@@ -1,0 +1,7 @@
+Methods farthest from the 'typical' method (centroid distance over the non-goal columns); unusual shape may hint at generated code.
+row 266  distance 0.331  LOC=381 CYCLO=150  Is_LM+=1, Is_FE+=1
+row 74  distance 0.314  LOC=1134 CYCLO=248  Is_LM+=1, Is_FE+=1
+row 337  distance 0.307  LOC=429 CYCLO=97  Is_LM+=1, Is_FE+=1
+row 120  distance 0.295  LOC=345 CYCLO=101  Is_LM+=1, Is_FE+=1
+row 281  distance 0.289  LOC=394 CYCLO=92  Is_LM+=1, Is_FE+=1
+RESULT {"strange": [266, 74, 337, 120, 281]}

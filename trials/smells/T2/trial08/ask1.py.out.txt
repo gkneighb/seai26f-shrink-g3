@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, score); rows flagged LM+/FE+ rank first, ties broken by size/complexity/coupling metrics:
+row 71: score 28.64 flags ['Is_LM+', 'Is_FE+']
+row 266: score 26.08 flags ['Is_LM+', 'Is_FE+']
+row 120: score 25.96 flags ['Is_LM+', 'Is_FE+']
+row 162: score 25.40 flags ['Is_LM+', 'Is_FE+']
+row 0: score 25.31 flags ['Is_LM+', 'Is_FE+']
+RESULT {"best": [71, 266, 120, 162, 0]}

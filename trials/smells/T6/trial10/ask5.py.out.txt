@@ -1,0 +1,9 @@
+Labelled methods: 356; base smell rate (either smell): 0.478
+Metric ranges most associated with smelly methods:
+ NOAV_method: {'lo': 14, 'hi': 179} -> smell rate 0.946 over 168 methods (score 0.941)
+ CYCLO_method: {'lo': 7, 'hi': 248} -> smell rate 0.943 over 159 methods (score 0.912)
+ LOC_method: {'lo': 30, 'hi': 1134} -> smell rate 0.906 over 170 methods (score 0.906)
+ MAXNESTING_method: {'lo': 3, 'hi': 11} -> smell rate 0.891 over 174 methods (score 0.901)
+ NOLV_method: {'lo': 9, 'hi': 148} -> smell rate 0.946 over 147 methods (score 0.877)
+ CINT_method: {'lo': 4, 'hi': 77} -> smell rate 0.916 over 155 methods (score 0.874)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 14, "hi": 179}, {"column": "CYCLO_method", "lo": 7, "hi": 248}, {"column": "LOC_method", "lo": 30, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 9, "hi": 148}, {"column": "CINT_method", "lo": 4, "hi": 77}]}

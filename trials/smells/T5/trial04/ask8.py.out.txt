@@ -1,0 +1,5 @@
+row 262 goals [1, 1] model [1.0, 1.0]
+Recommended minimal change:
+  ATFD_method: 41 -> 2
+  LOC_method: 381 -> 58
+RESULT {"changes": {"ATFD_method": 2, "LOC_method": 58}}

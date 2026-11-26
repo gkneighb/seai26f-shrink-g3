@@ -1,0 +1,8 @@
+Bad plans = worst quarter overall on effort, months, defects and risk (200 plans). Factors they share most (most important first):
+PMAT in 1.006..2.072: 300 plans, 47% of them are bad (vs 25% overall)
+SCED in 1.001..1.515: 200 plans, 46% of them are bad (vs 25% overall)
+LTEx in 2.0..2.963: 401 plans, 36% of them are bad (vs 25% overall)
+KLOC in 106.398..124.927: 300 plans, 36% of them are bad (vs 25% overall)
+TIME in 5.647..5.995: 100 plans, 38% of them are bad (vs 25% overall)
+TEAM in 2.386..2.639: 201 plans, 34% of them are bad (vs 25% overall)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.072}, {"column": "SCED", "lo": 1.001, "hi": 1.515}, {"column": "LTEx", "lo": 2.0, "hi": 2.963}, {"column": "KLOC", "lo": 106.398, "hi": 124.927}, {"column": "TIME", "lo": 5.647, "hi": 5.995}, {"column": "TEAM", "lo": 2.386, "hi": 2.639}]}

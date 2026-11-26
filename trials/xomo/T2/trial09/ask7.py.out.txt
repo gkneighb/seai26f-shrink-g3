@@ -1,0 +1,16 @@
+Reviewed 12 plans, chosen by spreading over dissimilar plans first, then following the most promising neighbours.
+Ranking of reviewed plans (score = distance to ideal, 0 is best):
+row 19: score 0.314; EFFORT-=610.133, MONTHS-=18.184, DEFECTS-=4539.2, RISKS-=4.021
+row 423: score 0.356; EFFORT-=819.618, MONTHS-=20.578, DEFECTS-=3261.23, RISKS-=4.021
+row 733: score 0.383; EFFORT-=842.298, MONTHS-=20.466, DEFECTS-=5660.76, RISKS-=4.021
+row 109: score 0.384; EFFORT-=797.435, MONTHS-=23.513, DEFECTS-=6722.83, RISKS-=1.072
+row 723: score 0.390; EFFORT-=751.169, MONTHS-=24.192, DEFECTS-=3623.11, RISKS-=2.413
+row 702: score 0.415; EFFORT-=817.543, MONTHS-=20.421, DEFECTS-=7154.83, RISKS-=4.021
+row 43: score 0.490; EFFORT-=811.214, MONTHS-=20.203, DEFECTS-=8401.38, RISKS-=4.558
+row 345: score 0.519; EFFORT-=843.247, MONTHS-=20.445, DEFECTS-=9949.86, RISKS-=4.021
+row 317: score 0.537; EFFORT-=1046.39, MONTHS-=21.723, DEFECTS-=8674.65, RISKS-=4.021
+row 0: score 0.597; EFFORT-=976.785, MONTHS-=26.629, DEFECTS-=7132.11, RISKS-=2.413
+row 360: score 0.601; EFFORT-=779.967, MONTHS-=20.64, DEFECTS-=8340.83, RISKS-=5.898
+row 382: score 1.000; EFFORT-=1506.91, MONTHS-=26.653, DEFECTS-=12174.3, RISKS-=5.898
+Best of the twelve: row 19
+RESULT {"labelled": [0, 317, 345, 723, 382, 423, 733, 702, 19, 360, 109, 43], "picks": [19, 423, 733, 109, 723, 702, 43, 345, 317, 0, 360, 382]}

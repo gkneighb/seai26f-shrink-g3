@@ -1,0 +1,8 @@
+Bad plans = worst quarter by distance to heaven over ['EFFORT-', 'MONTHS-', 'DEFECTS-', 'RISKS-'] (800 plans, base rate 0.25)
+PMAT in 1.006..1.863         bad rate 0.44 (n=245), covers 54% of bad plans
+KLOC in 109.537..124.927     bad rate 0.42 (n=240), covers 50% of bad plans
+LTEx in 2.0..2.374           bad rate 0.41 (n=165), covers 34% of bad plans
+TIME in 5.345..5.995         bad rate 0.38 (n=164), covers 32% of bad plans
+RESL in 1.003..1.588         bad rate 0.35 (n=231), covers 40% of bad plans
+SCED in 1.0..1.832           bad rate 0.33 (n=326), covers 55% of bad plans
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 1.863}, {"column": "KLOC", "lo": 109.537, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.374}, {"column": "TIME", "lo": 5.345, "hi": 5.995}, {"column": "RESL", "lo": 1.003, "hi": 1.588}, {"column": "SCED", "lo": 1.0, "hi": 1.832}]}

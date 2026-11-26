@@ -1,0 +1,6 @@
+typical (median) Aws-theano- = 46.97797525
+row 422 cost = 170.7705431
+smallest change found (from an observed run costing 46.59075665):
+  conv_2_num_filters: 1 -> 0
+  conv_3_num_filters: 1 -> 0
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_3_num_filters": 0}}

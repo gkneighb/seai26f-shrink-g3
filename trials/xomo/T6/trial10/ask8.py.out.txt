@@ -1,0 +1,3 @@
+Riskiest quarter starts at RISKS- >= 4.558; this plan's predicted risk is 4.270
+Smallest change found: {'STOR': 4.971} -> predicted risk 4.270 (outside the riskiest quarter)
+RESULT {"changes": {"STOR": 4.971}}

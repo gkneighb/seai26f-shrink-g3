@@ -1,0 +1,7 @@
+Picker looked at the bill of 12 rows and recommended 12 runs.
+Best bill among picker's twelve: 12.6310
+Best bill among twelve random configs (median of draws): 2.6460
+Cheapest config ever seen: 1.0452
+Chosen row: 632
+Ranks (0 best): {'picker': 2, 'random': 1, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 632}

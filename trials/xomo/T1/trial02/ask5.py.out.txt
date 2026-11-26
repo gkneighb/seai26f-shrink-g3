@@ -1,0 +1,9 @@
+Rows: 800; 'bad' = worst quarter (200 rows) by mean normalised EFFORT-, MONTHS-, DEFECTS-, RISKS- (all minimised).
+Settings most common among the bad plans (vs the rest):
+  PMAT in [1.006, 2.92]: 180 of 200 bad plans, 332 of 600 others
+  SCED in [1.001, 2.105]: 170 of 200 bad plans, 271 of 600 others
+  KLOC in [79.195, 124.855]: 194 of 200 bad plans, 532 of 600 others
+  RESL in [1.003, 2.838]: 189 of 200 bad plans, 539 of 600 others
+  RUSE in [2.167, 4]: 188 of 200 bad plans, 536 of 600 others
+  ETAT in [1.002, 5.565]: 188 of 200 bad plans, 541 of 600 others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.92}, {"column": "SCED", "lo": 1.001, "hi": 2.105}, {"column": "KLOC", "lo": 79.195, "hi": 124.855}, {"column": "RESL", "lo": 1.003, "hi": 2.838}, {"column": "RUSE", "lo": 2.167, "hi": 4.0}, {"column": "ETAT", "lo": 1.002, "hi": 5.565}]}

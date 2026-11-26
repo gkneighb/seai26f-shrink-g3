@@ -1,0 +1,15 @@
+Recommended plans for full cost review (best first):
+  row 652: score 0.252 (reviewed goals)
+  row 504: score 0.273 (reviewed goals)
+  row 37: score 0.347 (reviewed goals)
+  row 472: score 0.365 (predicted)
+  row 694: score 0.373 (predicted)
+  row 226: score 0.373 (predicted)
+  row 32: score 0.375 (predicted)
+  row 495: score 0.380 (predicted)
+  row 367: score 0.386 (predicted)
+  row 462: score 0.394 (predicted)
+  row 398: score 0.399 (predicted)
+  row 209: score 0.404 (predicted)
+Goals were looked at for 12 rows.
+RESULT {"labelled": [377, 669, 648, 578, 37, 160, 240, 317, 652, 369, 504, 582], "picks": [652, 504, 37, 472, 694, 226, 32, 495, 367, 462, 398, 209]}

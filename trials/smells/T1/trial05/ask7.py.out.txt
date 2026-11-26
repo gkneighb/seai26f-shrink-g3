@@ -1,0 +1,14 @@
+Twelve methods to deep-review (best first), ranked by size/complexity/envy metrics, then checked against labels:
+row 267: heuristic=6.64 smells_found=2
+row 0: heuristic=6.59 smells_found=2
+row 121: heuristic=6.54 smells_found=2
+row 65: heuristic=6.43 smells_found=2
+row 209: heuristic=6.42 smells_found=2
+row 265: heuristic=6.24 smells_found=2
+row 92: heuristic=6.23 smells_found=2
+row 228: heuristic=6.22 smells_found=2
+row 180: heuristic=6.18 smells_found=2
+row 14: heuristic=6.14 smells_found=2
+row 236: heuristic=6.14 smells_found=2
+row 158: heuristic=6.11 smells_found=2
+RESULT {"labelled": [267, 0, 121, 65, 209, 265, 92, 228, 180, 14, 236, 158], "picks": [267, 0, 121, 65, 209, 265, 92, 228, 180, 14, 236, 158]}

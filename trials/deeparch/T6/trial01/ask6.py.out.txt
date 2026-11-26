@@ -1,0 +1,7 @@
+Row a (573): Aws-theano- = 1.045173168
+Row b (658): Aws-theano- = 46.41188264
+Launch row a: lower bill. Reasons:
+  conv_2_num_filters: a=0 b=1 (similar runs in the winner's range average 50 less)
+  conv_3_filter_size: a=0 b=1 (similar runs in the winner's range average 18.97 less)
+  batch_size: a=0 b=1 (similar runs in the winner's range average 5.515 less)
+RESULT {"better": "a", "reasons": [{"column": "conv_2_num_filters", "a": 0, "b": 1}, {"column": "conv_3_filter_size", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}]}

@@ -1,0 +1,7 @@
+rows=800 expensive=200 (base rate 0.25)
+conv_2_num_filters in [1, 1]: 50% of rows there are expensive, covers 100% of expensive
+conv_1_num_filters in [1, 1]: 39% of rows there are expensive, covers 76% of expensive
+conv_3_num_filters in [1, 1]: 36% of rows there are expensive, covers 70% of expensive
+conv_2_filter_size in [1, 1]: 32% of rows there are expensive, covers 63% of expensive
+conv_3_filter_size in [1, 1]: 32% of rows there are expensive, covers 62% of expensive
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_3_filter_size", "value": 1}]}

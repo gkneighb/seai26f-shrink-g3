@@ -1,0 +1,8 @@
+800 plans; 'bad' = worst 200 by combined normalised effort, months, defects, risks (base rate 0.25).
+Conditions most common among the bad plans:
+  SCED in [1.0, 1.9994999999999998]: 43% of matching plans are bad (vs 25%), covers 86% of bad plans
+  PMAT in [1.006, 2.193]: 44% of matching plans are bad (vs 25%), covers 70% of bad plans
+  LTEx in [2.0, 2.9749999999999996]: 34% of matching plans are bad (vs 25%), covers 69% of bad plans
+  KLOC in [94.8416, 124.927]: 32% of matching plans are bad (vs 25%), covers 77% of bad plans
+  TIME in [4.4505, 5.995]: 33% of matching plans are bad (vs 25%), covers 66% of bad plans
+RESULT {"factors": [{"column": "SCED", "lo": 1.0, "hi": 1.9994999999999998}, {"column": "PMAT", "lo": 1.006, "hi": 2.193}, {"column": "LTEx", "lo": 2.0, "hi": 2.9749999999999996}, {"column": "KLOC", "lo": 94.8416, "hi": 124.927}, {"column": "TIME", "lo": 4.4505, "hi": 5.995}]}

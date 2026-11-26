@@ -1,0 +1,9 @@
+Plan A = row 114, plan B = row 683.
+Combined distance to ideal (lower is better): A=0.0996, B=0.3784.
+Plan A (row 114) is the better plan.
+Reasons:
+  - EFFORT- is lower in the better plan (437.3 vs 758.464).
+  - DEFECTS- is lower in the better plan (4912.834 vs 13805.015).
+  - RISKS- is lower in the better plan (1.072 vs 4.021).
+  - SCED: the weaker plan has 1.034, a setting where 43% of 334 similar historical plans were in the worst quarter; the better plan has 2.999.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "758.464"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13805.015"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "SCED", "a": "2.999", "b": "1.034"}]}

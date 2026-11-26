@@ -1,0 +1,114 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def num(v):
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return None
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = [r for r in reader if r]
+    return header, rows
+
+
+def percentile_ranks(values):
+    idx = [i for i, v in enumerate(values) if v is not None]
+    idx.sort(key=lambda i: values[i])
+    out = [0.0] * len(values)
+    n = max(len(idx) - 1, 1)
+    pos = 0
+    while pos < len(idx):
+        end = pos
+        while end + 1 < len(idx) and values[idx[end + 1]] == values[idx[pos]]:
+            end += 1
+        r = (pos + end) / 2 / n
+        for k in range(pos, end + 1):
+            out[idx[k]] = r
+        pos = end + 1
+    return out
+
+
+def rank_rows(header, rows, candidates):
+    col = {h: i for i, h in enumerate(header)}
+
+    def get(r, name):
+        i = col.get(name)
+        if i is None or i >= len(rows[r]):
+            return None
+        return num(rows[r][i])
+
+    heur_cols = ["LOC_method", "CYCLO_method", "ATFD_method", "MAXNESTING_method",
+                 "FANOUT_method", "CINT_method", "FDP_method", "NOLV_method"]
+    heur = {r: 0.0 for r in candidates}
+    for name in heur_cols:
+        if name not in col:
+            continue
+        vals = [get(r, name) for r in candidates]
+        pr = percentile_ranks(vals)
+        for r, p in zip(candidates, pr):
+            heur[r] += p
+    scored = []
+    for r in candidates:
+        lm = get(r, "Is_LM+") or 0.0
+        fe = get(r, "Is_FE+") or 0.0
+        scored.append((lm + fe, heur[r], r, lm, fe))
+    scored.sort(key=lambda t: (-t[0], -t[1], t[2]))
+    return scored
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    candidates = list(range(len(rows)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    k = int(p)
+                except ValueError:
+                    continue
+                if 0 <= k < len(rows):
+                    sel.append(k)
+        if sel:
+            candidates = sel
+    scored = rank_rows(header, rows, candidates)
+    top = scored[:5]
+    print("Smelliest methods (ranked by Is_LM+ and Is_FE+ flags, ties broken by "
+          "size/complexity/coupling metrics):")
+    col = {h: i for i, h in enumerate(header)}
+    for s, h, r, lm, fe in top:
+        loc = rows[r][col["LOC_method"]] if "LOC_method" in col else "?"
+        cyc = rows[r][col["CYCLO_method"]] if "CYCLO_method" in col else "?"
+        atfd = rows[r][col["ATFD_method"]] if "ATFD_method" in col else "?"
+        print(f"row {r}: LM={lm:g} FE={fe:g} LOC={loc} CYCLO={cyc} ATFD={atfd}")
+    print("RESULT " + json.dumps({"best": [t[2] for t in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "A new method just landed in a PR. Before I read it, guess whether it's a long method, has feature envy, or both."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

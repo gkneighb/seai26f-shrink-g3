@@ -1,0 +1,7 @@
+Distance to heaven (lower is better), 20 repeats each:
+  picker (<=12 labelled rows): mean 0.2079
+  best of 12 random rows:      mean 0.2516
+  true best row (row 501):      0.0908
+Ranks (0 best, ties share): {'best': 0, 'picker': 1, 'random': 2}
+Picker chose row 419
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 419}

@@ -1,0 +1,4 @@
+Deep-review these 12 methods (row numbers, best first):
+102, 138, 20, 0, 299, 211, 57, 252, 16, 286, 11, 126
+(looked at goals of 12 rows)
+RESULT {"labelled": [179, 102, 20, 272, 138, 0, 68, 271, 151, 194, 23, 50], "picks": [102, 138, 20, 0, 299, 211, 57, 252, 16, 286, 11, 126]}

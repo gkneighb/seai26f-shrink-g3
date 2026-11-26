@@ -1,0 +1,11 @@
+Row 155 (a) vs row 144 (b): row a is the smellier method.
+Flagged more strongly because of these differences:
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+  MAXNESTING_method: a=8 b=1
+  Number_constructor_DefaultConstructor_methods: a=0 b=1
+  CYCLO_method: a=44 b=1
+  LOC_method: a=208 b=7
+  NOLV_method: a=29 b=2
+To act: reduce the metrics above (length, complexity, foreign data access) in the smellier method, e.g. by splitting it or moving logic to the class whose data it uses.
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": 1, "b": 0}, {"column": "Is_FE+", "a": 1, "b": 0}, {"column": "MAXNESTING_method", "a": 8, "b": 1}, {"column": "Number_constructor_DefaultConstructor_methods", "a": 0, "b": 1}, {"column": "CYCLO_method", "a": 44, "b": 1}, {"column": "LOC_method", "a": 208, "b": 7}, {"column": "NOLV_method", "a": 29, "b": 2}]}

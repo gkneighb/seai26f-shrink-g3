@@ -1,0 +1,6 @@
+Rows with LOC_method > 50: 151; others: 205
+ Is_LM+: >50 lines 0.907, <=50 lines 0.000
+ Is_FE+: >50 lines 0.603, <=50 lines 0.127
+Over 50 lines vs the rest: DIFFERENT
+Coin check (heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

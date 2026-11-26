@@ -1,0 +1,8 @@
+Row a (579): bill = 1.0452
+Row b (660): bill = 46.7512
+Launch row 579 (a): it has the lower expected training bill.
+Settings that differ and drive the gap:
+- conv_1_num_filters: a=0, b=1 (correlation with bill +0.48)
+- conv_3_num_filters: a=0, b=1 (correlation with bill +0.29)
+- log_epsilon: a=0, b=1 (correlation with bill +0.05)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "log_epsilon", "a": "0", "b": "1"}]}

@@ -1,0 +1,4 @@
+Row 155 goals: {'Is_LM+': 1.0, 'Is_FE+': 1.0}
+Change CYCLO_method: 44 -> 3
+Predicted to un-flag both Is_LM+ and Is_FE+ (model estimate from similar methods).
+RESULT {"changes": {"CYCLO_method": 3}}

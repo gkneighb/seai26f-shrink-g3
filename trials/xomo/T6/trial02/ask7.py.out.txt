@@ -1,0 +1,15 @@
+Send these 12 plans for full cost review (best first):
+row 709  d2h~0.3454 (costed)
+row 432  d2h~0.3750 (costed)
+row 280  d2h~0.3978 (predicted)
+row 499  d2h~0.3982 (predicted)
+row 342  d2h~0.3985 (predicted)
+row 438  d2h~0.3988 (predicted)
+row 67  d2h~0.3990 (predicted)
+row 21  d2h~0.3991 (predicted)
+row 546  d2h~0.3993 (predicted)
+row 54  d2h~0.3995 (predicted)
+row 201  d2h~0.3995 (predicted)
+row 699  d2h~0.3996 (predicted)
+Goals were looked at for only 8 rows: [147, 709, 704, 640, 432, 688, 756, 581]
+RESULT {"labelled": [147, 709, 704, 640, 432, 688, 756, 581], "picks": [709, 432, 280, 499, 342, 438, 67, 21, 546, 54, 201, 699]}

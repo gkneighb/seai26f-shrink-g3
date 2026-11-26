@@ -1,0 +1,17 @@
+Recommended 12 plans to send for full review (best first).
+Goals were looked at for only 8 plans; the rest are predicted from
+their similarity to those plans.
+row	score	basis
+38	0.2701	looked at
+383	0.2919	predicted
+333	0.2926	predicted
+698	0.2929	predicted
+139	0.2931	predicted
+581	0.2995	looked at
+765	0.3085	looked at
+777	0.4030	looked at
+685	0.4102	looked at
+640	0.5422	looked at
+673	0.6299	looked at
+426	0.8799	looked at
+RESULT {"labelled": [765, 640, 426, 673, 38, 685, 581, 777], "picks": [38, 383, 333, 698, 139, 581, 765, 777, 685, 640, 673, 426]}

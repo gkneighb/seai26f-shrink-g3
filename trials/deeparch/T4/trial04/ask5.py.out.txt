@@ -1,0 +1,8 @@
+800 runs; 'expensive' = bill >= 70.64 (top quarter).
+Overall median bill 46.51. Settings most over-represented among expensive runs:
+  conv_2_num_filters = 1: 377 runs, 53% of them expensive (vs 25% overall), median bill 77.17, score 12.6
+  conv_1_num_filters = 1: 389 runs, 40% of them expensive (vs 25% overall), median bill 61.05, score 6.6
+  conv_3_num_filters = 1: 385 runs, 36% of them expensive (vs 25% overall), median bill 57.96, score 4.9
+  conv_3_filter_size = 1: 388 runs, 34% of them expensive (vs 25% overall), median bill 51.54, score 4.0
+  conv_2_filter_size = 1: 398 runs, 31% of them expensive (vs 25% overall), median bill 51.3, score 2.8
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}]}

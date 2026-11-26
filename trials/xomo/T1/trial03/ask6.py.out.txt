@@ -1,0 +1,8 @@
+Comparison of plan A (row 105) and plan B (row 518)
+Scores use each goal scaled 0 (best in data) to 1 (worst); lower overall is better.
+Plan A score: 0.105   Plan B score: 0.390
+The data supports your choice: plan A is better than plan B.
+Reasons (goals where plan A beats plan B):
+  - EFFORT-: plan A has 437.3 versus 1264.676 (lower is better)
+  - MONTHS-: plan A has 19.857 versus 28.596 (lower is better)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1264.676"}, {"column": "MONTHS-", "a": "19.857", "b": "28.596"}]}

@@ -1,0 +1,6 @@
+Relaxed schedule (SCED above median 2.0255) vs the rest, on RISKS- only
+  relaxed: n=400 median risk=1.072; others: n=400 median risk=4.021
+  Mann-Whitney p=0.0000, Cliff's delta=-0.977 -> DIFFERENT
+  The groups really differ; relaxed plans have lower risk.
+Check, coin heads vs tails: n=394/406, p=0.0916, delta=-0.067 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

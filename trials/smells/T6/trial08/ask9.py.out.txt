@@ -1,0 +1,7 @@
+Five methods least like the rest of the codebase (possibly generated), strangest first:
+row 315: strangeness=15.389 LOC=250 CYCLO=1
+row 147: strangeness=14.294 LOC=228 CYCLO=29
+row 193: strangeness=13.897 LOC=267 CYCLO=37
+row 26: strangeness=11.211 LOC=7 CYCLO=2
+row 298: strangeness=10.598 LOC=33 CYCLO=625
+RESULT {"strange": [315, 147, 193, 26, 298]}

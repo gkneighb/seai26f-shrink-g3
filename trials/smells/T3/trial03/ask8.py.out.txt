@@ -1,0 +1,9 @@
+Row 144 labels: {'Is_LM+': np.float64(1.0), 'Is_FE+': np.float64(1.0)}
+Current model risk (max of LM/FE probability): 1.00
+Smallest change found (model risk below 0.5):
+  NOAV_method: 47 -> 0
+  LOC_method: 139 -> 1
+  ATFD_method: 16 -> 3
+  CINT_method: 30 -> 0
+Predicted risk after change: 0.45
+RESULT {"changes": {"NOAV_method": 0, "LOC_method": 1, "ATFD_method": 3, "CINT_method": 0}}

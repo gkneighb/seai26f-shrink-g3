@@ -1,0 +1,564 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+GOALS = ["Is_LM+", "Is_FE+"]
+SMELL_FEATURES = ["ATFD_method", "FDP_method", "LOC_method", "CYCLO_method",
+                  "MAXNESTING_method", "NOLV_method", "CFNAMM_method",
+                  "FANOUT_method", "CINT_method", "LAA_method"]
+
+
+def num(v):
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return None
+
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = [row for row in r if row]
+    return header, rows
+
+
+def score_rows(header, rows, candidates):
+    idx = {h: i for i, h in enumerate(header)}
+    goal_idx = [idx[g] for g in GOALS if g in idx]
+    feats = [idx[f] for f in SMELL_FEATURES if f in idx]
+    ranges = {}
+    for j in feats:
+        vals = [num(rows[k][j]) for k in candidates if j < len(rows[k])]
+        vals = [v for v in vals if v is not None]
+        if vals:
+            ranges[j] = (min(vals), max(vals))
+    scores = {}
+    for k in candidates:
+        row = rows[k]
+        g = 0.0
+        for j in goal_idx:
+            v = num(row[j]) if j < len(row) else None
+            if v:
+                g += v
+        h = 0.0
+        for j, (lo, hi) in ranges.items():
+            v = num(row[j]) if j < len(row) else None
+            if v is not None and hi > lo:
+                h += (v - lo) / (hi - lo)
+        # laa is better when low (access to own attributes) -> invert
+        if idx.get("LAA_method") in ranges:
+            j = idx["LAA_method"]
+            lo, hi = ranges[j]
+            v = num(row[j]) if j < len(row) else None
+            if v is not None and hi > lo:
+                h -= 2 * (v - lo) / (hi - lo)
+                h += 0  # net effect: inverted contribution
+        scores[k] = (g, h)
+    return scores
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    candidates = list(range(len(rows)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                if p.isdigit() and int(p) < len(rows):
+                    sel.append(int(p))
+        if sel:
+            candidates = sel
+    scores = score_rows(header, rows, candidates)
+    ranked = sorted(candidates, key=lambda k: scores[k], reverse=True)
+    best = ranked[:5]
+    idx = {h: i for i, h in enumerate(header)}
+    print("Smelliest methods (ranked by Is_LM+/Is_FE+ flags, then "
+          "size/coupling/complexity indicators):")
+    for k in best:
+        g, h = scores[k]
+        r = rows[k]
+        info = ", ".join(
+            "%s=%s" % (f, r[idx[f]]) for f in
+            ["ATFD_method", "FDP_method", "LOC_method", "CYCLO_method", "LAA_method"]
+            if f in idx)
+        print("row %d: smell flags=%d, indicator score=%.2f (%s)" % (k, int(g), h, info))
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, num, GOALS
+
+
+def to_num(v):
+    x = num(v)
+    if x is not None:
+        return x
+    s = str(v).strip().lower()
+    if s == "true":
+        return 1.0
+    if s == "false":
+        return 0.0
+    return None
+
+
+def is_missing(v):
+    return v is None or str(v).strip() == "?" or str(v).strip() == ""
+
+
+def split_rows(header, rows):
+    idx = {h: i for i, h in enumerate(header)}
+    gidx = [idx[g] for g in GOALS if g in idx]
+    labeled, unlabeled = [], []
+    for k, r in enumerate(rows):
+        vals = [r[j] if j < len(r) else "?" for j in gidx]
+        if all(is_missing(v) for v in vals):
+            unlabeled.append(k)
+        elif all(to_num(v) is not None for v in vals):
+            labeled.append(k)
+    return idx, gidx, labeled, unlabeled
+
+
+def build_features(header, rows, gidx):
+    fidx = [i for i, h in enumerate(header)
+            if i not in gidx and h and h[0].isupper() and not h.endswith("X")]
+    data = {}
+    for k, r in enumerate(rows):
+        data[k] = [to_num(r[j]) if j < len(r) else None for j in fidx]
+    ranges = []
+    for c in range(len(fidx)):
+        vals = [data[k][c] for k in data if data[k][c] is not None]
+        if vals:
+            ranges.append((min(vals), max(vals)))
+        else:
+            ranges.append((0.0, 0.0))
+    norm = {}
+    for k, v in data.items():
+        out = []
+        for c, x in enumerate(v):
+            lo, hi = ranges[c]
+            if x is None or hi <= lo:
+                out.append(None if x is None else 0.0)
+            else:
+                out.append((x - lo) / (hi - lo))
+        norm[k] = out
+    return norm
+
+
+def dist(a, b):
+    s, n = 0.0, 0
+    for x, y in zip(a, b):
+        if x is None or y is None:
+            continue
+        s += (x - y) ** 2
+        n += 1
+    if n == 0:
+        return 1e9
+    return (s / n) ** 0.5
+
+
+def predict(header, rows, k_nn=7):
+    idx, gidx, labeled, unlabeled = split_rows(header, rows)
+    norm = build_features(header, rows, gidx)
+    goals = {}
+    priors = []
+    for j in gidx:
+        vals = [to_num(rows[k][j]) for k in labeled]
+        priors.append(sum(vals) / len(vals) if vals else 0.5)
+    for u in unlabeled:
+        neigh = sorted(((dist(norm[u], norm[l]), l) for l in labeled))[:k_nn]
+        res = {}
+        for gi, j in enumerate(gidx):
+            if not neigh:
+                res[header[j]] = priors[gi]
+                continue
+            wsum = 0.0
+            tot = 0.0
+            for d, l in neigh:
+                w = 1.0 / (d + 0.05)
+                wsum += w
+                tot += w * to_num(rows[l][j])
+            res[header[j]] = round(tot / wsum, 4)
+        goals[str(u)] = res
+    return goals
+
+
+def label(p):
+    return "yes" if p >= 0.5 else "no"
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    guesses = predict(header, rows)
+    print("Guesses for new methods (estimated probability of each smell):")
+    for k, g in guesses.items():
+        lm = g.get("Is_LM+", 0.0)
+        fe = g.get("Is_FE+", 0.0)
+        if lm >= 0.5 and fe >= 0.5:
+            verdict = "both long method and feature envy"
+        elif lm >= 0.5:
+            verdict = "long method"
+        elif fe >= 0.5:
+            verdict = "feature envy"
+        else:
+            verdict = "neither"
+        print("row %s: long method=%.2f (%s), feature envy=%.2f (%s) -> %s"
+              % (k, lm, label(lm), fe, label(fe), verdict))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+import random
+
+from ask1 import load, num, GOALS
+from ask2 import to_num, is_missing
+
+
+def perm_test(a, b, rng, perms=3000):
+    n1, n2 = len(a), len(b)
+    if n1 == 0 or n2 == 0:
+        return 0.0, 1.0
+    allv = a + b
+    tot = sum(allv)
+    obs = abs(sum(a) / n1 - sum(b) / n2)
+    cnt = 0
+    for _ in range(perms):
+        rng.shuffle(allv)
+        s = sum(allv[:n1])
+        d = abs(s / n1 - (tot - s) / n2)
+        if d >= obs - 1e-12:
+            cnt += 1
+    return obs, (cnt + 1) / (perms + 1)
+
+
+def compare(header, rows, group_fn, name, rng):
+    idx = {h: i for i, h in enumerate(header)}
+    gidx = [(g, idx[g]) for g in GOALS if g in idx]
+    groups = {True: [], False: []}
+    for k, r in enumerate(rows):
+        g = group_fn(r)
+        if g is None:
+            continue
+        groups[g].append(k)
+    alpha = 0.05 / max(1, len(gidx))
+    different = False
+    print("%s: group A n=%d, group B n=%d" % (name, len(groups[True]), len(groups[False])))
+    for g, j in gidx:
+        va, vb = [], []
+        for grp, out in ((True, va), (False, vb)):
+            for k in groups[grp]:
+                r = rows[k]
+                v = r[j] if j < len(r) else "?"
+                if is_missing(v):
+                    continue
+                x = to_num(v)
+                if x is not None:
+                    out.append(x)
+        ma = sum(va) / len(va) if va else float("nan")
+        mb = sum(vb) / len(vb) if vb else float("nan")
+        d, p = perm_test(va, vb, rng)
+        print("  %s: rate A=%.3f, rate B=%.3f, gap=%.3f, permutation p=%.4f"
+              % (g, ma, mb, d, p))
+        if p < alpha:
+            different = True
+    print("  -> %s" % ("DIFFERENT" if different else "SAME"))
+    return "DIFFERENT" if different else "SAME"
+
+
+def analyse(path):
+    header, rows = load(path)
+    idx = {h: i for i, h in enumerate(header)}
+    rng = random.Random(12345)
+
+    named = "SAME"
+    if "LOC_method" in idx:
+        li = idx["LOC_method"]
+
+        def loc_group(r):
+            v = num(r[li]) if li < len(r) else None
+            if v is None:
+                return None
+            return v > 50
+
+        print("Question: methods with LOC > 50 (A) vs the rest (B)")
+        named = compare(header, rows, loc_group, "LOC>50", rng)
+        print("Interpretation: the senior dev's 50-line rule %s by the data."
+              % ("is supported (smell rates differ)" if named == "DIFFERENT"
+                 else "is not supported (gap is within noise)"))
+
+    coin = "SAME"
+    if "coin" in idx:
+        ci = idx["coin"]
+
+        def coin_group(r):
+            v = r[ci].strip().lower() if ci < len(r) else ""
+            if v == "heads":
+                return True
+            if v == "tails":
+                return False
+            return None
+
+        print("Check: coin heads (A) vs tails (B)")
+        coin = compare(header, rows, coin_group, "coin", rng)
+    return {"named": named, "coin": coin}
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script <csv> [row numbers]")
+        return
+    res = analyse(sys.argv[1])
+    print("RESULT " + json.dumps(res))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+import bisect
+import heapq
+
+from ask1 import load, num, GOALS, SMELL_FEATURES
+from ask2 import to_num, is_missing
+
+
+def run(path):
+    header, rows = load(path)
+    idx = {h: i for i, h in enumerate(header)}
+    gidx = [idx[g] for g in GOALS if g in idx]
+    fidx = [idx[f] for f in SMELL_FEATURES if f in idx]
+    nf = len(fidx)
+    lo = [None] * nf
+    hi = [None] * nf
+    hist_x = []
+    hist_y = []
+    past_preds = []
+    flagged = []
+    k_nn = 10
+    max_hist = 1500
+
+    for k, r in enumerate(rows):
+        x = [to_num(r[j]) if j < len(r) else None for j in fidx]
+        # update ranges with features of current row (allowed: not goals)
+        for c, v in enumerate(x):
+            if v is None:
+                continue
+            if lo[c] is None or v < lo[c]:
+                lo[c] = v
+            if hi[c] is None or v > hi[c]:
+                hi[c] = v
+        scale = []
+        for c in range(nf):
+            if lo[c] is None or hi[c] is None or hi[c] <= lo[c]:
+                scale.append(None)
+            else:
+                scale.append(hi[c] - lo[c])
+
+        pred = None
+        if len(hist_x) >= 10:
+            cand = hist_x[-max_hist:]
+            candy = hist_y[-max_hist:]
+            ds = []
+            for xi, yi in zip(cand, candy):
+                s = 0.0
+                n = 0
+                for c in range(nf):
+                    a = x[c]
+                    b = xi[c]
+                    sc = scale[c]
+                    if a is None or b is None or sc is None:
+                        continue
+                    d = (a - b) / sc
+                    s += d * d
+                    n += 1
+                dist = (s / n) ** 0.5 if n else 1e9
+                ds.append((dist, yi))
+            near = heapq.nsmallest(k_nn, ds, key=lambda t: t[0])
+            w = 0.0
+            tot = 0.0
+            for d, y in near:
+                ww = 1.0 / (d + 0.05)
+                w += ww
+                tot += ww * y
+            pred = tot / w if w else 0.0
+
+        if pred is not None and len(past_preds) >= 10:
+            pos = bisect.bisect_left(past_preds, pred)
+            frac_below = pos / len(past_preds)
+            thr_ok = frac_below >= 0.75 and pred > 0
+            if thr_ok and len(flagged) <= 0.25 * (k + 1):
+                flagged.append(k)
+        if pred is not None:
+            bisect.insort(past_preds, pred)
+
+        # now goals revealed
+        vals = [r[j] if j < len(r) else "?" for j in gidx]
+        if gidx and not any(is_missing(v) for v in vals):
+            ys = [to_num(v) for v in vals]
+            if all(v is not None for v in ys):
+                hist_x.append(x)
+                hist_y.append(sum(ys))
+    return flagged
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script <csv> [row numbers]")
+        return
+    flagged = run(sys.argv[1])
+    print("Flagged %d likely worst-offender methods as they arrived:" % len(flagged))
+    print("rows: " + ", ".join(str(k) for k in flagged))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+from ask1 import load, GOALS
+from ask2 import to_num, is_missing
+
+
+def f1(tp, n_sel, n_pos):
+    if tp == 0 or n_sel == 0 or n_pos == 0:
+        return 0.0
+    p = tp / n_sel
+    r = tp / n_pos
+    return 2 * p * r / (p + r)
+
+
+def analyse(path):
+    header, rows = load(path)
+    idx = {h: i for i, h in enumerate(header)}
+    gidx = [idx[g] for g in GOALS if g in idx]
+    ys = {}
+    for k, r in enumerate(rows):
+        vals = [r[j] if j < len(r) else "?" for j in gidx]
+        if not gidx or any(is_missing(v) for v in vals):
+            continue
+        xs = [to_num(v) for v in vals]
+        if any(v is None for v in xs):
+            continue
+        ys[k] = 1 if any(v > 0 for v in xs) else 0
+    n_pos = sum(ys.values())
+    n = len(ys)
+    if n == 0 or n_pos == 0:
+        print("No smelly methods found.")
+        print("RESULT " + json.dumps({"factors": []}))
+        return
+    base = n_pos / n
+    print("Labeled methods: %d, smelly (Is_LM+ or Is_FE+): %d (%.1f%%)" % (n, n_pos, 100 * base))
+    cands = []
+    for j, h in enumerate(header):
+        if j in gidx or not h or not h[0].isupper() or h.endswith("X"):
+            continue
+        data = []
+        for k, y in ys.items():
+            r = rows[k]
+            v = r[j] if j < len(r) else "?"
+            if is_missing(v):
+                continue
+            x = to_num(v)
+            if x is not None:
+                data.append((x, y))
+        if len(data) < 10:
+            continue
+        uniq = sorted(set(x for x, _ in data))
+        if len(uniq) < 2:
+            continue
+        lo_all, hi_all = uniq[0], uniq[-1]
+        if len(uniq) > 40:
+            cuts = sorted(set(uniq[int(i * (len(uniq) - 1) / 40)] for i in range(41)))
+        else:
+            cuts = uniq
+        best = None
+        ranges = []
+        for c in cuts:
+            ranges.append((c, hi_all))
+            ranges.append((lo_all, c))
+            if len(uniq) <= 40:
+                ranges.append((c, c))
+        for a, b in ranges:
+            if a <= lo_all and b >= hi_all:
+                continue
+            sel = [y for x, y in data if a <= x <= b]
+            if not sel:
+                continue
+            tp = sum(sel)
+            prec = tp / len(sel)
+            if prec < base * 1.1:
+                continue
+            s = f1(tp, len(sel), sum(y for _, y in data))
+            if best is None or s > best[0]:
+                best = (s, a, b, prec, len(sel), tp)
+        if best:
+            cands.append((best, h, len(uniq)))
+    cands.sort(key=lambda t: t[0][0], reverse=True)
+    top = cands[:6]
+    factors = []
+    print("Metrics that best separate smelly methods (range, smelly rate inside range vs base %.2f):" % base)
+    for (s, a, b, prec, cnt, tp), h, nu in top:
+        def fmt(v):
+            return int(v) if float(v).is_integer() else round(v, 4)
+        a2, b2 = fmt(a), fmt(b)
+        if a == b:
+            factors.append({"column": h, "value": a2})
+            print("  %s = %s: smelly rate %.2f (%d methods)" % (h, a2, prec, cnt))
+        else:
+            factors.append({"column": h, "lo": a2, "hi": b2})
+            print("  %s in [%s, %s]: smelly rate %.2f (%d methods)" % (h, a2, b2, prec, cnt))
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script <csv> [row numbers]")
+        return
+    analyse(sys.argv[1])
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Explain to the author why this method got flagged, in terms they can act on."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). Two row numbers follow the csv file name on the command line: row a, then row b. They are the two the client is asking about. RESULT {"better": "a" or "b", "reasons": [{"column": name, "a": value in row a, "b": value in row b}, ...]}, every value quoted exactly as it appears in the data.

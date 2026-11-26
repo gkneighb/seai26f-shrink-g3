@@ -1,0 +1,7 @@
+LOC>50: 148 rows, others: 208 rows
+Is_LM+: mean LOC>50 = 0.892, mean other = 0.000, differ = True
+Is_FE+: mean LOC>50 = 0.595, mean other = 0.120, differ = True
+coin heads: 168 rows, tails: 188 rows
+Is_LM+ coin differ = False
+Is_FE+ coin differ = False
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

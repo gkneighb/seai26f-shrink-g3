@@ -1,0 +1,7 @@
+SCED median = 2.045
+SCED above median: n=399 mean risk=1.5425 | other n=401 mean risk=4.5120
+Relaxed vs other plans on risk: DIFFERENT
+coin heads: n=404 mean risk=3.0040 | other n=396 mean risk=3.0585
+Coin check: SAME
+The relaxed-schedule half really differs in risk.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

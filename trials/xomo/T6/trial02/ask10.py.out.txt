@@ -1,0 +1,6 @@
+Distance to heaven (0 = ideal), lower is better:
+  picker (best of 8 rows looked at): row 709, d2h=0.3454
+  random (best of 12 random rows, median over 100 draws): d2h=0.2521
+  true best in the whole set: row 511, d2h=0.0911
+Ranks (0 best, ties share): {'best': 0, 'random': 1, 'picker': 2}
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 709}

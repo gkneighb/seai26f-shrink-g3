@@ -1,0 +1,9 @@
+Comparison of row 571 (a) and row 321 (b), goal: Aws-theano- (lower is better)
+Actual Aws-theano-: a=1.045173168, b=46.52079058
+Model-estimated Aws-theano-: a=1.0909, b=46.3662
+Launch row a (571).
+Settings that explain the difference (model-estimated effect of switching the other config to the chosen config's value):
+  conv_1_num_filters: a=0, b=1 (estimated effect on bill: -17.5378)
+  conv_3_num_filters: a=0, b=1 (estimated effect on bill: -14.7794)
+  log_beta_1: a=1, b=0 (estimated effect on bill: -0.4452)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "log_beta_1", "a": "1", "b": "0"}]}

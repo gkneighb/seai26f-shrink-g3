@@ -1,0 +1,702 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = list(r)
+    return header, rows
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal = header.index("Aws-theano-")
+    vals = []
+    for i, row in enumerate(rows):
+        if len(row) <= goal:
+            continue
+        v = row[goal].strip()
+        if v == "?" or v == "":
+            continue
+        try:
+            x = float(v)
+        except ValueError:
+            continue
+        if x != x:
+            continue
+        vals.append((x, i))
+    vals.sort()
+    n = len(vals)
+    xs = [v for v, _ in vals]
+    if n:
+        med = xs[n // 2]
+        q1 = xs[n // 4]
+        q3 = xs[(3 * n) // 4]
+        print("Rows with valid bill: %d" % n)
+        print("Median bill: %g, Q1: %g, Q3: %g" % (med, q1, q3))
+        print("Cheapest configs (lowest training bill):")
+        for x, i in vals[:5]:
+            print("row %d: bill %g | %s" % (i, x, ",".join(rows[i])))
+    best = [i for _, i in vals[:5]]
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+import math
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def num(s):
+    s = s.strip()
+    if s == "" or s == "?":
+        return None
+    try:
+        x = float(s)
+    except ValueError:
+        return None
+    if x != x:
+        return None
+    return x
+
+
+def build(header, rows):
+    gi = header.index(GOAL)
+    feats = [j for j, h in enumerate(header) if j != gi and not h.endswith("X")]
+    cols = {}
+    for j in feats:
+        vs = [num(r[j]) for r in rows if len(r) > j]
+        vs = [v for v in vs if v is not None]
+        if vs:
+            m = sum(vs) / len(vs)
+            sd = math.sqrt(sum((v - m) ** 2 for v in vs) / len(vs)) or 1.0
+        else:
+            m, sd = 0.0, 1.0
+        cols[j] = (m, sd)
+    return gi, feats, cols
+
+
+def vec(row, feats, cols):
+    out = []
+    for j in feats:
+        v = num(row[j]) if len(row) > j else None
+        m, sd = cols[j]
+        out.append(0.0 if v is None else (v - m) / sd)
+    return out
+
+
+def predict(x, train, k=5):
+    ds = []
+    for t, y in train:
+        d = math.sqrt(sum((a - b) ** 2 for a, b in zip(x, t)))
+        ds.append((d, y))
+    ds.sort(key=lambda p: p[0])
+    nb = ds[:k]
+    w = [1.0 / (d + 1e-6) for d, _ in nb]
+    return sum(wi * y for wi, (_, y) in zip(w, nb)) / sum(w)
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi, feats, cols = build(header, rows)
+    if len(sys.argv) > 2:
+        targets = [int(a) for a in sys.argv[2:] if a.lstrip("-").isdigit()]
+    else:
+        targets = [i for i, r in enumerate(rows)
+                   if len(r) > gi and r[gi].strip() == "?"]
+    tset = set(targets)
+    train = []
+    for i, r in enumerate(rows):
+        if i in tset or len(r) <= gi:
+            continue
+        y = num(r[gi])
+        if y is None:
+            continue
+        train.append((vec(r, feats, cols), y))
+    guesses = {}
+    if train:
+        ys = sorted(y for _, y in train)
+        med = ys[len(ys) // 2]
+    else:
+        med = 0.0
+    for i in targets:
+        if i < 0 or i >= len(rows):
+            continue
+        x = vec(rows[i], feats, cols)
+        g = predict(x, train) if train else med
+        guesses[str(i)] = {GOAL: g}
+        print("row %d: guessed training bill %.4g" % (i, g))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+import math
+
+from ask1 import load
+from ask2 import num, GOAL
+
+
+def mwu_p(a, b):
+    """Two-sided Mann-Whitney U p-value (normal approx, tie-corrected)."""
+    n1, n2 = len(a), len(b)
+    if n1 < 2 or n2 < 2:
+        return 1.0
+    allv = sorted([(v, 0) for v in a] + [(v, 1) for v in b], key=lambda p: p[0])
+    n = len(allv)
+    ranks = [0.0] * n
+    tie = 0.0
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and allv[j + 1][0] == allv[i][0]:
+            j += 1
+        r = (i + j) / 2.0 + 1
+        for k in range(i, j + 1):
+            ranks[k] = r
+        t = j - i + 1
+        tie += t ** 3 - t
+        i = j + 1
+    r1 = sum(r for r, (_, g) in zip(ranks, allv) if g == 0)
+    u1 = r1 - n1 * (n1 + 1) / 2.0
+    mu = n1 * n2 / 2.0
+    var = n1 * n2 / 12.0 * ((n + 1) - tie / (n * (n - 1)))
+    if var <= 0:
+        return 1.0
+    z = (abs(u1 - mu) - 0.5) / math.sqrt(var)
+    z = max(z, 0.0)
+    return math.erfc(z / math.sqrt(2))
+
+
+def mean(x):
+    return sum(x) / len(x) if x else float("nan")
+
+
+def median(x):
+    if not x:
+        return float("nan")
+    s = sorted(x)
+    return s[len(s) // 2]
+
+
+def compare(name, a, b):
+    p = mwu_p(a, b)
+    verdict = "DIFFERENT" if p < 0.01 else "SAME"
+    print("%s: n=%d vs n=%d | mean %.4g vs %.4g | median %.4g vs %.4g | p=%.3g -> %s"
+          % (name, len(a), len(b), mean(a), mean(b), median(a), median(b), p, verdict))
+    return verdict
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    bi = header.index("batch_size") if "batch_size" in header else None
+    ci = header.index("coin") if "coin" in header else None
+
+    g1, g2, h, t = [], [], [], []
+    for r in rows:
+        if len(r) <= gi:
+            continue
+        y = num(r[gi])
+        if y is None:
+            continue
+        if bi is not None and len(r) > bi:
+            b = num(r[bi])
+            if b is not None:
+                (g1 if b == 1 else g2).append(y)
+        if ci is not None and len(r) > ci:
+            c = r[ci].strip().lower()
+            if c == "heads":
+                h.append(y)
+            elif c == "tails":
+                t.append(y)
+
+    named = compare("batch_size==1 vs other", g1, g2)
+    coin = compare("coin heads vs tails", h, t)
+    print("Batch size 1 %s from the rest in training bill."
+          % ("really differs" if named == "DIFFERENT" else "does not clearly differ"))
+    print("RESULT " + json.dumps({"named": named, "coin": coin}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+from ask1 import load
+from ask2 import num, build, vec, predict, GOAL
+
+
+def run(header, rows, warm=10, refresh=20, k=5):
+    gi = header.index(GOAL)
+    flagged = []
+    train_raw = []  # (row, y) of previous rows with a valid goal
+    feats = cols = None
+    train = []
+    last_refresh = -10 ** 9
+    for i, r in enumerate(rows):
+        if len(train_raw) >= warm:
+            if feats is None or len(train_raw) - last_refresh >= refresh:
+                _, feats, cols = build(header, [t for t, _ in train_raw])
+                train = [(vec(t, feats, cols), y) for t, y in train_raw]
+                last_refresh = len(train_raw)
+            elif len(train) < len(train_raw):
+                for t, y in train_raw[len(train):]:
+                    train.append((vec(t, feats, cols), y))
+            ys = sorted(y for _, y in train)
+            thr = ys[max(0, int(0.25 * len(ys)) - 1)]
+            x = vec(r, feats, cols)
+            g = predict(x, train, k=k)
+            if g <= thr:
+                flagged.append(i)
+        # now the row's goal is revealed
+        y = num(r[gi]) if len(r) > gi else None
+        if y is not None:
+            train_raw.append((r, y))
+    return flagged
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    flagged = run(header, rows)
+    print("Flagged %d of %d arriving configs as likely cheap (best quarter of training bill)."
+          % (len(flagged), len(rows)))
+    print("Flagged rows: %s" % flagged)
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+import math
+
+from ask1 import load
+from ask2 import num, GOAL
+
+
+def points_for(vals, maxp=12):
+    d = sorted(set(vals))
+    if len(d) <= maxp:
+        return d
+    pts = []
+    for q in range(maxp):
+        pts.append(d[int(q * (len(d) - 1) / (maxp - 1))])
+    return sorted(set(pts))
+
+
+def tstat(inside, outside):
+    ni, no = len(inside), len(outside)
+    if ni < 2 or no < 2:
+        return 0.0
+    mi = sum(inside) / ni
+    mo = sum(outside) / no
+    vi = sum((x - mi) ** 2 for x in inside) / (ni - 1)
+    vo = sum((x - mo) ** 2 for x in outside) / (no - 1)
+    se = math.sqrt(vi / ni + vo / no)
+    if se == 0:
+        return 0.0
+    return (mi - mo) / se
+
+
+def analyse(header, rows):
+    gi = header.index(GOAL)
+    feats = [j for j, h in enumerate(header) if j != gi and not h.endswith("X")]
+    data = []
+    for r in rows:
+        if len(r) <= gi:
+            continue
+        y = num(r[gi])
+        if y is None:
+            continue
+        data.append((r, y))
+    n = len(data)
+    results = []
+    if n < 20:
+        return results, data
+    minin = max(5, int(0.03 * n))
+    for j in feats:
+        pairs = []
+        for r, y in data:
+            v = num(r[j]) if len(r) > j else None
+            if v is not None:
+                pairs.append((v, y))
+        if len(pairs) < 20:
+            continue
+        pts = points_for([v for v, _ in pairs])
+        if len(pts) < 2:
+            continue
+        best = None
+        for a in range(len(pts)):
+            for b in range(a, len(pts)):
+                if a == 0 and b == len(pts) - 1:
+                    continue
+                lo, hi = pts[a], pts[b]
+                ins = [y for v, y in pairs if lo <= v <= hi]
+                out = [y for v, y in pairs if not (lo <= v <= hi)]
+                if len(ins) < minin or len(out) < minin:
+                    continue
+                t = tstat(ins, out)
+                if best is None or t > best[0]:
+                    best = (t, lo, hi, len(ins),
+                            sum(ins) / len(ins), sum(out) / len(out))
+        if best and best[0] > 3:
+            results.append((best[0], header[j], best[1], best[2],
+                            best[3], best[4], best[5]))
+    results.sort(key=lambda r: -r[0])
+    return results, data
+
+
+def fmt(x):
+    return ("%d" % x) if x == int(x) else ("%g" % x)
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    results, data = analyse(header, rows)
+    factors = []
+    ys = sorted(y for _, y in data)
+    if ys:
+        print("Rows with valid bill: %d, median %g, max %g"
+              % (len(ys), ys[len(ys) // 2], ys[-1]))
+    print("Settings associated with a higher training bill:")
+    for t, name, lo, hi, cnt, mi, mo in results[:6]:
+        if lo == hi:
+            factors.append({"column": name, "value": lo})
+            desc = "%s = %s" % (name, fmt(lo))
+        else:
+            factors.append({"column": name, "lo": lo, "hi": hi})
+            desc = "%s in [%s, %s]" % (name, fmt(lo), fmt(hi))
+        print("%s: %d runs, mean bill %.4g vs %.4g elsewhere (t=%.1f)"
+              % (desc, cnt, mi, mo, t))
+    if not factors:
+        print("No knob clearly separates expensive runs.")
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+
+from ask1 import load
+from ask2 import num, build, vec, predict, GOAL
+from ask5 import analyse
+
+
+def bill(header, rows, idx, gi, feats, cols):
+    r = rows[idx]
+    y = num(r[gi]) if len(r) > gi else None
+    if y is not None:
+        return y, False
+    train = []
+    for i, t in enumerate(rows):
+        if i in (idx,) or len(t) <= gi:
+            continue
+        v = num(t[gi])
+        if v is None:
+            continue
+        train.append((vec(t, feats, cols), v))
+    if not train:
+        return float("inf"), True
+    return predict(vec(r, feats, cols), train), True
+
+
+def main():
+    path = sys.argv[1]
+    ia, ib = int(sys.argv[2]), int(sys.argv[3])
+    header, rows = load(path)
+    gi, feats, cols = build(header, rows)
+    ya, ea = bill(header, rows, ia, gi, feats, cols)
+    yb, eb = bill(header, rows, ib, gi, feats, cols)
+    better = "a" if ya <= yb else "b"
+    ra, rb = rows[ia], rows[ib]
+    win, lose = (ra, rb) if better == "a" else (rb, ra)
+
+    print("Row a (%d): %s bill %.4g" % (ia, "estimated" if ea else "actual", ya))
+    print("Row b (%d): %s bill %.4g" % (ib, "estimated" if eb else "actual", yb))
+    print("Launch row %s: lower expected training bill." % better)
+
+    reasons = []
+    used = set()
+    results, _ = analyse(header, rows)
+    for t, name, lo, hi, cnt, mi, mo in results:
+        j = header.index(name)
+        va = num(ra[j]) if len(ra) > j else None
+        vb = num(rb[j]) if len(rb) > j else None
+        if va is None or vb is None:
+            continue
+        wv = num(win[j])
+        lv = num(lose[j])
+        w_in = lo <= wv <= hi
+        l_in = lo <= lv <= hi
+        if l_in and not w_in:
+            reasons.append({"column": name, "a": ra[j], "b": rb[j]})
+            used.add(j)
+            print("%s: %s vs %s -- the losing config sits in the range [%g, %g] "
+                  "that averages bill %.4g vs %.4g elsewhere"
+                  % (name, ra[j], rb[j], lo, hi, mi, mo))
+    if not reasons:
+        diffs = []
+        for j in feats:
+            if len(ra) <= j or len(rb) <= j:
+                continue
+            va, vb = num(ra[j]), num(rb[j])
+            if va is None or vb is None or va == vb:
+                continue
+            diffs.append((abs(va - vb) / cols[j][1], j))
+        diffs.sort(reverse=True)
+        for _, j in diffs[:3]:
+            reasons.append({"column": header[j], "a": ra[j], "b": rb[j]})
+            print("%s differs: %s vs %s" % (header[j], ra[j], rb[j]))
+    print("RESULT " + json.dumps({"better": better, "reasons": reasons}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask7.py ---
+import sys
+import json
+
+from ask1 import load
+from ask2 import num, build, vec, predict, GOAL
+
+
+def dist(a, b):
+    return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi, feats, cols = build(header, rows)
+    X = [vec(r, feats, cols) for r in rows]
+    n = len(rows)
+    budget = 12
+    labelled = []
+    known = {}  # row -> bill (only for rows whose goal we looked at)
+
+    def look(i):
+        labelled.append(i)
+        r = rows[i]
+        y = num(r[gi]) if len(r) > gi else None
+        if y is not None:
+            known[i] = y
+
+    if n == 0:
+        print("No rows.")
+        print("RESULT " + json.dumps({"labelled": [], "picks": []}))
+        return
+
+    # diverse seeds via farthest-point sampling (features only)
+    nseed = min(6, n, budget)
+    zero = [0.0] * len(feats)
+    first = min(range(n), key=lambda i: dist(X[i], zero))
+    seeds = [first]
+    mind = [dist(X[i], X[first]) for i in range(n)]
+    while len(seeds) < nseed:
+        nxt = max((i for i in range(n) if i not in seeds), key=lambda i: mind[i])
+        seeds.append(nxt)
+        for i in range(n):
+            d = dist(X[i], X[nxt])
+            if d < mind[i]:
+                mind[i] = d
+    for s in seeds:
+        look(s)
+
+    # exploit: label the row predicted cheapest
+    while len(labelled) < min(budget, n):
+        train = [(X[i], y) for i, y in known.items()]
+        cand = [i for i in range(n) if i not in labelled]
+        if not cand:
+            break
+        if train:
+            k = min(3, len(train))
+            best = min(cand, key=lambda i: predict(X[i], train, k=k))
+        else:
+            best = cand[0]
+        look(best)
+
+    train = [(X[i], y) for i, y in known.items()]
+    score = {}
+    for i in range(n):
+        if i in known:
+            score[i] = known[i]
+        elif i in labelled:
+            continue
+        elif train:
+            score[i] = predict(X[i], train, k=min(3, len(train)))
+    picks = sorted(score, key=lambda i: score[i])[:12]
+
+    print("Looked at the bill of %d runs: %s" % (len(labelled), labelled))
+    print("Recommended twelve runs (best first):")
+    for i in picks:
+        tag = "actual" if i in known else "predicted"
+        print("row %d: %s bill %.4g | %s" % (i, tag, score[i], ",".join(rows[i][:gi])))
+    print("RESULT " + json.dumps({"labelled": labelled, "picks": picks}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask8.py ---
+import sys
+import json
+import itertools
+
+from ask1 import load
+from ask2 import num, build, vec, predict, GOAL
+from ask5 import points_for
+
+
+def fmt(v):
+    return int(v) if v == int(v) else v
+
+
+def solve(header, rows, idx):
+    gi, feats, cols = build(header, rows)
+    allys = [num(r[gi]) for r in rows if len(r) > gi]
+    allys = sorted(y for y in allys if y is not None)
+    if not allys:
+        return None, None, None, {}
+    med = allys[len(allys) // 2]
+    train = []
+    for i, r in enumerate(rows):
+        if i == idx or len(r) <= gi:
+            continue
+        y = num(r[gi])
+        if y is not None:
+            train.append((vec(r, feats, cols), y))
+    row = rows[idx]
+    x0 = vec(row, feats, cols)
+    cur = predict(x0, train) if train else med
+    actual = num(row[gi]) if len(row) > gi else None
+    base = actual if actual is not None else cur
+    if base <= med or not train:
+        return med, base, cur, {}
+
+    cands = {}
+    for p, j in enumerate(feats):
+        vals = []
+        for r in rows:
+            v = num(r[j]) if len(r) > j else None
+            if v is not None:
+                vals.append(v)
+        cur_v = num(row[j]) if len(row) > j else None
+        pts = [v for v in points_for(vals, 30) if v != cur_v]
+        cands[p] = pts
+
+    def z(p, v):
+        m, sd = cols[feats[p]]
+        return (v - m) / sd
+
+    best = None
+    for size in (1, 2):
+        pool = {}
+        for p in range(len(feats)):
+            pool[p] = cands[p] if size == 1 else points_for(cands[p], 12)
+        found = []
+        for combo in itertools.combinations(range(len(feats)), size):
+            for vs in itertools.product(*[pool[p] for p in combo]):
+                x = list(x0)
+                cost = 0.0
+                for p, v in zip(combo, vs):
+                    x[p] = z(p, v)
+                    cost += abs(x[p] - x0[p])
+                g = predict(x, train)
+                if g < med:
+                    found.append((cost, g, combo, vs))
+        if found:
+            found.sort(key=lambda t: (t[0], t[1]))
+            best = found[0]
+            break
+    if best is None:
+        # fallback: greedy best pair by predicted bill
+        bb = None
+        for combo in itertools.combinations(range(len(feats)), 2):
+            for vs in itertools.product(*[points_for(cands[p], 12) for p in combo]):
+                x = list(x0)
+                for p, v in zip(combo, vs):
+                    x[p] = z(p, v)
+                g = predict(x, train)
+                if bb is None or g < bb[0]:
+                    bb = (g, combo, vs)
+        if bb is None:
+            return med, base, cur, {}
+        best = (0, bb[0], bb[1], bb[2])
+    changes = {header[feats[p]]: fmt(v) for p, v in zip(best[2], best[3])}
+    return med, base, best[1], changes
+
+
+def main():
+    path = sys.argv[1]
+    idx = int(sys.argv[2])
+    header, rows = load(path)
+    med, base, newpred, changes = solve(header, rows, idx)
+    if med is None:
+        print("No valid bills to compare against.")
+    else:
+        print("Typical (median) bill: %.4g" % med)
+        print("Row %d bill: %.4g" % (idx, base))
+        if not changes:
+            print("No change needed or no change found.")
+        else:
+            for k, v in changes.items():
+                old = rows[idx][header.index(k)]
+                print("Change %s: %s -> %s" % (k, old, v))
+            print("Predicted bill after change: %.4g (below median %.4g)"
+                  % (newpred, med))
+    print("RESULT " + json.dumps({"changes": changes}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Some runs have a bill that doesn't fit their settings. Which ones?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). RESULT {"strange": [the 5 strangest row numbers, strangest first]}.

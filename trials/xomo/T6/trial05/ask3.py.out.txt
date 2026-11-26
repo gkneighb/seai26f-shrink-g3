@@ -1,0 +1,7 @@
+SCED median: 2.0015
+Relaxed (SCED > median): n=400 median risk=1.072
+Others: n=400 median risk=4.558
+cohen=3.969 cliffs=0.993 ks=14.071
+Relaxed schedule vs risk: DIFFERENT
+Coin check: heads n=391, tails n=409 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

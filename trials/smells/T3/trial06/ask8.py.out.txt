@@ -1,0 +1,7 @@
+Row 342: model flag score 0.97 (actual LM+=1.0, FE+=1.0)
+Change CINT_method: 30 -> 0
+Change NOAV_method: 54 -> 0
+Change LAA_method: 0.142857 -> 0.666667
+Change CYCLO_method: 15 -> 3
+Predicted flag score after change: 0.48
+RESULT {"changes": {"CINT_method": 0, "NOAV_method": 0, "LAA_method": 0.666667, "CYCLO_method": 3}}

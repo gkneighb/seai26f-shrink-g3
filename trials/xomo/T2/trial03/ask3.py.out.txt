@@ -1,0 +1,6 @@
+SCED median = 2.001. Relaxed half (SCED > median): n=399, mean RISKS-=1.522; other rows: n=401, mean RISKS-=4.604
+Relaxed vs rest on RISKS-: Mann-Whitney p=3.45e-137, Cliff's delta=-0.993 -> DIFFERENT
+Check, coin heads (n=392, mean 3.030) vs tails (n=408, mean 3.102)
+Coin check: p=0.5611, Cliff's delta=-0.023 -> SAME
+The relaxed-schedule plans differ in risk from the others (see the means above for direction).
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

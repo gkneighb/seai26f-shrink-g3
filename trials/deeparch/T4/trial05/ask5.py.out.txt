@@ -1,0 +1,7 @@
+800 runs; expensive = bill >= 70.86 (top quarter, 200 runs); median bill 47.07
+conv_2_num_filters = 1: 392 runs, 51% expensive (vs 25% overall); mean bill 81.56 inside vs 31.49 outside; score 11.9
+conv_1_num_filters = 1: 401 runs, 39% expensive (vs 25% overall); mean bill 75.04 inside vs 36.91 outside; score 6.4
+conv_3_num_filters = 1: 387 runs, 36% expensive (vs 25% overall); mean bill 68.42 inside vs 44.4 outside; score 5.1
+conv_3_filter_size = 1: 390 runs, 32% expensive (vs 25% overall); mean bill 65.87 inside vs 46.66 outside; score 3.3
+conv_2_filter_size = 1: 403 runs, 31% expensive (vs 25% overall); mean bill 64.55 inside vs 47.37 outside; score 2.9
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}]}

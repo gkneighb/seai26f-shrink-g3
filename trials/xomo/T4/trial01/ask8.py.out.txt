@@ -1,0 +1,5 @@
+Row 145: riskiest quarter means RISKS- >= about 4.558.
+  Its RISKS- is 5.898; model-predicted 5.898.
+Smallest change found (predicted RISKS- 4.558, below the threshold):
+  PMAT: 1.032 -> 2.1729
+RESULT {"changes": {"PMAT": 2.1729166666666666}}

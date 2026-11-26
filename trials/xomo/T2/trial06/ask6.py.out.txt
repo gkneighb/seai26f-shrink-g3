@@ -1,0 +1,12 @@
+Recommended: plan A (row 112).
+Distance from the ideal (0 = best): row 112 = 0.1045, row 317 = 0.3889.
+  EFFORT-: row 112 = 437.3, row 317 = 1287.12 (lower is better)
+  MONTHS-: row 112 = 19.857, row 317 = 27.278 (lower is better)
+  DEFECTS-: row 112 = 4912.83, row 317 = 10680.9 (lower is better)
+  RISKS-: row 112 = 1.072, row 317 = 1.072 (lower is better)
+Main input differences favouring the recommended plan:
+  KLOC: row 112 has 76.767, row 317 has 121.261
+  SCED: row 112 has 2.999, row 317 has 2.002
+  LTEx: row 112 has 3.536, row 317 has 2.134
+  RESL: row 112 has 2.815, row 317 has 1.019
+RESULT {"better": "a", "reasons": [{"column": "KLOC", "a": "76.767", "b": "121.261"}, {"column": "SCED", "a": "2.999", "b": "2.002"}, {"column": "LTEx", "a": "3.536", "b": "2.134"}, {"column": "RESL", "a": "2.815", "b": "1.019"}]}

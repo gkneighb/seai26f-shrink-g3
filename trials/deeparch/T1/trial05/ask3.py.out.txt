@@ -1,0 +1,4 @@
+batch_size: batch=1 n=418 mean=57.68 median=46.54; others n=382 mean=54.21 median=47.8; p=0.3852
+coin: heads n=383 mean=54.5 median=46.64; tails n=417 mean=57.43 median=47.61; p=0.3231
+The data do not show a real difference in bill for batch size 1 vs the rest.
+RESULT {"named": "SAME", "coin": "SAME"}

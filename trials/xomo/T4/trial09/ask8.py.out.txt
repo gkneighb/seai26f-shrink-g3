@@ -1,0 +1,4 @@
+Riskiest-quarter cut (75th percentile of RISKS-) = 4.558; row 136 has RISKS- 5.898 (model estimate 5.898).
+Smallest change found (model-predicted RISKS- after change 2.413, below cut 4.558):
+  SCED: 1.214 -> 2.0515
+RESULT {"changes": {"SCED": 2.0515}}

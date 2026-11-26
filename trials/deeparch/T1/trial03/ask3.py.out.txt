@@ -1,0 +1,7 @@
+Question: does batch size 1 vs other batch sizes change the bill (lower is better)?
+batch_size: batch=1 n=408 mean=59.16 median=46.47 | other n=392 mean=53.51 median=47.72
+  Mann-Whitney p=0.2427, permutation (mean) p=0.04399 -> SAME
+Answer: no clear difference; any gap is consistent with noise.
+coin check: heads n=382 mean=59.04 median=47.58 | tails n=418 mean=53.97 median=46.72
+  Mann-Whitney p=0.1043, permutation (mean) p=0.07399 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

@@ -1,0 +1,10 @@
+Plan A (row 115) is recommended over plan B.
+Overall normalised goal score (lower is better): A=0.080, B=0.324
+Reasons:
+- MONTHS- (goal): plan A = 19.857, plan B = 27.116
+- EFFORT- (goal): plan A = 437.3, plan B = 1254.393
+- DEFECTS- (goal): plan A = 4912.834, plan B = 10182.853
+- KLOC (driver): plan A = 76.767, plan B = 112.451
+- SCED (driver): plan A = 2.999, plan B = 2.111
+- LTEx (driver): plan A = 3.536, plan B = 2.331
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.116"}, {"column": "EFFORT-", "a": "437.3", "b": "1254.393"}, {"column": "DEFECTS-", "a": "4912.834", "b": "10182.853"}, {"column": "KLOC", "a": "76.767", "b": "112.451"}, {"column": "SCED", "a": "2.999", "b": "2.111"}, {"column": "LTEx", "a": "3.536", "b": "2.331"}]}

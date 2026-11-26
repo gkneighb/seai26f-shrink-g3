@@ -1,0 +1,17 @@
+Rows: 356; smelly (any of Is_LM+, Is_FE+): 163; clean: 193
+  Is_LM+: 131 smelly
+  Is_FE+: 117 smelly
+
+Metrics that best separate smelly from clean methods:
+(score = recall - false positive rate within the range)
+  NOAV_method in [12, 179]: score 0.903, 92% of methods in range are smelly, covers 98% of smelly
+  CYCLO_method in [5, 248]: score 0.882, 93% of methods in range are smelly, covers 94% of smelly
+  LOC_method in [32, 1134]: score 0.836, 91% of methods in range are smelly, covers 91% of smelly
+  MAXNESTING_method in [3, 11]: score 0.811, 88% of methods in range are smelly, covers 92% of smelly
+  NOLV_method in [6, 148]: score 0.809, 89% of methods in range are smelly, covers 90% of smelly
+  CINT_method in [4, 77]: score 0.787, 90% of methods in range are smelly, covers 87% of smelly
+  ATFD_method in [3, 83]: score 0.776, 93% of methods in range are smelly, covers 83% of smelly
+  CFNAMM_method in [3, 70]: score 0.739, 86% of methods in range are smelly, covers 85% of smelly
+  FDP_method in [1, 14]: score 0.713, 81% of methods in range are smelly, covers 89% of smelly
+  FANOUT_method in [2, 30]: score 0.692, 82% of methods in range are smelly, covers 85% of smelly
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 248}, {"column": "LOC_method", "lo": 32, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 6, "hi": 148}, {"column": "CINT_method", "lo": 4, "hi": 77}]}

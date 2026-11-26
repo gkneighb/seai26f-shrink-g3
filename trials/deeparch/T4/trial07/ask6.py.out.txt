@@ -1,0 +1,8 @@
+Row a = 564: actual bill 1.0452 (model estimate 1.0847)
+Row b = 472: actual bill 46.5908 (model estimate 46.9155)
+Launch row 564 (a): it has the lower expected Aws-theano- bill.
+Settings that differ and matter most to the bill:
+  conv_1_num_filters: row a = 0, row b = 1 (model effect 37.6249)
+  batch_size: row a = 0, row b = 1 (model effect 6.5952)
+  conv_3_filter_size: row a = 0, row b = 1 (model effect 0.6693)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

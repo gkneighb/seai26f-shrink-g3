@@ -1,0 +1,8 @@
+Typical (median) bill: 46.8406
+Row 426 bill: 170.7705431
+Smallest recommended change (estimated from nearest-neighbour model of the data):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+  conv_3_num_filters: 1 -> 0
+Estimated bill after change: 39.0315 (typical 46.8406)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0, "conv_3_num_filters": 0}}

@@ -1,0 +1,14 @@
+Twelve methods to deep-review, most likely worst offenders first:
+row 75 (confirmed smelly)
+row 126 (confirmed smelly)
+row 165 (confirmed smelly)
+row 0 (confirmed smelly)
+row 263 (confirmed smelly)
+row 15 (confirmed smelly)
+row 107 (confirmed smelly)
+row 18 (confirmed smelly)
+row 167
+row 36
+row 185
+row 63
+RESULT {"labelled": [75, 126, 165, 0, 263, 15, 107, 18], "picks": [75, 126, 165, 0, 263, 15, 107, 18, 167, 36, 185, 63]}

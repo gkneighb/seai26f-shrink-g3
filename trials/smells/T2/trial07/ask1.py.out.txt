@@ -1,0 +1,7 @@
+Smelliest methods (ranked by Is_LM+/Is_FE+ flags, then size/coupling/complexity indicators):
+row 75: smell flags=2, indicator score=6.69 (ATFD_method=13, FDP_method=9, LOC_method=1134, CYCLO_method=248, LAA_method=0.660377)
+row 126: smell flags=2, indicator score=5.11 (ATFD_method=35, FDP_method=10, LOC_method=345, CYCLO_method=101, LAA_method=0.04878)
+row 165: smell flags=2, indicator score=4.54 (ATFD_method=27, FDP_method=13, LOC_method=204, CYCLO_method=25, LAA_method=0.21875)
+row 0: smell flags=2, indicator score=4.18 (ATFD_method=42, FDP_method=11, LOC_method=391, CYCLO_method=54, LAA_method=0.125)
+row 167: smell flags=2, indicator score=4.00 (ATFD_method=16, FDP_method=11, LOC_method=289, CYCLO_method=34, LAA_method=0.272727)
+RESULT {"best": [75, 126, 165, 0, 167]}

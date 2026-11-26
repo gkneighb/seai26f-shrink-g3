@@ -1,0 +1,6 @@
+Riskiest quarter starts at RISKS- >= 4.558.
+Row 144: actual RISKS-=5.898, model estimate 5.898.
+Smallest change found (by size relative to each input's range):
+  change SCED from 1.214 to 2.009
+Predicted RISKS- after change: 2.413 (was 5.898, threshold 4.558).
+RESULT {"changes": {"SCED": 2.009}}

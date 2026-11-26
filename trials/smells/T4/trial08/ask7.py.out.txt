@@ -1,0 +1,16 @@
+Twelve methods to deep-review first (row numbers, 0-based), worst first.
+Ranked from size/complexity (long method) and foreign-data-access (feature envy) metrics;
+no goal labels were inspected.
+row 120: score=1.39
+row 209: score=1.38
+row 61: score=1.37
+row 266: score=1.35
+row 84: score=1.34
+row 0: score=1.34
+row 56: score=1.33
+row 264: score=1.32
+row 231: score=1.32
+row 162: score=1.31
+row 225: score=1.31
+row 222: score=1.31
+RESULT {"labelled": [], "picks": [120, 209, 61, 266, 84, 0, 56, 264, 231, 162, 225, 222]}

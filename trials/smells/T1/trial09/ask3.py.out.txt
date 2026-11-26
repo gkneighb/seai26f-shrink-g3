@@ -1,0 +1,11 @@
+
+== LOC_method > 50 vs <= 50: LOC>50 (n=140) vs LOC<=50 (n=216) ==
+Is_LM+: mean LOC>50=0.8857, mean LOC<=50=0.0000, p=1.255e-65, cliff_delta=0.886 -> differs
+Is_FE+: mean LOC>50=0.5357, mean LOC<=50=0.1435, p=2.932e-15, cliff_delta=0.392 -> differs
+
+== coin check: heads (n=175) vs tails (n=181) ==
+Is_LM+: mean heads=0.3200, mean tails=0.3757, p=0.2709, cliff_delta=-0.056 -> no real difference
+Is_FE+: mean heads=0.2743, mean tails=0.3204, p=0.3417, cliff_delta=-0.046 -> no real difference
+
+Answer: methods over 50 lines are reliably different in smell rates than shorter ones in this data.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,10 @@
+Bad plans = worst 25% by distance to ideal over EFFORT, MONTHS, DEFECTS, RISKS.
+Base rate of bad plans: 0.25
+Conditions most associated with bad plans (most important first):
+  PMAT in 1.006..2.19: 48% of such plans are bad (321 plans)
+  SCED in 1.001..2.009: 42% of such plans are bad (401 plans)
+  LTEx in 2..2.361: 40% of such plans are bad (161 plans)
+  KLOC in 115.409..124.855: 37% of such plans are bad (161 plans)
+  DATA in 4.413..4.991: 36% of such plans are bad (162 plans)
+  ETAT in 1.591..2.649: 36% of such plans are bad (161 plans)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.19}, {"column": "SCED", "lo": 1.001, "hi": 2.009}, {"column": "LTEx", "lo": 2.0, "hi": 2.361}, {"column": "KLOC", "lo": 115.409, "hi": 124.855}, {"column": "DATA", "lo": 4.413, "hi": 4.991}, {"column": "ETAT", "lo": 1.591, "hi": 2.649}]}

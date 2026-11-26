@@ -1,0 +1,5 @@
+Rows: 356; goal score = sum of goals (max over all rows: 2)
+Picker chose row 229 after inspecting 12 rows: score 2
+Best of 12 random rows (row 87): score 2
+Best row in codebase (row 0): score 2
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 229}

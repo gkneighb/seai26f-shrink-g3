@@ -1,0 +1,10 @@
+Question: does batch_size = 1 change the training bill (lower is better)?
+batch_size=1: n=408, mean bill=58.2176
+other batch sizes: n=392, mean bill=53.0913
+difference=5.1263, Welch t=1.83, Cohen d=0.13, permutation p=0.0715
+Answer: no clear difference; any gap is consistent with noise.
+Check: coin heads vs tails
+heads: n=373, mean bill=56.3362
+tails: n=427, mean bill=55.1549
+difference=1.1814, Welch t=0.42, Cohen d=0.03, permutation p=0.6699
+RESULT {"named": "SAME", "coin": "SAME"}

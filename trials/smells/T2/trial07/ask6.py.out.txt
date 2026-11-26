@@ -1,0 +1,12 @@
+Comparing row 255 (a) and row 305 (b).
+  row 255 (a): Is_LM+=1, Is_FE+=1
+  row 305 (b): Is_LM+=0, Is_FE+=0
+Row a (row 255) is the smellier one and is the one more likely to be flagged.
+What differs most, and what the author can act on:
+  LAA_method: a=0.277778, b=1
+  FDP_method: a=8, b=0
+  MaMCL_method: a=2, b=0
+  MeMCL_method: a=2, b=0
+  FANOUT_method: a=15, b=4
+Reduce size, complexity, and foreign-data access (e.g. LOC, CYCLO, ATFD, FDP) toward the lower-scoring method's values to avoid the flag.
+RESULT {"better": "a", "reasons": [{"column": "LAA_method", "a": "0.277778", "b": "1"}, {"column": "FDP_method", "a": "8", "b": "0"}, {"column": "MaMCL_method", "a": "2", "b": "0"}, {"column": "MeMCL_method", "a": "2", "b": "0"}, {"column": "FANOUT_method", "a": "15", "b": "4"}]}

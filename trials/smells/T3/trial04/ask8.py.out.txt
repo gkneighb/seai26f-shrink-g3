@@ -1,0 +1,8 @@
+Row 262: current flags {'Is_LM+': np.float64(1.0), 'Is_FE+': np.float64(1.0)}
+Model's max smell probability now: 1.00
+Change LOC_method: 381 -> 0
+Change LAA_method: 0.2292 -> 1
+Change NOAV_method: 77 -> 0
+Change MAXNESTING_method: 6 -> 0
+Predicted max smell probability after change: 0.49
+RESULT {"changes": {"LOC_method": 0, "LAA_method": 1, "NOAV_method": 0, "MAXNESTING_method": 0}}

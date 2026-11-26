@@ -1,0 +1,7 @@
+Comparing plan A (row 110) with plan B (row 447).
+Average normalised goal score (0 best, 1 worst): A=0.056, B=0.314
+Recommendation: plan A is better.
+- Plan A has lower calendar months: 19.857 versus 27.446.
+- Plan A has lower effort: 437.3 versus 1244.587.
+- Plan A has lower predicted defects: 4912.834 versus 11263.393.
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.446"}, {"column": "EFFORT-", "a": "437.3", "b": "1244.587"}, {"column": "DEFECTS-", "a": "4912.834", "b": "11263.393"}]}

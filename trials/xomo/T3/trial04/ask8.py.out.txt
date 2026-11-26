@@ -1,0 +1,5 @@
+Riskiest quarter: RISKS- >= 4.558 (200 of 800 rows).
+Row 428 has RISKS- = 5.898.
+Change PMAT: 1.617 -> 2.07325
+Model-predicted RISKS- after change: 4.558 (cutoff 4.558).
+RESULT {"changes": {"PMAT": 2.07325}}

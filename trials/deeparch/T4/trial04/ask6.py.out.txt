@@ -1,0 +1,8 @@
+Config a (row 571): bill 1.045 (actual)
+Config b (row 321): bill 46.52 (actual)
+Launch config a (row 571): it has the lower bill, 1.045 vs 46.52.
+Settings that differ and explain the gap (estimated bill effect of the winner's setting):
+  conv_1_num_filters: a=0, b=1; effect about 30.9
+  conv_3_num_filters: a=0, b=1; effect about 7.92
+  batch_size: a=0, b=1; effect about 6.73
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

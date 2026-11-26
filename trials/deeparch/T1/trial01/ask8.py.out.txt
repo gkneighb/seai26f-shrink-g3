@@ -1,0 +1,8 @@
+Typical (median) Aws-theano-: 46.4045
+Row 430 actual: 170.7705
+Smallest change found (model-predicted cost 45.4542, median 46.4045):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+  conv_2_filter_size: 1 -> 0
+  conv_3_num_filters: 1 -> 0
+RESULT {"changes": {"conv_1_num_filters": "0", "conv_2_num_filters": "0", "conv_2_filter_size": "0", "conv_3_num_filters": "0"}}

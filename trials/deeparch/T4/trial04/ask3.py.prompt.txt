@@ -1,0 +1,183 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def parse(header, rows):
+    # goal column: Aws-theano- (lower is better); numeric as first letter upper case
+    goal_idx = header.index("Aws-theano-")
+    data = []
+    for i, r in enumerate(rows):
+        if not r or all(c.strip() == "" for c in r):
+            continue
+        v = r[goal_idx].strip() if goal_idx < len(r) else "?"
+        if v == "?" or v == "":
+            continue
+        try:
+            x = float(v)
+        except ValueError:
+            continue
+        data.append((i, x))
+    return data
+
+
+def main(path, subset=None):
+    header, rows = load(path)
+    data = parse(header, rows)
+    if subset:
+        s = set(subset)
+        data = [d for d in data if d[0] in s]
+    data.sort(key=lambda d: d[1])
+    vals = sorted(x for _, x in data)
+    n = len(vals)
+    if n == 0:
+        print("No usable rows.")
+        print("RESULT " + json.dumps({"best": []}))
+        return
+    med = vals[n // 2]
+    q1 = vals[n // 4]
+    q3 = vals[(3 * n) // 4]
+    print(f"{n} configs with a bill; median {med:.4g}, Q1 {q1:.4g}, Q3 {q3:.4g}")
+    print("Cheapest configs (row, bill):")
+    top = data[:5]
+    for i, x in top:
+        print(f"  row {i}: {x:.4g}")
+    print("RESULT " + json.dumps({"best": [i for i, _ in top]}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def is_missing(v):
+    v = v.strip()
+    return v == "" or v == "?"
+
+
+def goal_value(r, gi):
+    if gi >= len(r) or is_missing(r[gi]):
+        return None
+    try:
+        return float(r[gi])
+    except ValueError:
+        return None
+
+
+def build_features(header, rows, gi):
+    cols = [j for j, h in enumerate(header)
+            if j != gi and not h.endswith("X") and not h.endswith("+") and not h.endswith("-")]
+    mats = []
+    for j in cols:
+        raw = [(r[j].strip() if j < len(r) else "?") for r in rows]
+        present = [v for v in raw if not is_missing(v)]
+        numeric = True
+        for v in present:
+            try:
+                float(v)
+            except ValueError:
+                numeric = False
+                break
+        if numeric:
+            vals = [float(v) for v in present]
+            med = float(np.median(vals)) if vals else 0.0
+            mats.append(np.array([med if is_missing(v) else float(v) for v in raw]).reshape(-1, 1))
+        else:
+            cats = sorted(set(present))
+            m = np.zeros((len(raw), len(cats) + 1))
+            for i, v in enumerate(raw):
+                if is_missing(v):
+                    m[i, len(cats)] = 1
+                else:
+                    m[i, cats.index(v)] = 1
+            mats.append(m)
+    if not mats:
+        return np.zeros((len(rows), 1))
+    return np.hstack(mats)
+
+
+def guess(path, subset=None):
+    from sklearn.ensemble import RandomForestRegressor
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    keep = [i for i, r in enumerate(rows) if r and not all(c.strip() == "" for c in r)]
+    goals = {i: goal_value(rows[i], gi) for i in keep}
+    if subset:
+        targets = [i for i in subset if i in goals]
+    else:
+        targets = [i for i in keep if goals[i] is None]
+    tset = set(targets)
+    train = [i for i in keep if goals[i] is not None and i not in tset]
+    guesses = {}
+    if not targets:
+        print("No rows to guess.")
+        return guesses
+    if not train:
+        print("No training data; cannot guess.")
+        return guesses
+
+    X = build_features(header, rows, gi)
+    y = np.array([goals[i] for i in train])
+    use_log = bool(np.all(y > 0))
+    yt = np.log(y) if use_log else y
+    model = RandomForestRegressor(n_estimators=300, random_state=0, min_samples_leaf=1)
+    model.fit(X[train], yt)
+    pred = model.predict(X[targets])
+    if use_log:
+        pred = np.exp(pred)
+    for i, p in zip(targets, pred):
+        guesses[str(i)] = {GOAL: float(p)}
+        print(f"Row {i}: expected bill about {p:.4g}")
+    return guesses
+
+
+def main(path, subset=None):
+    g = guess(path, subset)
+    print("RESULT " + json.dumps({"guesses": g}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+The client asks: "Everyone says batch size drives the bill. Does the data agree?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where batch_size is 1, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

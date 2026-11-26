@@ -1,0 +1,7 @@
+Goal score = Is_LM+ plus Is_FE+ (0 to 2, higher is better)
+Rows considered: 356
+Picker (12 rows inspected, chose row 71): score 2
+Random 12 rows: best score 2, mean 0.5
+Best in codebase (row 0): score 2
+Smelly share of the whole set: 46.1%
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 71}

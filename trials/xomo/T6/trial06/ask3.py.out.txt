@@ -1,0 +1,6 @@
+SCED median = 2.014
+RISKS- for SCED above median: n=399 mean=1.516
+RISKS- for SCED at/below median: n=401 mean=4.562
+Relaxed vs. other plans: DIFFERENT
+Coin check: heads n=398 mean=2.920, tails n=402 mean=3.164 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,5 @@
+Picker (12 candidates from code metrics, goals of those 12 inspected): chose row 0, distance to smelly 0.000
+Random 12: best row 103, distance to smelly 0.000
+True best in codebase: row 0, distance to smelly 0.000
+Ranks (0 = best, ties share): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

@@ -1,0 +1,8 @@
+Row a (197): Aws-theano- = 1.054672718
+Row b (63): Aws-theano- = 46.74986076
+Launch row a: it has the lower bill.
+- conv_1_num_filters: a=0, b=1
+    configs like the winner's value average a bill of 36.93 vs 74.86 for the other's
+- log_decay: a=1, b=0
+    configs like the winner's value average a bill of 55.41 vs 56.02 for the other's
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "log_decay", "a": 1, "b": 0}]}

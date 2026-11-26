@@ -1,0 +1,14 @@
+Looked at 10 rows; recommended runs (lowest expected Aws-theano- first):
+row 374: measured 1.063
+row 608: measured 1.228
+row 780: measured 1.242
+row 689: predicted 6.403
+row 447: predicted 6.709
+row 197: predicted 6.94
+row 538: predicted 7.058
+row 372: predicted 7.629
+row 312: predicted 8.035
+row 222: predicted 8.26
+row 505: predicted 8.492
+row 544: predicted 8.498
+RESULT {"labelled": [729, 254, 374, 588, 732, 665, 402, 66, 608, 780], "picks": [374, 608, 780, 689, 447, 197, 538, 372, 312, 222, 505, 544]}

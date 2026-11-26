@@ -1,0 +1,5 @@
+SCED median: 2.001
+Relaxed (SCED > median): n=398 median risk=1.072
+Others: n=402 median risk=4.558
+Risk differs between relaxed and other plans.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

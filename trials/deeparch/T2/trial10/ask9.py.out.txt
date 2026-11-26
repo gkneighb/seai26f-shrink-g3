@@ -1,0 +1,7 @@
+Runs whose bill least fits their settings (actual vs. expected from similar runs):
+  row 503: actual 1.2372, expected 129.2187, off by -127.9814
+  row 734: actual 32.5284, expected 134.9775, off by -102.4491
+  row 111: actual 30.1616, expected 127.2009, off by -97.0393
+  row 181: actual 1.1017, expected 92.3106, off by -91.2089
+  row 420: actual 8.4096, expected 84.9792, off by -76.5696
+RESULT {"strange": [503, 734, 111, 181, 420]}

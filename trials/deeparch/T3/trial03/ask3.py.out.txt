@@ -1,0 +1,13 @@
+Question: does batch_size == 1 change the training bill (Aws-theano-, lower is better)?
+batch_size=1: n=408, mean=59.16, median=46.47
+other batch sizes: n=392, mean=53.51, median=47.72
+  Mann-Whitney p=0.2427, permutation (mean) p=0.0426
+  Mean bill difference (batch 1 minus others): 5.655
+Verdict: batch_size=1 vs others is SAME
+
+Check: coin heads vs tails
+heads: n=382, mean=59.04, median=47.58
+tails: n=418, mean=53.97, median=46.72
+  Mann-Whitney p=0.1043, permutation (mean) p=0.06799
+Check verdict: SAME
+RESULT {"named": "SAME", "coin": "SAME"}

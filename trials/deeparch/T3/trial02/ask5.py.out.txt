@@ -1,0 +1,10 @@
+800 runs; Aws-theano- mean 55.56, median 46.82, max 170.8. 'Expensive' = above 70.93 (top quarter).
+
+Values most associated with expensive runs (one per knob):
+  conv_2_num_filters = 1: 384 runs, 52% expensive (vs 25% overall), mean Aws-theano- 82.09
+  conv_1_num_filters = 1: 397 runs, 39% expensive (vs 25% overall), mean Aws-theano- 74.91
+  conv_3_num_filters = 1: 384 runs, 36% expensive (vs 25% overall), mean Aws-theano- 67.63
+  conv_2_filter_size = 1: 396 runs, 34% expensive (vs 25% overall), mean Aws-theano- 65.09
+  conv_3_filter_size = 1: 395 runs, 32% expensive (vs 25% overall), mean Aws-theano- 65.36
+  log_beta_2 = 0: 387 runs, 28% expensive (vs 25% overall), mean Aws-theano- 58.21
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "log_beta_2", "value": "0"}]}

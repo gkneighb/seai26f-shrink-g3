@@ -1,0 +1,8 @@
+rows=800 expensive=200 base rate=0.25
+conv_2_num_filters in [1, 1]: 52% expensive (n=381, base 25%)
+conv_1_num_filters in [1, 1]: 39% expensive (n=405, base 25%)
+conv_3_num_filters in [1, 1]: 35% expensive (n=389, base 25%)
+conv_3_filter_size in [1, 1]: 33% expensive (n=387, base 25%)
+conv_2_filter_size in [1, 1]: 32% expensive (n=386, base 25%)
+log_epsilon in [1, 1]: 27% expensive (n=402, base 25%)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_epsilon", "value": 1}]}

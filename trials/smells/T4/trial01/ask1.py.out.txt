@@ -1,0 +1,7 @@
+Top 5 smelliest methods (row numbers, 0-based), ranked by predicted smell probability:
+row 307: score=1.000 LOC=333 CYCLO=144
+row 0: score=1.000 LOC=391 CYCLO=54
+row 14: score=1.000 LOC=339 CYCLO=39
+row 161: score=1.000 LOC=289 CYCLO=34
+row 1: score=1.000 LOC=176 CYCLO=41
+RESULT {"best": [307, 0, 14, 161, 1]}

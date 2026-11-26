@@ -1,0 +1,7 @@
+rows: 800, expensive: 200 (top quartile of Aws-theano-)
+conv_2_num_filters     1..1  rows=387  expensive share=0.52 (base 0.25)
+conv_1_num_filters     1..1  rows=396  expensive share=0.39 (base 0.25)
+conv_3_num_filters     1..1  rows=391  expensive share=0.35 (base 0.25)
+conv_2_filter_size     1..1  rows=388  expensive share=0.34 (base 0.25)
+conv_3_filter_size     1..1  rows=390  expensive share=0.33 (base 0.25)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_3_filter_size", "value": 1}]}

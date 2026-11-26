@@ -1,0 +1,6 @@
+Comparison on Aws-theano- (lower is better), best bill among 12 runs each:
+  Picker (looked at 12 rows): chose row 526, bill 12.7957
+  Random 12 rows: typical best bill 2.7336 (middle half of draws 1.2436 to 14.5026)
+  Cheapest config ever seen: row 577, bill 1.0452
+Ranks (0 is best): {'picker': 2, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 0, "best": 0}, "pick": 526}

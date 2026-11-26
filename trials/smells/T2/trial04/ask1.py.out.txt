@@ -1,0 +1,7 @@
+Smelliest methods (rows numbered from 0), best first:
+row 0: LM=1.0 FE=1.0 heuristic=0.927
+row 118: LM=1.0 FE=1.0 heuristic=0.921
+row 53: LM=1.0 FE=1.0 heuristic=0.905
+row 72: LM=1.0 FE=1.0 heuristic=0.903
+row 157: LM=1.0 FE=1.0 heuristic=0.889
+RESULT {"best": [0, 118, 53, 72, 157]}

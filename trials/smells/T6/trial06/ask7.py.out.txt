@@ -1,0 +1,14 @@
+Twelve methods to deep-review, most suspect first:
+row 76 (goals seen: 2)
+row 36 (goals seen: 2)
+row 238 (goals seen: 2)
+row 270 (goals seen: 2)
+row 213 (goals seen: 2)
+row 310 (goals seen: 2)
+row 90 (goals seen: 2)
+row 312 (goals seen: 2)
+row 9 (goals seen: 2)
+row 257 (goals seen: 2)
+row 107 (goals seen: 2)
+row 157 (goals seen: 1)
+RESULT {"labelled": [76, 90, 157, 312, 36, 257, 238, 9, 270, 310, 213, 107], "picks": [76, 36, 238, 270, 213, 310, 90, 312, 9, 257, 107, 157]}

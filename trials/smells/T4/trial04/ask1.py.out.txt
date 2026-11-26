@@ -1,0 +1,7 @@
+Smelliest methods to review first (rows numbered from 0):
+  row 268: score=2.020 (Is_LM+=1, Is_FE+=1)
+  row 60: score=2.020 (Is_LM+=1, Is_FE+=1)
+  row 103: score=2.020 (Is_LM+=1, Is_FE+=1)
+  row 0: score=2.020 (Is_LM+=1, Is_FE+=1)
+  row 248: score=2.020 (Is_LM+=1, Is_FE+=1)
+RESULT {"best": [268, 60, 103, 0, 248]}

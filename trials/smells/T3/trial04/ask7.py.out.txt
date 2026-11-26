@@ -1,0 +1,14 @@
+Review these methods (row numbers, best first):
+row 277: LM=1 FE=1 heuristic=10.40
+row 0: LM=1 FE=1 heuristic=10.31
+row 118: LM=1 FE=1 heuristic=10.29
+row 72: LM=1 FE=1 heuristic=10.19
+row 220: LM=1 FE=1 heuristic=9.95
+row 53: LM=1 FE=1 heuristic=9.93
+row 157: LM=1 FE=1 heuristic=9.91
+row 87: LM=1 FE=1 heuristic=9.80
+row 275: LM=1 FE=1 heuristic=9.76
+row 159: LM=1 FE=1 heuristic=9.75
+row 12: LM=1 FE=1 heuristic=9.68
+row 14: LM=1 FE=1 heuristic=9.61
+RESULT {"labelled": [277, 0, 118, 72, 220, 53, 157, 87, 275, 159, 12, 14], "picks": [277, 0, 118, 72, 220, 53, 157, 87, 275, 159, 12, 14]}

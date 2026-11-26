@@ -1,0 +1,8 @@
+Strangest methods (mean distance to the rest of the codebase, from code metrics only; goals ignored):
+row 266: strangeness 0.401, LOC 381
+row 74: strangeness 0.383, LOC 1134
+row 337: strangeness 0.377, LOC 429
+row 120: strangeness 0.361, LOC 345
+row 66: strangeness 0.358, LOC 244
+Mean strangeness over all methods: 0.246
+RESULT {"strange": [266, 74, 337, 120, 66]}

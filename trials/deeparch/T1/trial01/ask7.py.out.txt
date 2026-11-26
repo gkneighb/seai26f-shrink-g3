@@ -1,0 +1,16 @@
+Looked at goals of 12 rows: [767, 214, 7, 17, 26, 106, 297, 11, 445, 562, 735, 61]
+Cheapest bill seen so far: row 7 at 1.25
+Recommended twelve runs (best first):
+  row 7  measured bill 1.25
+  row 735  measured bill 2.654
+  row 169  predicted bill 7.421
+  row 255  predicted bill 7.483
+  row 659  predicted bill 7.892
+  row 191  predicted bill 10.16
+  row 128  predicted bill 10.22
+  row 63  predicted bill 11.51
+  row 100  predicted bill 11.84
+  row 541  predicted bill 12.22
+  row 579  predicted bill 12.28
+  row 628  predicted bill 12.4
+RESULT {"labelled": [767, 214, 7, 17, 26, 106, 297, 11, 445, 562, 735, 61], "picks": [7, 735, 169, 255, 659, 191, 128, 63, 100, 541, 579, 628]}

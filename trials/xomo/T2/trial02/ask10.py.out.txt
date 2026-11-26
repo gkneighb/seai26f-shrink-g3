@@ -1,0 +1,10 @@
+Distance from ideal (lower is better; normalised over all rows)
+Picker looked at goals of 12 rows: 0 446 66 580 720 313 10 778 24 23 8 537
+Picker's choice: row 0, score 0.1824
+Random twelve: 41 265 310 366 394 414 430 488 497 523 597 776
+Best of random twelve: row 41, score 0.2402
+True best row in set: row 110, score 0.0807
+rank picker = 1
+rank random = 2
+rank best = 0
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 0}

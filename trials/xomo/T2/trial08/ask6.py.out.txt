@@ -1,0 +1,12 @@
+Plan A = row 115, plan B = row 677.
+Combined distance to ideal (lower is better): A=0.1079, B=0.3864.
+Plan A is the better plan.
+- EFFORT- is lower in plan A (437.3 vs 1254.393).
+- MONTHS- is lower in plan A (19.857 vs 27.116).
+- DEFECTS- is lower in plan A (4912.834 vs 10182.853).
+- SCED is higher in plan A (2.999 vs 2.111); across the data this tends to go with better plans.
+- KLOC is lower in plan A (76.767 vs 112.451); across the data this tends to go with better plans.
+- LTEx is higher in plan A (3.536 vs 2.331); across the data this tends to go with better plans.
+- TIME is lower in plan A (3.19 vs 4.029); across the data this tends to go with better plans.
+- RESL is higher in plan A (2.815 vs 2.077); across the data this tends to go with better plans.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1254.393"}, {"column": "MONTHS-", "a": "19.857", "b": "27.116"}, {"column": "DEFECTS-", "a": "4912.834", "b": "10182.853"}, {"column": "SCED", "a": "2.999", "b": "2.111"}, {"column": "KLOC", "a": "76.767", "b": "112.451"}, {"column": "LTEx", "a": "3.536", "b": "2.331"}, {"column": "TIME", "a": "3.19", "b": "4.029"}, {"column": "RESL", "a": "2.815", "b": "2.077"}]}

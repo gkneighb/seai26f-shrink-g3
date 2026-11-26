@@ -1,0 +1,9 @@
+Rows analysed: 361; features used: 46
+Strangest methods (isolation forest + robust z-score):
+  row 227: anomaly=0.598; most unusual: Number_standard_design_methods=1311, Num_final_static_attributes=150, Num_final_attributes=189
+  row 48: anomaly=0.625; most unusual: Number_not_abstract_not_final_methods=1024, NOP_method=81, Num_not_final_not_static_attributes=235
+  row 196: anomaly=0.592; most unusual: Number_protected_visibility_methods=63, Number_static_methods=64, Num_final_static_attributes=65
+  row 323: anomaly=0.631; most unusual: Number_not_final_not_static_methods=1064, ATFD_method=171, Num_static_not_final_attributes=88
+  row 199: anomaly=0.589; most unusual: Number_protected_visibility_methods=63, Number_static_methods=64, Num_final_static_attributes=65
+Very large, deeply nested or highly coupled outliers are candidates for generated code.
+RESULT {"strange": [227, 48, 196, 323, 199]}

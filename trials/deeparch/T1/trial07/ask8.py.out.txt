@@ -1,0 +1,10 @@
+Row 415: Aws-theano- = 170.7705431; typical (median) = 46.58369195
+Surrogate (ridge) model residual sd: 15.74
+Recommended smallest knob change:
+  conv_1_num_filters: 1.0 -> 0
+  conv_2_num_filters: 1.0 -> 0
+  conv_2_filter_size: 1.0 -> 0
+  conv_3_num_filters: 1.0 -> 0
+  conv_3_filter_size: 1.0 -> 0
+Predicted Aws-theano- after change: 28.5 (typical 46.58)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0, "conv_2_filter_size": 0, "conv_3_num_filters": 0, "conv_3_filter_size": 0}}

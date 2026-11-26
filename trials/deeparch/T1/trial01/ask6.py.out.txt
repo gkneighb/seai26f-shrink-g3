@@ -1,0 +1,7 @@
+Row 573 (a) bill: 1.045173168; row 658 (b) bill: 46.41188264; lower is better.
+Launch row 573 (a).
+Supporting differences (typical bill across all runs for each setting):
+- conv_2_num_filters: a=0, b=1
+- conv_3_filter_size: a=0, b=1
+- batch_size: a=0, b=1
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.045173168", "b": "46.41188264"}, {"column": "conv_2_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

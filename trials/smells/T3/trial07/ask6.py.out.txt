@@ -1,0 +1,10 @@
+Goals (higher is better): Is_LM+, Is_FE+
+Row 255 (a): Is_LM+=1, Is_FE+=1
+Row 305 (b): Is_LM+=0, Is_FE+=0
+Row a is better (more smell flags).
+Main differing factors the author can act on:
+- CYCLO_method: a=21, b=3 (higher values tend to go with the smell)
+- ATFD_method: a=10, b=0 (higher values tend to go with the smell)
+- LAA_method: a=0.277778, b=1 (lower values tend to go with the smell)
+- LOC_method: a=118, b=79 (higher values tend to go with the smell)
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "21", "b": "3"}, {"column": "ATFD_method", "a": "10", "b": "0"}, {"column": "LAA_method", "a": "0.277778", "b": "1"}, {"column": "LOC_method", "a": "118", "b": "79"}]}

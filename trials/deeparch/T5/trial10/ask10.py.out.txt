@@ -1,0 +1,6 @@
+rows: 800
+true best row 569 bill 1.045173168 d2h 0.084
+picker (12 labels) first pick row 569 bill 1.045173168
+median d2h  picker 0.089  random 0.089  best 0.084
+ranks (0 best): {'best': 0, 'random': 1, 'picker': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 569}

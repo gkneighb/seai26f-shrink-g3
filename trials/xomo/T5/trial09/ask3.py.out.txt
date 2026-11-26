@@ -1,0 +1,5 @@
+SCED median: 2.045
+Relaxed (SCED > median): n=399, mean risk=1.543
+Others: n=401, mean risk=4.512
+The relaxed-schedule plans really differ in risk.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

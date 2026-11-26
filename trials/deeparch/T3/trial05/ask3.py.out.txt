@@ -1,0 +1,8 @@
+batch_size == 1 (A) vs other (B), bill: group A n=418 mean=57.68 median=46.54; group B n=382 mean=54.21 median=47.8
+  permutation p (mean) = 0.2222, p (rank) = 0.3889
+  verdict: SAME
+coin heads (A) vs tails (B), bill: group A n=383 mean=54.5 median=46.64; group B n=417 mean=57.43 median=47.61
+  permutation p (mean) = 0.3019, p (rank) = 0.3247
+  verdict: SAME
+Answer: the data do not show a real bill difference for batch size 1.
+RESULT {"named": "SAME", "coin": "SAME"}

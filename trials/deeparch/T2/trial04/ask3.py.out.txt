@@ -1,0 +1,10 @@
+Batch size: batch_size=1 (n=412) vs other batch sizes (n=388)
+  mean bill 57.83 vs 51.55; median 46.37 vs 46.84
+  rank-sum p = 0.08825; permutation (mean) p = 0.0236
+  Verdict: SAME
+Coin check: heads (n=381) vs tails (n=419)
+  mean bill 52.19 vs 57.15; median 46.38 vs 46.82
+  rank-sum p = 0.1696; permutation (mean) p = 0.08398
+  Verdict: SAME
+Answer: the data does not show a real bill difference for batch size 1.
+RESULT {"named": "SAME", "coin": "SAME"}

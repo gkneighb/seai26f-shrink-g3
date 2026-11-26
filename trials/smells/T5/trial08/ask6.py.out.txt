@@ -1,0 +1,11 @@
+Row a (53): distance to heaven 0.086
+Row b (275): distance to heaven 0.771
+Row a is the smellier one (higher Is_LM+/Is_FE+ is the goal).
+Goals: Is_LM+ a=1 b=0 ; Is_FE+ a=1 b=0
+Columns that differ most between the two methods:
+  CDISP_method: a=1 b=0 (gap 0.79)
+  FANOUT_method: a=10 b=0 (gap 0.69)
+  LOC_method: a=244 b=5 (gap 0.66)
+  NOLV_method: a=32 b=0 (gap 0.66)
+  MAXNESTING_method: a=8 b=2 (gap 0.66)
+RESULT {"better": "a", "reasons": [{"column": "CDISP_method", "a": 1, "b": 0}, {"column": "FANOUT_method", "a": 10, "b": 0}, {"column": "LOC_method", "a": 244, "b": 5}, {"column": "NOLV_method", "a": 32, "b": 0}, {"column": "MAXNESTING_method", "a": 8, "b": 2}]}

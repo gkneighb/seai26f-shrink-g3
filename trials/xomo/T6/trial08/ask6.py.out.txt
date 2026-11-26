@@ -1,0 +1,7 @@
+Plan A (row 115) distance to heaven: 0.1042
+Plan B (row 677) distance to heaven: 0.6331
+Plan A is closer to the ideal across the goals (lower is better).
+  EFFORT-: winner 437.3 vs loser 1254.393 (lower, so better)
+  MONTHS-: winner 19.857 vs loser 27.116 (lower, so better)
+  DEFECTS-: winner 4912.834 vs loser 10182.853 (lower, so better)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": 437.3, "b": 1254.393}, {"column": "MONTHS-", "a": 19.857, "b": 27.116}, {"column": "DEFECTS-", "a": 4912.834, "b": 10182.853}]}

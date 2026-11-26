@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (unsupervised: log-scaled metrics, distance to 5 nearest neighbours; smell labels ignored):
+row 207: oddness=18.50 LOC=163; most unusual: Number_final_static_methods, Number_final_not_static_methods, Num_static_not_final_attributes
+row 141: oddness=16.74 LOC=6; most unusual: IsStatic_type, Number_package_visibility_methods, CC_method
+row 206: oddness=14.07 LOC=119; most unusual: Number_final_static_methods, Number_final_methods, Number_final_not_static_methods
+row 101: oddness=13.82 LOC=128; most unusual: NMCS_method, Number_constructor_DefaultConstructor_methods, Number_package_visibility_attributes
+row 243: oddness=13.15 LOC=325; most unusual: Num_final_not_static_attributes, Number_final_not_static_methods, Number_protected_visibility_attributes
+Unusual shapes (very large, flat, or odd metric combinations) can hint at generated code, but the data cannot confirm that; inspect these rows.
+RESULT {"strange": [207, 141, 206, 101, 243]}

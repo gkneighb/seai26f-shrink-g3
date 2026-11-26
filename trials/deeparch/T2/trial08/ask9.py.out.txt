@@ -1,0 +1,7 @@
+Runs whose bill doesn't fit their settings (actual vs. estimate from similar configs):
+  row 678: bill=124.2, expected~24.74, score=8.23
+  row 740: bill=8.558, expected~55.86, score=6.38
+  row 357: bill=125, expected~56.93, score=5.41
+  row 197: bill=169.6, expected~28.46, score=3.84
+  row 622: bill=108.6, expected~48.44, score=3.08
+RESULT {"strange": [678, 740, 357, 197, 622]}

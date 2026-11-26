@@ -1,0 +1,4 @@
+Looked at the goals of 12 plans; recommended 12 plans for full cost review.
+Plans (row numbers, best first): [284, 47, 44, 591, 249, 628, 15, 502, 619, 288, 606, 796]
+Best verified plan so far: row 284
+RESULT {"labelled": [44, 47, 249, 284, 332, 368, 425, 438, 482, 591, 628, 770], "picks": [284, 47, 44, 591, 249, 628, 15, 502, 619, 288, 606, 796]}

@@ -1,0 +1,9 @@
+Row 66: smells (LM+ and FE+ summed) = 2; row 28: smells = 0
+Row 66 is the smellier method (higher is better for the client).
+Biggest differences in the metrics (a=row 66, b=row 28):
+  Number_constructor_DefaultConstructor_methods: a=0, b=1
+  MAXNESTING_method: a=8, b=1
+  LAA_method: a=0, b=1
+  LOC_method: a=235, b=5
+  NOLV_method: a=24, b=1
+RESULT {"better": "a", "reasons": [{"column": "Number_constructor_DefaultConstructor_methods", "a": "0", "b": "1"}, {"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "LAA_method", "a": "0", "b": "1"}, {"column": "LOC_method", "a": "235", "b": "5"}, {"column": "NOLV_method", "a": "24", "b": "1"}]}

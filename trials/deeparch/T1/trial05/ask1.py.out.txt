@@ -1,0 +1,8 @@
+Unusually cheap training configs (lowest Aws-theano- bill):
+rows with valid bill: 800, median bill: 47.09, Q1: 31.32
+row 573: bill=1.045  0,0,0,0,1,0,0,0,1,0,0,0
+row 527: bill=1.059  0,0,0,0,1,0,0,0,0,0,1,1
+row 381: bill=1.06  0,0,0,0,1,0,0,1,1,0,0,1
+row 379: bill=1.063  0,0,0,0,1,0,0,0,1,1,0,0
+row 652: bill=1.073  0,0,0,0,1,0,0,1,1,0,0,0
+RESULT {"best": [573, 527, 381, 379, 652]}

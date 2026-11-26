@@ -1,0 +1,4 @@
+Send these 12 plans for full cost review (best first):
+0 5 66 785 24 259 317 112 361 597 303 120
+Goals were looked at for 12 rows: 0 446 66 580 720 313 10 778 24 23 8 537
+RESULT {"labelled": [0, 446, 66, 580, 720, 313, 10, 778, 24, 23, 8, 537], "picks": [0, 5, 66, 785, 24, 259, 317, 112, 361, 597, 303, 120]}

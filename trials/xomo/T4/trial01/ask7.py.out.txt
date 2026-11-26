@@ -1,0 +1,16 @@
+Looked at the goals of 12 plans, then predicted the rest with a random forest.
+Labelled rows: [385, 156, 7, 619, 338, 46, 750, 498, 454, 481, 529, 570]
+Recommended twelve plans to send for review (best first):
+  row 46 (checked, score 0.1392)
+  row 498 (checked, score 0.2425)
+  row 454 (checked, score 0.2466)
+  row 750 (checked, score 0.2475)
+  row 619 (checked, score 0.2687)
+  row 570 (checked, score 0.2789)
+  row 282 (predicted)
+  row 709 (predicted)
+  row 230 (predicted)
+  row 349 (predicted)
+  row 31 (predicted)
+  row 481 (checked, score 0.3109)
+RESULT {"labelled": [385, 156, 7, 619, 338, 46, 750, 498, 454, 481, 529, 570], "picks": [46, 498, 454, 750, 619, 570, 282, 709, 230, 349, 31, 481]}

@@ -1,0 +1,9 @@
+Goals (all minimised): EFFORT-, MONTHS-, DEFECTS-, RISKS-
+Non-dominated plans: 5 of 800
+Top 5 plans (non-dominated first, then closest to the ideal on all four goals):
+  row 105: EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.83, RISKS-=1.072 | distance to ideal 0.105 | non-dominated
+  row 510: EFFORT-=512.179, MONTHS-=20.717, DEFECTS-=2149.43, RISKS-=1.072 | distance to ideal 0.121 | non-dominated
+  row 81: EFFORT-=493.651, MONTHS-=21.166, DEFECTS-=2941.5, RISKS-=2.413 | distance to ideal 0.192 | non-dominated
+  row 793: EFFORT-=372.885, MONTHS-=16.374, DEFECTS-=5123.5, RISKS-=3.485 | distance to ideal 0.255 | non-dominated
+  row 768: EFFORT-=516.06, MONTHS-=17.675, DEFECTS-=2312.22, RISKS-=3.485 | distance to ideal 0.255 | non-dominated
+RESULT {"best": [105, 510, 81, 793, 768]}

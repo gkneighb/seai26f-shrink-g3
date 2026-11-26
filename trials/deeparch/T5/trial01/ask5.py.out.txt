@@ -1,0 +1,7 @@
+expensive = Aws-theano- >= 69.92 (top quarter, 200 of 800 runs)
+conv_2_num_filters     1..1  precision 0.53 recall 1.00 lift 2.11
+conv_1_num_filters     1..1  precision 0.42 recall 0.82 lift 1.67
+conv_3_num_filters     1..1  precision 0.34 recall 0.65 lift 1.37
+conv_3_filter_size     1..1  precision 0.34 recall 0.64 lift 1.35
+conv_2_filter_size     1..1  precision 0.31 recall 0.60 lift 1.25
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

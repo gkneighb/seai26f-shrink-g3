@@ -1,0 +1,7 @@
+Recommendation: plan A (row 110) is the better plan than plan B (row 339).
+Overall distance to the ideal (0 = best on all goals, scaled over the whole data set): A = 0.104, B = 0.387.
+Reasons (all goals are to be minimised, lower is better):
+- EFFORT-: plan A (row 110) has 437.3 versus 1152.382 for plan B (row 339), which is lower.
+- MONTHS-: plan A (row 110) has 19.857 versus 27.281 for plan B (row 339), which is lower.
+- DEFECTS-: plan A (row 110) has 4912.834 versus 13040.389 for plan B (row 339), which is lower.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1152.382"}, {"column": "MONTHS-", "a": "19.857", "b": "27.281"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13040.389"}]}

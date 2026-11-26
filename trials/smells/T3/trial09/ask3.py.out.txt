@@ -1,0 +1,9 @@
+Rows: 356; LOC_method > 50: 140; others: 216
+--- LOC_method > 50 vs rest ---
+Is_LM+: groupA mean=0.886 (n=140), groupB mean=0.000 (n=216), diff=0.886, p=0.0002, different
+Is_FE+: groupA mean=0.536 (n=140), groupB mean=0.144 (n=216), diff=0.392, p=0.0002, different
+Answer: the data supports the senior dev: methods over 50 lines differ in smell rates.
+--- coin heads vs tails (check) ---
+Is_LM+: groupA mean=0.320 (n=175), groupB mean=0.376 (n=181), diff=-0.056, p=0.3153, same
+Is_FE+: groupA mean=0.274 (n=175), groupB mean=0.320 (n=181), diff=-0.046, p=0.3545, same
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

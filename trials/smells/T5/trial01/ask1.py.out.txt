@@ -1,0 +1,7 @@
+Smelliest methods (row numbers from 0), best first:
+row 267: Is_LM+=1, Is_FE+=1
+row 0: Is_LM+=1, Is_FE+=1
+row 254: Is_LM+=1, Is_FE+=1
+row 101: Is_LM+=1, Is_FE+=1
+row 65: Is_LM+=1, Is_FE+=1
+RESULT {"best": [267, 0, 254, 101, 65]}

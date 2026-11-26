@@ -1,0 +1,12 @@
+356 methods, 161 smelly (Is_LM+ or Is_FE+), base rate 45.22%
+  Is_LM+: 132
+  Is_FE+: 109
+
+Metrics that best separate smelly methods:
+  LAA_method in [0, 0.984848]: smelly rate 59.5% vs 12.8% elsewhere (247 methods), gain 0.0925
+  CDISP_method in [0, 0.9]: smelly rate 54.9% vs 17.4% elsewhere (264 methods), gain 0.0540
+  MaMCL_method in [3, 3]: smelly rate 100.0% vs 44.1% elsewhere (7 methods), gain 0.0120
+  MeMCL_method in [3, 3]: smelly rate 100.0% vs 44.8% elsewhere (3 methods), gain 0.0051
+  CINT_method in [77, 77]: smelly rate 100.0% vs 44.8% elsewhere (3 methods), gain 0.0051
+  Number_standard_design_methods in [0, 187]: smelly rate 45.6% vs 0.0% elsewhere (353 methods), gain 0.0035
+RESULT {"factors": [{"column": "LAA_method", "lo": 0.0, "hi": 0.984848}, {"column": "CDISP_method", "lo": 0.0, "hi": 0.9}, {"column": "MaMCL_method", "lo": 3.0, "hi": 3.0}, {"column": "MeMCL_method", "lo": 3.0, "hi": 3.0}, {"column": "CINT_method", "lo": 77.0, "hi": 77.0}, {"column": "Number_standard_design_methods", "lo": 0.0, "hi": 187.0}]}

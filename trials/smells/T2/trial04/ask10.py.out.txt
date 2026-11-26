@@ -1,0 +1,6 @@
+Comparison of three ways to find a smelly method (score = Is_LM+ + Is_FE+, max 2):
+  My picker (12 heuristic picks, goals of those 12 inspected): row 0 with score 2
+  12 random rows [5, 63, 82, 99, 138, 152, 188, 191, 213, 221, 223, 289]: best score 2 (average over 500 random draws: 1.96)
+  Worst offender in the whole codebase: row 0 with score 2
+Rank 0 is best; ways with equal scores share a rank.
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

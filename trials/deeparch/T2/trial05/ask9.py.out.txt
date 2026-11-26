@@ -1,0 +1,7 @@
+Rows whose bill disagrees most with similar runs (leave-one-out):
+ row 7: bill 124.2787, expected 8.4677, off by 9.7x typical error
+ row 72: bill 168.7301, expected 67.6617, off by 8.5x typical error
+ row 550: bill 1.2379, expected 96.5117, off by 8.0x typical error
+ row 445: bill 169.7206, expected 83.6096, off by 7.2x typical error
+ row 681: bill 169.6221, expected 87.9288, off by 6.9x typical error
+RESULT {"strange": [7, 72, 550, 445, 681]}

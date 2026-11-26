@@ -1,0 +1,12 @@
+Row a (#53) goal score: 1.00; row b (#275) goal score: 0.00
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the more smelly method (higher is better for the client).
+Features that differ most (range-normalised), most actionable first:
+  CDISP_method: a=1 b=0 (relative diff 1.00)
+  LAA_method: a=0.333333 b=1 (relative diff 0.67)
+  MAXNESTING_method: a=8 b=2 (relative diff 0.60)
+  FANOUT_method: a=10 b=0 (relative diff 0.33)
+  FDP_method: a=4 b=0 (relative diff 0.31)
+Author advice: reduce the largest differences above in the flagged method (e.g. shrink size/complexity, reduce foreign-data access and coupling).
+RESULT {"better": "a", "reasons": [{"column": "CDISP_method", "a": "1", "b": "0"}, {"column": "LAA_method", "a": "0.333333", "b": "1"}, {"column": "MAXNESTING_method", "a": "8", "b": "2"}, {"column": "FANOUT_method", "a": "10", "b": "0"}, {"column": "FDP_method", "a": "4", "b": "0"}]}

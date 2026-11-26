@@ -1,0 +1,7 @@
+Recommendation: plan B (row 447) is better than plan A (row 110).
+All four goals (effort, months, defects, risks) are lower-is-better;
+scores are compared across the whole dataset, weighing how much each goal differs.
+Reasons:
+  - MONTHS-: plan A = 19.857, plan B = 27.446 (lower is better)
+Trade-off: plan B (row 447) does not win on EFFORT-, DEFECTS-, RISKS-.
+RESULT {"better": "b", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.446"}]}

@@ -1,0 +1,5 @@
+Recommended plans to send for full review (best first by early evidence):
+292, 402, 585, 150, 91, 730, 101, 566, 0, 175, 560, 404
+Chosen by a few diverse probes, then repeatedly examining the plan whose
+nearest already-examined neighbours looked closest to the ideal.
+RESULT {"labelled": [0, 404, 91, 730, 566, 150, 101, 585, 175, 292, 402, 560], "picks": [292, 402, 585, 150, 91, 730, 101, 566, 0, 175, 560, 404]}

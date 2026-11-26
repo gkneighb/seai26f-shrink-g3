@@ -1,0 +1,7 @@
+Distance to heaven (lower is better), 20 repeats of 12 rows:
+  picker  median 0.2182  rank 1
+  random  median 0.2399  rank 2
+  best    median 0.0908  rank 0
+Picker's chosen row (first run): 419, goals [735.99, 23.68, 3041.09, 1.07]
+True best row: 501
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 419}

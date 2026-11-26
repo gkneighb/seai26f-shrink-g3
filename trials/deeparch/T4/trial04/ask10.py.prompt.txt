@@ -1,0 +1,937 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def parse(header, rows):
+    # goal column: Aws-theano- (lower is better); numeric as first letter upper case
+    goal_idx = header.index("Aws-theano-")
+    data = []
+    for i, r in enumerate(rows):
+        if not r or all(c.strip() == "" for c in r):
+            continue
+        v = r[goal_idx].strip() if goal_idx < len(r) else "?"
+        if v == "?" or v == "":
+            continue
+        try:
+            x = float(v)
+        except ValueError:
+            continue
+        data.append((i, x))
+    return data
+
+
+def main(path, subset=None):
+    header, rows = load(path)
+    data = parse(header, rows)
+    if subset:
+        s = set(subset)
+        data = [d for d in data if d[0] in s]
+    data.sort(key=lambda d: d[1])
+    vals = sorted(x for _, x in data)
+    n = len(vals)
+    if n == 0:
+        print("No usable rows.")
+        print("RESULT " + json.dumps({"best": []}))
+        return
+    med = vals[n // 2]
+    q1 = vals[n // 4]
+    q3 = vals[(3 * n) // 4]
+    print(f"{n} configs with a bill; median {med:.4g}, Q1 {q1:.4g}, Q3 {q3:.4g}")
+    print("Cheapest configs (row, bill):")
+    top = data[:5]
+    for i, x in top:
+        print(f"  row {i}: {x:.4g}")
+    print("RESULT " + json.dumps({"best": [i for i, _ in top]}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def is_missing(v):
+    v = v.strip()
+    return v == "" or v == "?"
+
+
+def goal_value(r, gi):
+    if gi >= len(r) or is_missing(r[gi]):
+        return None
+    try:
+        return float(r[gi])
+    except ValueError:
+        return None
+
+
+def build_features(header, rows, gi):
+    cols = [j for j, h in enumerate(header)
+            if j != gi and not h.endswith("X") and not h.endswith("+") and not h.endswith("-")]
+    mats = []
+    for j in cols:
+        raw = [(r[j].strip() if j < len(r) else "?") for r in rows]
+        present = [v for v in raw if not is_missing(v)]
+        numeric = True
+        for v in present:
+            try:
+                float(v)
+            except ValueError:
+                numeric = False
+                break
+        if numeric:
+            vals = [float(v) for v in present]
+            med = float(np.median(vals)) if vals else 0.0
+            mats.append(np.array([med if is_missing(v) else float(v) for v in raw]).reshape(-1, 1))
+        else:
+            cats = sorted(set(present))
+            m = np.zeros((len(raw), len(cats) + 1))
+            for i, v in enumerate(raw):
+                if is_missing(v):
+                    m[i, len(cats)] = 1
+                else:
+                    m[i, cats.index(v)] = 1
+            mats.append(m)
+    if not mats:
+        return np.zeros((len(rows), 1))
+    return np.hstack(mats)
+
+
+def guess(path, subset=None):
+    from sklearn.ensemble import RandomForestRegressor
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    keep = [i for i, r in enumerate(rows) if r and not all(c.strip() == "" for c in r)]
+    goals = {i: goal_value(rows[i], gi) for i in keep}
+    if subset:
+        targets = [i for i in subset if i in goals]
+    else:
+        targets = [i for i in keep if goals[i] is None]
+    tset = set(targets)
+    train = [i for i in keep if goals[i] is not None and i not in tset]
+    guesses = {}
+    if not targets:
+        print("No rows to guess.")
+        return guesses
+    if not train:
+        print("No training data; cannot guess.")
+        return guesses
+
+    X = build_features(header, rows, gi)
+    y = np.array([goals[i] for i in train])
+    use_log = bool(np.all(y > 0))
+    yt = np.log(y) if use_log else y
+    model = RandomForestRegressor(n_estimators=300, random_state=0, min_samples_leaf=1)
+    model.fit(X[train], yt)
+    pred = model.predict(X[targets])
+    if use_log:
+        pred = np.exp(pred)
+    for i, p in zip(targets, pred):
+        guesses[str(i)] = {GOAL: float(p)}
+        print(f"Row {i}: expected bill about {p:.4g}")
+    return guesses
+
+
+def main(path, subset=None):
+    g = guess(path, subset)
+    print("RESULT " + json.dumps({"guesses": g}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, is_missing, GOAL
+
+
+def rank(a):
+    order = np.argsort(a, kind="mergesort")
+    ranks = np.empty(len(a))
+    sa = a[order]
+    i = 0
+    n = len(a)
+    while i < n:
+        j = i
+        while j + 1 < n and sa[j + 1] == sa[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2.0 + 1
+        i = j + 1
+    return ranks
+
+
+def perm_test(a, b, n_perm=20000, seed=0):
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    if len(a) < 2 or len(b) < 2:
+        return 1.0, float("nan")
+    allv = np.concatenate([a, b])
+    r = rank(allv)
+    na = len(a)
+    obs = abs(r[:na].mean() - r[na:].mean())
+    rng = np.random.default_rng(seed)
+    cnt = 0
+    for _ in range(n_perm):
+        p = rng.permutation(len(r))
+        d = abs(r[p[:na]].mean() - r[p[na:]].mean())
+        if d >= obs - 1e-12:
+            cnt += 1
+    return (cnt + 1) / (n_perm + 1), obs
+
+
+def compare(name, a, b, alpha=0.01):
+    p, _ = perm_test(a, b)
+    verdict = "DIFFERENT" if p < alpha else "SAME"
+    if len(a) and len(b):
+        print(f"{name}: n={len(a)} vs n={len(b)}; median bill {np.median(a):.4g} vs {np.median(b):.4g}; "
+              f"mean {np.mean(a):.4g} vs {np.mean(b):.4g}; permutation p={p:.4g} -> {verdict}")
+    else:
+        print(f"{name}: not enough data -> {verdict}")
+    return verdict
+
+
+def main(path, subset=None):
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    s = set(subset) if subset else None
+    bi = header.index("batch_size")
+    ci = header.index("coin") if "coin" in header else None
+
+    g1, g2, h, t = [], [], [], []
+    for i, r in enumerate(rows):
+        if not r or all(c.strip() == "" for c in r):
+            continue
+        if s is not None and i not in s:
+            continue
+        y = goal_value(r, gi)
+        if y is None:
+            continue
+        if bi < len(r) and not is_missing(r[bi]):
+            try:
+                b = float(r[bi])
+                (g1 if b == 1 else g2).append(y)
+            except ValueError:
+                pass
+        if ci is not None and ci < len(r):
+            c = r[ci].strip().lower()
+            if c == "heads":
+                h.append(y)
+            elif c == "tails":
+                t.append(y)
+
+    named = compare("batch_size 1 vs others", g1, g2)
+    if ci is None:
+        print("No coin column found.")
+        coin = "SAME"
+    else:
+        coin = compare("coin heads vs tails", h, t)
+    if named == "DIFFERENT":
+        lower = np.median(g1) < np.median(g2)
+        print("Batch size 1 gives a " + ("cheaper" if lower else "more expensive") + " bill: the data agrees it matters.")
+    else:
+        print("No reliable difference in bill between batch size 1 and the rest.")
+    print("RESULT " + json.dumps({"named": named, "coin": coin}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, build_features, GOAL
+
+
+def flag_stream(path, subset=None):
+    from sklearn.ensemble import RandomForestRegressor
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    order = [i for i, r in enumerate(rows) if r and not all(c.strip() == "" for c in r)]
+    if subset:
+        s = set(subset)
+        order = [i for i in order if i in s]
+
+    seen_rows = []      # rows that have arrived
+    seen_goal = []      # goal or None
+    flagged = []
+    model = None
+    last_fit = -10**9
+    min_labeled = 8
+
+    for pos, i in enumerate(order):
+        seen_rows.append(rows[i])
+        y = goal_value(rows[i], gi)
+        lab = [k for k in range(pos) if seen_goal[k] is not None]
+        decision = False
+        if len(lab) >= min_labeled:
+            X = build_features(header, seen_rows, gi)
+            n = len(lab)
+            step = 1 if n < 200 else 10
+            if model is None or n - last_fit >= step or model.n_features_in_ != X.shape[1]:
+                ys = np.array([seen_goal[k] for k in lab])
+                yt = np.log(ys) if np.all(ys > 0) else ys
+                model = RandomForestRegressor(n_estimators=100, random_state=0, n_jobs=-1)
+                model.fit(X[lab], yt)
+                model_log = bool(np.all(ys > 0))
+                last_fit = n
+            ys = np.array([seen_goal[k] for k in lab])
+            p = float(model.predict(X[pos:pos + 1])[0])
+            if model_log:
+                p = float(np.exp(p))
+            thr = np.quantile(ys, 0.25)
+            decision = p <= thr
+        if decision:
+            flagged.append(i)
+        seen_goal.append(y)
+
+    return flagged
+
+
+def main(path, subset=None):
+    flagged = flag_stream(path, subset)
+    print(f"Flagged {len(flagged)} configs as likely to be in the cheapest quarter:")
+    for i in flagged:
+        print(f"  row {i}")
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, is_missing, GOAL
+
+
+def candidates(vals, nums):
+    """Yield (descriptor, boolean mask) groups for one column."""
+    n = len(vals)
+    present = np.array([v is not None for v in vals])
+    uniq = sorted(set(v for v in vals if v is not None))
+    out = []
+    if nums is not None and len(uniq) > 8:
+        arr = np.array([nums[i] if present[i] else np.nan for i in range(n)])
+        qs = np.unique(np.nanquantile(arr, [0.0, 0.25, 0.5, 0.75, 1.0]))
+        bins = []
+        for k in range(len(qs) - 1):
+            lo, hi = qs[k], qs[k + 1]
+            if k == len(qs) - 2:
+                m = (arr >= lo) & (arr <= hi)
+            else:
+                m = (arr >= lo) & (arr < hi)
+            bins.append(m)
+        for w in (1, 2):
+            for k in range(len(bins) - w + 1):
+                m = np.zeros(n, bool)
+                for b in bins[k:k + w]:
+                    m |= b
+                if m.sum() == 0 or m.sum() == present.sum():
+                    continue
+                sel = arr[m]
+                out.append(({"lo": float(sel.min()), "hi": float(sel.max())}, m))
+    else:
+        for u in uniq:
+            m = np.array([v == u for v in vals])
+            if m.sum() == present.sum():
+                continue
+            out.append(({"value": u}, m))
+    return out
+
+
+def analyse(path, subset=None):
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    s = set(subset) if subset else None
+    idx = []
+    ys = []
+    for i, r in enumerate(rows):
+        if not r or all(c.strip() == "" for c in r):
+            continue
+        if s is not None and i not in s:
+            continue
+        y = goal_value(r, gi)
+        if y is None:
+            continue
+        idx.append(i)
+        ys.append(y)
+    ys = np.array(ys)
+    if len(ys) < 8:
+        print("Not enough rows with a bill.")
+        return []
+    thr = np.quantile(ys, 0.75)
+    exp = ys >= thr
+    p0 = exp.mean()
+    print(f"{len(ys)} runs; 'expensive' = bill >= {thr:.4g} (top quarter).")
+
+    results = []
+    for j, h in enumerate(header):
+        if j == gi or h.endswith("X") or h.endswith("+") or h.endswith("-"):
+            continue
+        vals = []
+        nums = []
+        allnum = True
+        for i in idx:
+            r = rows[i]
+            v = r[j].strip() if j < len(r) else "?"
+            if is_missing(v):
+                vals.append(None)
+                nums.append(np.nan)
+                continue
+            vals.append(v)
+            try:
+                nums.append(float(v))
+            except ValueError:
+                allnum = False
+                nums.append(np.nan)
+        best = None
+        for desc, m in candidates(vals, nums if allnum else None):
+            k = int(m.sum())
+            if k < 5:
+                continue
+            p = exp[m].mean()
+            z = (p - p0) / np.sqrt(p0 * (1 - p0) / k)
+            if best is None or z > best[0]:
+                best = (z, desc, k, p, float(np.median(ys[m])))
+        if best and best[0] > 2.5:
+            results.append((best[0], h, best))
+    results.sort(key=lambda t: -t[0])
+    factors = []
+    med_all = float(np.median(ys))
+    print(f"Overall median bill {med_all:.4g}. Settings most over-represented among expensive runs:")
+    for z, h, (zz, desc, k, p, med) in results[:6]:
+        f = {"column": h}
+        f.update(desc)
+        factors.append(f)
+        what = desc["value"] if "value" in desc else f"{desc['lo']:.4g} to {desc['hi']:.4g}"
+        print(f"  {h} = {what}: {k} runs, {p*100:.0f}% of them expensive "
+              f"(vs {p0*100:.0f}% overall), median bill {med:.4g}, score {zz:.1f}")
+    if not factors:
+        print("  No single knob stands out clearly.")
+    return factors
+
+
+def main(path, subset=None):
+    factors = analyse(path, subset)
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, build_features, GOAL
+
+
+def column_blocks(header, rows, gi):
+    cols = [j for j, h in enumerate(header)
+            if j != gi and not h.endswith("X") and not h.endswith("+") and not h.endswith("-")]
+    blocks = {}
+    for j in cols:
+        sub = [[(r[j] if j < len(r) else "?")] for r in rows]
+        blocks[j] = build_features([header[j]], sub, -1)
+    return cols, blocks
+
+
+def explain(path, a, b):
+    from sklearn.ensemble import RandomForestRegressor
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    n = len(rows)
+    if not (0 <= a < n and 0 <= b < n):
+        print("Row number out of range.")
+        print("RESULT " + json.dumps({"better": "a", "reasons": []}))
+        return
+
+    ya, yb = goal_value(rows[a], gi), goal_value(rows[b], gi)
+    cols, blocks = column_blocks(header, rows, gi)
+    widths = [blocks[j].shape[1] for j in cols]
+    X = np.hstack([blocks[j] for j in cols]) if cols else np.zeros((n, 1))
+    offs = np.cumsum([0] + widths)
+
+    train = [i for i, r in enumerate(rows)
+             if r and not all(c.strip() == "" for c in r)
+             and i not in (a, b) and goal_value(r, gi) is not None]
+    model = None
+    use_log = False
+    if len(train) >= 5:
+        y = np.array([goal_value(rows[i], gi) for i in train])
+        use_log = bool(np.all(y > 0))
+        model = RandomForestRegressor(n_estimators=300, random_state=0)
+        model.fit(X[train], np.log(y) if use_log else y)
+
+    def pred(x):
+        p = float(model.predict(x.reshape(1, -1))[0])
+        return float(np.exp(p)) if use_log else p
+
+    pa = pred(X[a]) if model else None
+    pb = pred(X[b]) if model else None
+    va = ya if ya is not None else pa
+    vb = yb if yb is not None else pb
+    if va is None or vb is None:
+        va = vb = 0.0
+    better = "a" if va <= vb else "b"
+
+    def desc(y, p):
+        return f"{y:.4g} (actual)" if y is not None else (f"{p:.4g} (predicted)" if p is not None else "unknown")
+
+    print(f"Config a (row {a}): bill {desc(ya, pa)}")
+    print(f"Config b (row {b}): bill {desc(yb, pb)}")
+    win, lose = (a, b) if better == "a" else (b, a)
+    print(f"Launch config {better} (row {win}): it has the lower bill, "
+          f"{min(va, vb):.4g} vs {max(va, vb):.4g}.")
+
+    diffs = []
+    for k, j in enumerate(cols):
+        ra = rows[a][j] if j < len(rows[a]) else "?"
+        rb = rows[b][j] if j < len(rows[b]) else "?"
+        if ra == rb:
+            continue
+        gain = 0.0
+        if model:
+            # change in predicted bill of the loser if it took the winner's setting
+            xl = X[lose].copy()
+            xl[offs[k]:offs[k + 1]] = X[win][offs[k]:offs[k + 1]]
+            xw = X[win].copy()
+            xw[offs[k]:offs[k + 1]] = X[lose][offs[k]:offs[k + 1]]
+            gain = ((pred(X[lose]) - pred(xl)) + (pred(xw) - pred(X[win]))) / 2.0
+        diffs.append((gain, j, ra, rb))
+    diffs.sort(key=lambda t: -t[0])
+    chosen = [d for d in diffs if d[0] > 0][:5] or diffs[:3]
+
+    reasons = []
+    print("Settings that differ and explain the gap (estimated bill effect of the winner's setting):")
+    for gain, j, ra, rb in chosen:
+        reasons.append({"column": header[j], "a": ra, "b": rb})
+        print(f"  {header[j]}: a={ra}, b={rb}; effect about {gain:.3g}")
+    if not chosen:
+        print("  The two configs have identical settings.")
+    print("RESULT " + json.dumps({"better": better, "reasons": reasons}))
+
+
+def main(path, a, b):
+    explain(path, a, b)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        print("usage: script.py <csv> <row a> <row b>")
+        sys.exit(1)
+    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))
+--- end ---
+
+--- ask7.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, build_features, GOAL
+
+BUDGET = 12
+N_INIT = 5
+
+
+def choose(path, subset=None):
+    from sklearn.cluster import KMeans
+    from sklearn.ensemble import RandomForestRegressor
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    valid = [i for i, r in enumerate(rows) if r and not all(c.strip() == "" for c in r)]
+    if subset:
+        s = set(subset)
+        valid = [i for i in valid if i in s]
+    if not valid:
+        print("No rows available.")
+        return [], []
+
+    X = build_features(header, rows, gi)
+    sd = X.std(axis=0)
+    sd[sd == 0] = 1.0
+    Z = (X - X.mean(axis=0)) / sd
+    Zv = Z[valid]
+
+    budget = min(BUDGET, len(valid))
+    n_init = min(N_INIT, budget)
+
+    # initial diverse design
+    chosen = []
+    if n_init >= len(valid):
+        chosen = list(valid)
+    else:
+        km = KMeans(n_clusters=n_init, n_init=10, random_state=0).fit(Zv)
+        for c in km.cluster_centers_:
+            d = np.linalg.norm(Zv - c, axis=1)
+            for k in np.argsort(d):
+                if valid[k] not in chosen:
+                    chosen.append(valid[k])
+                    break
+
+    labels = {}
+    for i in chosen:
+        labels[i] = goal_value(rows[i], gi)
+
+    while len(labels) < budget:
+        lab = [i for i in labels if labels[i] is not None]
+        rest = [i for i in valid if i not in labels]
+        if not rest:
+            break
+        if len(lab) < 3:
+            nxt = rest[0]
+        else:
+            y = np.array([labels[i] for i in lab])
+            use_log = bool(np.all(y > 0))
+            yt = np.log(y) if use_log else y
+            model = RandomForestRegressor(n_estimators=300, random_state=len(labels))
+            model.fit(X[lab], yt)
+            per = np.array([t.predict(X[rest]) for t in model.estimators_])
+            mu, sg = per.mean(axis=0), per.std(axis=0)
+            nxt = rest[int(np.argmin(mu - 1.0 * sg))]
+        labels[nxt] = goal_value(rows[nxt], gi)
+
+    labelled = list(labels.keys())
+    known = sorted([i for i in labelled if labels[i] is not None], key=lambda i: labels[i])
+    unknown = [i for i in labelled if labels[i] is None]
+    picks = known + unknown
+    print(f"Looked at the bill of {len(labelled)} configs; recommended runs, cheapest first:")
+    for i in known:
+        print(f"  row {i}: bill {labels[i]:.4g}")
+    for i in unknown:
+        print(f"  row {i}: bill unknown")
+    return labelled, picks
+
+
+def main(path, subset=None):
+    labelled, picks = choose(path, subset)
+    print("RESULT " + json.dumps({"labelled": labelled, "picks": picks}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+--- ask8.py ---
+import sys
+import json
+import itertools
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, GOAL
+from ask6 import column_blocks
+
+
+def fmt(v):
+    v = float(v)
+    if abs(v - round(v)) < 1e-9:
+        return int(round(v))
+    return float(f"{v:.6g}")
+
+
+def advise(path, row):
+    from sklearn.ensemble import RandomForestRegressor
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    n = len(rows)
+    if not (0 <= row < n):
+        print("Row number out of range.")
+        print("RESULT " + json.dumps({"changes": {}}))
+        return
+    goals = [goal_value(r, gi) if r and not all(c.strip() == "" for c in r) else None for r in rows]
+    allv = [g for g in goals if g is not None]
+    if not allv:
+        print("No bills in data.")
+        print("RESULT " + json.dumps({"changes": {}}))
+        return
+    med = float(np.median(allv))
+    actual = goals[row]
+
+    cols, blocks = column_blocks(header, rows, gi)
+    widths = [blocks[j].shape[1] for j in cols]
+    X = np.hstack([blocks[j] for j in cols])
+    offs = np.cumsum([0] + widths)
+
+    train = [i for i in range(n) if goals[i] is not None and i != row]
+    y = np.array([goals[i] for i in train])
+    use_log = bool(np.all(y > 0))
+    model = RandomForestRegressor(n_estimators=200, random_state=0, n_jobs=-1)
+    model.fit(X[train], np.log(y) if use_log else y)
+
+    def predict(M):
+        p = model.predict(M)
+        return np.exp(p) if use_log else p
+
+    x0 = X[row].copy()
+    p0 = float(predict(x0.reshape(1, -1))[0])
+    cur = actual if actual is not None else p0
+    print(f"Row {row}: bill {cur:.4g}" + (" (actual)" if actual is not None else " (predicted)")
+          + f"; typical (median) bill {med:.4g}")
+    if cur <= med:
+        print("This config is already at or under the typical bill; no change needed.")
+        print("RESULT " + json.dumps({"changes": {}}))
+        return
+
+    def est(pn):
+        if actual is not None and use_log:
+            return actual * pn / p0
+        if actual is not None:
+            return actual + pn - p0
+        return pn
+
+    target = med * 0.97
+    knobs = []
+    for k, j in enumerate(cols):
+        if widths[k] != 1:
+            continue
+        col = X[:, offs[k]]
+        u = np.unique(col)
+        rng = float(u.max() - u.min())
+        if rng <= 0:
+            continue
+        if len(u) > 25:
+            u = np.unique(np.quantile(col, np.linspace(0, 1, 25)))
+        u = u[u != x0[offs[k]]]
+        if len(u) == 0:
+            continue
+        knobs.append((k, j, u, rng))
+
+    def apply(changes):
+        x = x0.copy()
+        for k, v in changes:
+            x[offs[k]] = v
+        return x
+
+    best = None
+    # single knob
+    for k, j, u, rng in knobs:
+        M = np.tile(x0, (len(u), 1))
+        M[:, offs[k]] = u
+        e = est(predict(M))
+        for v, ev in zip(u, e):
+            if ev < target:
+                d = abs(v - x0[offs[k]]) / rng
+                if best is None or d < best[0]:
+                    best = (d, [(k, j, v)], ev)
+    # pairs
+    if best is None:
+        for (k1, j1, u1, r1), (k2, j2, u2, r2) in itertools.combinations(knobs, 2):
+            a = u1[np.linspace(0, len(u1) - 1, min(len(u1), 15)).astype(int)]
+            b = u2[np.linspace(0, len(u2) - 1, min(len(u2), 15)).astype(int)]
+            combos = list(itertools.product(a, b))
+            M = np.tile(x0, (len(combos), 1))
+            for t, (va, vb) in enumerate(combos):
+                M[t, offs[k1]] = va
+                M[t, offs[k2]] = vb
+            e = est(predict(M))
+            for (va, vb), ev in zip(combos, e):
+                if ev < target:
+                    d = abs(va - x0[offs[k1]]) / r1 + abs(vb - x0[offs[k2]]) / r2
+                    if best is None or d < best[0]:
+                        best = (d, [(k1, j1, va), (k2, j2, vb)], ev)
+    # greedy fallback
+    if best is None:
+        x = x0.copy()
+        chosen = {}
+        ev = cur
+        for _ in range(len(knobs)):
+            step = None
+            for k, j, u, rng in knobs:
+                if k in chosen:
+                    continue
+                M = np.tile(x, (len(u), 1))
+                M[:, offs[k]] = u
+                e = est(predict(M))
+                t = int(np.argmin(e))
+                if step is None or e[t] < step[0]:
+                    step = (e[t], k, j, u[t])
+            if step is None or step[0] >= ev:
+                break
+            ev, k, j, v = step
+            x[offs[k]] = v
+            chosen[k] = (k, j, v)
+            if ev < target:
+                break
+        if chosen:
+            best = (0, list(chosen.values()), ev)
+
+    if best is None:
+        print("No knob change found that brings the bill under the typical run.")
+        print("RESULT " + json.dumps({"changes": {}}))
+        return
+
+    changes = {}
+    print("Smallest knob change that should bring the bill under typical:")
+    for k, j, v in best[1]:
+        changes[header[j]] = fmt(v)
+        print(f"  {header[j]}: {fmt(x0[offs[k]])} -> {fmt(v)}")
+    print(f"Estimated bill after change: about {best[2]:.4g} (typical {med:.4g}).")
+    print("RESULT " + json.dumps({"changes": changes}))
+
+
+def main(path, row):
+    advise(path, row)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("usage: script.py <csv> <row>")
+        sys.exit(1)
+    main(sys.argv[1], int(sys.argv[2]))
+--- end ---
+
+--- ask9.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import goal_value, build_features, GOAL
+
+
+def find_strange(path, subset=None, k=5):
+    from sklearn.ensemble import RandomForestRegressor
+    from sklearn.model_selection import KFold
+
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    valid = [i for i, r in enumerate(rows) if r and not all(c.strip() == "" for c in r)]
+    if subset:
+        s = set(subset)
+        valid = [i for i in valid if i in s]
+    lab = [i for i in valid if goal_value(rows[i], gi) is not None]
+    if len(lab) < 6:
+        print("Not enough rows with a bill.")
+        return []
+
+    X = build_features(header, rows, gi)
+    y = np.array([goal_value(rows[i], gi) for i in lab])
+    use_log = bool(np.all(y > 0))
+    yt = np.log(y) if use_log else y
+    XL = X[lab]
+
+    # out-of-fold predictions: a row's bill is judged by a model that never saw it
+    pred = np.zeros(len(lab))
+    nf = min(10, len(lab))
+    kf = KFold(n_splits=nf, shuffle=True, random_state=0)
+    for tr, te in kf.split(XL):
+        m = RandomForestRegressor(n_estimators=200, random_state=0, n_jobs=-1)
+        m.fit(XL[tr], yt[tr])
+        pred[te] = m.predict(XL[te])
+
+    resid = yt - pred
+    med = np.median(resid)
+    mad = np.median(np.abs(resid - med))
+    scale = 1.4826 * mad if mad > 0 else (resid.std() or 1.0)
+    score = np.abs(resid - med) / scale
+
+    order = np.argsort(-score, kind="mergesort")[:k]
+    strange = [int(lab[j]) for j in order]
+    print(f"Checked {len(lab)} runs: each bill compared with what a model trained on the other runs "
+          f"expects from the settings{' (log scale)' if use_log else ''}.")
+    print("Runs whose bill fits their settings worst, strangest first:")
+    for j in order:
+        p = float(np.exp(pred[j])) if use_log else float(pred[j])
+        side = "higher" if resid[j] > med else "lower"
+        print(f"  row {lab[j]}: bill {y[j]:.4g}, expected about {p:.4g} ({side} than expected), score {score[j]:.1f}")
+    return strange
+
+
+def main(path, subset=None):
+    strange = find_strange(path, subset)
+    print("RESULT " + json.dumps({"strange": strange}))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        sys.exit(1)
+    sub = [int(a) for a in sys.argv[2:]] if len(sys.argv) > 2 else None
+    main(sys.argv[1], sub)
+--- end ---
+
+The client asks: "Compare your twelve against twelve random configs, and against the cheapest config we've ever seen."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). Compare three ways of choosing: your own picker (looking at the goals of at most 12 rows), 12 rows picked at random, and the true best row. RESULT {"ranks": {"picker": int, "random": int, "best": int}, "pick": the row number your picker chose}, where rank 0 is best and two ways you cannot tell apart share a rank.

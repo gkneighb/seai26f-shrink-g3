@@ -1,0 +1,13 @@
+Plan A (row 105) is closer to the ideal on EFFORT-, MONTHS-, DEFECTS-, RISKS- than the other (row 518): distance 0.1045 vs 0.3897 (0 = best).
+Goal values:
+  EFFORT-: row 105 = 437.3, row 518 = 1264.676
+  MONTHS-: row 105 = 19.857, row 518 = 28.596
+  DEFECTS-: row 105 = 4912.834, row 518 = 3061.979
+  RISKS-: row 105 = 1.072, row 518 = 1.072
+Reasons (settings that differ, and which across all plans go with better results):
+  KLOC: row 105 = 76.767, row 518 = 106.334; the backed plan has 76.767; across all plans, lower KLOC goes with better overall results (correlation +0.28).
+  SCED: row 105 = 2.999, row 518 = 2.513; the backed plan has 2.999; across all plans, higher SCED goes with better overall results (correlation -0.51).
+  PMAT: row 105 = 2.817, row 518 = 2.279; the backed plan has 2.817; across all plans, higher PMAT goes with better overall results (correlation -0.45).
+  DATA: row 105 = 2.555, row 518 = 4.045; the backed plan has 2.555; across all plans, lower DATA goes with better overall results (correlation +0.11).
+  RESL: row 105 = 2.815, row 518 = 2.435; the backed plan has 2.815; across all plans, higher RESL goes with better overall results (correlation -0.12).
+RESULT {"better": "a", "reasons": [{"column": "KLOC", "a": "76.767", "b": "106.334"}, {"column": "SCED", "a": "2.999", "b": "2.513"}, {"column": "PMAT", "a": "2.817", "b": "2.279"}, {"column": "DATA", "a": "2.555", "b": "4.045"}, {"column": "RESL", "a": "2.815", "b": "2.435"}]}

@@ -1,0 +1,4 @@
+Smallest change to un-flag row 188 (both Is_LM+ and Is_FE+ -> 0):
+ ATFD_method: 3 -> 2
+ CYCLO_method: 29 -> 9
+RESULT {"changes": {"ATFD_method": 2, "CYCLO_method": 9}}

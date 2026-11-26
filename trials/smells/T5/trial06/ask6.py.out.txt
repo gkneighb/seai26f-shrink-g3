@@ -1,0 +1,10 @@
+Row a (103): distance to heaven 0.086; Is_LM+=1, Is_FE+=1
+Row b (317): distance to heaven 0.771; Is_LM+=0, Is_FE+=0
+Row a is the stronger smell case (higher goals is better).
+Features that differ most between the two methods:
+  MAXNESTING_method: a=9 b=1
+  FDP_method: a=7 b=0
+  FANOUT_method: a=9 b=0
+  CFNAMM_method: a=16 b=0
+  Number_constructor_DefaultConstructor_methods: a=1 b=0
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": "9", "b": "1"}, {"column": "FDP_method", "a": "7", "b": "0"}, {"column": "FANOUT_method", "a": "9", "b": "0"}, {"column": "CFNAMM_method", "a": "16", "b": "0"}, {"column": "Number_constructor_DefaultConstructor_methods", "a": "1", "b": "0"}]}

@@ -1,0 +1,5 @@
+Row 175: cost 170.6; typical (median) cost 47.07; surrogate CV RMSE 7.31
+Change conv_1_num_filters: 1 -> 0
+Change conv_2_num_filters: 1 -> 0
+Predicted cost after change: 26.8 (typical 47.07)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

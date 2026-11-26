@@ -1,0 +1,10 @@
+Row a=9: smell score 2.00 (labelled); row b=306: smell score 0.00 (labelled).
+Row 9 is the stronger smell candidate (Is_LM+ / Is_FE+ are to be maximised), so it is the one flagged over row 306.
+What differs most, and what the author can act on:
+  NOAV_method: row 9 = 76, row 306 = 9
+  CINT_method: row 9 = 25, row 306 = 0
+  ATFD_method: row 9 = 23, row 306 = 0
+  NOLV_method: row 9 = 42, row 306 = 5
+  FDP_method: row 9 = 7, row 306 = 0
+Reducing size, branching, nesting and reliance on other classes' data in the flagged method (e.g. extract smaller methods, move code to the class whose data it uses) lowers its chance of being flagged.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "76", "b": "9"}, {"column": "CINT_method", "a": "25", "b": "0"}, {"column": "ATFD_method", "a": "23", "b": "0"}, {"column": "NOLV_method", "a": "42", "b": "5"}, {"column": "FDP_method", "a": "7", "b": "0"}]}

@@ -1,0 +1,6 @@
+SCED median: 2.009
+Relaxed schedule (SCED > median): n=399, median RISKS-=1.072
+Other plans: n=401, median RISKS-=4.558
+Risk differs between relaxed and other plans: not folklore (check the medians for the direction).
+Coin check (heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

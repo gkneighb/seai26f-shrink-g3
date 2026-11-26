@@ -1,0 +1,8 @@
+Rows in file: 356
+Goal score = Is_LM+ + Is_FE+ (max 2).
+Picker (looked at goals of 12 rows, chose row 0): score 2.0
+Random 12 rows (best of them, row 68): score 2.0
+Best row in whole codebase (row 0): score 2.0
+Rows with the max score: 78
+Mean score over all rows: 0.671
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

@@ -1,0 +1,8 @@
+LOC_method > 50 vs <= 50: >50 n=148 vs <=50 n=208
+  Is_LM+   mean 0.905 vs 0.000 -> DIFFERENT
+  Is_FE+   mean 0.615 vs 0.111 -> DIFFERENT
+coin heads vs tails: heads n=164 vs tails n=192
+  Is_LM+   mean 0.396 vs 0.359 -> SAME
+  Is_FE+   mean 0.360 vs 0.286 -> SAME
+The data says methods over 50 lines differ in smelliness from shorter ones.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,14 @@
+Twelve runs to buy (best first), with their bills:
+  row 76 bill 2.842599154
+  row 590 bill 28.21644664
+  row 125 bill 28.88484311
+  row 298 bill 31.49273133
+  row 788 bill 32.08694601
+  row 562 bill 32.82313347
+  row 42 bill 50.14785838
+  row 694 bill 51.35486579
+  row 569 bill 51.37151384
+  row 393 bill 51.86210346
+  row 472 bill 53.54096961
+  row 177 bill 77.23688841
+RESULT {"labelled": [42, 76, 125, 177, 298, 393, 472, 562, 569, 590, 694, 788], "picks": [76, 590, 125, 298, 788, 562, 42, 694, 569, 393, 472, 177]}

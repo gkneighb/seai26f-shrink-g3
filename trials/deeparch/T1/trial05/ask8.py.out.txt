@@ -1,0 +1,6 @@
+Row 175: cost 170.628; typical (median) cost 47.0707
+Matches an observed run with cost 8.0206 (3 knob(s) changed)
+  set conv_2_num_filters = 0 (was 1)
+  set conv_3_num_filters = 0 (was 1)
+  set log_beta_1 = 0 (was 1)
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_3_num_filters": 0, "log_beta_1": 0}}

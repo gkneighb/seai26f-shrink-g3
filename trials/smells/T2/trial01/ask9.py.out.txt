@@ -1,0 +1,7 @@
+Methods least like the rest of the codebase (unusual metric profile; goals not used):
+row 33: strangeness=3.46, most unusual metrics: Number_final_not_static_methods, Number_constructor_DefaultConstructor_methods, Number_abstract_methods
+row 196: strangeness=3.34, most unusual metrics: Number_final_static_methods, Number_final_not_static_methods, Number_final_methods
+row 199: strangeness=3.30, most unusual metrics: Number_final_static_methods, Number_final_not_static_methods, Number_final_methods
+row 323: strangeness=3.28, most unusual metrics: Number_abstract_methods, Num_static_not_final_attributes, NMCS_method
+row 227: strangeness=3.26, most unusual metrics: Number_final_not_static_methods, MaMCL_method, Number_abstract_methods
+RESULT {"strange": [33, 196, 199, 323, 227]}

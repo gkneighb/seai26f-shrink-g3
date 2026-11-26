@@ -1,0 +1,6 @@
+Row a (209): training bill 1.05467
+Row b (623): training bill 46.8212
+Launch row a: it is the cheaper config (1.05467 vs 46.8212, 97.7% less).
+  conv_1_num_filters: worse row has 1, which is in the expensive zone of the data; better row has 0.
+  conv_3_filter_size: worse row has 1, which is in the expensive zone of the data; better row has 0.
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

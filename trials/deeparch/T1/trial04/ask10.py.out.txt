@@ -1,0 +1,8 @@
+Goal: Aws-theano- (lower is better)
+Rows considered: 800
+My picker looked at 12 rows and chose row 148: Aws-theano- = 1.2261
+Best of 12 random configs: row 398: Aws-theano- = 1.09203
+Cheapest config ever seen: row 571: Aws-theano- = 1.04517
+My pick is 0.180931 away from the best known.
+The random dozen did better than my pick.
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 148}

@@ -1,0 +1,6 @@
+Score = mean of min-max normalised goals over all rows (0 best, 1 worst).
+Our picker (looked at 12 rows), row 770: 0.1640
+12 random rows, best of them, row 779: 0.1050 (average over 200 random draws: 0.1853)
+Best plan in whole set, row 501: 0.0817
+Only 4.9% of all plans beat our pick.
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 770}

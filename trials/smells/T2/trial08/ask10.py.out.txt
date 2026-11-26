@@ -1,0 +1,6 @@
+Comparison (value = Is_LM+ plus Is_FE+ of the best row each method found):
+  picker: reviewed 12 rows chosen by metrics, picked row 71, value 2
+  random: best of 12 random rows [32, 48, 60, 68, 107, 130, 194, 230, 241, 253, 291, 333], value 2
+  best:   row 0 in the whole codebase, value 2
+Ranks (0 is best, ties share a rank): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 71}

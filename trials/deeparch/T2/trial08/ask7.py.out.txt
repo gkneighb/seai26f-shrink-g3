@@ -1,0 +1,5 @@
+Looked at the bills of 10 rows: [48, 94, 40, 394, 0, 339, 69, 208, 144, 667]
+Cheapest seen so far: row 144, bill 12.65
+Recommended twelve runs (best first, known bills for looked-at rows, nearest-neighbour estimates otherwise):
+  144, 208, 3, 58, 722, 66, 546, 631, 368, 589, 310, 597
+RESULT {"labelled": [48, 94, 40, 394, 0, 339, 69, 208, 144, 667], "picks": [144, 208, 3, 58, 722, 66, 546, 631, 368, 589, 310, 597]}

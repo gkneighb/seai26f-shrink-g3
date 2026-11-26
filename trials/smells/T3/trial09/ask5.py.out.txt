@@ -1,0 +1,9 @@
+356 methods, 160 smelly (LM+ or FE+), base rate 0.449
+Metrics most associated with smelly methods:
+  CYCLO_method in [12, 248]: 130 methods, 98.5% smelly (base 44.9%), score 12.3
+  NOAV_method in [11, 179]: 173 methods, 90.8% smelly (base 44.9%), score 12.1
+  LOC_method in [98.6, 1134]: 128 methods, 95.3% smelly (base 44.9%), score 11.5
+  MAXNESTING_method in [5, 11]: 121 methods, 96.7% smelly (base 44.9%), score 11.4
+  CINT_method in [5, 77]: 131 methods, 94.7% smelly (base 44.9%), score 11.4
+  ATFD_method in [3, 83]: 132 methods, 93.9% smelly (base 44.9%), score 11.3
+RESULT {"factors": [{"column": "CYCLO_method", "lo": 12.0, "hi": 248.0}, {"column": "NOAV_method", "lo": 11.0, "hi": 179.0}, {"column": "LOC_method", "lo": 98.60000000000005, "hi": 1134.0}, {"column": "MAXNESTING_method", "lo": 5.0, "hi": 11.0}, {"column": "CINT_method", "lo": 5.0, "hi": 77.0}, {"column": "ATFD_method", "lo": 3.0, "hi": 83.0}]}

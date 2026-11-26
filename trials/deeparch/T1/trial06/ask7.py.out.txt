@@ -1,0 +1,27 @@
+Labelled (looked at) rows and their bills:
+  row 0 116.9320891
+  row 54 28.16733336
+  row 6 14.35159779
+  row 20 104.5537789
+  row 31 124.8166206
+  row 146 46.99828696
+  row 316 15.26339579
+  row 638 14.66002011
+  row 357 13.10823584
+  row 771 12.63528872
+  row 128 28.68355227
+  row 178 28.59228992
+Recommended twelve runs (best first):
+  row 125  predicted bill -60.8020
+  row 531  predicted bill -59.0620
+  row 631  predicted bill -55.4730
+  row 24  predicted bill -55.3746
+  row 407  predicted bill -52.5264
+  row 417  predicted bill -51.5999
+  row 324  predicted bill -51.0435
+  row 587  predicted bill -48.2826
+  row 201  predicted bill -44.5079
+  row 408  predicted bill -43.8531
+  row 163  predicted bill -37.4343
+  row 768  predicted bill -37.3391
+RESULT {"labelled": [0, 54, 6, 20, 31, 146, 316, 638, 357, 771, 128, 178], "picks": [125, 531, 631, 24, 407, 417, 324, 587, 201, 408, 163, 768]}

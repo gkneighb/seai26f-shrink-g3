@@ -1,0 +1,7 @@
+Plans whose goals least fit what the plan settings predict (cross-validated random-forest residuals, robustly scaled):
+row 542: strangeness=3.375  EFFORT-=1544.42 (expected 1192), MONTHS-=25.724 (expected 24.42), DEFECTS-=33002.2 (expected 1.409e+04), RISKS-=4.558 (expected 3.783)
+row 314: strangeness=3.310  EFFORT-=1048.36 (expected 1368), MONTHS-=22.654 (expected 26.46), DEFECTS-=31117.5 (expected 1.336e+04), RISKS-=5.362 (expected 3.499)
+row 752: strangeness=3.222  EFFORT-=2482.01 (expected 1298), MONTHS-=35.061 (expected 26.02), DEFECTS-=13242.1 (expected 1.443e+04), RISKS-=1.072 (expected 2.968)
+row 140: strangeness=2.817  EFFORT-=1761.62 (expected 1316), MONTHS-=27.268 (expected 24.82), DEFECTS-=28641.6 (expected 1.375e+04), RISKS-=5.898 (expected 4.697)
+row 289: strangeness=2.510  EFFORT-=1156.29 (expected 1043), MONTHS-=22.802 (expected 23.09), DEFECTS-=25276.8 (expected 1.097e+04), RISKS-=5.362 (expected 4.362)
+RESULT {"strange": [542, 314, 752, 140, 289]}

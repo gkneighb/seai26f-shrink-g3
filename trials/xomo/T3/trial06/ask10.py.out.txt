@@ -1,0 +1,7 @@
+Score = distance to ideal over normalised EFFORT-, MONTHS-, DEFECTS-, RISKS- (0 is best).
+Rows: 800; picker looked at 12 rows: [137, 335, 131, 323, 154, 426, 54, 62, 38, 538, 588, 577]
+Picker's row 588: score 0.1618, goals [484.868, 20.192, 9719.112, 1.072]
+Best of 12 random rows 214: score 0.2690, goals [689.661, 23.283, 9252.611, 2.413]
+Best row in whole set 112: score 0.1045, goals [437.3, 19.857, 4912.834, 1.072]
+Ranks (0 best, ties within 0.01 share): {'picker': 1, 'random': 2, 'best': 0}
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 588}

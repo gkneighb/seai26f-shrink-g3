@@ -1,0 +1,5 @@
+batch_size==1 vs others (bill): n=418 vs n=382, medians 46.55 vs 47.98 -> DIFFERENT
+   cohen=0.088 cliffs=0.036 ks=2.299
+coin heads vs tails (bill): n=383 vs n=417, medians 46.64 vs 47.61 -> SAME
+   cohen=0.074 cliffs=0.040 ks=0.784
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

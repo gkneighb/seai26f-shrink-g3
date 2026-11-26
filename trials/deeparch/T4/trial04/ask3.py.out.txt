@@ -1,0 +1,4 @@
+batch_size 1 vs others: n=412 vs n=388; median bill 46.37 vs 46.84; mean 57.83 vs 51.55; permutation p=0.088 -> SAME
+coin heads vs tails: n=381 vs n=419; median bill 46.38 vs 46.82; mean 52.19 vs 57.15; permutation p=0.1699 -> SAME
+No reliable difference in bill between batch size 1 and the rest.
+RESULT {"named": "SAME", "coin": "SAME"}

@@ -1,0 +1,8 @@
+Smelliest methods (row numbers, 0-based), ranked by known smell flags then metric-based score:
+row 267: smell flags=2 score=5.870
+row 121: smell flags=2 score=5.587
+row 252: smell flags=2 score=5.106
+row 236: smell flags=2 score=5.096
+row 0: smell flags=2 score=5.039
+Most smell-correlated metrics: MAXNESTING_method (0.80), NOAV_method (0.78), FDP_method (0.77), CINT_method (0.74), CFNAMM_method (0.70)
+RESULT {"best": [267, 121, 252, 236, 0]}

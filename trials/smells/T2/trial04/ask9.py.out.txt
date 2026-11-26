@@ -1,0 +1,10 @@
+Methods least like the rest of the codebase (rows from 0), strangest first.
+Unsupervised: robust-scaled metrics, distance to nearest neighbours;
+goal labels were not used.
+row 347: oddness=9.407; most unusual: Number_not_abstract_not_final_methods (high), Num_final_attributes (high), Number_public_visibility_methods (high), ATLD_method (high)
+row 53: oddness=8.980; most unusual: Num_static_attributes (high), NOLV_method (high), NOAV_method (high), Number_abstract_methods (high)
+row 66: oddness=8.218; most unusual: CYCLO_method (high), Number_standard_design_methods (high), Number_public_visibility_methods (high), CFNAMM_method (high)
+row 153: oddness=7.976; most unusual: Num_static_attributes (high), FANOUT_method (high), Number_package_visibility_methods (high), Number_not_final_static_methods (high)
+row 233: oddness=7.632; most unusual: Number_private_visibility_attributes (high), Num_static_attributes (high), FANOUT_method (high), Number_static_methods (high)
+Rows with extreme size/complexity or odd combinations of metrics are candidates for generated code; check them by hand.
+RESULT {"strange": [347, 53, 66, 153, 233]}

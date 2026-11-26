@@ -1,0 +1,10 @@
+Plan A (row 112) is preferred over plan B (row 317).
+Combined distance to heaven over all goals (0 is best): row 112 = 0.105, row 317 = 0.647
+Reasons:
+ - EFFORT- is 437.3 in row 112 versus 1287.125 in row 317 (lower is better)
+ - MONTHS- is 19.857 in row 112 versus 27.278 in row 317 (lower is better)
+ - DEFECTS- is 4912.834 in row 112 versus 10680.94 in row 317 (lower is better)
+ - KLOC: 76.767 in row 112 versus 121.261 in row 317; across all plans, lower values go with better overall scores
+ - LTEx: 3.536 in row 112 versus 2.134 in row 317; across all plans, higher values go with better overall scores
+ - SCED: 2.999 in row 112 versus 2.002 in row 317; across all plans, higher values go with better overall scores
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": 437.3, "b": 1287.125}, {"column": "MONTHS-", "a": 19.857, "b": 27.278}, {"column": "DEFECTS-", "a": 4912.834, "b": 10680.94}, {"column": "KLOC", "a": 76.767, "b": 121.261}, {"column": "LTEx", "a": 3.536, "b": 2.134}, {"column": "SCED", "a": 2.999, "b": 2.002}]}

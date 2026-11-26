@@ -1,0 +1,6 @@
+Median bill over all rows: 47.07
+Picker (looked at 12 bills): rows [371, 556, 529, 120, 205, 735, 162, 291, 14, 285, 652, 584]; cheapest of its twelve is row 652 at 1.073
+Random twelve: rows [671, 13, 404, 503, 244, 139, 213, 32, 518, 648, 730, 59]; cheapest is 2.507
+Cheapest config ever seen: row 573 at 1.045
+Ranks (0 = best, ties share): {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 652}

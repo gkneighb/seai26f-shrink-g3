@@ -1,0 +1,7 @@
+LOC>50: 146 methods, LOC<=50: 210 methods
+  Is_LM+ smell rate: LOC>50 0.884 vs LOC<=50 0.000
+  Is_FE+ smell rate: LOC>50 0.575 vs LOC<=50 0.133
+LOC>50 vs rest: n=146 vs 210, mean d2h 0.318 vs 0.743, cohen=2.489 cliffs=0.916 ks=8.200 -> DIFFERENT
+coin heads vs tails: n=172 vs 184, mean d2h 0.574 vs 0.563, cohen=0.041 cliffs=0.011 ks=0.390 -> SAME
+Answer: the data supports the senior dev's 50-line rule.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

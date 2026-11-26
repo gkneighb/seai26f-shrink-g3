@@ -1,0 +1,11 @@
+Plan A (row 114) is preferred over plan B (row 683).
+Distance from ideal across effort, months, defects, risk (lower is better): row 114 = 0.0996, row 683 = 0.3784
+- Outcome DEFECTS-: row 114 has 4912.834 versus 13805.015 for row 683, which is better.
+- Outcome EFFORT-: row 114 has 437.3 versus 758.464 for row 683, which is better.
+- Outcome RISKS-: row 114 has 1.072 versus 4.021 for row 683, which is better.
+- Input SCED: row 114 has 2.999 versus 1.034 for row 683; across the data, this setting goes with better overall scores.
+- Input KLOC: row 114 has 76.767 versus 106.41 for row 683; across the data, this setting goes with better overall scores.
+- Input PMAT: row 114 has 2.817 versus 2.065 for row 683; across the data, this setting goes with better overall scores.
+- Input LTEx: row 114 has 3.536 versus 3.127 for row 683; across the data, this setting goes with better overall scores.
+- Input DATA: row 114 has 2.555 versus 3.801 for row 683; across the data, this setting goes with better overall scores.
+RESULT {"better": "a", "reasons": [{"column": "DEFECTS-", "a": "4912.834", "b": "13805.015"}, {"column": "EFFORT-", "a": "437.3", "b": "758.464"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "SCED", "a": "2.999", "b": "1.034"}, {"column": "KLOC", "a": "76.767", "b": "106.41"}, {"column": "PMAT", "a": "2.817", "b": "2.065"}, {"column": "LTEx", "a": "3.536", "b": "3.127"}, {"column": "DATA", "a": "2.555", "b": "3.801"}]}

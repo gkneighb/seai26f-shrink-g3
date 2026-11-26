@@ -1,0 +1,7 @@
+Smelliest methods (row, number of smells among LM+/FE+):
+row 33: smells=2
+row 180: smells=2
+row 16: smells=2
+row 239: smells=2
+row 254: smells=2
+RESULT {"best": [33, 180, 16, 239, 254]}

@@ -1,0 +1,7 @@
+Methods least like the rest of the codebase (robust kNN distance over metrics, goal labels ignored). Very unusual metric profiles can hint at generated code:
+row 62: strangeness=125.596
+row 352: strangeness=76.960
+row 117: strangeness=76.192
+row 340: strangeness=75.970
+row 243: strangeness=46.838
+RESULT {"strange": [62, 352, 117, 340, 243]}

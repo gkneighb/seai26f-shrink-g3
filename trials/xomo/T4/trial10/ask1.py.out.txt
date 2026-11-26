@@ -1,0 +1,8 @@
+Plans ranked by closeness to the ideal (all four goals minimised, normalised 0-1).
+Lower score is better. Goals: EFFORT-, MONTHS-, DEFECTS-, RISKS-
+row 110: score=0.113 EFFORT-=437.3 MONTHS-=19.857 DEFECTS-=4912.83 RISKS-=1.072
+row 501: score=0.132 EFFORT-=512.179 MONTHS-=20.717 DEFECTS-=2149.43 RISKS-=1.072
+row 779: score=0.135 EFFORT-=518.783 MONTHS-=20.39 DEFECTS-=5507.54 RISKS-=1.072
+row 721: score=0.142 EFFORT-=506.762 MONTHS-=20.722 DEFECTS-=5309.57 RISKS-=1.072
+row 217: score=0.145 EFFORT-=534.773 MONTHS-=20.779 DEFECTS-=5244.98 RISKS-=1.072
+RESULT {"best": [110, 501, 779, 721, 217]}

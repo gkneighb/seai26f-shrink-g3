@@ -1,0 +1,8 @@
+Plans whose goal numbers (effort, months, defects, risks) differ most
+from those of the most similar plans (by inputs):
+  row 542: score 26.51, deviations {'EFFORT-': 1.6, 'MONTHS-': 0.71, 'DEFECTS-': 4.84, 'RISKS-': 0.15}
+  row 323: score 17.63, deviations {'EFFORT-': 0.51, 'MONTHS-': 1.71, 'DEFECTS-': 3.59, 'RISKS-': 1.23}
+  row 594: score 17.20, deviations {'EFFORT-': 3.65, 'MONTHS-': 1.78, 'DEFECTS-': 0.36, 'RISKS-': 0.77}
+  row 135: score 16.48, deviations {'EFFORT-': 2.89, 'MONTHS-': 2.63, 'DEFECTS-': 1.1, 'RISKS-': 0.0}
+  row 749: score 16.48, deviations {'EFFORT-': 3.1, 'MONTHS-': 2.51, 'DEFECTS-': 0.73, 'RISKS-': 0.0}
+RESULT {"strange": [542, 323, 594, 135, 749]}

@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, 0-based), ranked by smell labels then metric-based score:
+row 76: smell_flags=2 score=6.979
+row 270: smell_flags=2 score=5.432
+row 118: smell_flags=2 score=5.027
+row 36: smell_flags=2 score=4.910
+row 0: smell_flags=2 score=4.719
+RESULT {"best": [76, 270, 118, 36, 0]}

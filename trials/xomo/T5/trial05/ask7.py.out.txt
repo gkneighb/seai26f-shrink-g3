@@ -1,0 +1,14 @@
+Send these 12 plans for full cost review (best first):
+  row 324
+  row 446
+  row 482
+  row 665
+  row 189
+  row 694
+  row 76
+  row 696
+  row 569
+  row 788
+  row 777
+  row 143
+RESULT {"labelled": [324, 446, 482, 665, 189, 694, 76, 696, 569, 788, 777, 143], "picks": [324, 446, 482, 665, 189, 694, 76, 696, 569, 788, 777, 143]}

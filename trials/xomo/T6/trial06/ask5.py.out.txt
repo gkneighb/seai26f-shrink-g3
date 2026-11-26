@@ -1,0 +1,9 @@
+Worst quarter of 800 plans (by distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS-)
+Base rate of bad plans: 0.25
+{"column": "PMAT", "lo": 1.006, "hi": 2.008} -> 43% bad among 272 plans
+{"column": "KLOC", "lo": 107.968, "hi": 124.927} -> 40% bad among 267 plans
+{"column": "LTEx", "lo": 2.0, "hi": 2.591} -> 38% bad among 269 plans
+{"column": "SCED", "lo": 1.121, "hi": 1.562} -> 38% bad among 170 plans
+{"column": "DATA", "lo": 4.413, "hi": 4.784} -> 41% bad among 105 plans
+{"column": "TIME", "lo": 5.582, "hi": 5.995} -> 40% bad among 110 plans
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.008}, {"column": "KLOC", "lo": 107.968, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.591}, {"column": "SCED", "lo": 1.121, "hi": 1.562}, {"column": "DATA", "lo": 4.413, "hi": 4.784}, {"column": "TIME", "lo": 5.582, "hi": 5.995}]}

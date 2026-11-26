@@ -1,0 +1,7 @@
+Rows whose goal numbers least fit what similar plans show (strangest first):
+  row 767: misfit 0.5596, goals [1262.063, 24.229, 16441.246, 5.898]
+  row 133: misfit 0.4586, goals [516.06, 17.675, 2312.221, 3.485]
+  row 50: misfit 0.4381, goals [1739.127, 30.479, 10074.693, 1.072]
+  row 347: misfit 0.4352, goals [658.007, 19.507, 9678.38, 5.362]
+  row 158: misfit 0.4278, goals [2174.68, 27.876, 5689.032, 3.485]
+RESULT {"strange": [767, 133, 50, 347, 158]}

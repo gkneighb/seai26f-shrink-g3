@@ -1,0 +1,8 @@
+Rows whose bill is most inconsistent with their settings
+(out-of-fold random forest residual on log bill, robust z-score):
+row 7: bill=124.2786868, z=149.61
+row 550: bill=1.237868071, z=135.05
+row 664: bill=1.243977547, z=77.88
+row 658: bill=4.395537376, z=77.24
+row 73: bill=2.842599154, z=75.90
+RESULT {"strange": [7, 550, 664, 658, 73]}

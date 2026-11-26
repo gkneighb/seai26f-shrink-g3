@@ -1,0 +1,8 @@
+Strangest methods (robust per-column outlier score; high = unlike the rest):
+row 54: score 1968.0; most unusual: NOP_method=71, MAXNESTING_method=27, NMCS_method=18
+row 258: score 1708.9; most unusual: ATFD_method=41, LOC_method=381, CYCLO_method=150
+row 78: score 1600.0; most unusual: LOC_method=1134, CYCLO_method=248, NOLV_method=96
+row 196: score 1442.9; most unusual: CYCLO_method=37, ATLD_method=16, Num_final_attributes=65
+row 333: score 1438.9; most unusual: LOC_method=429, CYCLO_method=97, ATLD_method=19
+Rows with extreme values across many size/complexity columns may be generated code.
+RESULT {"strange": [54, 258, 78, 196, 333]}

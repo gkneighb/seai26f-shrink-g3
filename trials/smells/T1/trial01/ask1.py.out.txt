@@ -1,0 +1,7 @@
+Smelliest methods (row number, smell goals sum, complexity tie-break score):
+row 267: smells=2 complexity=3.674
+row 33: smells=2 complexity=3.555
+row 239: smells=2 complexity=3.257
+row 0: smells=2 complexity=3.159
+row 254: smells=2 complexity=3.146
+RESULT {"best": [267, 33, 239, 0, 254]}

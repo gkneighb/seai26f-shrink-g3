@@ -1,0 +1,10 @@
+356 methods, 163 smelly (45.8%) by Is_LM+, Is_FE+
+
+Metrics that best separate smelly from clean methods:
+  NOAV_method in [13, 179]: covers 156/163 smelly, precision 0.95, separation 0.91
+  CYCLO_method in [5, 248]: covers 151/163 smelly, precision 0.94, separation 0.87
+  LOC_method in [33, 1134]: covers 148/163 smelly, precision 0.94, separation 0.86
+  MAXNESTING_method in [3, 11]: covers 149/163 smelly, precision 0.88, separation 0.81
+  NOLV_method in [8, 148]: covers 137/163 smelly, precision 0.94, separation 0.79
+  CINT_method in [4, 77]: covers 140/163 smelly, precision 0.92, separation 0.79
+RESULT {"factors": [{"column": "NOAV_method", "lo": 13.0, "hi": 179.0}, {"column": "CYCLO_method", "lo": 5.0, "hi": 248.0}, {"column": "LOC_method", "lo": 33.0, "hi": 1134.0}, {"column": "MAXNESTING_method", "lo": 3.0, "hi": 11.0}, {"column": "NOLV_method", "lo": 8.0, "hi": 148.0}, {"column": "CINT_method", "lo": 4.0, "hi": 77.0}]}

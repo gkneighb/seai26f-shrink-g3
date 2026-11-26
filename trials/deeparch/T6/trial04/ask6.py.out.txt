@@ -1,0 +1,6 @@
+Launch row 571, not row 321.
+Bill (Aws-theano-): row 571 = 1.045173168 vs row 321 = 46.52079058, 97.8% cheaper (overall mean 54.78, sd 39.74).
+conv_1_num_filters: row 571 uses 0, row 321 uses 1 (tends to lower the bill; effect score 0.97)
+conv_3_num_filters: row 571 uses 0, row 321 uses 1 (tends to lower the bill; effect score 0.60)
+batch_size: row 571 uses 0, row 321 uses 1 (tends to lower the bill; effect score 0.16)
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": 1.045173168, "b": 46.52079058}, {"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_num_filters", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}]}

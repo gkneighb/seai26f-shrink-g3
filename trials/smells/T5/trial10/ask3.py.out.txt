@@ -1,0 +1,9 @@
+LOC_method > 50 (n=151) vs <= 50 (n=205)
+  Is_LM+ {'n_a': 151, 'mean_a': 0.9072847682119205, 'n_b': 205, 'mean_b': 0.0, 'same': False}
+  Is_FE+ {'n_a': 151, 'mean_a': 0.6026490066225165, 'n_b': 205, 'mean_b': 0.12682926829268293, 'same': False}
+Verdict on 50-line rule: DIFFERENT
+coin heads (n=165) vs tails (n=191)
+  Is_LM+ {'n_a': 165, 'mean_a': 0.40606060606060607, 'n_b': 191, 'mean_b': 0.36649214659685864, 'same': True}
+  Is_FE+ {'n_a': 165, 'mean_a': 0.3151515151515151, 'n_b': 191, 'mean_b': 0.3403141361256545, 'same': True}
+Coin check: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

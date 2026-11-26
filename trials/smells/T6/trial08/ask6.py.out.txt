@@ -1,0 +1,10 @@
+Row a: d2h=0.086 LM=1 FE=1
+Row b: d2h=0.771 LM=0 FE=0
+Row a is the smellier (flagged) method.
+Biggest differences in the metrics (what the author can act on):
+  CDISP_method: a=1 b=0
+  FANOUT_method: a=10 b=0
+  LOC_method: a=244 b=5
+  NOLV_method: a=32 b=0
+  MAXNESTING_method: a=8 b=2
+RESULT {"better": "a", "reasons": [{"column": "CDISP_method", "a": 1, "b": 0}, {"column": "FANOUT_method", "a": 10, "b": 0}, {"column": "LOC_method", "a": 244, "b": 5}, {"column": "NOLV_method", "a": 32, "b": 0}, {"column": "MAXNESTING_method", "a": 8, "b": 2}]}

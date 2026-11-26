@@ -1,0 +1,14 @@
+Review these 12 methods (row numbers, most suspicious first), ranked by an unsupervised heuristic combining size, complexity, nesting, foreign-data access and coupling (no goal labels were inspected):
+  row 75: score 35.50
+  row 126: score 28.04
+  row 165: score 22.13
+  row 167: score 18.89
+  row 0: score 18.49
+  row 185: score 17.96
+  row 277: score 17.68
+  row 63: score 16.70
+  row 263: score 15.31
+  row 36: score 15.28
+  row 249: score 15.27
+  row 221: score 14.66
+RESULT {"labelled": [], "picks": [75, 126, 165, 167, 0, 185, 277, 63, 263, 36, 249, 221]}

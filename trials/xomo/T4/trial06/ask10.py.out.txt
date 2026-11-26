@@ -1,0 +1,6 @@
+Combined score (0 = best on effort, months, defects, risk; 1 = worst):
+  Picker's choice (row 413, best of the 12 rows it examined): 0.214
+  Random 12 (best of 12, median over 500 draws): 0.217 (mean 0.215)
+  Best plan in whole set (row 112): 0.105
+Ranks (0 = best): picker 1, random 2, best 0
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 413}

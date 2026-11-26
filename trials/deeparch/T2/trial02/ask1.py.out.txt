@@ -1,0 +1,9 @@
+Rows considered: 800; median bill 46.8; Q1 30.98; Q3 70.96
+Statistical outliers on the cheap side (below -28.98): 0 rows
+Cheapest 5 configs (lowest training bill):
+  row 209: bill 1.05467 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 506: bill 1.05694 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 529: bill 1.0593 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=0, log_epsilon=1, log_decay=1
+  row 389: bill 1.05973 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=1
+  row 386: bill 1.06295 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=1, log_beta_2=1, log_epsilon=0, log_decay=0
+RESULT {"best": [209, 506, 529, 389, 386]}

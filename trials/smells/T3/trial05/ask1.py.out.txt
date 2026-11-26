@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, best first):
+row 0: score 2.000, known smell flags sum 2
+row 10: score 2.000, known smell flags sum 2
+row 16: score 2.000, known smell flags sum 2
+row 19: score 2.000, known smell flags sum 2
+row 50: score 2.000, known smell flags sum 2
+RESULT {"best": [0, 10, 16, 19, 50]}

@@ -1,0 +1,6 @@
+Row a (564): bill 1.045173168 (model estimate 1.094)
+Row b (472): bill 46.59075665 (model estimate 47.19)
+Launch config a: it has the lower expected training bill.
+Settings that differ and drive the cost gap (per a model fit on the data):
+  conv_1_num_filters: a=0  b=1
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}]}

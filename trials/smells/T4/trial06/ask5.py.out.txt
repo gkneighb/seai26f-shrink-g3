@@ -1,0 +1,8 @@
+Metrics that best separate smelly methods (any of Is_LM+/Is_FE+) from clean ones:
+  NOAV_method in [12, 179]: smell rate 0.92 over 170 methods (baseline 0.45), gain=0.3959
+  CYCLO_method in [7, 248]: smell rate 0.94 over 156 methods (baseline 0.45), gain=0.3649
+  LOC_method in [1, 31]: smell rate 0.08 over 197 methods (baseline 0.45), gain=0.3505
+  MAXNESTING_method in [1, 2]: smell rate 0.07 over 187 methods (baseline 0.45), gain=0.3152
+  NOLV_method in [12, 148]: smell rate 0.98 over 127 methods (baseline 0.45), gain=0.3047
+  CINT_method in [0, 3]: smell rate 0.12 over 204 methods (baseline 0.45), gain=0.2918
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12.0, "hi": 179.0}, {"column": "CYCLO_method", "lo": 7.0, "hi": 248.0}, {"column": "LOC_method", "lo": 1.0, "hi": 31.0}, {"column": "MAXNESTING_method", "lo": 1.0, "hi": 2.0}, {"column": "NOLV_method", "lo": 12.0, "hi": 148.0}, {"column": "CINT_method", "lo": 0.0, "hi": 3.0}]}

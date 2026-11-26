@@ -1,0 +1,5 @@
+Row 57: Is_LM+=1, Is_FE+=1
+Smallest change found (learned from the other methods in the data) to un-flag it:
+  CYCLO_method: 24 -> 3
+  ATFD_method: 13 -> 8
+RESULT {"changes": {"CYCLO_method": 3, "ATFD_method": 8}}

@@ -1,0 +1,9 @@
+356 labelled methods, 164 smelly (base rate 0.461)
+Metrics that most separate smelly methods (smell rate in range vs base):
+  NOAV_method in 13..162: 170 methods, 92.4% smelly, score 0.940
+  CYCLO_method in 6..150: 161 methods, 92.5% smelly, score 0.917
+  LOC_method in 33..722: 162 methods, 91.4% smelly, score 0.908
+  MAXNESTING_method in 3..11: 170 methods, 88.2% smelly, score 0.898
+  NOLV_method in 6..141: 169 methods, 87.6% smelly, score 0.889
+  CINT_method in 3..77: 166 methods, 86.7% smelly, score 0.873
+RESULT {"factors": [{"column": "NOAV_method", "lo": 13, "hi": 162}, {"column": "CYCLO_method", "lo": 6, "hi": 150}, {"column": "LOC_method", "lo": 33, "hi": 722}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 6, "hi": 141}, {"column": "CINT_method", "lo": 3, "hi": 77}]}

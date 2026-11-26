@@ -1,0 +1,8 @@
+rows: 800 labels per method: 12 trials: 20
+distance to heaven (lower is better), median over trials:
+  picker  median 0.163  rank 1
+  random  median 0.264  rank 2
+  best    median 0.104  rank 0
+picker chose row 625 with d2h 0.149
+true best row 110 with d2h 0.104
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 625}

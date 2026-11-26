@@ -1,0 +1,8 @@
+rows: 800, labels per picker: at most 12, trials: 20
+distance to heaven (0 = best), median over trials:
+  picker: 0.22
+  random: 0.26
+  best  : 0.09
+ranks (0 = best, ties share): {:best 0 :picker 1 :random 1}
+picked row 4 (true best row 506)
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 4}

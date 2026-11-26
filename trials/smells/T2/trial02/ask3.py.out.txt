@@ -1,0 +1,10 @@
+Methods with LOC_method > 50 vs the rest (smell rates):
+  Is_LM+: rate 0.910 (n=145) vs 0.000 (n=211), diff=0.910, permutation p=0.0003
+  Is_FE+: rate 0.614 (n=145) vs 0.142 (n=211), diff=0.472, permutation p=0.0003
+Verdict: DIFFERENT
+Check: coin = heads vs tails:
+  Is_LM+: rate 0.362 (n=177) vs 0.380 (n=179), diff=-0.018, permutation p=0.7557
+  Is_FE+: rate 0.294 (n=177) vs 0.374 (n=179), diff=-0.081, permutation p=0.1250
+Check verdict: SAME
+The data backs the senior dev: methods over 50 lines are flagged smelly at a clearly different rate.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

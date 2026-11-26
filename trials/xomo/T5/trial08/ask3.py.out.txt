@@ -1,0 +1,4 @@
+SCED > median (2.001) vs rest: n=399 mean risk=1.516 vs n=401 mean risk=4.574 -> DIFFERENT
+coin heads vs tails: n=399 mean risk=3.026 vs n=401 mean risk=3.071 -> SAME
+Risk really differs between the relaxed and tighter schedule groups.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

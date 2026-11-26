@@ -1,0 +1,785 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import sys
+import json
+import math
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rd = csv.reader(f)
+        header = next(rd)
+        rows = [r for r in rd if r and any(c.strip() for c in r)]
+    return header, rows
+
+
+def goal_columns(header):
+    cols = []
+    for i, name in enumerate(header):
+        name = name.strip()
+        if name.endswith("X"):
+            continue
+        if name.endswith("-") or name.endswith("+"):
+            if name[0].isupper():
+                cols.append((i, name, -1 if name.endswith("-") else 1))
+    return cols
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def rank(header, rows, subset=None):
+    goals = goal_columns(header)
+    cand = []
+    for idx, r in enumerate(rows):
+        if subset is not None and idx not in subset:
+            continue
+        vals = []
+        ok = True
+        for i, _, _ in goals:
+            v = to_num(r[i]) if i < len(r) else None
+            if v is None:
+                ok = False
+                break
+            vals.append(v)
+        if ok:
+            cand.append((idx, vals))
+    # normalise using all valid rows
+    allvals = []
+    for idx, r in enumerate(rows):
+        vs = []
+        for i, _, _ in goals:
+            v = to_num(r[i]) if i < len(r) else None
+            vs.append(v)
+        if None not in vs:
+            allvals.append(vs)
+    lo = [min(v[k] for v in allvals) for k in range(len(goals))]
+    hi = [max(v[k] for v in allvals) for k in range(len(goals))]
+    scored = []
+    for idx, vals in cand:
+        d = 0.0
+        for k, (_, _, sign) in enumerate(goals):
+            span = hi[k] - lo[k]
+            n = (vals[k] - lo[k]) / span if span else 0.0
+            if sign > 0:
+                n = 1 - n
+            d += n * n
+        scored.append((math.sqrt(d / len(goals)), idx, vals))
+    scored.sort(key=lambda t: (t[0], t[1]))
+    return goals, scored
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    goals, scored = rank(header, rows, subset)
+    top = scored[:5]
+    print("Plans closest to the ideal (lowest effort, months, defects, risk together),")
+    print("ranked by normalised distance to the best possible point (0 = ideal):")
+    names = [g[1] for g in goals]
+    print("row\tscore\t" + "\t".join(names))
+    for d, idx, vals in top:
+        print("%d\t%.4f\t%s" % (idx, d, "\t".join("%g" % v for v in vals)))
+    print("RESULT " + json.dumps({"best": [idx for _, idx, _ in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+import math
+
+from ask1 import load, goal_columns, to_num
+
+
+def input_columns(header, goals):
+    gi = {g[0] for g in goals}
+    cols = []
+    for i, name in enumerate(header):
+        name = name.strip()
+        if i in gi or name.endswith("X") or name.endswith("+") or name.endswith("-"):
+            continue
+        cols.append((i, name[0].isupper()))
+    return cols
+
+
+def cell(r, i):
+    return r[i].strip() if i < len(r) else "?"
+
+
+def predict(header, rows, k=5):
+    goals = goal_columns(header)
+    ins = input_columns(header, goals)
+
+    def gvals(r):
+        return [to_num(cell(r, i)) for i, _, _ in goals]
+
+    train, targets = [], []
+    for idx, r in enumerate(rows):
+        gv = gvals(r)
+        if all(v is not None for v in gv):
+            train.append((idx, gv))
+        elif all(v is None for v in gv):
+            targets.append(idx)
+
+    lo, hi = {}, {}
+    for i, isnum in ins:
+        if isnum:
+            vs = [to_num(cell(r, i)) for r in rows]
+            vs = [v for v in vs if v is not None]
+            if vs:
+                lo[i], hi[i] = min(vs), max(vs)
+
+    def dist(a, b):
+        d = 0.0
+        for i, isnum in ins:
+            x, y = cell(a, i), cell(b, i)
+            if x in ("?", "") or y in ("?", ""):
+                d += 1.0
+            elif isnum:
+                xv, yv = to_num(x), to_num(y)
+                if xv is None or yv is None:
+                    d += 1.0
+                    continue
+                span = hi.get(i, 0) - lo.get(i, 0)
+                d += ((xv - yv) / span) ** 2 if span else 0.0
+            else:
+                d += 0.0 if x == y else 1.0
+        return math.sqrt(d)
+
+    guesses = {}
+    for t in targets:
+        ds = sorted((dist(rows[t], rows[idx]), idx, gv) for idx, gv in train)
+        near = ds[:k]
+        ws = [1.0 / (d + 1e-6) for d, _, _ in near]
+        tot = sum(ws)
+        g = {}
+        for j, (_, name, _) in enumerate(goals):
+            if near:
+                g[name] = sum(w * n[2][j] for w, n in zip(ws, near)) / tot
+            else:
+                g[name] = 0.0
+        guesses[str(t)] = g
+    return goals, guesses
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    goals, guesses = predict(header, rows)
+    print("Guessed goals for uncosted plans (inverse-distance weighted average of")
+    print("the 5 most similar costed plans):")
+    names = [g[1] for g in goals]
+    print("row\t" + "\t".join(names))
+    for r, g in guesses.items():
+        print(r + "\t" + "\t".join("%.4g" % g[n] for n in names))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+import math
+
+from ask1 import load, to_num
+
+
+def ranks(vals):
+    order = sorted(range(len(vals)), key=lambda i: vals[i])
+    r = [0.0] * len(vals)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and vals[order[j + 1]] == vals[order[i]]:
+            j += 1
+        avg = (i + j) / 2.0 + 1
+        for k in range(i, j + 1):
+            r[order[k]] = avg
+        i = j + 1
+    return r
+
+
+def compare(a, b):
+    """Mann-Whitney (tie-corrected normal approx) plus Cliff's delta."""
+    n1, n2 = len(a), len(b)
+    if n1 < 2 or n2 < 2:
+        return 1.0, 0.0
+    allv = a + b
+    rk = ranks(allv)
+    r1 = sum(rk[:n1])
+    u1 = r1 - n1 * (n1 + 1) / 2.0
+    n = n1 + n2
+    counts = {}
+    for v in allv:
+        counts[v] = counts.get(v, 0) + 1
+    tie = sum(c ** 3 - c for c in counts.values())
+    var = n1 * n2 / 12.0 * ((n + 1) - tie / (n * (n - 1)))
+    delta = 2 * u1 / (n1 * n2) - 1
+    if var <= 0:
+        return 1.0, 0.0
+    z = (u1 - n1 * n2 / 2.0) / math.sqrt(var)
+    p = math.erfc(abs(z) / math.sqrt(2))
+    return p, delta
+
+
+def verdict(a, b):
+    p, delta = compare(a, b)
+    return ("DIFFERENT" if (p < 0.05 and abs(delta) >= 0.147) else "SAME"), p, delta
+
+
+def median(v):
+    s = sorted(v)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2.0
+
+
+def analyse(path):
+    header, rows = load(path)
+    names = [h.strip() for h in header]
+    ri = names.index("RISKS-")
+    si = names.index("SCED")
+    ci = names.index("coin") if "coin" in names else None
+
+    def g(r, i):
+        return to_num(r[i]) if i < len(r) else None
+
+    sc = [g(r, si) for r in rows]
+    med = median([v for v in sc if v is not None])
+    hi, lo = [], []
+    for r, s in zip(rows, sc):
+        rv = g(r, ri)
+        if rv is None or s is None:
+            continue
+        (hi if s > med else lo).append(rv)
+    named = verdict(hi, lo)
+
+    coin = ("SAME", 1.0, 0.0)
+    if ci is not None:
+        h, t = [], []
+        for r in rows:
+            rv = g(r, ri)
+            if rv is None or ci >= len(r):
+                continue
+            c = r[ci].strip().lower()
+            if c == "heads":
+                h.append(rv)
+            elif c == "tails":
+                t.append(rv)
+        coin = verdict(h, t)
+    return med, hi, lo, named, coin
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    med, hi, lo, named, coin = analyse(sys.argv[1])
+    print("SCED median = %g" % med)
+    if hi and lo:
+        print("Relaxed half (SCED > median): n=%d, mean RISKS- = %.3f, median = %.3f"
+              % (len(hi), sum(hi) / len(hi), median(hi)))
+        print("Other plans: n=%d, mean RISKS- = %.3f, median = %.3f"
+              % (len(lo), sum(lo) / len(lo), median(lo)))
+    print("Mann-Whitney p = %.4g, Cliff's delta = %.3f -> %s" % (named[1], named[2], named[0]))
+    print("Check (coin heads vs tails): p = %.4g, delta = %.3f -> %s" % (coin[1], coin[2], coin[0]))
+    if named[0] == "DIFFERENT":
+        print("The relaxed-schedule plans really differ in risk.")
+    else:
+        print("Any gap in risk between relaxed and other plans is noise.")
+    print("RESULT " + json.dumps({"named": named[0], "coin": coin[0]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+import heapq
+import math
+
+from ask1 import load, goal_columns, to_num
+from ask2 import input_columns, cell
+
+
+def run(path, k=5, warm=10, q=0.25):
+    header, rows = load(path)
+    goals = goal_columns(header)
+    ins = input_columns(header, goals)
+    ng = len(goals)
+
+    def parse(r):
+        out = []
+        for i, isnum in ins:
+            c = cell(r, i)
+            if c in ("?", ""):
+                out.append(None)
+            elif isnum:
+                out.append(to_num(c))
+            else:
+                out.append(c)
+        return out
+
+    lo = [None] * len(ins)
+    hi = [None] * len(ins)
+    seen = []  # (inputs, goalvalues)
+    glo = [None] * ng
+    ghi = [None] * ng
+    flagged = []
+
+    def dist(a, b):
+        d = 0.0
+        for j, (_, isnum) in enumerate(ins):
+            x, y = a[j], b[j]
+            if x is None or y is None:
+                d += 1.0
+            elif isnum:
+                span = (hi[j] - lo[j]) if lo[j] is not None else 0
+                d += ((x - y) / span) ** 2 if span else 0.0
+            else:
+                d += 0.0 if x == y else 1.0
+        return d
+
+    def scores():
+        res = []
+        for _, gv in seen:
+            s = 0.0
+            for m, (_, _, sign) in enumerate(goals):
+                span = ghi[m] - glo[m]
+                n = (gv[m] - glo[m]) / span if span else 0.0
+                if sign > 0:
+                    n = 1 - n
+                s += n * n
+            res.append(math.sqrt(s / ng))
+        return res
+
+    for idx, r in enumerate(rows):
+        x = parse(r)
+        for j, (_, isnum) in enumerate(ins):
+            if isnum and x[j] is not None:
+                if lo[j] is None or x[j] < lo[j]:
+                    lo[j] = x[j]
+                if hi[j] is None or x[j] > hi[j]:
+                    hi[j] = x[j]
+        if len(seen) >= warm:
+            sc = scores()
+            srt = sorted(sc)
+            thr = srt[max(0, int(len(srt) * q) - 1)]
+            near = heapq.nsmallest(
+                k, ((dist(x, s[0]), n) for n, s in enumerate(seen)))
+            ws = [1.0 / (math.sqrt(d) + 1e-6) for d, _ in near]
+            pred = sum(w * sc[n] for w, (_, n) in zip(ws, near)) / sum(ws)
+            if pred <= thr:
+                flagged.append(idx)
+        gv = [to_num(cell(r, i)) for i, _, _ in goals]
+        if all(v is not None for v in gv):
+            seen.append((x, gv))
+            for m, v in enumerate(gv):
+                if glo[m] is None or v < glo[m]:
+                    glo[m] = v
+                if ghi[m] is None or v > ghi[m]:
+                    ghi[m] = v
+    return len(rows), flagged
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    n, flagged = run(sys.argv[1])
+    print("Screened %d arriving plans one at a time; each was judged from its inputs alone," % n)
+    print("by comparing with the 5 most similar earlier plans and their outcomes.")
+    print("Flagged %d plans as likely top-quarter: %s" % (len(flagged), flagged))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+from ask1 import load, rank, to_num
+from ask2 import input_columns, cell
+
+
+def analyse(path, frac=0.25):
+    header, rows = load(path)
+    goals, scored = rank(header, rows)
+    n = len(scored)
+    nbad = max(1, int(round(n * frac)))
+    bad = {idx for _, idx, _ in scored[-nbad:]}
+    valid = [idx for _, idx, _ in scored]
+    ins = input_columns(header, goals)
+    base = len(bad) / float(len(valid))
+    minsup = max(3, int(0.05 * len(valid)))
+    found = []
+
+    def evaluate(members):
+        inn = [i for i in valid if i in members]
+        if len(inn) < minsup or len(inn) == len(valid):
+            return None
+        out_n = len(valid) - len(inn)
+        b_in = sum(1 for i in inn if i in bad)
+        b_out = len(bad) - b_in
+        return b_in / float(len(inn)) - b_out / float(out_n), len(inn), b_in
+
+    for i, isnum in ins:
+        name = header[i].strip()
+        best = None
+        if isnum:
+            vals = {}
+            for idx in valid:
+                v = to_num(cell(rows[idx], i))
+                if v is not None:
+                    vals[idx] = v
+            ds = sorted(set(vals.values()))
+            if len(ds) > 10:
+                s = sorted(vals.values())
+                edges = sorted({s[int((len(s) - 1) * q / 10.0)] for q in range(11)})
+            else:
+                edges = ds
+            for a in range(len(edges)):
+                for b in range(a, len(edges)):
+                    lo, hi = edges[a], edges[b]
+                    mem = {k for k, v in vals.items() if lo <= v <= hi}
+                    e = evaluate(mem)
+                    if e and (best is None or e[0] > best[0][0]):
+                        best = (e, lo, hi)
+            if best and best[0][0] > 0:
+                e, lo, hi = best
+                if lo == hi:
+                    f = {"column": name, "value": lo}
+                else:
+                    f = {"column": name, "lo": lo, "hi": hi}
+                found.append((e[0], f, e))
+        else:
+            cats = {}
+            for idx in valid:
+                c = cell(rows[idx], i)
+                if c not in ("?", ""):
+                    cats.setdefault(c, set()).add(idx)
+            for c, mem in cats.items():
+                e = evaluate(mem)
+                if e and (best is None or e[0] > best[0][0]):
+                    best = (e, c)
+            if best and best[0][0] > 0:
+                found.append((best[0][0], {"column": name, "value": best[1]}, best[0]))
+    found.sort(key=lambda t: -t[0])
+    return base, nbad, n, found[:6]
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    base, nbad, n, top = analyse(sys.argv[1])
+    print("Bad plans = worst quarter (%d of %d) by combined distance from the ideal of" % (nbad, n))
+    print("effort, months, defects and risk. Overall, %.0f%% of plans are bad." % (base * 100))
+    print("Conditions most over-represented among bad plans:")
+    for s, f, e in top:
+        if "value" in f:
+            d = "%s = %s" % (f["column"], f["value"])
+        else:
+            d = "%s in %g..%g" % (f["column"], f["lo"], f["hi"])
+        print("  %s: %d plans, %.0f%% bad (rate gap %.2f)" % (d, e[1], 100.0 * e[2] / e[1], s))
+    print("RESULT " + json.dumps({"factors": [f for _, f, _ in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+import math
+
+from ask1 import load, rank, to_num
+from ask2 import input_columns, cell
+
+
+def corr(xs, ys):
+    n = len(xs)
+    if n < 3:
+        return 0.0
+    mx, my = sum(xs) / n, sum(ys) / n
+    sx = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    sy = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if sx == 0 or sy == 0:
+        return 0.0
+    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy)
+
+
+def explain(path, a, b, maxr=4):
+    header, rows = load(path)
+    goals, scored = rank(header, rows)
+    score = {idx: d for d, idx, _ in scored}
+    gv = {idx: v for _, idx, v in scored}
+    sa, sb = score.get(a), score.get(b)
+    if sa is None and sb is None:
+        better = "a"
+    elif sb is None:
+        better = "a"
+    elif sa is None:
+        better = "b"
+    else:
+        better = "a" if sa <= sb else "b"
+    win, lose = (a, b) if better == "a" else (b, a)
+    ins = input_columns(header, goals)
+    sstd = 0.0
+    if score:
+        m = sum(score.values()) / len(score)
+        sstd = math.sqrt(sum((s - m) ** 2 for s in score.values()) / len(score))
+    cands = []
+    for i, isnum in ins:
+        name = header[i].strip()
+        xw, xl = cell(rows[win], i), cell(rows[lose], i)
+        if xw in ("?", "") or xl in ("?", "") or xw == xl:
+            continue
+        contrib = 0.0
+        if isnum:
+            pts = []
+            for idx, s in score.items():
+                v = to_num(cell(rows[idx], i))
+                if v is not None:
+                    pts.append((v, s))
+            if not pts:
+                continue
+            vals = [p[0] for p in pts]
+            span = max(vals) - min(vals)
+            vw, vl = to_num(xw), to_num(xl)
+            if vw is None or vl is None or not span:
+                continue
+            c = corr(vals, [p[1] for p in pts])
+            contrib = -c * (vw - vl) / span
+        else:
+            def cm(cat):
+                l = [s for idx, s in score.items() if cell(rows[idx], i) == cat]
+                return sum(l) / len(l) if l else None
+            mw, ml = cm(xw), cm(xl)
+            if mw is None or ml is None or not sstd:
+                continue
+            contrib = (ml - mw) / sstd
+        if contrib > 0:
+            cands.append((contrib, name, cell(rows[a], i), cell(rows[b], i)))
+    cands.sort(key=lambda t: -t[0])
+    return header, goals, better, sa, sb, gv.get(a), gv.get(b), cands[:maxr]
+
+
+def main():
+    if len(sys.argv) < 4:
+        print("usage: script.py <csv> a b")
+        return
+    a, b = int(sys.argv[2]), int(sys.argv[3])
+    header, goals, better, sa, sb, ga, gb, reasons = explain(sys.argv[1], a, b)
+    w = a if better == "a" else b
+    print("Recommended: plan %s (row %d)." % (better.upper(), w))
+    if sa is not None and sb is not None:
+        print("Distance from the ideal (0 = best): row %d = %.4f, row %d = %.4f." % (a, sa, b, sb))
+    if ga and gb:
+        for k, (_, name, _) in enumerate(goals):
+            print("  %s: row %d = %g, row %d = %g (lower is better)" % (name, a, ga[k], b, gb[k]))
+    print("Main input differences favouring the recommended plan:")
+    for _, name, va, vb in reasons:
+        print("  %s: row %d has %s, row %d has %s" % (name, a, va, b, vb))
+    out = {"better": better,
+           "reasons": [{"column": n, "a": va, "b": vb} for _, n, va, vb in reasons]}
+    print("RESULT " + json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask7.py ---
+import sys
+import json
+import math
+
+from ask1 import load, goal_columns, to_num
+from ask2 import input_columns, cell
+
+BUDGET = 12
+LABEL = 8
+
+
+def build(path):
+    header, rows = load(path)
+    goals = goal_columns(header)
+    ins = input_columns(header, goals)
+    lo, hi = {}, {}
+    for i, isnum in ins:
+        if isnum:
+            vs = [to_num(cell(r, i)) for r in rows]
+            vs = [v for v in vs if v is not None]
+            if vs:
+                lo[i], hi[i] = min(vs), max(vs)
+    X = []
+    for r in rows:
+        x = []
+        for i, isnum in ins:
+            c = cell(r, i)
+            if c in ("?", ""):
+                x.append(None)
+            elif isnum:
+                x.append(to_num(c))
+            else:
+                x.append(c)
+        X.append(x)
+
+    def dist(a, b):
+        d = 0.0
+        for j, (i, isnum) in enumerate(ins):
+            x, y = X[a][j], X[b][j]
+            if x is None or y is None:
+                d += 1.0
+            elif isnum:
+                span = hi.get(i, 0) - lo.get(i, 0)
+                d += ((x - y) / span) ** 2 if span else 0.0
+            else:
+                d += 0.0 if x == y else 1.0
+        return math.sqrt(d / max(1, len(ins)))
+
+    return header, rows, goals, dist
+
+
+def look(rows, goals, idx):
+    return [to_num(cell(rows[idx], i)) for i, _, _ in goals]
+
+
+def score_all(labels, goals):
+    ok = {k: v for k, v in labels.items() if None not in v}
+    sc = {}
+    if not ok:
+        return {k: 1.0 for k in labels}
+    ng = len(goals)
+    lo = [min(v[m] for v in ok.values()) for m in range(ng)]
+    hi = [max(v[m] for v in ok.values()) for m in range(ng)]
+    for k, v in labels.items():
+        if None in v:
+            sc[k] = 1.0
+            continue
+        s = 0.0
+        for m, (_, _, sign) in enumerate(goals):
+            span = hi[m] - lo[m]
+            n = (v[m] - lo[m]) / span if span else 0.0
+            if sign > 0:
+                n = 1 - n
+            s += n * n
+        sc[k] = math.sqrt(s / ng)
+    return sc
+
+
+def predict(idx, sc, dist, k=3):
+    ds = sorted((dist(idx, j), j) for j in sc)
+    near = ds[:k]
+    ws = [1.0 / (d + 1e-3) for d, _ in near]
+    p = sum(w * sc[j] for w, (_, j) in zip(ws, near)) / sum(ws)
+    return p, ds[0][0]
+
+
+def choose(path):
+    header, rows, goals, dist = build(path)
+    n = len(rows)
+    if n == 0:
+        return [], [], {}
+    labels = {}
+    # start: medoid of a sample
+    step = max(1, n // 150)
+    samp = list(range(0, n, step))
+    start = min(samp, key=lambda a: sum(dist(a, b) for b in samp))
+    labels[start] = look(rows, goals, start)
+    # farthest-first for diversity
+    while len(labels) < min(4, n):
+        c = max((i for i in range(n) if i not in labels),
+                key=lambda i: min(dist(i, j) for j in labels))
+        labels[c] = look(rows, goals, c)
+    # exploit with exploration bonus
+    while len(labels) < min(LABEL, n):
+        sc = score_all(labels, goals)
+        best, bv = None, None
+        for i in range(n):
+            if i in labels:
+                continue
+            p, md = predict(i, sc, dist)
+            v = p - 0.5 * md
+            if bv is None or v < bv:
+                best, bv = i, v
+        labels[best] = look(rows, goals, best)
+    sc = score_all(labels, goals)
+    allsc = dict((i, (s, True)) for i, s in sc.items())
+    cands = []
+    for i in range(n):
+        if i not in labels:
+            p, _ = predict(i, sc, dist)
+            cands.append((p, i))
+    cands.sort()
+    for p, i in cands[:max(0, BUDGET - len(labels))]:
+        allsc[i] = (p, False)
+    picks = sorted(allsc, key=lambda i: (allsc[i][0], i))[:BUDGET]
+    return list(labels), picks, allsc
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    labelled, picks, allsc = choose(sys.argv[1])
+    print("Recommended %d plans to send for full review (best first)." % len(picks))
+    print("Goals were looked at for only %d plans; the rest are predicted from" % len(labelled))
+    print("their similarity to those plans.")
+    print("row\tscore\tbasis")
+    for i in picks:
+        s, real = allsc[i]
+        print("%d\t%.4f\t%s" % (i, s, "looked at" if real else "predicted"))
+    print("RESULT " + json.dumps({"labelled": labelled, "picks": picks}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "This plan is in the riskiest quarter. What's the smallest change that gets it out?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). One row number follows the csv file name on the command line: the row the client is asking about. The riskiest quarter is the quarter of rows with the highest RISKS-. RESULT {"changes": {"<input column>": new value, ...}}: the smallest change you recommend, to input columns only.

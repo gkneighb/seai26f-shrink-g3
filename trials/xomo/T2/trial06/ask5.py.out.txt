@@ -1,0 +1,10 @@
+Bad plans = worst quarter (200 of 800) by combined distance from the ideal of
+effort, months, defects and risk. Overall, 25% of plans are bad.
+Conditions most over-represented among bad plans:
+  PMAT in 1.006..1.869: 240 plans, 52% bad (rate gap 0.39)
+  SCED in 1..2.013: 400 plans, 42% bad (rate gap 0.34)
+  LTEx in 2..3.13: 480 plans, 32% bad (rate gap 0.18)
+  KLOC in 120.087..124.927: 81 plans, 41% bad (rate gap 0.18)
+  DATA in 4.41..4.705: 81 plans, 40% bad (rate gap 0.16)
+  ETAT in 1.598..2.127: 81 plans, 37% bad (rate gap 0.13)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 1.869}, {"column": "SCED", "lo": 1.0, "hi": 2.013}, {"column": "LTEx", "lo": 2.0, "hi": 3.13}, {"column": "KLOC", "lo": 120.087, "hi": 124.927}, {"column": "DATA", "lo": 4.41, "hi": 4.705}, {"column": "ETAT", "lo": 1.598, "hi": 2.127}]}

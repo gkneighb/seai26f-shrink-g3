@@ -1,0 +1,14 @@
+Twelve methods to deep-review first (ranked by size, complexity, nesting and coupling metrics; no goal labels were inspected):
+row 121: heuristic=5.981
+row 267: heuristic=5.853
+row 158: heuristic=5.336
+row 160: heuristic=4.838
+row 0: heuristic=4.826
+row 65: heuristic=4.099
+row 180: heuristic=3.998
+row 228: heuristic=3.994
+row 252: heuristic=3.896
+row 236: heuristic=3.817
+row 14: heuristic=3.748
+row 50: heuristic=3.706
+RESULT {"labelled": [], "picks": [121, 267, 158, 160, 0, 65, 180, 228, 252, 236, 14, 50]}

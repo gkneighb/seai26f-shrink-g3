@@ -1,0 +1,15 @@
+Recommended runs (row numbers, best first), with goal Aws-theano-:
+row 516: 1.0569 (measured)
+row 114: 1.0835 (measured)
+row 296: 1.0901 (measured)
+row 770: 1.2276 (measured)
+row 614: 1.2283 (measured)
+row 556: 1.2372 (measured)
+row 207: 3.8204 (predicted)
+row 376: 4.1977 (predicted)
+row 546: 5.7008 (predicted)
+row 268: 5.7102 (predicted)
+row 579: 5.9488 (predicted)
+row 135: 6.2957 (predicted)
+Cheapest measured so far: row 516 at 1.0569
+RESULT {"labelled": [684, 114, 770, 32, 276, 296, 262, 69, 522, 614, 556, 516], "picks": [516, 114, 296, 770, 614, 556, 207, 376, 546, 268, 579, 135]}

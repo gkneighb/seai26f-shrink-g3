@@ -1,0 +1,9 @@
+expensive = bill > 70.85 (top quarter)
+base rate 0.25, 800 rows
+conv_2_num_filters in [1, 1]: 51% expensive (392 rows) vs base 25%
+conv_1_num_filters in [1, 1]: 39% expensive (401 rows) vs base 25%
+conv_3_num_filters in [1, 1]: 36% expensive (387 rows) vs base 25%
+conv_3_filter_size in [1, 1]: 32% expensive (390 rows) vs base 25%
+conv_2_filter_size in [1, 1]: 31% expensive (403 rows) vs base 25%
+log_beta_1 in [1, 1]: 28% expensive (384 rows) vs base 25%
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_1", "value": 1}]}

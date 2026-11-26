@@ -1,0 +1,7 @@
+Rows whose bill is least consistent with their settings (out-of-fold random forest residuals, robust z-score):
+row 427: bill=2.665 expected=115.4 z=88.88
+row 140: bill=72.59 expected=169.8 z=76.65
+row 732: bill=32.53 expected=120.3 z=69.24
+row 290: bill=101.2 expected=13.21 z=68.92
+row 416: bill=124 expected=43.42 z=63.15
+RESULT {"strange": [427, 140, 732, 290, 416]}

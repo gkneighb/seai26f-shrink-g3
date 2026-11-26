@@ -1,0 +1,6 @@
+Score = normalised distance to ideal over goals ['EFFORT-', 'MONTHS-', 'DEFECTS-', 'RISKS-'] (0 best, 1 worst)
+Rows usable: 800
+Picker looked at 12 rows, chose row 44, score 0.150
+Random 12 rows, best of them row 74, score 0.286
+True best row 105, score 0.105
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 44}

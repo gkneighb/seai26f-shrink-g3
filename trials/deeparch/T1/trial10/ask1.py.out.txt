@@ -1,0 +1,8 @@
+800 rows with a bill; mean 56.12, median 47.09, min 1.045
+Cheapest configs (row, bill):
+  row 569: 1.04517
+  row 212: 1.05467
+  row 511: 1.05694
+  row 530: 1.0593
+  row 388: 1.05973
+RESULT {"best": [569, 212, 511, 530, 388]}

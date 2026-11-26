@@ -1,0 +1,8 @@
+== LOC_method > 50 (A) vs <= 50 (B): group A n=148, group B n=208
+  Is_LM+: mean A=0.9054, mean B=0.0000, Cliff's delta=0.905, p=1.851e-67 -> different
+  Is_FE+: mean A=0.6149, mean B=0.1106, Cliff's delta=0.504, p=1.05e-23 -> different
+== coin heads (A) vs tails (B): group A n=164, group B n=192
+  Is_LM+: mean A=0.3963, mean B=0.3594, Cliff's delta=0.037, p=0.4736 -> same
+  Is_FE+: mean A=0.3598, mean B=0.2865, Cliff's delta=0.073, p=0.1401 -> same
+Answer: the data supports the claim that methods over 50 lines differ in smelliness (Is_LM+ / Is_FE+) from shorter methods.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

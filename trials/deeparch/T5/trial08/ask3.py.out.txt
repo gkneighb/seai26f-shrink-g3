@@ -1,0 +1,9 @@
+Bill (Aws-theano-) for batch_size==1 (A) vs other rows (B):
+  batch group A: n=408 mean=58.22 sd=38.91
+  batch group B: n=392 mean=53.09 sd=40.3
+  verdict: DIFFERENT
+Check: coin heads (A) vs tails (B):
+  coin group A: n=373 mean=56.34 sd=39
+  coin group B: n=427 mean=55.15 sd=40.25
+  verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,7 @@
+Cheapest past training configs (lowest Aws-theano-):
+row 570: bill=1.045173168  config=[0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+row 214: bill=1.054672718  config=[0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1]
+row 523: bill=1.059296608  config=[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1]
+row 386: bill=1.059725046  config=[0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1]
+row 383: bill=1.062948942  config=[0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0]
+RESULT {"best": [570, 214, 523, 386, 383]}

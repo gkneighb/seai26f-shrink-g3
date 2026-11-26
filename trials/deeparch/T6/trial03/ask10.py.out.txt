@@ -1,0 +1,6 @@
+Comparing over 20 repeats, 800 candidate configs (lower Aws-theano- is better):
+  picker (12 labelled): median best bill 12.48, rank 1
+  random (12 random):   median best bill 8.41, rank 1
+  true best row:        bill 1.045, rank 0
+Picker's chosen row: 792 (bill 2.500688791)
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 792}

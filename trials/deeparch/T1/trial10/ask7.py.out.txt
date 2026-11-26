@@ -1,0 +1,15 @@
+Twelve runs to train (cheapest observed bill first):
+  row 377: bill 2.519323111
+  row 402: bill 13.54362798
+  row 639: bill 14.43524194
+  row 273: bill 14.60081863
+  row 109: bill 28.79872441
+  row 654: bill 31.34954977
+  row 404: bill 37.44806743
+  row 156: bill 46.23344612
+  row 310: bill 60.15875411
+  row 394: bill 60.95606947
+  row 190: bill 71.04036069
+  row 98: bill 104.0687659
+Cheapest setup found: row 377 with bill 2.519323111
+RESULT {"labelled": [394, 190, 156, 273, 98, 377, 654, 404, 402, 109, 639, 310], "picks": [377, 402, 639, 273, 109, 654, 404, 156, 310, 394, 190, 98]}

@@ -1,0 +1,8 @@
+Overall mean bill 55.304. Settings most associated with expensive runs:
+  conv_2_num_filters = 1 (n=397, score 12.72)
+  conv_1_num_filters = 1 (n=389, score 9.74)
+  conv_3_num_filters = 1 (n=386, score 6.24)
+  conv_3_filter_size = 1 (n=380, score 4.69)
+  conv_2_filter_size = 1 (n=393, score 4.51)
+  conv_1_filter_size = 1 (n=391, score 1.23)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_1_filter_size", "value": 1}]}

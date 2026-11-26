@@ -1,0 +1,9 @@
+Bad plans = worst 25% on combined normalised EFFORT, MONTHS, DEFECTS, RISKS (199 of 800).
+Factors most common among bad plans:
+  SCED in [1, 1.906]  (365 rows, 45% of them bad)
+  PMAT in [1.006, 1.996]  (267 rows, 49% of them bad)
+  KLOC in [97.186, 124.927]  (445 rows, 33% of them bad)
+  LTEx in [2, 2.856]  (348 rows, 34% of them bad)
+  TIME in [4.596, 5.995]  (361 rows, 34% of them bad)
+  ETAT in [1.033, 2.83]  (270 rows, 34% of them bad)
+RESULT {"factors": [{"column": "SCED", "lo": 1.0, "hi": 1.906}, {"column": "PMAT", "lo": 1.006, "hi": 1.996}, {"column": "KLOC", "lo": 97.186, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.856}, {"column": "TIME", "lo": 4.596, "hi": 5.995}, {"column": "ETAT", "lo": 1.033, "hi": 2.83}]}

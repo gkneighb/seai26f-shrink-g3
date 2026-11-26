@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (kNN residual score):
+row 721 score 4.813 bill 101.7084849
+row 53 score 4.543 bill 124.2262843
+row 796 score 4.256 bill 7.064464331
+row 743 score 3.503 bill 8.557540894
+row 212 score 3.467 bill 14.74821782
+RESULT {"strange": [721, 53, 796, 743, 212]}

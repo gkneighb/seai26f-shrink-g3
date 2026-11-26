@@ -1,0 +1,11 @@
+Row 66 (a): smell flags=2, score=2.678
+Row 28 (b): smell flags=0, score=-7.033
+Row 66 is the stronger smell candidate (flagged more strongly).
+What the author can act on (metrics that best separate smelly from clean methods):
+- NOAV_method: a=32, b=5 (smelly methods tend to have NOAV_method in [12.0, 179.0])
+- CYCLO_method: a=25, b=1 (smelly methods tend to have CYCLO_method in [5.0, 150.0])
+- LOC_method: a=235, b=5 (smelly methods tend to have LOC_method in [24.0, 722.0])
+- MAXNESTING_method: a=8, b=1 (smelly methods tend to have MAXNESTING_method in [3.0, 11.0])
+- NOLV_method: a=24, b=1 (smelly methods tend to have NOLV_method in [6.0, 148.0])
+- CINT_method: a=12, b=0 (smelly methods tend to have CINT_method in [4.0, 77.0])
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "32", "b": "5"}, {"column": "CYCLO_method", "a": "25", "b": "1"}, {"column": "LOC_method", "a": "235", "b": "5"}, {"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "NOLV_method", "a": "24", "b": "1"}, {"column": "CINT_method", "a": "12", "b": "0"}]}

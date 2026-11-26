@@ -1,0 +1,16 @@
+Review these 12 methods first (row numbers, most suspicious first),
+ranked from code metrics only (size/complexity for Long Method,
+foreign-data access/low locality for Feature Envy); no goals were inspected:
+  row 125  score 1.123
+  row 64  score 1.106
+  row 15  score 1.105
+  row 218  score 1.105
+  row 0  score 1.100
+  row 160  score 1.095
+  row 56  score 1.083
+  row 11  score 1.077
+  row 163  score 1.072
+  row 229  score 1.070
+  row 282  score 1.064
+  row 48  score 1.064
+RESULT {"labelled": [], "picks": [125, 64, 15, 218, 0, 160, 56, 11, 163, 229, 282, 48]}

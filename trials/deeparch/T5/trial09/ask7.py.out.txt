@@ -1,0 +1,14 @@
+labelled 12 rows; best setup is row 788
+row 788 goals [1.233075142]
+row 769 goals [1.243577719]
+row 544 goals [1.237248898]
+row 667 goals [16.43613315]
+row 23 goals [29.57490993]
+row 501 goals [35.11068606]
+row 694 goals [35.29080439]
+row 569 goals [46.05893946]
+row 760 goals [47.6115942]
+row 317 goals [60.6580925]
+row 336 goals [60.48018456]
+row 76 goals [101.8916535]
+RESULT {"labelled": [694, 569, 788, 336, 76, 317, 23, 501, 769, 760, 544, 667], "picks": [788, 769, 544, 667, 23, 501, 694, 569, 760, 317, 336, 76]}

@@ -1,0 +1,6 @@
+rows: 800
+picker (<=12 labels) chose row 788, bill 1.23
+true best row 570, bill 1.05
+median d2h picker 0.134 random 0.093 best 0.085
+ranks (0 best): {'best': 0, 'random': 1, 'picker': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 788}

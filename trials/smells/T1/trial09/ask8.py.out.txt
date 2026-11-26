@@ -1,0 +1,6 @@
+Row 334 current flags: {'Is_LM+': 1, 'Is_FE+': 1}
+Model says currently unflagged: False
+Change LOC_method: 429 -> 74
+Change LAA_method: 0.5938 -> 0.619
+Smallest change found (by decision-tree models of both smells) that would un-flag Is_LM+ and Is_FE+.
+RESULT {"changes": {"LOC_method": 74, "LAA_method": 0.619}}

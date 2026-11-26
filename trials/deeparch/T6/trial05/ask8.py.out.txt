@@ -1,0 +1,5 @@
+Row 175 bill 170.6282685 vs typical (median) 47.08800507
+Smallest change predicted to get under typical (predicted bill 38.69):
+  conv_2_num_filters: 1 -> 0
+  conv_3_num_filters: 1 -> 0
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_3_num_filters": 0}}

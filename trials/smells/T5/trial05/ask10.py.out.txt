@@ -1,0 +1,8 @@
+rows: 356, labels used by picker: 12
+goals: ['Is_LM+', 'Is_FE+']
+picker chose row 102: goals [1, 1], distance to heaven 0.088
+true best row 0: goals [1, 1], distance to heaven 0.088
+median distance to heaven over 20 repeats (lower is better):
+  picker 0.088  random 0.088  best 0.088
+ranks (0 best; ties share a rank): {'best': 0, 'picker': 0, 'random': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 102}

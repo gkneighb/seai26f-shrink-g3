@@ -1,0 +1,15 @@
+Costed 12 plans (rows [40, 55, 290, 412, 428, 493, 647, 648, 681, 687, 704, 770]) and used them to train a model of distance-to-ideal on the plan settings.
+Send these twelve plans for review, best first:
+  row 40: distance to ideal ~ 0.1967 (costed)
+  row 647: distance to ideal ~ 0.2610 (costed)
+  row 681: distance to ideal ~ 0.2676 (costed)
+  row 412: distance to ideal ~ 0.2774 (costed)
+  row 690: distance to ideal ~ 0.3217 (predicted)
+  row 14: distance to ideal ~ 0.3254 (predicted)
+  row 69: distance to ideal ~ 0.3259 (predicted)
+  row 707: distance to ideal ~ 0.3354 (predicted)
+  row 121: distance to ideal ~ 0.3355 (predicted)
+  row 583: distance to ideal ~ 0.3377 (predicted)
+  row 84: distance to ideal ~ 0.3402 (predicted)
+  row 106: distance to ideal ~ 0.3412 (predicted)
+RESULT {"labelled": [770, 648, 428, 687, 290, 55, 704, 493, 681, 412, 40, 647], "picks": [40, 647, 681, 412, 690, 14, 69, 707, 121, 583, 84, 106]}

@@ -1,0 +1,7 @@
+Smelliest methods (ranked by Long Method / Feature Envy flags, then by size/complexity/coupling):
+row 72: smell flags=2, heuristic=0.741, LOC_method=1134, CYCLO_method=248, ATFD_method=13, FANOUT_method=30
+row 118: smell flags=2, heuristic=0.531, LOC_method=345, CYCLO_method=101, ATFD_method=35, FANOUT_method=16
+row 277: smell flags=2, heuristic=0.524, LOC_method=394, CYCLO_method=92, ATFD_method=52, FANOUT_method=23
+row 157: smell flags=2, heuristic=0.496, LOC_method=204, CYCLO_method=25, ATFD_method=27, FANOUT_method=26
+row 159: smell flags=2, heuristic=0.442, LOC_method=289, CYCLO_method=34, ATFD_method=16, FANOUT_method=28
+RESULT {"best": [72, 118, 277, 157, 159]}

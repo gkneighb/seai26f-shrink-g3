@@ -1,0 +1,7 @@
+Plans whose goal numbers least fit their own description (compared with the 5 most similar other plans; score = RMS error in standard deviations):
+row 779: score 3.121; EFFORT-=2020.384 (expected ~796.62), MONTHS-=32.329 (expected ~21.27), DEFECTS-=18529.435 (expected ~5064.29), RISKS-=2.413 (expected ~2.73)
+row 175: score 2.028; EFFORT-=2251.998 (expected ~1147.38), MONTHS-=27.885 (expected ~23.37), DEFECTS-=12312.619 (expected ~8915.93), RISKS-=5.898 (expected ~4.08)
+row 615: score 1.885; EFFORT-=989.092 (expected ~1187.34), MONTHS-=21.804 (expected ~23.51), DEFECTS-=27493.017 (expected ~10218.42), RISKS-=4.558 (expected ~4.61)
+row 182: score 1.835; EFFORT-=1285.795 (expected ~779.85), MONTHS-=28.821 (expected ~23.43), DEFECTS-=19942.019 (expected ~7337.67), RISKS-=2.413 (expected ~2.44)
+row 152: score 1.777; EFFORT-=2174.68 (expected ~1163.05), MONTHS-=27.876 (expected ~24.32), DEFECTS-=5689.032 (expected ~9404.09), RISKS-=3.485 (expected ~2.82)
+RESULT {"strange": [779, 175, 615, 182, 152]}

@@ -1,0 +1,7 @@
+Top 5 rows by distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS-:
+row 501  d2h=0.0908
+row 110  d2h=0.1058
+row 277  d2h=0.1072
+row 470  d2h=0.1133
+row 44  d2h=0.1176
+RESULT {"best": [501, 110, 277, 470, 44]}

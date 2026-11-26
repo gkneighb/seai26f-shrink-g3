@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (actual vs. out-of-fold model expectation):
+row 197: actual bill 169.6425, expected 1.4286
+row 678: actual bill 124.1889, expected 16.6628
+row 769: actual bill 104.3645, expected 1.3446
+row 133: actual bill 2.5193, expected 103.5601
+row 137: actual bill 72.5895, expected 169.3423
+RESULT {"strange": [197, 678, 769, 133, 137]}

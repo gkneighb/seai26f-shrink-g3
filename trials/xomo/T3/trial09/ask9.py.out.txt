@@ -1,0 +1,7 @@
+Rows whose goal values (EFFORT-, MONTHS-, DEFECTS-, RISKS-) fit their inputs worst:
+row 594: strangeness 312720602249538.50
+row 124: strangeness 295246509498527.19
+row 270: strangeness 226297428522844.12
+row 100: strangeness 224023441170691.03
+row 77: strangeness 163916363020660.03
+RESULT {"strange": [594, 124, 270, 100, 77]}

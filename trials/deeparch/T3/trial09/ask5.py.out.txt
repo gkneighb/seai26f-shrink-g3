@@ -1,0 +1,10 @@
+800 runs with a bill; mean 55.30, median 46.84, min 1.05, max 170.77
+Expensive = bill >= 70.76 (top quartile, 200 runs)
+
+Settings associated with expensive runs:
+  conv_2_num_filters = 1: 397 runs, mean bill 80.10, 50% of them expensive (baseline 25%), score 17.9
+  conv_1_num_filters = 1: 389 runs, mean bill 74.49, 39% of them expensive (baseline 25%), score 13.6
+  conv_3_num_filters = 1: 386 runs, mean bill 67.63, 36% of them expensive (baseline 25%), score 8.7
+  conv_3_filter_size = 1: 380 runs, mean bill 64.64, 32% of them expensive (baseline 25%), score 6.5
+  conv_2_filter_size = 1: 393 runs, mean bill 64.14, 32% of them expensive (baseline 25%), score 6.3
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

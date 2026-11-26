@@ -1,0 +1,7 @@
+Smelliest methods (of 356 rows): ranked by Is_LM+ and Is_FE+ flags, then by size/complexity/coupling.
+row 272: smell flags=2, complexity score=5.202
+row 123: smell flags=2, complexity score=4.939
+row 165: smell flags=2, complexity score=4.330
+row 0: smell flags=2, complexity score=4.200
+row 167: smell flags=2, complexity score=4.126
+RESULT {"best": [272, 123, 165, 0, 167]}

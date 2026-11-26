@@ -1,0 +1,5 @@
+Row 144 goals: Is_LM+=1, Is_FE+=1
+Smallest change predicted to un-flag it (both Is_LM+ and Is_FE+ -> 0):
+  ATFD_method: 16 -> 2
+  CYCLO_method: 17 -> 8
+RESULT {"changes": {"ATFD_method": 2, "CYCLO_method": 8}}

@@ -1,0 +1,4 @@
+Send these 12 plans for full cost review (best first):
+694, 149, 76, 54, 0, 1, 2, 6, 8, 10, 11, 17
+Goals were looked at for 8 rows: [694, 149, 76, 54, 569, 525, 674, 788]
+RESULT {"labelled": [694, 149, 76, 54, 569, 525, 674, 788], "picks": [694, 149, 76, 54, 0, 1, 2, 6, 8, 10, 11, 17]}

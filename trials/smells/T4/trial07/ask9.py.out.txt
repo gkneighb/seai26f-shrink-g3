@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (outliers across all numeric metrics), strangest first:
+row 220: strangeness 1.994; most unusual: Number_package_visibility_methods, Num_final_attributes, Number_protected_visibility_methods
+row 139: strangeness 1.989; most unusual: Num_final_static_attributes, IsStatic_type, Number_not_abstract_not_final_methods
+row 206: strangeness 1.989; most unusual: Number_final_static_methods, Number_static_methods, Number_final_methods
+row 318: strangeness 1.989; most unusual: Number_standard_design_methods, Number_public_visibility_methods, CYCLO_method
+row 148: strangeness 1.975; most unusual: CFNAMM_method, NOLV_method, NMCS_method
+Unusual size/shape metrics can hint at generated code, but the data alone cannot confirm it.
+RESULT {"strange": [220, 139, 206, 318, 148]}

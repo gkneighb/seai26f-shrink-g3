@@ -1,0 +1,27 @@
+Looked at the bills of these rows (adaptive search):
+  row 48: bill 31.90908861
+  row 94: bill 104.7794642
+  row 40: bill 61.61602616
+  row 394: bill 45.99135494
+  row 0: bill 116.9320891
+  row 788: bill 46.39704967
+  row 782: bill 32.68338847
+  row 21: bill 32.77179241
+  row 602: bill 14.32916236
+  row 597: bill 14.34565496
+  row 154: bill 31.81573462
+  row 352: bill 32.7871542
+Recommended twelve runs, best first:
+  row 602: known bill 14.3292
+  row 597: known bill 14.3457
+  row 753: predicted bill 22.6214
+  row 449: predicted bill 28.8468
+  row 314: predicted bill 30.1173
+  row 669: predicted bill 30.2458
+  row 731: predicted bill 30.2978
+  row 467: predicted bill 30.5016
+  row 789: predicted bill 30.5038
+  row 588: predicted bill 30.5484
+  row 375: predicted bill 30.7477
+  row 213: predicted bill 31.6667
+RESULT {"labelled": [48, 94, 40, 394, 0, 788, 782, 21, 602, 597, 154, 352], "picks": [602, 597, 753, 449, 314, 669, 731, 467, 789, 588, 375, 213]}

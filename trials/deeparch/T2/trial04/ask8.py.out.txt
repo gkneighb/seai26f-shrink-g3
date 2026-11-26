@@ -1,0 +1,5 @@
+Row 419: bill 170.8, model estimate 146.5; typical (median) bill 46.51
+  Change conv_2_filter_size: 1 -> 0
+  Change log_beta_1: 0 -> 1
+Predicted bill after change: about 32.53 (typical 46.51).
+RESULT {"changes": {"conv_2_filter_size": 0, "log_beta_1": 1}}

@@ -1,0 +1,6 @@
+batch_size: batch_size=1 (n=415, median bill 46.54083347) vs other (n=385, median bill 47.12255192)
+  cohen=0.098 cliffs=0.043 ks=2.171 -> DIFFERENT
+coin: heads (n=400, median bill 47.10332704) vs tails (n=400, median bill 46.75254416)
+  cohen=0.062 cliffs=0.013 ks=0.778 -> SAME
+Answer: batch size does change the bill (batch_size=1 vs the rest).
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

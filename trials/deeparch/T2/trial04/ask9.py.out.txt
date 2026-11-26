@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (actual bill vs. what the most similar other runs would predict):
+  row 732: actual 32.53, expected about 151.2, misfit score 6.63
+  row 253: actual 12.84, expected about 120.7, misfit score 6.03
+  row 730: actual 1.091, expected about 87.72, misfit score 4.84
+  row 207: actual 99.01, expected about 13.72, misfit score 4.77
+  row 408: actual 8.41, expected about 88.49, misfit score 4.48
+RESULT {"strange": [732, 253, 730, 207, 408]}

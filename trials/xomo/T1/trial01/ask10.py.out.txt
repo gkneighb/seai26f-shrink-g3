@@ -1,0 +1,7 @@
+Distance to ideal (0 = best on all goals, normalised, lower is better)
+Rows examined by picker: 12 of 800
+picker  row 779   score 0.1243 rank 1 goals {'EFFORT-': 518.783, 'MONTHS-': 20.39, 'DEFECTS-': 5507.539, 'RISKS-': 1.072}
+random  row 685   score 0.1624 rank 2 goals {'EFFORT-': 606.915, 'MONTHS-': 21.466, 'DEFECTS-': 6528.936, 'RISKS-': 1.072}
+best    row 110   score 0.1035 rank 0 goals {'EFFORT-': 437.3, 'MONTHS-': 19.857, 'DEFECTS-': 4912.834, 'RISKS-': 1.072}
+Scores within 0.02 are treated as indistinguishable (same rank).
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 779}

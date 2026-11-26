@@ -1,0 +1,6 @@
+Relaxed schedule (SCED > median 2.009): 399 plans, mean RISKS- 1.499
+All other plans: 401 plans, mean RISKS- 4.600
+Verdict on RISKS-: DIFFERENT {'cohen': 3.912, 'cliffs': 0.989, 'ks': 13.966}
+The groups really differ in risk.
+Check, coin heads (425, mean 3.155) vs tails (375, mean 2.939): SAME {'cohen': 0.124, 'cliffs': 0.069, 'ks': 0.928}
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

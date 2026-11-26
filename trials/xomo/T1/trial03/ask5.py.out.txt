@@ -1,0 +1,9 @@
+Rows: 800, bad (worst quarter on combined normalised goals): 199
+Bad plans most commonly share:
+  SCED in [1.001, 2.001]  (in 169/199 bad, 232 other rows)
+  PMAT in [1.007, 2.467]  (in 165/199 bad, 235 other rows)
+  LTEx in [2.002, 2.962]  (in 138/199 bad, 264 other rows)
+  KLOC in [100.094, 124.927]  (in 134/199 bad, 268 other rows)
+  TIME in [5.012, 5.995]  (in 86/199 bad, 155 other rows)
+  STOR in [3.884, 4.78]  (in 114/199 bad, 247 other rows)
+RESULT {"factors": [{"column": "SCED", "lo": 1.001, "hi": 2.001}, {"column": "PMAT", "lo": 1.007, "hi": 2.467}, {"column": "LTEx", "lo": 2.002, "hi": 2.962}, {"column": "KLOC", "lo": 100.094, "hi": 124.927}, {"column": "TIME", "lo": 5.012, "hi": 5.995}, {"column": "STOR", "lo": 3.884, "hi": 4.78}]}

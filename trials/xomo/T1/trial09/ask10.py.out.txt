@@ -1,0 +1,12 @@
+Goals (all scored on 0-1 scale, distance from ideal; lower is better):
+  EFFORT-, MONTHS-, DEFECTS-, RISKS-
+Candidate rows considered: 800
+Picker looked at rows: [64, 120, 137, 162, 261, 270, 335, 460, 507, 582, 779, 782]
+Picker chose row 270: score 0.1724
+12 random rows (median of 200 draws, best of each draw): 0.2203
+True best row 99: score 0.1058
+Tie tolerance: 0.0066
+  rank 0: best (0.1058)
+  rank 1: picker (0.1724)
+  rank 2: random (0.2203)
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 270}

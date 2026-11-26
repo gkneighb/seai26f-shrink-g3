@@ -1,0 +1,27 @@
+Strangest plans: recorded goals differ most from what the most similar other plans suggest (normalised error)
+row 638 strangeness=0.5309
+   EFFORT-: recorded 666.903, expected about 1080.5524
+   MONTHS-: recorded 22.87, expected about 22.5563
+   DEFECTS-: recorded 5062.681, expected about 14124.6255
+   RISKS-: recorded 1.072, expected about 5.898
+row 593 strangeness=0.4624
+   EFFORT-: recorded 1055.876, expected about 835.0034
+   MONTHS-: recorded 22.303, expected about 24.5358
+   DEFECTS-: recorded 13446.504, expected about 8048.3794
+   RISKS-: recorded 5.898, expected about 1.5897
+row 234 strangeness=0.4271
+   EFFORT-: recorded 736.895, expected about 786.3368
+   MONTHS-: recorded 23.856, expected about 20.791
+   DEFECTS-: recorded 12039.198, expected about 8593.8416
+   RISKS-: recorded 1.072, expected about 5.0695
+row 404 strangeness=0.3999
+   EFFORT-: recorded 1545.202, expected about 1386.7627
+   MONTHS-: recorded 25.773, expected about 27.6007
+   DEFECTS-: recorded 10768.611, expected about 14994.0156
+   RISKS-: recorded 5.898, expected about 2.147
+row 451 strangeness=0.3815
+   EFFORT-: recorded 1199.042, expected about 1200.6528
+   MONTHS-: recorded 26.199, expected about 23.0472
+   DEFECTS-: recorded 4671.867, expected about 9880.7178
+   RISKS-: recorded 1.072, expected about 4.5573
+RESULT {"strange": [638, 593, 234, 404, 451]}

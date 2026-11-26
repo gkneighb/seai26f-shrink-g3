@@ -1,0 +1,5 @@
+row 334 flags [1, 1] predicted [1.0, 0.3]
+Smallest recommended change:
+  LOC_method: 429 -> 74
+predicted smell scores after change (LM, FE): [0.0, 0.3]
+RESULT {"changes": {"LOC_method": 74}}

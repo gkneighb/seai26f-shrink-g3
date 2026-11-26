@@ -1,0 +1,7 @@
+Training bill (lower is better), 800 candidate configs
+My picker (12 evaluated): row 377, bill 1.06
+Best of 12 random configs: row 545, bill 1.237
+Cheapest config ever seen: row 564, bill 1.045
+My pick is cheaper than the random dozen.
+My pick is 0.01455 above the cheapest config.
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 377}

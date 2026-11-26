@@ -1,0 +1,4 @@
+My picker (12 evaluated configs) chose row 41 with bill 10.6445
+Best of 12 random configs: row 198 with bill 13.1633
+Cheapest config ever seen: row 209 with bill 1.05467
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 41}

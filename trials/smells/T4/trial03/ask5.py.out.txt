@@ -1,0 +1,9 @@
+Of 356 labelled methods, 45.8% have at least one smell (Is_LM+ or Is_FE+).
+Metric ranges that most separate smelly methods from the rest:
+  NOAV_method in [12.3333, 179]: smell rate 93.4% (166 methods), gain 0.3957
+  CYCLO_method in [7, 150]: smell rate 94.3% (157 methods), gain 0.3709
+  LOC_method in [40.1667, 673]: smell rate 92.9% (154 methods), gain 0.3378
+  NOLV_method in [6, 148]: smell rate 88.2% (169 methods), gain 0.3246
+  MAXNESTING_method in [3, 11]: smell rate 88.6% (167 methods), gain 0.3243
+  CDISP_method in [0.177928, 0.666667]: smell rate 94.0% (134 methods), gain 0.2810
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12.333333333333343, "hi": 179.0}, {"column": "CYCLO_method", "lo": 7.0, "hi": 150.0}, {"column": "LOC_method", "lo": 40.16666666666666, "hi": 673.0}, {"column": "NOLV_method", "lo": 6.0, "hi": 148.0}, {"column": "MAXNESTING_method", "lo": 3.0, "hi": 11.0}, {"column": "CDISP_method", "lo": 0.177928, "hi": 0.666667}]}

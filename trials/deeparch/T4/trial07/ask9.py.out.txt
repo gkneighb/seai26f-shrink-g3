@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (out-of-fold model residual):
+row 719: residual -100.3820 (robust z = 105.1)
+row 133: residual -97.3443 (robust z = 101.9)
+row 733: residual -86.1160 (robust z = 90.2)
+row 53: residual 84.6317 (robust z = 88.3)
+row 240: residual -71.4690 (robust z = 74.9)
+RESULT {"strange": [719, 133, 733, 53, 240]}

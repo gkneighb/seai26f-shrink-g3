@@ -1,0 +1,5 @@
+Row 145: RISKS-=5.898. The riskiest quarter starts at RISKS- >= 4.558.
+Smallest change found (fewest inputs, smallest move), estimated from the most similar plans:
+  set KLOC = 114.62
+Estimated RISKS- after change: 4.022 (was estimated 4.684).
+RESULT {"changes": {"KLOC": 114.62}}

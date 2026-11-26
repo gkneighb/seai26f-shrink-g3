@@ -1,0 +1,9 @@
+Bad plans = worst quarter by combined distance from ideal on effort, months, defects and risk (200 bad, 600 others).
+Features most common in bad plans compared with the rest:
+  PMAT in [1.006, 2.197]: in 78% of bad plans vs 28% of others
+  SCED in [1.001, 2.009]: in 84% of bad plans vs 39% of others
+  LTEx in [2.0, 2.939]: in 68% of bad plans vs 44% of others
+  KLOC in [100.094, 124.855]: in 64% of bad plans vs 46% of others
+  RESL in [1.003, 2.017]: in 60% of bad plans vs 47% of others
+  TIME in [5.021, 5.995]: in 40% of bad plans vs 26% of others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.197}, {"column": "SCED", "lo": 1.001, "hi": 2.009}, {"column": "LTEx", "lo": 2.0, "hi": 2.939}, {"column": "KLOC", "lo": 100.094, "hi": 124.855}, {"column": "RESL", "lo": 1.003, "hi": 2.017}, {"column": "TIME", "lo": 5.021, "hi": 5.995}]}

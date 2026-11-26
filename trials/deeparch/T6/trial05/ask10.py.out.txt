@@ -1,0 +1,5 @@
+Picker (12 labels): best bill 2.734, median 31.45 (row 583)
+Random 12: best bill 14.72, median 47.15
+Cheapest ever seen: 1.045 (row 573)
+Ranks (0 best, ties shared): picker=1 random=2 best=0
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 583}

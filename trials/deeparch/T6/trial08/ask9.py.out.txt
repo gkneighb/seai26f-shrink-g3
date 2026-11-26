@@ -1,0 +1,7 @@
+Runs whose bill least fits their settings (compared with similar configs):
+row 197 bill 169.6424551 misfit (sd units) 3.903
+row 678 bill 124.1888609 misfit (sd units) 2.590
+row 730 bill 32.52844572 misfit (sd units) 2.489
+row 133 bill 2.519323111 misfit (sd units) 2.365
+row 769 bill 104.364496 misfit (sd units) 2.295
+RESULT {"strange": [197, 678, 730, 133, 769]}

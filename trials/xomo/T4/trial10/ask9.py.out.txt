@@ -1,0 +1,7 @@
+Plans whose goals (effort, months, defects, risks) fit worst with what a model learned from their inputs (cross-validated residuals), strangest first:
+row 721: strangeness=6.13
+row 422: strangeness=5.85
+row 451: strangeness=4.08
+row 273: strangeness=3.86
+row 111: strangeness=3.40
+RESULT {"strange": [721, 422, 451, 273, 111]}

@@ -1,0 +1,777 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys, csv, json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = list(r)
+    return header, rows
+
+
+def num(v):
+    try:
+        return float(v)
+    except Exception:
+        return None
+
+
+def score_rows(header, rows):
+    idx = {h: i for i, h in enumerate(header)}
+    goals = [h for h in header if h.endswith("+")]
+    gi = [idx[g] for g in goals]
+    # Numeric feature columns (upper-case first letter), excluding goals and ignored (trailing X)
+    feats = [i for i, h in enumerate(header)
+             if h[:1].isupper() and not h.endswith(("+", "-", "X"))]
+    data = []
+    for row in rows:
+        data.append([num(row[i]) if i < len(row) else None for i in feats])
+    # Column stats for normalization
+    n = len(feats)
+    mins, maxs = [], []
+    for j in range(n):
+        vals = [d[j] for d in data if d[j] is not None]
+        mins.append(min(vals) if vals else 0.0)
+        maxs.append(max(vals) if vals else 1.0)
+    # Try a model; fall back to heuristic
+    scores = None
+    try:
+        import numpy as np
+        from sklearn.ensemble import RandomForestClassifier
+        X = np.array([[0.0 if v is None else v for v in d] for d in data])
+        y = []
+        for row in rows:
+            s = 0.0
+            for g in gi:
+                v = num(row[g]) if g < len(row) else None
+                s += v if v else 0.0
+            y.append(1 if s > 0 else 0)
+        y = np.array(y)
+        if 0 < y.sum() < len(y):
+            m = RandomForestClassifier(n_estimators=200, random_state=0,
+                                       class_weight="balanced", oob_score=True,
+                                       min_samples_leaf=2)
+            m.fit(X, y)
+            p = m.oob_decision_function_[:, 1]
+            p = np.nan_to_num(p)
+            # Tie-break with complexity-ish heuristic
+            scores = list(p)
+            return scores, y
+    except Exception:
+        pass
+    # heuristic: normalized sum
+    scores = []
+    for d in data:
+        s = 0.0
+        for j, v in enumerate(d):
+            if v is None:
+                continue
+            rng = maxs[j] - mins[j]
+            s += (v - mins[j]) / rng if rng else 0
+        scores.append(s)
+    return scores, None
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    scores, y = score_rows(header, rows)
+    idx = {h: i for i, h in enumerate(header)}
+    loc = idx.get("LOC_method")
+    cyc = idx.get("CYCLO_method")
+
+    def tb(i):
+        r = rows[i]
+        a = num(r[loc]) if loc is not None else 0
+        b = num(r[cyc]) if cyc is not None else 0
+        return (a or 0) + (b or 0)
+
+    order = sorted(range(len(rows)), key=lambda i: (-scores[i], -tb(i)))
+    top = order[:5]
+    print("Top 5 smelliest methods (row numbers, 0-based), ranked by predicted smell probability:")
+    for i in top:
+        print(f"row {i}: score={scores[i]:.3f} LOC={rows[i][loc] if loc is not None else '?'} "
+              f"CYCLO={rows[i][cyc] if cyc is not None else '?'}")
+    print("RESULT " + json.dumps({"best": top}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, num
+
+
+def feature_cols(header):
+    return [i for i, h in enumerate(header)
+            if h[:1].isupper() and not h.endswith(("+", "-", "X"))]
+
+
+def build_matrix(rows, feats):
+    X = []
+    for r in rows:
+        X.append([(num(r[i]) if i < len(r) else None) or 0.0 for i in feats])
+    return X
+
+
+def is_missing(row, gi):
+    return all(g >= len(row) or row[g].strip() == "?" for g in gi)
+
+
+def guess(header, rows, targets):
+    import numpy as np
+    from sklearn.ensemble import RandomForestClassifier
+
+    goals = [i for i, h in enumerate(header) if h.endswith("+")]
+    feats = feature_cols(header)
+    X = np.array(build_matrix(rows, feats), dtype=float)
+    unknown = set(targets)
+    train = [i for i in range(len(rows)) if i not in unknown and not is_missing(rows[i], goals)]
+    out = {}
+    for t in targets:
+        out[str(t)] = {}
+    for g in goals:
+        name = header[g]
+        tr = [i for i in train if g < len(rows[i]) and num(rows[i][g]) is not None]
+        y = np.array([1 if num(rows[i][g]) > 0 else 0 for i in tr]) if tr else np.array([])
+        if len(tr) == 0:
+            preds = {t: 0 for t in targets}
+        elif len(set(y.tolist())) < 2:
+            preds = {t: int(y[0]) for t in targets}
+        else:
+            m = RandomForestClassifier(n_estimators=300, random_state=0,
+                                       class_weight="balanced", min_samples_leaf=2)
+            m.fit(X[tr], y)
+            if targets:
+                p = m.predict_proba(X[targets])[:, 1]
+                preds = {t: int(p[k] >= 0.5) for k, t in enumerate(targets)}
+            else:
+                preds = {}
+        for t in targets:
+            out[str(t)][name] = preds[t]
+    return out
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goals = [i for i, h in enumerate(header) if h.endswith("+")]
+    if len(sys.argv) > 2:
+        targets = [int(a) for a in sys.argv[2:] if a.lstrip("-").isdigit()]
+        targets = [t for t in targets if 0 <= t < len(rows)]
+    else:
+        targets = [i for i, r in enumerate(rows) if is_missing(r, goals)]
+    guesses = guess(header, rows, targets)
+    for t in targets:
+        g = guesses[str(t)]
+        lm = g.get("Is_LM+", 0)
+        fe = g.get("Is_FE+", 0)
+        if lm and fe:
+            verdict = "both long method and feature envy"
+        elif lm:
+            verdict = "long method"
+        elif fe:
+            verdict = "feature envy"
+        else:
+            verdict = "neither"
+        print(f"row {t}: {verdict}")
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+
+from ask1 import load, num
+
+
+def perm_p(a, b, n_perm=5000, seed=0):
+    import numpy as np
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    if len(a) == 0 or len(b) == 0:
+        return 1.0, 0.0
+    obs = a.mean() - b.mean()
+    allv = np.concatenate([a, b])
+    if allv.std() == 0:
+        return 1.0, obs
+    rng = np.random.default_rng(seed)
+    na = len(a)
+    cnt = 0
+    for _ in range(n_perm):
+        p = rng.permutation(allv)
+        d = p[:na].mean() - p[na:].mean()
+        if abs(d) >= abs(obs) - 1e-12:
+            cnt += 1
+    return (cnt + 1) / (n_perm + 1), obs
+
+
+def compare(header, rows, labels, goals):
+    """labels: list of True/False/None per row. Returns verdict and details."""
+    details = {}
+    ps = []
+    for g in goals:
+        a, b = [], []
+        for r, l in zip(rows, labels):
+            if l is None or g >= len(r):
+                continue
+            v = num(r[g])
+            if v is None:
+                continue
+            v = 1.0 if v > 0 else 0.0
+            (a if l else b).append(v)
+        p, d = perm_p(a, b)
+        ps.append(p)
+        details[header[g]] = {
+            "n_group": len(a), "n_rest": len(b),
+            "rate_group": (sum(a) / len(a)) if a else None,
+            "rate_rest": (sum(b) / len(b)) if b else None,
+            "p": p,
+        }
+    alpha = 0.05 / max(1, len(goals))
+    verdict = "DIFFERENT" if ps and min(ps) < alpha else "SAME"
+    return verdict, details
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    idx = {h: i for i, h in enumerate(header)}
+    goals = [i for i, h in enumerate(header) if h.endswith("+")]
+
+    loc = idx.get("LOC_method")
+    labels = []
+    for r in rows:
+        v = num(r[loc]) if loc is not None and loc < len(r) else None
+        labels.append(None if v is None else v > 50)
+    named, nd = compare(header, rows, labels, goals)
+
+    print("Rows with LOC_method > 50 vs the rest:")
+    for k, d in nd.items():
+        print(f"  {k}: >50 lines n={d['n_group']} rate={d['rate_group']}; "
+              f"others n={d['n_rest']} rate={d['rate_rest']}; p={d['p']:.4f}")
+    print(f"Verdict: {'the groups differ, the data backs the senior dev' if named == 'DIFFERENT' else 'no real difference'}")
+
+    coin = "SAME"
+    ci = idx.get("coin")
+    if ci is not None:
+        cl = []
+        for r in rows:
+            c = r[ci].strip().lower() if ci < len(r) else ""
+            cl.append(True if c == "heads" else False if c == "tails" else None)
+        coin, cd = compare(header, rows, cl, goals)
+        print("Check, coin heads vs tails:")
+        for k, d in cd.items():
+            print(f"  {k}: heads n={d['n_group']} rate={d['rate_group']}; "
+                  f"tails n={d['n_rest']} rate={d['rate_rest']}; p={d['p']:.4f}")
+        print(f"Coin verdict: {coin}")
+
+    print("RESULT " + json.dumps({"named": named, "coin": coin}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+from ask1 import load, num
+
+
+def goal_sum(row, gi):
+    s = 0.0
+    seen = False
+    for g in gi:
+        v = num(row[g]) if g < len(row) else None
+        if v is not None:
+            seen = True
+            s += 1.0 if v > 0 else 0.0
+    return s if seen else None
+
+
+def run(header, rows):
+    import numpy as np
+    from sklearn.ensemble import RandomForestRegressor
+    from ask2 import feature_cols, build_matrix
+
+    gi = [i for i, h in enumerate(header) if h.endswith("+")]
+    feats = feature_cols(header)
+    X = np.array(build_matrix(rows, feats), dtype=float)
+    y = [goal_sum(r, gi) for r in rows]
+    loc_i = header.index("LOC_method") if "LOC_method" in header else None
+    locs = [(num(r[loc_i]) or 0.0) if loc_i is not None and loc_i < len(r) else 0.0
+            for r in rows]
+
+    flagged = []
+    model, thr = None, None
+    last_fit = -1
+    warm = 20
+    for i in range(len(rows)):
+        flag = False
+        if i < warm:
+            if i >= 4:
+                prior = np.array(locs[:i])
+                flag = locs[i] >= np.percentile(prior, 75) and locs[i] > 0
+        else:
+            if model is None or i - last_fit >= 10:
+                tr = [j for j in range(i) if y[j] is not None]
+                yt = np.array([y[j] for j in tr])
+                if len(tr) >= 10 and yt.std() > 0:
+                    m = RandomForestRegressor(n_estimators=100, random_state=0,
+                                              min_samples_leaf=2, oob_score=True,
+                                              n_jobs=-1)
+                    m.fit(X[tr], yt)
+                    oob = np.nan_to_num(m.oob_prediction_)
+                    model = m
+                    thr = float(np.percentile(oob, 75))
+                else:
+                    model, thr = None, None
+                last_fit = i
+            if model is not None:
+                p = float(model.predict(X[i:i + 1])[0])
+                flag = p >= thr and p > 0
+            else:
+                prior = np.array(locs[:i])
+                flag = locs[i] >= np.percentile(prior, 75) and locs[i] > 0
+        if flag:
+            flagged.append(i)
+    return flagged
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    flagged = run(header, rows)
+    print(f"Flagged {len(flagged)} of {len(rows)} arriving methods as likely worst offenders "
+          f"(long method / feature envy), using only earlier rows:")
+    print("Rows: " + ", ".join(map(str, flagged)))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+from ask1 import load, num
+from ask2 import feature_cols
+
+
+def gini(p):
+    return 2 * p * (1 - p)
+
+
+def best_interval(vals, y):
+    import numpy as np
+    vals = np.asarray(vals, dtype=float)
+    y = np.asarray(y, dtype=float)
+    n = len(y)
+    base = y.mean()
+    parent = gini(base)
+    uniq = np.unique(vals)
+    if len(uniq) < 2:
+        return None
+    if len(uniq) > 40:
+        cands = np.unique(np.quantile(vals, np.linspace(0.02, 0.98, 49)))
+    else:
+        cands = uniq
+    best = None
+
+    def consider(mask, lo, hi):
+        nonlocal best
+        k = mask.sum()
+        if k < max(5, 0.02 * n) or k > n - 5:
+            return
+        pin = y[mask].mean()
+        pout = y[~mask].mean()
+        if pin <= pout:
+            return
+        gain = parent - (k / n * gini(pin) + (n - k) / n * gini(pout))
+        if best is None or gain > best[0]:
+            best = (gain, lo, hi, pin, pout, int(k))
+
+    mn, mx = uniq[0], uniq[-1]
+    for t in cands:
+        consider(vals >= t, t, mx)
+        consider(vals <= t, mn, t)
+    if len(uniq) <= 12:
+        for t in uniq:
+            consider(vals == t, t, t)
+    return best
+
+
+def clean(v):
+    v = float(v)
+    return int(v) if v == int(v) else round(v, 4)
+
+
+def analyse(header, rows):
+    gi = [i for i, h in enumerate(header) if h.endswith("+")]
+    feats = feature_cols(header)
+    keep = []
+    y = []
+    for k, r in enumerate(rows):
+        vs = [num(r[g]) for g in gi if g < len(r)]
+        vs = [v for v in vs if v is not None]
+        if not vs:
+            continue
+        keep.append(k)
+        y.append(1 if any(v > 0 for v in vs) else 0)
+    res = []
+    if not y or len(set(y)) < 2:
+        return res, sum(y), len(y)
+    for f in feats:
+        vals = []
+        yy = []
+        for k, lab in zip(keep, y):
+            r = rows[k]
+            v = num(r[f]) if f < len(r) else None
+            if v is None:
+                continue
+            vals.append(v)
+            yy.append(lab)
+        if len(vals) < 10:
+            continue
+        b = best_interval(vals, yy)
+        if b:
+            res.append((b[0], header[f], b))
+    res.sort(key=lambda t: -t[0])
+    return res, sum(y), len(y)
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    res, pos, tot = analyse(header, rows)
+    print(f"{pos} of {tot} methods have at least one smell (Long Method or Feature Envy).")
+    print("Metrics that best separate smelly methods (value range, smell rate inside vs outside):")
+    factors = []
+    for gain, name, b in res[:6]:
+        _, lo, hi, pin, pout, k = b
+        print(f"  {name} in [{clean(lo)}, {clean(hi)}]: smell rate {pin:.2f} inside "
+              f"(n={k}) vs {pout:.2f} outside")
+        if lo == hi:
+            factors.append({"column": name, "value": clean(lo)})
+        else:
+            factors.append({"column": name, "lo": clean(lo), "hi": clean(hi)})
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+
+from ask1 import load, num, score_rows
+from ask5 import analyse
+
+
+def goal_total(row, gi):
+    s = 0.0
+    seen = False
+    for g in gi:
+        v = num(row[g]) if g < len(row) else None
+        if v is not None:
+            seen = True
+            s += 1.0 if v > 0 else 0.0
+    return s if seen else None
+
+
+def decide(header, rows, a, b):
+    gi = [i for i, h in enumerate(header) if h.endswith("+")]
+    ga = goal_total(rows[a], gi)
+    gb = goal_total(rows[b], gi)
+    if ga is not None and gb is not None and ga != gb:
+        return ("a" if ga > gb else "b"), "goal"
+    try:
+        scores, _ = score_rows(header, rows)
+        if scores[a] != scores[b]:
+            return ("a" if scores[a] > scores[b] else "b"), "model"
+    except Exception:
+        pass
+    return "a", "tie"
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    a, b = int(sys.argv[2]), int(sys.argv[3])
+    ra, rb = rows[a], rows[b]
+    better, basis = decide(header, rows, a, b)
+    res, pos, tot = analyse(header, rows)
+    idx = {h: i for i, h in enumerate(header)}
+
+    reasons = []
+    lines = []
+    for gain, name, bst in res:
+        i = idx[name]
+        va = ra[i] if i < len(ra) else "?"
+        vb = rb[i] if i < len(rb) else "?"
+        if va == vb:
+            continue
+        reasons.append({"column": name, "a": va, "b": vb})
+        _, lo, hi, pin, pout, k = bst
+        lines.append(f"  {name}: row {a} = {va}, row {b} = {vb} "
+                     f"(smell rate {pin:.2f} when in [{lo:g}, {hi:g}], {pout:.2f} outside)")
+        if len(reasons) >= 5:
+            break
+
+    gi = [i for i, h in enumerate(header) if h.endswith("+")]
+    print(f"Comparing row {a} (a) and row {b} (b); 'better' = the one with more smells found "
+          f"(goals are maximised), decided by {basis}.")
+    for g in gi:
+        print(f"  {header[g]}: a={ra[g] if g < len(ra) else '?'}, b={rb[g] if g < len(rb) else '?'}")
+    print(f"Row {better} is better. Metrics that most explain the difference:")
+    for l in lines:
+        print(l)
+    print("RESULT " + json.dumps({"better": better, "reasons": reasons}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask7.py ---
+import sys
+import json
+
+from ask1 import load, num
+
+
+def rank_pct(vals):
+    import numpy as np
+    v = np.asarray(vals, dtype=float)
+    order = v.argsort(kind="mergesort")
+    r = np.empty(len(v))
+    # average ranks for ties
+    sv = v[order]
+    i = 0
+    n = len(v)
+    while i < n:
+        j = i
+        while j + 1 < n and sv[j + 1] == sv[i]:
+            j += 1
+        r[order[i:j + 1]] = (i + j) / 2.0
+        i = j + 1
+    return r / max(1, n - 1)
+
+
+def pick(header, rows, k=12):
+    idx = {h: i for i, h in enumerate(header)}
+
+    def col(name):
+        i = idx.get(name)
+        if i is None:
+            return None
+        return rank_pct([(num(r[i]) if i < len(r) else None) or 0.0 for r in rows])
+
+    lm_cols = ["LOC_method", "CYCLO_method", "MAXNESTING_method", "NOLV_method", "CM_method"]
+    fe_cols = ["ATFD_method", "FDP_method", "CFNAMM_method", "FANOUT_method", "CINT_method"]
+    n = len(rows)
+
+    def avg(names, w=None):
+        cs = [col(c) for c in names]
+        cs = [c for c in cs if c is not None]
+        if not cs:
+            return [0.0] * n
+        return sum(cs) / len(cs)
+
+    lm = avg(lm_cols)
+    fe = avg(fe_cols)
+    laa = col("LAA_method")
+    if laa is not None:
+        fe = fe + 0.5 * (1 - laa) / 5.0
+    loc = col("LOC_method")
+    score = [max(lm[i], fe[i]) + 0.5 * min(lm[i], fe[i]) + (0.2 * loc[i] if loc is not None else 0)
+             for i in range(n)]
+    order = sorted(range(n), key=lambda i: -score[i])
+    return order[:k], score
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    top, score = pick(header, rows)
+    print("Twelve methods to deep-review first (ranked by size/complexity and "
+          "data-access-to-foreign-classes metrics; no goal values were consulted):")
+    for i in top:
+        print(f"  row {i}: score={score[i]:.3f}")
+    print("RESULT " + json.dumps({"labelled": [], "picks": top}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask8.py ---
+import sys
+import json
+
+from ask1 import load, num
+from ask2 import feature_cols, build_matrix
+
+
+def clean(v):
+    v = float(v)
+    return int(v) if v == int(v) else round(v, 4)
+
+
+def fit_models(header, rows, t, X, goals):
+    from sklearn.ensemble import RandomForestClassifier
+    models = []
+    for g in goals:
+        tr = [i for i in range(len(rows)) if i != t and g < len(rows[i]) and num(rows[i][g]) is not None]
+        y = [1 if num(rows[i][g]) > 0 else 0 for i in tr]
+        if len(set(y)) < 2:
+            models.append((None, y[0] if y else 0))
+            continue
+        m = RandomForestClassifier(n_estimators=300, random_state=0,
+                                   class_weight="balanced", min_samples_leaf=2)
+        m.fit(X[tr], y)
+        models.append((m, None))
+    return models
+
+
+def probs(models, Z):
+    import numpy as np
+    out = np.zeros(len(Z))
+    for m, c in models:
+        if m is None:
+            p = np.full(len(Z), float(c))
+        else:
+            p = m.predict_proba(Z)[:, 1]
+        out = np.maximum(out, p)
+    return out
+
+
+def candidates(col, cur, k=15):
+    import numpy as np
+    u = np.unique(np.append(col, 0.0))
+    if len(u) > k:
+        u = np.unique(np.concatenate([np.quantile(col, np.linspace(0, 1, k)), [0.0]]))
+    return [v for v in u if v != cur]
+
+
+def solve(header, rows, t):
+    import numpy as np
+    goals = [i for i, h in enumerate(header) if h.endswith("+")]
+    feats = feature_cols(header)
+    X = np.array(build_matrix(rows, feats), dtype=float)
+    models = fit_models(header, rows, t, X, goals)
+    x0 = X[t].copy()
+    p0 = float(probs(models, x0[None, :])[0])
+    thr = 0.5 if p0 >= 0.5 else p0 * 0.5
+    rng = X.max(axis=0) - X.min(axis=0)
+    rng[rng == 0] = 1.0
+    cands = [candidates(X[:, j], x0[j]) for j in range(len(feats))]
+
+    # single-column changes
+    best = None
+    for j in range(len(feats)):
+        if not cands[j]:
+            continue
+        Z = np.tile(x0, (len(cands[j]), 1))
+        Z[:, j] = cands[j]
+        p = probs(models, Z)
+        for v, pp in zip(cands[j], p):
+            if pp < thr:
+                c = abs(v - x0[j]) / rng[j]
+                if best is None or c < best[0]:
+                    best = (c, {j: v}, pp)
+    if best:
+        return best, p0, feats, x0
+
+    # pairs among most promising columns
+    imp = np.zeros(len(feats))
+    for m, _ in models:
+        if m is not None:
+            imp += m.feature_importances_
+    top = [j for j in np.argsort(-imp)[:10] if cands[j]]
+    for a in range(len(top)):
+        for b in range(a + 1, len(top)):
+            ja, jb = top[a], top[b]
+            combos = [(va, vb) for va in cands[ja] for vb in cands[jb]]
+            Z = np.tile(x0, (len(combos), 1))
+            Z[:, ja] = [c[0] for c in combos]
+            Z[:, jb] = [c[1] for c in combos]
+            p = probs(models, Z)
+            for (va, vb), pp in zip(combos, p):
+                if pp < thr:
+                    c = abs(va - x0[ja]) / rng[ja] + abs(vb - x0[jb]) / rng[jb]
+                    if best is None or c < best[0]:
+                        best = (c, {ja: va, jb: vb}, pp)
+    if best:
+        return best, p0, feats, x0
+
+    # greedy fallback
+    cur = x0.copy()
+    changes = {}
+    curp = p0
+    for _ in range(len(feats)):
+        step = None
+        for j in range(len(feats)):
+            if not cands[j]:
+                continue
+            Z = np.tile(cur, (len(cands[j]), 1))
+            Z[:, j] = cands[j]
+            p = probs(models, Z)
+            k = int(np.argmin(p))
+            if p[k] < curp - 1e-9 and (step is None or p[k] < step[0]):
+                step = (p[k], j, cands[j][k])
+        if step is None:
+            break
+        curp, j, v = step
+        cur[j] = v
+        changes[j] = v
+        if curp < thr:
+            break
+    cost = sum(abs(v - x0[j]) / rng[j] for j, v in changes.items())
+    return (cost, changes, curp), p0, feats, x0
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    t = int(sys.argv[2])
+    (cost, ch, pp), p0, feats, x0 = solve(header, rows, t)
+    changes = {header[feats[j]]: clean(v) for j, v in ch.items()}
+    print(f"Row {t}: model's flag probability (max over Long Method / Feature Envy) is {p0:.2f}.")
+    if changes:
+        print("Smallest change found that un-flags it (both smells predicted 0):")
+        for j, v in ch.items():
+            print(f"  {header[feats[j]]}: {clean(x0[j])} -> {clean(v)}")
+        print(f"Resulting flag probability: {pp:.2f}")
+    else:
+        print("No change to the input columns was found that un-flags this method.")
+    print("RESULT " + json.dumps({"changes": changes}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Which methods look nothing like the rest of the codebase? Generated code, maybe?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). RESULT {"strange": [the 5 strangest row numbers, strangest first]}.

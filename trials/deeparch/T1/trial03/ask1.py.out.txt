@@ -1,0 +1,10 @@
+Rows considered: 800
+Bill (lower is better): min=1.045 median=46.98 max=170.8
+Rows unusually cheap (below Q1-1.5*IQR = -36.67): 0
+Cheapest 5 configs:
+  row 577: bill=1.045 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=0
+  row 204: bill=1.055 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 509: bill=1.057 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 532: bill=1.059 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=0, log_epsilon=1, log_decay=1
+  row 384: bill=1.06 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=1
+RESULT {"best": [577, 204, 509, 532, 384]}

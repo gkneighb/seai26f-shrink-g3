@@ -1,0 +1,7 @@
+Row a (#573) bill: 1.045173168; row b (#658) bill: 46.41188264
+Launch row a (#573): it has the lower expected training bill.
+Main settings driving the difference (model-estimated effect on bill, a -> b):
+  conv_2_num_filters: a=0, b=1 (effect +32.48)
+  conv_1_filter_size: a=0, b=1 (effect +11.09)
+  conv_3_filter_size: a=0, b=1 (effect +6.498)
+RESULT {"better": "a", "reasons": [{"column": "conv_2_num_filters", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

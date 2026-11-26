@@ -1,0 +1,7 @@
+SCED median = 2.009
+Relaxed half (SCED > median): n=399, median risk=1.072, mean=1.532
+Other rows: n=401, median risk=4.558, mean=4.568
+cohen=3.760 cliffs=0.984 ks=13.895
+Relaxed schedules really differ in risk (lower risk).
+Check (coin heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

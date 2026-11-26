@@ -1,0 +1,6 @@
+Picker's twelve (best first): [767, 355, 63, 637, 777, 766, 778, 710, 21, 385, 713, 379]
+Picker's cheapest actual bill among them: 1.11121 (chosen row 767)
+Random twelve: [394, 776, 430, 41, 265, 523, 497, 414, 310, 488, 366, 597], cheapest bill 3.11949
+Cheapest config ever seen: row 573, bill 1.04517
+Ranks (0 best): {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 767}

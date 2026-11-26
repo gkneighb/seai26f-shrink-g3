@@ -1,0 +1,6 @@
+Plan A (row 105) distance to ideal: 0.103; Plan B (row 518): 0.597 (lower is better).
+The data supports plan A.
+- EFFORT is better in plan A (437.3 vs 1264.676; lower is better).
+- MONTHS is better in plan A (19.857 vs 28.596; lower is better).
+- Caveat: DEFECTS is worse in plan A (4912.834 vs 3061.979).
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "28.596"}, {"column": "EFFORT-", "a": "437.3", "b": "1264.676"}]}

@@ -1,0 +1,5 @@
+Picker's twelve: goal sum mean 1.917, max 2
+Random twelve:   goal sum mean 0.583, max 2
+Worst offender in codebase: row 0, goal sum 2
+Ranks (0 = best): {"best": 0, "picker": 1, "random": 2}
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 9}

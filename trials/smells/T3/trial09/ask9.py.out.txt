@@ -1,0 +1,8 @@
+Analysed 361 methods over 46 numeric features.
+Strangest methods (combined isolation forest + Mahalanobis rank):
+  row 243: iso=0.614 maha=321.3; notable: Num_final_not_static_attributes=42, LOC_method=3093, Num_static_attributes=189
+  row 352: iso=0.616 maha=307.0; notable: Number_abstract_methods=18, Number_final_static_methods=131, Num_final_attributes=138
+  row 300: iso=0.584 maha=344.6; notable: Number_not_final_static_methods=100, Num_final_static_attributes=180, Number_protected_visibility_attributes=204
+  row 62: iso=0.583 maha=341.2; notable: Number_package_visibility_attributes=68, IsStatic_type=2, CFNAMM_method=199
+  row 204: iso=0.587 maha=308.3; notable: Number_package_visibility_methods=317, NOLV_method=444, Number_constructor_NotDefaultConstructor_methods=23
+RESULT {"strange": [243, 352, 300, 62, 204]}

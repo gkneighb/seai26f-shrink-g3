@@ -1,0 +1,7 @@
+Best plans (lowest normalized distance to ideal on ['EFFORT-', 'MONTHS-', 'DEFECTS-', 'RISKS-'] ):
+row 99 score 0.1058 {'EFFORT-': '437.3', 'MONTHS-': '19.857', 'DEFECTS-': '4912.834', 'RISKS-': '1.072'}
+row 506 score 0.1208 {'EFFORT-': '512.179', 'MONTHS-': '20.717', 'DEFECTS-': '2149.427', 'RISKS-': '1.072'}
+row 775 score 0.1269 {'EFFORT-': '518.783', 'MONTHS-': '20.39', 'DEFECTS-': '5507.539', 'RISKS-': '1.072'}
+row 209 score 0.1350 {'EFFORT-': '534.773', 'MONTHS-': '20.779', 'DEFECTS-': '5244.979', 'RISKS-': '1.072'}
+row 277 score 0.1360 {'EFFORT-': '559.502', 'MONTHS-': '21.108', 'DEFECTS-': '3439.334', 'RISKS-': '1.072'}
+RESULT {"best": [99, 506, 775, 209, 277]}

@@ -1,0 +1,26 @@
+Recommended 12 training runs (best first), found by labelling 12 rows with active learning:
+row 556 bill 1.237248898
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 0, 'log_beta_1': 0, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 0}
+row 496 bill 16.53594255
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 1, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 1, 'log_beta_1': 1, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 1}
+row 343 bill 47.56630278
+    {'batch_size': 0, 'conv_1_num_filters': 1, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 1, 'log_beta_1': 0, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 0}
+row 177 bill 47.58176422
+    {'batch_size': 0, 'conv_1_num_filters': 1, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 0, 'log_beta_1': 0, 'log_beta_2': 1, 'log_epsilon': 0, 'log_decay': 0}
+row 569 bill 47.58271623
+    {'batch_size': 1, 'conv_1_num_filters': 1, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 0, 'log_beta_1': 0, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 0}
+row 766 bill 47.6115942
+    {'batch_size': 0, 'conv_1_num_filters': 1, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 0, 'log_beta_1': 1, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 0}
+row 694 bill 51.16888094
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 1, 'conv_2_num_filters': 1, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 1, 'log_beta_1': 1, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 1}
+row 352 bill 51.41278291
+    {'batch_size': 1, 'conv_1_num_filters': 0, 'conv_1_filter_size': 1, 'conv_2_num_filters': 1, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 1, 'log_beta_1': 0, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 1}
+row 206 bill 51.84098816
+    {'batch_size': 1, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 1, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 1, 'log_lr': 1, 'log_beta_1': 0, 'log_beta_2': 0, 'log_epsilon': 0, 'log_decay': 1}
+row 788 bill 77.84442806
+    {'batch_size': 0, 'conv_1_num_filters': 1, 'conv_1_filter_size': 0, 'conv_2_num_filters': 1, 'conv_2_filter_size': 0, 'conv_3_num_filters': 1, 'conv_3_filter_size': 0, 'log_lr': 0, 'log_beta_1': 1, 'log_beta_2': 1, 'log_epsilon': 1, 'log_decay': 0}
+row 76 bill 101.8916535
+    {'batch_size': 0, 'conv_1_num_filters': 1, 'conv_1_filter_size': 1, 'conv_2_num_filters': 1, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 0, 'log_lr': 1, 'log_beta_1': 0, 'log_beta_2': 1, 'log_epsilon': 1, 'log_decay': 0}
+row 242 bill 103.470978
+    {'batch_size': 1, 'conv_1_num_filters': 0, 'conv_1_filter_size': 1, 'conv_2_num_filters': 1, 'conv_2_filter_size': 1, 'conv_3_num_filters': 1, 'conv_3_filter_size': 1, 'log_lr': 1, 'log_beta_1': 1, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 1}
+RESULT {"labelled": [556, 496, 343, 177, 569, 766, 694, 352, 206, 788, 76, 242], "picks": [556, 496, 343, 177, 569, 766, 694, 352, 206, 788, 76, 242]}

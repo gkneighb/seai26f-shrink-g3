@@ -1,0 +1,140 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal = header.index("Aws-theano-")
+    vals = []
+    for i, r in enumerate(rows):
+        if len(r) <= goal:
+            continue
+        v = r[goal].strip()
+        if v == "?" or v == "":
+            continue
+        try:
+            vals.append((float(v), i))
+        except ValueError:
+            continue
+    vals.sort()
+    best = [i for _, i in vals[:5]]
+    print("Cheapest past training configs (lowest bill):")
+    for v, i in vals[:5]:
+        print(f"row {i}: bill={v}")
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def to_float(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def build_features(header, rows, goal_idx):
+    cols = [j for j, h in enumerate(header) if j != goal_idx and not h.endswith("X")]
+    cats = {}
+    X = np.full((len(rows), len(cols)), np.nan)
+    for ci, j in enumerate(cols):
+        for i, r in enumerate(rows):
+            raw = r[j].strip() if j < len(r) else "?"
+            if raw in ("?", ""):
+                continue
+            v = to_float(raw)
+            if v is None:
+                d = cats.setdefault(j, {})
+                v = float(d.setdefault(raw, len(d)))
+            X[i, ci] = v
+    med = np.nanmedian(np.where(np.isnan(X), np.nan, X), axis=0) if len(rows) else np.zeros(len(cols))
+    med = np.where(np.isnan(med), 0.0, med)
+    idx = np.where(np.isnan(X))
+    X[idx] = np.take(med, idx[1])
+    return X
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal_idx = header.index(GOAL)
+    y = []
+    for r in rows:
+        y.append(to_float(r[goal_idx]) if len(r) > goal_idx else None)
+    X = build_features(header, rows, goal_idx)
+
+    missing = [i for i, v in enumerate(y) if v is None]
+    if len(sys.argv) > 2:
+        try:
+            targets = [int(a) for a in sys.argv[2:] if 0 <= int(a) < len(rows)]
+        except ValueError:
+            targets = missing
+    else:
+        targets = missing
+
+    train = [i for i, v in enumerate(y) if v is not None]
+    guesses = {}
+    if targets:
+        if len(train) >= 3:
+            model = RandomForestRegressor(n_estimators=300, random_state=0)
+            model.fit(X[train], np.array([y[i] for i in train]))
+            preds = model.predict(X[targets])
+        elif train:
+            m = float(np.mean([y[i] for i in train]))
+            preds = [m] * len(targets)
+        else:
+            preds = [0.0] * len(targets)
+        for i, p in zip(targets, preds):
+            guesses[str(i)] = {GOAL: float(p)}
+
+    print("Guessed training bill for configs not yet run:")
+    for k, v in guesses.items():
+        print(f"row {k}: predicted bill = {v[GOAL]:.4f}")
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Everyone says batch size drives the bill. Does the data agree?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where batch_size is 1, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

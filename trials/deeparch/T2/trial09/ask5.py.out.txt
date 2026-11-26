@@ -1,0 +1,8 @@
+800 runs; mean bill 55.3; expensive = bill >= 70.82 (200 runs)
+Knobs most associated with expensive runs:
+  conv_2_num_filters = 1: n=397, mean bill 80.1 (overall 55.3), 50% of these are expensive, z=12.7
+  conv_1_num_filters = 1: n=389, mean bill 74.49 (overall 55.3), 39% of these are expensive, z=9.7
+  conv_3_num_filters = 1: n=386, mean bill 67.63 (overall 55.3), 36% of these are expensive, z=6.2
+  conv_3_filter_size = 1: n=380, mean bill 64.64 (overall 55.3), 32% of these are expensive, z=4.7
+  conv_2_filter_size = 1: n=393, mean bill 64.14 (overall 55.3), 32% of these are expensive, z=4.5
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

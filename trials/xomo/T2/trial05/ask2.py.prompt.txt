@@ -1,0 +1,96 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [[c.strip() for c in r] for r in rows[1:] if r]
+    return header, data
+
+
+def goal_cols(header):
+    return [i for i, h in enumerate(header) if h and h[0].isupper() and h[-1] in "+-"]
+
+
+def to_float(s):
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def score_rows(header, data, candidates):
+    gcols = goal_cols(header)
+    vals = {}
+    for idx in candidates:
+        r = data[idx]
+        v = []
+        for c in gcols:
+            x = to_float(r[c]) if c < len(r) and r[c] != "?" else None
+            if x is None:
+                v = None
+                break
+            v.append(x)
+        if v is not None:
+            vals[idx] = v
+    if not vals:
+        return [], gcols
+    lo = [min(v[k] for v in vals.values()) for k in range(len(gcols))]
+    hi = [max(v[k] for v in vals.values()) for k in range(len(gcols))]
+    scored = []
+    for idx, v in vals.items():
+        tot = 0.0
+        for k, c in enumerate(gcols):
+            span = hi[k] - lo[k]
+            n = (v[k] - lo[k]) / span if span else 0.0
+            if header[c].endswith("+"):
+                n = 1 - n
+            tot += n * n
+        scored.append((tot / len(gcols)) ** 0.5 if False else (tot / len(gcols)) ** 0.5)
+        scored[-1] = (scored[-1], idx)
+    scored.sort()
+    return scored, gcols
+
+
+def main():
+    path = sys.argv[1]
+    header, data = load(path)
+    candidates = list(range(len(data)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                if p.isdigit() and int(p) < len(data):
+                    sel.append(int(p))
+        if sel:
+            candidates = sel
+    scored, gcols = score_rows(header, data, candidates)
+    top = scored[:5]
+    print("Best plans (lowest normalized distance to ideal across all goals):")
+    for s, idx in top:
+        goals = ", ".join(f"{header[c]}={data[idx][c]}" for c in gcols)
+        print(f"row {idx}: score={s:.4f}  {goals}")
+    print("RESULT " + json.dumps({"best": [idx for _, idx in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Here's a plan nobody has costed yet. Guess its effort, months, defects and risk before I send it to the estimators."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

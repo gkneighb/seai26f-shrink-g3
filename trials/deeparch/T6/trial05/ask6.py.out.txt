@@ -1,0 +1,4 @@
+Launch row 573, not row 326: predicted/recorded Aws-theano- is 1.045173168 vs 47.08800507 (lower is cheaper).
+  conv_1_num_filters: a=0, b=1 (corr strength with bill 0.48)
+  conv_3_filter_size: a=0, b=1 (corr strength with bill 0.24)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_filter_size", "a": 0, "b": 1}]}

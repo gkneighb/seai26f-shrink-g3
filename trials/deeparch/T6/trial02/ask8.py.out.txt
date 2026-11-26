@@ -1,0 +1,5 @@
+Row 428 bill: 170.7705431; typical (median) bill: 46.8211689
+Smallest change found: make it match past run row 732 (bill 32.52844572, under 46.8211689):
+  conv_2_filter_size: 1 -> 0
+  log_beta_1: 0 -> 1
+RESULT {"changes": {"conv_2_filter_size": 0, "log_beta_1": 1}}

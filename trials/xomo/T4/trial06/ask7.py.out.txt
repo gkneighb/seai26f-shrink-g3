@@ -1,0 +1,16 @@
+Twelve plans to send for full cost review (best first).
+Chosen by looking at the outcomes of only these rows, steering each next look
+with a random forest trained on inputs and the outcomes seen so far.
+  row 413: combined score 0.154 (0 = best)
+  row 172: combined score 0.310 (0 = best)
+  row 471: combined score 0.319 (0 = best)
+  row 765: combined score 0.328 (0 = best)
+  row 260: combined score 0.397 (0 = best)
+  row 59: combined score 0.408 (0 = best)
+  row 545: combined score 0.488 (0 = best)
+  row 461: combined score 0.564 (0 = best)
+  row 640: combined score 0.567 (0 = best)
+  row 358: combined score 0.607 (0 = best)
+  row 673: combined score 0.636 (0 = best)
+  row 426: combined score 0.891 (0 = best)
+RESULT {"labelled": [765, 640, 426, 673, 59, 471, 545, 172, 413, 260, 358, 461], "picks": [413, 172, 471, 765, 260, 59, 545, 461, 640, 358, 673, 426]}

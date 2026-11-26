@@ -1,0 +1,14 @@
+Send these 12 plans for full cost review (best first):
+row 789  score 0.229
+row 38  score 0.270
+row 581  score 0.300
+row 765  score 0.309
+row 520  score 0.316
+row 737  score 0.331
+row 777  score 0.403
+row 685  score 0.410
+row 640  score 0.542
+row 283  score 0.563
+row 673  score 0.630
+row 426  score 0.880
+RESULT {"labelled": [38, 283, 426, 520, 581, 640, 673, 685, 737, 765, 777, 789], "picks": [789, 38, 581, 765, 520, 737, 777, 685, 640, 283, 673, 426]}

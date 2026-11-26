@@ -1,0 +1,6 @@
+Plan A (row 99) is recommended over row 522.
+Reasons, judged on the goals (lower is better unless marked +):
+- MONTHS-: plan A = 19.857, plan B = 27.825 (plan A better by 43% of the observed range)
+- EFFORT-: plan A = 437.3, plan B = 1307.203 (plan A better by 41% of the observed range)
+- DEFECTS-: plan A = 4912.834, plan B = 7428.195 (plan A better by 9% of the observed range)
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.825"}, {"column": "EFFORT-", "a": "437.3", "b": "1307.203"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7428.195"}]}

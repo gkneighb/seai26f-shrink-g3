@@ -1,0 +1,7 @@
+Strangest plans (goals EFFORT-, MONTHS-, DEFECTS-, RISKS- differ most from what similar plans show):
+row 752  strangeness=1.98  EFFORT-=2482.01 MONTHS-=35.06 DEFECTS-=13242.12 RISKS-=1.07
+row 289  strangeness=1.56  EFFORT-=1156.29 MONTHS-=22.8 DEFECTS-=25276.83 RISKS-=5.36
+row 314  strangeness=1.51  EFFORT-=1048.36 MONTHS-=22.65 DEFECTS-=31117.49 RISKS-=5.36
+row 140  strangeness=1.48  EFFORT-=1761.62 MONTHS-=27.27 DEFECTS-=28641.59 RISKS-=5.9
+row 331  strangeness=1.47  EFFORT-=2101.34 MONTHS-=27.82 DEFECTS-=18971.46 RISKS-=3.49
+RESULT {"strange": [752, 289, 314, 140, 331]}

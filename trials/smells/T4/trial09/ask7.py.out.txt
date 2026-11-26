@@ -1,0 +1,15 @@
+Twelve methods to deep-review (best first), ranked by a size/complexity/coupling
+heuristic without looking at any smell labels:
+row 73: score=5.658
+row 270: score=4.528
+row 119: score=4.246
+row 161: score=3.860
+row 97: score=3.486
+row 31: score=3.394
+row 164: score=3.369
+row 60: score=3.155
+row 312: score=3.077
+row 303: score=3.001
+row 236: score=2.870
+row 216: score=2.858
+RESULT {"labelled": [], "picks": [73, 270, 119, 161, 97, 31, 164, 60, 312, 303, 236, 216]}

@@ -1,0 +1,4 @@
+batch_size=1 vs others: batch=1 (n=414, mean=57.1169, median=46.3281) vs others (n=386, mean=53.5850, median=47.5385); Mann-Whitney p=0.4177
+coin heads vs tails: heads (n=404, mean=56.7323, median=46.8290) vs tails (n=396, mean=54.0665, median=46.5442); Mann-Whitney p=0.562
+Batch size 1 vs rest: SAME
+RESULT {"named": "SAME", "coin": "SAME"}

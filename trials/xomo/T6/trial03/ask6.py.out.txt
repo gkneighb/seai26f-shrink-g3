@@ -1,0 +1,11 @@
+Recommendation: plan A (row 105) is better than plan B (row 518).
+Distance to heaven (0 = ideal, over EFFORT-, MONTHS-, DEFECTS-, RISKS-): A=0.1, B=0.6
+Reasons:
+  - Outcome MONTHS-: A=19.86, B=28.6; the A plan is lower, which is better.
+  - Outcome EFFORT-: A=437.3, B=1264.68; the A plan is lower, which is better.
+  - Input AEXP differs: A=2.21, B=2.86.
+  - Input KLOC differs: A=76.77, B=106.33.
+  - Input DATA differs: A=2.56, B=4.05.
+  - Input TOOL differs: A=2.56, B=2.9.
+  - Input FLEx differs: A=3.73, B=3.12.
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": 19.857, "b": 28.596}, {"column": "EFFORT-", "a": 437.3, "b": 1264.676}, {"column": "AEXP", "a": 2.213, "b": 2.855}, {"column": "KLOC", "a": 76.767, "b": 106.334}, {"column": "DATA", "a": 2.555, "b": 4.045}, {"column": "TOOL", "a": 2.557, "b": 2.904}, {"column": "FLEx", "a": 3.73, "b": 3.121}]}

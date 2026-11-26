@@ -1,0 +1,7 @@
+Smelliest methods (row numbers from 0), best first:
+row 36 {'Is_LM+': 1, 'Is_FE+': 1} LOC 673
+row 19 {'Is_LM+': 1, 'Is_FE+': 1} LOC 646
+row 245 {'Is_LM+': 1, 'Is_FE+': 1} LOC 576
+row 183 {'Is_LM+': 1, 'Is_FE+': 1} LOC 523
+row 349 {'Is_LM+': 1, 'Is_FE+': 1} LOC 441
+RESULT {"best": [36, 19, 245, 183, 349]}

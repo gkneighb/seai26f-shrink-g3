@@ -1,0 +1,8 @@
+rows=356 smelly rate=0.469
+{'column': 'NOAV_method', 'lo': 12, 'hi': 179}: smell rate in range 0.921 (spread 0.2091)
+{'column': 'CYCLO_method', 'lo': 5, 'hi': 248}: smell rate in range 0.933 (spread 0.2514)
+{'column': 'LOC_method', 'lo': 17, 'hi': 1134}: smell rate in range 0.824 (spread 0.2739)
+{'column': 'CINT_method', 'lo': 6, 'hi': 77}: smell rate in range 0.977 (spread 0.2979)
+{'column': 'NOLV_method', 'lo': 12, 'hi': 148}: smell rate in range 0.984 (spread 0.3023)
+{'column': 'MAXNESTING_method', 'lo': 3, 'hi': 11}: smell rate in range 0.873 (spread 0.3080)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 248}, {"column": "LOC_method", "lo": 17, "hi": 1134}, {"column": "CINT_method", "lo": 6, "hi": 77}, {"column": "NOLV_method", "lo": 12, "hi": 148}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}]}

@@ -1,0 +1,12 @@
+Question: does batch size 1 vs. other batch sizes change the training bill (Aws-theano-)?
+  batch_size=1: n=408 mean=58.22 median=46.42
+  batch_size!=1: n=392 mean=53.09 median=47.01
+  permutation p (means)=0.0678, (ranks)=0.2012
+  -> SAME
+Check: coin heads vs tails
+  heads: n=373 mean=56.34 median=46.75
+  tails: n=427 mean=55.15 median=46.64
+  permutation p (means)=0.6769, (ranks)=0.6287
+  -> SAME
+Answer: no clear evidence that batch size 1 changes the bill versus other sizes.
+RESULT {"named": "SAME", "coin": "SAME"}

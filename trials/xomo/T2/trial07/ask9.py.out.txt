@@ -1,0 +1,7 @@
+Plans whose goals least fit what similar plans (by inputs) achieved, strangest first:
+row 751: misfit 2.340; EFFORT-=2482.014, MONTHS-=35.061, DEFECTS-=13242.116, RISKS-=1.072
+row 143: misfit 2.318; EFFORT-=1581.7, MONTHS-=25.315, DEFECTS-=23166.739, RISKS-=4.558
+row 424: misfit 2.099; EFFORT-=1997.798, MONTHS-=31.334, DEFECTS-=10678.069, RISKS-=1.072
+row 183: misfit 1.971; EFFORT-=2251.998, MONTHS-=27.885, DEFECTS-=12312.619, RISKS-=5.898
+row 541: misfit 1.839; EFFORT-=1544.419, MONTHS-=25.724, DEFECTS-=33002.198, RISKS-=4.558
+RESULT {"strange": [751, 143, 424, 183, 541]}

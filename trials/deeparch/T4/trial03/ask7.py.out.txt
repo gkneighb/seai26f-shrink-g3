@@ -1,0 +1,15 @@
+Looked at the bill of 12 rows: [166, 96, 419, 602, 111, 585, 191, 681, 177, 183, 310, 534]
+Recommended 12 runs for Aws-theano- (lower is better), best first:
+  row 681: recorded bill 12.8015
+  row 183: recorded bill 14.8598
+  row 310: recorded bill 15.2634
+  row 526: predicted bill 18.0340
+  row 635: predicted bill 26.5798
+  row 112: predicted bill 26.8492
+  row 272: predicted bill 26.8607
+  row 600: predicted bill 27.3442
+  row 749: predicted bill 28.5256
+  row 177: recorded bill 28.5923
+  row 374: predicted bill 28.9647
+  row 127: predicted bill 29.0510
+RESULT {"labelled": [166, 96, 419, 602, 111, 585, 191, 681, 177, 183, 310, 534], "picks": [681, 183, 310, 526, 635, 112, 272, 600, 749, 177, 374, 127]}

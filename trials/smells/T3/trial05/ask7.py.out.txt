@@ -1,0 +1,14 @@
+Review these methods (row numbers, best first):
+row 158: heuristic score 9.98, smell flags sum 2
+row 121: heuristic score 9.86, smell flags sum 2
+row 265: heuristic score 9.69, smell flags sum 2
+row 65: heuristic score 9.56, smell flags sum 2
+row 160: heuristic score 9.51, smell flags sum 2
+row 228: heuristic score 9.50, smell flags sum 2
+row 13: heuristic score 9.49, smell flags sum 2
+row 227: heuristic score 9.46, smell flags sum 2
+row 185: heuristic score 9.28, smell flags sum 2
+row 9: heuristic score 9.25, smell flags sum 2
+row 317: heuristic score 9.16, smell flags sum 2
+row 278: heuristic score 9.09, smell flags sum 2
+RESULT {"labelled": [158, 121, 265, 65, 160, 228, 13, 227, 185, 9, 317, 278], "picks": [158, 121, 265, 65, 160, 228, 13, 227, 185, 9, 317, 278]}

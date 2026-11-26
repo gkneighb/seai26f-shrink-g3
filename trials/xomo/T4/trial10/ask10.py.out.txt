@@ -1,0 +1,6 @@
+Compared on a combined goal score (mean z-score of log effort, months, defects, risks; lower is better) over 800 plans with known goals.
+Picker looked at 12 rows and chose row 44: score=-1.643
+Random: best of 12 random rows, median over many draws: score=-1.083
+True best row 501: score=-1.949
+Rank (0 is best, ties share a rank): best=0, picker=1, random=2
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 44}

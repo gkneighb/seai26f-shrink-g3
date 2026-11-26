@@ -1,0 +1,9 @@
+Plans whose goal numbers least fit their inputs (each plan's goals compared
+with those of its 5 most similar other plans; larger misfit = stranger):
+row	misfit
+748	2.3880
+347	2.1412
+130	2.0647
+537	1.9099
+165	1.8830
+RESULT {"strange": [748, 347, 130, 537, 165]}

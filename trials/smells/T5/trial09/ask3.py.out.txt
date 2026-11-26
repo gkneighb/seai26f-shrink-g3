@@ -1,0 +1,8 @@
+LOC_method > 50 (group1) vs rest (group2):
+  Is_LM+   group1 n=140 mean=0.886 | group2 n=216 mean=0.000 | DIFFERENT
+  Is_FE+   group1 n=140 mean=0.536 | group2 n=216 mean=0.144 | DIFFERENT
+Smell rates in long vs short methods: DIFFERENT
+coin heads (group1) vs tails (group2):
+  Is_LM+   group1 n=175 mean=0.320 | group2 n=181 mean=0.376 | SAME
+  Is_FE+   group1 n=175 mean=0.274 | group2 n=181 mean=0.320 | SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

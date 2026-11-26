@@ -1,0 +1,8 @@
+Why runs are expensive (mean bill 56.02 over 800 runs). Knob settings tied to higher bills:
+conv_2_num_filters == 1: n=392, mean bill 81.56 vs 31.49 elsewhere (score 17.93)
+conv_1_num_filters == 1: n=401, mean bill 75.04 vs 36.91 elsewhere (score 13.66)
+conv_3_num_filters == 1: n=387, mean bill 68.42 vs 44.4 elsewhere (score 8.60)
+conv_3_filter_size == 1: n=390, mean bill 65.87 vs 46.66 elsewhere (score 6.88)
+conv_2_filter_size == 1: n=403, mean bill 64.55 vs 47.37 elsewhere (score 6.15)
+log_beta_1 == 1: n=384, mean bill 58.87 vs 53.39 elsewhere (score 1.96)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_1", "value": 1}]}

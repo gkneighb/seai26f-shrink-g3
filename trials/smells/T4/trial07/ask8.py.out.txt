@@ -1,0 +1,9 @@
+Row 2: current predicted smell probabilities: Is_LM+=0.98, Is_FE+=0.94
+Smallest change that un-flags it:
+  ATFD_method: 6 -> 4
+  LOC_method: 176 -> 54
+  NOAV_method: 21 -> 9
+  LAA_method: 0.1429 -> 0.6667
+  NOLV_method: 14 -> 5
+Predicted after change: Is_LM+=0.43, Is_FE+=0.32
+RESULT {"changes": {"ATFD_method": 4, "LOC_method": 54, "NOAV_method": 9, "LAA_method": 0.6667, "NOLV_method": 5}}

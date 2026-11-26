@@ -1,0 +1,8 @@
+Rows whose bill is least explained by their settings (vs. median of 7 nearest-setting runs):
+row  score  bill  expected
+348  2.634  65.6  169.4
+193  2.159  14.87  99.98
+474  2.153  100.6  15.75
+346  2.114  97.98  14.66
+412  1.772  8.41  78.27
+RESULT {"strange": [348, 193, 474, 346, 412]}

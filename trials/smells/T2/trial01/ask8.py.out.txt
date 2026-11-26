@@ -1,0 +1,8 @@
+Row 222 current model probabilities (Is_LM+, Is_FE+): 0.98, 0.96
+Smallest change found:
+- set MAXNESTING_method from 10 to 1
+- set LAA_method from 0.076923 to 1
+- set NOAV_method from 57 to 0
+- set ATFD_method from 12 to 8
+Resulting probabilities: 0.48, 0.50
+RESULT {"changes": {"MAXNESTING_method": 1, "LAA_method": 1, "NOAV_method": 0, "ATFD_method": 8}}

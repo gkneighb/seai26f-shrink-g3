@@ -1,0 +1,7 @@
+Knobs most associated with expensive runs (higher Aws-theano- bill):
+  conv_2_num_filters = 1: mean bill 81.8510 over 387 runs (strength 18.1)
+  conv_1_num_filters = 1: mean bill 74.8646 over 396 runs (strength 13.5)
+  conv_3_num_filters = 1: mean bill 67.6472 over 391 runs (strength 8.3)
+  conv_2_filter_size = 1: mean bill 66.4514 over 388 runs (strength 7.4)
+  conv_3_filter_size = 1: mean bill 66.3616 over 390 runs (strength 7.4)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_3_filter_size", "value": 1}]}

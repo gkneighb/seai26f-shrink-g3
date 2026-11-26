@@ -1,0 +1,9 @@
+Bad plans = worst quarter on combined effort, months, defects, risk (200 bad vs 600 others).
+Conditions most over-represented among the bad plans:
+  PMAT in [1.006, 2.74942]: in 90% of bad plans vs 48% of others
+  SCED in [1, 1.9995]: in 85% of bad plans vs 38% of others
+  KLOC in [82.3363, 124.927]: in 94% of bad plans vs 80% of others
+  RESL in [1.003, 2.8345]: in 95% of bad plans vs 90% of others
+  RUSE in [2.14258, 4]: in 94% of bad plans vs 91% of others
+  ETAT in [1.033, 5.57908]: in 94% of bad plans vs 91% of others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.7494166666666664}, {"column": "SCED", "lo": 1.0, "hi": 1.9994999999999998}, {"column": "KLOC", "lo": 82.33633333333333, "hi": 124.927}, {"column": "RESL", "lo": 1.003, "hi": 2.8345}, {"column": "RUSE", "lo": 2.142583333333333, "hi": 4.0}, {"column": "ETAT", "lo": 1.033, "hi": 5.579083333333333}]}

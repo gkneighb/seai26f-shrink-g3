@@ -1,0 +1,16 @@
+Distance to heaven (0 = best): row 99 (a) = 0.104, row 522 (b) = 0.616
+Plan A (row 99) is better than plan B (row 522).
+
+Goals (lower is better):
+  EFFORT-: plan A has 437.3 versus 1307.203 -- better
+  MONTHS-: plan A has 19.857 versus 27.825 -- better
+  DEFECTS-: plan A has 4912.834 versus 7428.195 -- better
+  RISKS-: tied at 1.072
+
+Largest differences in project inputs:
+  KLOC: a=76.767 b=117.16
+  TEAM: a=2.9 b=2.17
+  DATA: a=2.555 b=4.563
+  LTEx: a=3.536 b=2.452
+  AEXP: a=2.213 b=2.735
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1307.203"}, {"column": "MONTHS-", "a": "19.857", "b": "27.825"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7428.195"}, {"column": "KLOC", "a": "76.767", "b": "117.16"}, {"column": "TEAM", "a": "2.9", "b": "2.17"}, {"column": "DATA", "a": "2.555", "b": "4.563"}, {"column": "LTEx", "a": "3.536", "b": "2.452"}, {"column": "AEXP", "a": "2.213", "b": "2.735"}]}

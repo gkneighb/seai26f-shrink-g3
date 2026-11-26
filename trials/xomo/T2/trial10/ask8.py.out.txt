@@ -1,0 +1,4 @@
+Row 147 has RISKS- 5.898; the riskiest quarter starts at 4.558.
+  change RESL: 1.322 -> 1.401
+Estimated RISKS- after change (nearest neighbours): 4.178, out of the riskiest quarter.
+RESULT {"changes": {"RESL": 1.401}}

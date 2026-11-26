@@ -1,0 +1,16 @@
+Twelve methods to deep-review, most suspicious first (rows from 0).
+Ranked by a smell heuristic on size, complexity, nesting, coupling and
+data-access metrics; no goal labels were inspected.
+row 0: heuristic=0.927
+row 118: heuristic=0.921
+row 53: heuristic=0.905
+row 72: heuristic=0.903
+row 157: heuristic=0.889
+row 87: heuristic=0.887
+row 275: heuristic=0.877
+row 159: heuristic=0.868
+row 248: heuristic=0.863
+row 240: heuristic=0.856
+row 215: heuristic=0.855
+row 103: heuristic=0.854
+RESULT {"labelled": [], "picks": [0, 118, 53, 72, 157, 87, 275, 159, 248, 240, 215, 103]}

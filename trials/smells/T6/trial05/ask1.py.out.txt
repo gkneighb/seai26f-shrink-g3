@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, best first):
+180 {'Is_LM+': 1, 'Is_FE+': 1}
+18 {'Is_LM+': 1, 'Is_FE+': 1}
+236 {'Is_LM+': 1, 'Is_FE+': 1}
+252 {'Is_LM+': 1, 'Is_FE+': 1}
+347 {'Is_LM+': 1, 'Is_FE+': 1}
+RESULT {"best": [180, 18, 236, 252, 347]}

@@ -1,0 +1,384 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def find_goal(header):
+    for i, h in enumerate(header):
+        if h.endswith("-") and h[:1].isupper():
+            return i
+    return len(header) - 1
+
+
+def parse(rows, gi):
+    vals = []
+    for idx, r in enumerate(rows):
+        if gi >= len(r):
+            continue
+        s = r[gi].strip()
+        if s == "?" or s == "":
+            continue
+        try:
+            v = float(s)
+        except ValueError:
+            continue
+        if v != v:
+            continue
+        vals.append((idx, v))
+    return vals
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi = find_goal(header)
+    vals = parse(rows, gi)
+    vals.sort(key=lambda t: t[1])
+    n = len(vals)
+    vs = [v for _, v in vals]
+    median = vs[n // 2] if n else float("nan")
+    print(f"Goal column: {header[gi]} (lower is better); {n} rows with valid values")
+    print(f"Median bill: {median:.4f}; min: {vs[0]:.4f}; max: {vs[-1]:.4f}")
+    top = vals[:5]
+    print("Cheapest configs (row number: bill):")
+    for idx, v in top:
+        print(f"  row {idx}: {v:.4f}")
+        print("    " + ", ".join(f"{h}={x}" for h, x in zip(header[:gi], rows[idx][:gi])))
+    print("RESULT " + json.dumps({"best": [i for i, _ in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
+
+from ask1 import load, parse
+
+
+def goal_indices(header):
+    return [i for i, h in enumerate(header) if h and h[-1] in "+-" and h[:1].isupper()]
+
+
+def feature_indices(header, goals):
+    return [i for i, h in enumerate(header)
+            if i not in goals and not h.endswith("X") and not (h and h[-1] in "+-")]
+
+
+def to_float(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    return None if v != v else v
+
+
+def build_features(rows, fidx):
+    cols = []
+    for c in fidx:
+        raw = [r[c] if c < len(r) else "?" for r in rows]
+        nums = [to_float(x) for x in raw]
+        present = [x for x in raw if x.strip() not in ("?", "")]
+        ok = sum(v is not None for v in nums)
+        if present and ok >= 0.9 * len(present):
+            col = np.array([np.nan if v is None else v for v in nums], dtype=float)
+        else:
+            cats = {}
+            col = np.empty(len(raw))
+            for i, x in enumerate(raw):
+                x = x.strip()
+                if x in ("?", ""):
+                    col[i] = np.nan
+                else:
+                    col[i] = cats.setdefault(x, len(cats))
+        med = np.nanmedian(col) if np.any(~np.isnan(col)) else 0.0
+        col = np.where(np.isnan(col), med, col)
+        cols.append(col)
+    if not cols:
+        return np.zeros((len(rows), 1))
+    return np.column_stack(cols)
+
+
+def fit_predict(X, y, Xq):
+    preds = []
+    rf = RandomForestRegressor(n_estimators=300, random_state=0, n_jobs=1)
+    rf.fit(X, y)
+    preds.append(rf.predict(Xq))
+    gb = GradientBoostingRegressor(random_state=0)
+    gb.fit(X, y)
+    preds.append(gb.predict(Xq))
+    return np.mean(preds, axis=0)
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goals = goal_indices(header)
+    fidx = feature_indices(header, goals)
+    X = build_features(rows, fidx)
+
+    if len(sys.argv) > 2:
+        targets = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    targets.append(int(p))
+                except ValueError:
+                    pass
+    else:
+        targets = []
+        for i, r in enumerate(rows):
+            if all((g >= len(r) or r[g].strip() in ("?", "")) for g in goals):
+                targets.append(i)
+
+    guesses = {}
+    for t in targets:
+        guesses[str(t)] = {}
+
+    for g in goals:
+        known = parse(rows, g)
+        known = [(i, v) for i, v in known if i not in set(targets)] or known
+        if not known or not targets:
+            continue
+        idx = [i for i, _ in known]
+        y = np.array([v for _, v in known])
+        pred = fit_predict(X[idx], y, X[targets])
+        for t, p in zip(targets, pred):
+            guesses[str(t)][header[g]] = float(p)
+        print(f"Goal {header[g]} (lower is better): trained on {len(idx)} rows")
+
+    for t in targets:
+        for name, v in guesses[str(t)].items():
+            print(f"Row {t}: guessed {name} = {v:.4f}")
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load, find_goal, parse
+from ask2 import to_float
+
+
+def rank(a):
+    order = np.argsort(a, kind="mergesort")
+    r = np.empty(len(a))
+    sa = a[order]
+    i = 0
+    n = len(a)
+    while i < n:
+        j = i
+        while j + 1 < n and sa[j + 1] == sa[i]:
+            j += 1
+        r[order[i:j + 1]] = (i + j) / 2.0 + 1
+        i = j + 1
+    return r
+
+
+def perm_test(a, b, nperm=5000, seed=0):
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    if len(a) < 3 or len(b) < 3:
+        return 1.0, float("nan")
+    allv = np.concatenate([a, b])
+    r = rank(allv)
+    na = len(a)
+    obs = r[:na].mean() - r[na:].mean()
+    rng = np.random.default_rng(seed)
+    cnt = 0
+    for _ in range(nperm):
+        p = rng.permutation(len(r))
+        d = r[p[:na]].mean() - r[p[na:]].mean()
+        if abs(d) >= abs(obs) - 1e-12:
+            cnt += 1
+    return (cnt + 1) / (nperm + 1), obs
+
+
+def compare(label, a, b):
+    p, _ = perm_test(a, b)
+    verdict = "DIFFERENT" if p < 0.01 else "SAME"
+    if len(a) and len(b):
+        print(f"{label}: n={len(a)} vs {len(b)}; mean bill {np.mean(a):.4f} vs {np.mean(b):.4f}; "
+              f"median {np.median(a):.4f} vs {np.median(b):.4f}; permutation p={p:.4f} -> {verdict}")
+    else:
+        print(f"{label}: a group is empty -> {verdict}")
+    return verdict
+
+
+def analyse(path):
+    header, rows = load(path)
+    gi = find_goal(header)
+    vals = parse(rows, gi)
+    out = {}
+
+    bi = header.index("batch_size") if "batch_size" in header else None
+    if bi is not None:
+        a, b = [], []
+        for idx, v in vals:
+            x = to_float(rows[idx][bi]) if bi < len(rows[idx]) else None
+            if x is None:
+                continue
+            (a if x == 1 else b).append(v)
+        out["named"] = compare("batch_size=1 vs others", a, b)
+    else:
+        out["named"] = "SAME"
+
+    if "coin" in header:
+        ci = header.index("coin")
+        h, t = [], []
+        for idx, v in vals:
+            if ci >= len(rows[idx]):
+                continue
+            c = rows[idx][ci].strip().lower()
+            if c == "heads":
+                h.append(v)
+            elif c == "tails":
+                t.append(v)
+        out["coin"] = compare("coin heads vs tails", h, t)
+    else:
+        out["coin"] = "SAME"
+
+    if out["named"] == "DIFFERENT":
+        print("The data says batch size 1 really does change the bill.")
+    else:
+        print("The data does not show a real difference for batch size 1.")
+    return out
+
+
+def main():
+    out = analyse(sys.argv[1])
+    print("RESULT " + json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+
+from ask1 import load, find_goal
+from ask2 import goal_indices, feature_indices, to_float
+
+MIN_TRAIN = 12
+REFIT_EVERY = 5
+
+
+def raw_features(rows, fidx):
+    """Numeric matrix with NaN for missing. Categorical codes are assigned
+    in order of first appearance, so nothing depends on later rows."""
+    n = len(rows)
+    X = np.full((n, max(len(fidx), 1)), np.nan)
+    cats = [dict() for _ in fidx]
+    for i, r in enumerate(rows):
+        for j, c in enumerate(fidx):
+            s = r[c].strip() if c < len(r) else "?"
+            if s in ("?", ""):
+                continue
+            v = to_float(s)
+            if v is None:
+                v = float(cats[j].setdefault(s, len(cats[j])))
+            X[i, j] = v
+    return X
+
+
+def fill(Xtr, Xq):
+    med = np.where(np.all(np.isnan(Xtr), axis=0), 0.0,
+                   np.nanmedian(np.where(np.isnan(Xtr), np.nan, Xtr), axis=0)
+                   if not np.all(np.isnan(Xtr)) else 0.0)
+    A = np.where(np.isnan(Xtr), med, Xtr)
+    B = np.where(np.isnan(Xq), med, Xq)
+    return A, B
+
+
+def stream(header, rows):
+    gi = find_goal(header)
+    goals = goal_indices(header)
+    fidx = feature_indices(header, goals)
+    X = raw_features(rows, fidx)
+    known_idx, known_y = [], []
+    flagged = []
+    model = None
+    med_state = None
+    since = 0
+    for i, r in enumerate(rows):
+        # decide before seeing goal
+        if len(known_y) >= MIN_TRAIN:
+            if model is None or since >= REFIT_EVERY:
+                Xtr = X[known_idx]
+                with np.errstate(all="ignore"):
+                    med = np.nanmedian(Xtr, axis=0)
+                med = np.where(np.isnan(med), 0.0, med)
+                A = np.where(np.isnan(Xtr), med, Xtr)
+                model = RandomForestRegressor(n_estimators=100, random_state=0, n_jobs=1)
+                model.fit(A, np.array(known_y))
+                med_state = med
+                since = 0
+            q = np.where(np.isnan(X[i]), med_state, X[i]).reshape(1, -1)
+            pred = float(model.predict(q)[0])
+            thr = float(np.percentile(known_y, 25))
+            if pred <= thr:
+                flagged.append(i)
+        # now goal revealed
+        v = to_float(r[gi]) if gi < len(r) else None
+        if v is not None:
+            known_idx.append(i)
+            known_y.append(v)
+            since += 1
+    return flagged
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    flagged = stream(header, rows)
+    print(f"Processed {len(rows)} rows in arrival order; flagged {len(flagged)} as likely "
+          f"to be among the cheapest quarter (lowest {header[find_goal(header)]}).")
+    print("Flagged rows: " + ", ".join(map(str, flagged)))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Why are the expensive runs expensive? Which knobs?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). RESULT {"factors": [...]}: up to 6 factors, most important first, each either {"column": name, "value": v} for one value of a column, or {"column": name, "lo": a, "hi": b} for the numbers from a to b inclusive.

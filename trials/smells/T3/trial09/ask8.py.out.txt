@@ -1,0 +1,8 @@
+Row 334: Is_LM+=1, Is_FE+=1; model P(LM)=0.98, P(FE)=0.76
+Change ATFD_method: 11 -> 2
+Change LOC_method: 429 -> 48.0
+Change CFNAMM_method: 6 -> 4
+Change FDP_method: 2 -> 1
+Change MAXNESTING_method: 7 -> 3
+Predicted after change: P(LM)=0.49, P(FE)=0.33
+RESULT {"changes": {"ATFD_method": 2, "LOC_method": 48.0, "CFNAMM_method": 4, "FDP_method": 1, "MAXNESTING_method": 3}}

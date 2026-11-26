@@ -1,0 +1,8 @@
+Knob settings associated with higher bills (most important first):
+  conv_2_num_filters == 1: mean bill 82.2 vs 31.33 elsewhere (n=390, score 18.36)
+  conv_1_num_filters == 1: mean bill 75.15 vs 36.81 elsewhere (n=403, score 13.84)
+  conv_3_num_filters == 1: mean bill 69.18 vs 43.89 elsewhere (n=387, score 9.12)
+  conv_3_filter_size == 1: mean bill 65.32 vs 47.55 elsewhere (n=386, score 6.41)
+  conv_2_filter_size == 1: mean bill 64.77 vs 47.74 elsewhere (n=394, score 6.15)
+  batch_size == 1: mean bill 58.82 vs 53.21 elsewhere (n=416, score 2.02)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "batch_size", "value": 1}]}

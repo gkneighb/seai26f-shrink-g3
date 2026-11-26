@@ -1,0 +1,6 @@
+Comparing bills (lower is better) over 20 repeated trials:
+  picker: median bill 2.576, rank 1
+  random: median bill 6.648, rank 2
+  best: median bill 1.045, rank 0
+Picker's chosen row: 569 (bill 1.045); best row ever: 569 (bill 1.045)
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 569}

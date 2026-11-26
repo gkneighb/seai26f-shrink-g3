@@ -1,0 +1,7 @@
+rows: 356 labels used per pick: 12
+distance to heaven (lower is better), median over 20 trials
+  picker  0.084 rank 0
+  random  0.084 rank 0
+  best    0.084 rank 0
+picked row: 102 true best row: 0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 102}

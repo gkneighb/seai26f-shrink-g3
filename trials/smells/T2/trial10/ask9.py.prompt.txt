@@ -1,0 +1,761 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import sys
+
+
+def num(v):
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return None
+
+
+def ranks(vals):
+    idx = [i for i, v in enumerate(vals) if v is not None]
+    idx.sort(key=lambda i: vals[i])
+    out = [0.0] * len(vals)
+    n = max(len(idx) - 1, 1)
+    pos = 0
+    while pos < len(idx):
+        end = pos
+        while end + 1 < len(idx) and vals[idx[end + 1]] == vals[idx[pos]]:
+            end += 1
+        r = (pos + end) / 2 / n
+        for k in range(pos, end + 1):
+            out[idx[k]] = r
+        pos = end + 1
+    return out
+
+
+def load(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def score_rows(rows):
+    pos = {"LOC_method": 1, "CYCLO_method": 1, "MAXNESTING_method": 1,
+           "NOLV_method": 1, "CC_method": 1, "ATFD_method": 1,
+           "CFNAMM_method": 1, "CINT_method": 1,
+           "LAA_method": -1, "FDP_method": -1}
+    total = [0.0] * len(rows)
+    for col, sign in pos.items():
+        vals = [num(r.get(col)) for r in rows]
+        rk = ranks(vals)
+        for i, x in enumerate(rk):
+            total[i] += x if sign > 0 else (1 - x)
+    heur = [t / len(pos) for t in total]
+    scores = []
+    for i, r in enumerate(rows):
+        lab = 0.0
+        for c in ("Is_LM+", "Is_FE+"):
+            v = num(r.get(c))
+            if v:
+                lab += v
+        scores.append(10 * lab + heur[i])
+    return scores
+
+
+def main():
+    rows = load(sys.argv[1])
+    cand = list(range(len(rows)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                if p.isdigit() and int(p) < len(rows):
+                    sel.append(int(p))
+        if sel:
+            cand = sel
+    scores = score_rows(rows)
+    order = sorted(cand, key=lambda i: -scores[i])
+    top = order[:5]
+    print("Smelliest methods (row numbers, by known smell labels then size/complexity/envy metrics):")
+    for i in top:
+        r = rows[i]
+        print(f"row {i}: LM+={r.get('Is_LM+')} FE+={r.get('Is_FE+')} "
+              f"LOC={r.get('LOC_method')} CYCLO={r.get('CYCLO_method')} "
+              f"ATFD={r.get('ATFD_method')} score={scores[i]:.3f}")
+    import json
+    print("RESULT " + json.dumps({"best": top}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, num, ranks, score_rows
+
+GOALS = ["Is_LM+", "Is_FE+"]
+
+
+def to_num(v):
+    x = num(v)
+    if x is not None:
+        return x
+    if isinstance(v, str):
+        s = v.strip().lower()
+        if s == "true":
+            return 1.0
+        if s == "false":
+            return 0.0
+    return None
+
+
+def is_missing(v):
+    return v is None or str(v).strip() in ("?", "")
+
+
+def features(rows, cols):
+    mat = [[0.5] * len(cols) for _ in rows]
+    for j, c in enumerate(cols):
+        vals = [to_num(r.get(c)) for r in rows]
+        rk = ranks(vals)
+        for i, v in enumerate(vals):
+            mat[i][j] = rk[i] if v is not None else 0.5
+    return mat
+
+
+def guess(rows, k=7):
+    cols = [c for c in rows[0].keys() if c not in GOALS and c and c[-1] != "X"]
+    unknown = [i for i, r in enumerate(rows)
+               if all(is_missing(r.get(g)) for g in GOALS)]
+    known = [i for i, r in enumerate(rows)
+             if all(not is_missing(r.get(g)) and num(r.get(g)) is not None
+                    for g in GOALS)]
+    out = {}
+    if not unknown:
+        return out
+    mat = features(rows, cols)
+    scores = score_rows(rows)
+    for u in unknown:
+        if not known:
+            h = scores[u]
+            out[u] = {g: (1 if h > 0.6 else 0) for g in GOALS}
+            continue
+        d = []
+        for t in known:
+            s = 0.0
+            a, b = mat[u], mat[t]
+            for j in range(len(cols)):
+                s += (a[j] - b[j]) ** 2
+            d.append((s ** 0.5, t))
+        d.sort()
+        nn = d[:k]
+        res = {}
+        for g in GOALS:
+            wsum = 0.0
+            acc = 0.0
+            for dist, t in nn:
+                w = 1.0 / (dist + 1e-6)
+                wsum += w
+                acc += w * num(rows[t][g])
+            p = acc / wsum if wsum else 0.0
+            res[g] = 1 if p >= 0.5 else 0
+        out[u] = res
+    return out
+
+
+def main():
+    rows = load(sys.argv[1])
+    if not rows:
+        print("No data.")
+        print("RESULT " + json.dumps({"guesses": {}}))
+        return
+    g = guess(rows)
+    print("Guesses for new methods (1 = has smell):")
+    for i, res in g.items():
+        lm, fe = res["Is_LM+"], res["Is_FE+"]
+        if lm and fe:
+            verdict = "both long method and feature envy"
+        elif lm:
+            verdict = "long method"
+        elif fe:
+            verdict = "feature envy"
+        else:
+            verdict = "neither"
+        print(f"row {i}: {verdict}")
+    print("RESULT " + json.dumps({"guesses": {str(i): v for i, v in g.items()}}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+import random
+
+from ask1 import load
+from ask2 import to_num, GOALS
+
+
+def perm_p(a, b, iters=2000, seed=1):
+    if not a or not b:
+        return 1.0
+    na = len(a)
+    obs = abs(sum(a) / na - sum(b) / len(b))
+    allv = a + b
+    n = len(allv)
+    tot = sum(allv)
+    rnd = random.Random(seed)
+    hit = 0
+    for _ in range(iters):
+        rnd.shuffle(allv)
+        s = sum(allv[:na])
+        d = abs(s / na - (tot - s) / (n - na))
+        if d >= obs - 1e-12:
+            hit += 1
+    return (hit + 1) / (iters + 1)
+
+
+def compare(rows, in_group, label_a, label_b):
+    verdict = "SAME"
+    alpha = 0.05 / len(GOALS)
+    for g in GOALS:
+        a, b = [], []
+        for r in rows:
+            grp = in_group(r)
+            v = to_num(r.get(g))
+            if grp is None or v is None:
+                continue
+            (a if grp else b).append(v)
+        p = perm_p(a, b)
+        ma = sum(a) / len(a) if a else float("nan")
+        mb = sum(b) / len(b) if b else float("nan")
+        print(f"  {g}: {label_a} rate={ma:.3f} (n={len(a)}), "
+              f"{label_b} rate={mb:.3f} (n={len(b)}), p={p:.4f}")
+        if p < alpha:
+            verdict = "DIFFERENT"
+    return verdict
+
+
+def loc_group(r):
+    v = to_num(r.get("LOC_method"))
+    if v is None:
+        return None
+    return v > 50
+
+
+def coin_group(r):
+    c = str(r.get("coin", "")).strip().lower()
+    if c == "heads":
+        return True
+    if c == "tails":
+        return False
+    return None
+
+
+def main():
+    rows = load(sys.argv[1])
+    print("Is the data with the senior dev? Methods with LOC > 50 vs the rest:")
+    named = compare(rows, loc_group, "LOC>50", "LOC<=50")
+    print(f"  Verdict: {named}")
+    print("Check: coin = heads vs tails:")
+    coin = compare(rows, coin_group, "heads", "tails")
+    print(f"  Verdict: {coin}")
+    if named == "DIFFERENT":
+        print("Methods over 50 lines differ in smell rates from the others, so the data supports him.")
+    else:
+        print("No reliable difference in smell rates; the data does not back the 50-line rule.")
+    print("RESULT " + json.dumps({"named": named, "coin": coin}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+import bisect
+
+from ask1 import load, num
+
+POS = ["LOC_method", "CYCLO_method", "MAXNESTING_method", "NOLV_method",
+       "CC_method", "ATFD_method", "CFNAMM_method", "CINT_method"]
+NEG = ["LAA_method", "FDP_method"]
+COLS = POS + NEG
+GOALS = ["Is_LM+", "Is_FE+"]
+
+
+def goal_sum(r):
+    s = 0.0
+    for g in GOALS:
+        v = num(r.get(g))
+        if v:
+            s += v
+    return s
+
+
+def run(rows):
+    sorted_cols = {c: [] for c in COLS}
+    st = {c: [0.0, 0.0, 0.0, 0.0, 0.0] for c in COLS}  # sx, sy, sxx, syy, sxy
+    n_hist = 0
+    scores = []
+    flagged = []
+    for i, r in enumerate(rows):
+        pct = {}
+        for c in COLS:
+            v = num(r.get(c))
+            sl = sorted_cols[c]
+            if v is None or not sl:
+                pct[c] = 0.5
+            else:
+                lo = bisect.bisect_left(sl, v)
+                hi = bisect.bisect_right(sl, v)
+                pct[c] = (lo + hi) / 2 / len(sl)
+        # weights
+        sc = 0.0
+        for c in COLS:
+            prior = 1.0 if c in POS else -1.0
+            w = prior
+            if n_hist >= 20:
+                sx, sy, sxx, syy, sxy = st[c]
+                n = n_hist
+                vx = sxx - sx * sx / n
+                vy = syy - sy * sy / n
+                if vx > 1e-9 and vy > 1e-9:
+                    corr = (sxy - sx * sy / n) / (vx * vy) ** 0.5
+                    w = 0.5 * prior * 0.3 + corr
+            sc += w * (pct[c] - 0.5)
+        # decision
+        flag = False
+        if len(scores) >= 5:
+            srt = sorted(scores)
+            thr = srt[int(0.75 * len(srt))]
+            flag = sc >= thr
+        elif len(scores) < 5:
+            flag = False
+        if flag:
+            flagged.append(i)
+        scores.append(sc)
+        # reveal goals, update
+        y = goal_sum(r)
+        for c in COLS:
+            v = num(r.get(c))
+            if v is None:
+                x = 0.5
+            else:
+                x = pct[c]
+                bisect.insort(sorted_cols[c], v)
+            s = st[c]
+            s[0] += x
+            s[1] += y
+            s[2] += x * x
+            s[3] += y * y
+            s[4] += x * y
+        n_hist += 1
+    return flagged
+
+
+def main():
+    rows = load(sys.argv[1])
+    flagged = run(rows)
+    print(f"Flagged {len(flagged)} of {len(rows)} arriving methods as likely worst offenders "
+          f"(long method / feature envy), judged only from earlier rows:")
+    print(", ".join(str(i) for i in flagged))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+from ask1 import load
+from ask2 import to_num, GOALS
+
+
+def smelly(r):
+    vals = [to_num(r.get(g)) for g in GOALS]
+    if all(v is None for v in vals):
+        return None
+    return 1 if any(v for v in vals if v) else 0
+
+
+def best_for_col(xs, ys, base):
+    uniq = sorted(set(xs))
+    if len(uniq) < 2:
+        return None
+    if len(uniq) > 40:
+        cuts = sorted(set(uniq[int(i * (len(uniq) - 1) / 39)] for i in range(40)))
+    else:
+        cuts = uniq
+    cands = []
+    if len(uniq) <= 3:
+        for v in uniq:
+            cands.append((v, v))
+    for t in cuts:
+        cands.append((t, uniq[-1]))
+        cands.append((uniq[0], t))
+    best = None
+    for lo, hi in cands:
+        n = k = 0
+        for x, y in zip(xs, ys):
+            if lo <= x <= hi:
+                n += 1
+                k += y
+        if n < 5 or n == len(xs):
+            continue
+        p = k / n
+        if p <= base:
+            continue
+        sc = (p - base) * (n ** 0.5)
+        if best is None or sc > best[0]:
+            best = (sc, lo, hi, p, n)
+    return best
+
+
+def analyze(rows):
+    lab = [smelly(r) for r in rows]
+    idx = [i for i, l in enumerate(lab) if l is not None]
+    if not idx:
+        return []
+    base = sum(lab[i] for i in idx) / len(idx)
+    cols = [c for c in rows[0].keys()
+            if c and c not in GOALS and c[-1] not in "X+-" and c[0].isupper()]
+    res = []
+    for c in cols:
+        xs, ys = [], []
+        for i in idx:
+            v = to_num(rows[i].get(c))
+            if v is not None:
+                xs.append(v)
+                ys.append(lab[i])
+        if not xs:
+            continue
+        b = best_for_col(xs, ys, base)
+        if b:
+            res.append((b[0], c, b[1], b[2], b[3], b[4]))
+    res.sort(key=lambda t: -t[0])
+    return res[:6], base
+
+
+def fmt(x):
+    return int(x) if x == int(x) else x
+
+
+def main():
+    rows = load(sys.argv[1])
+    if not rows:
+        print("No data.")
+        print("RESULT " + json.dumps({"factors": []}))
+        return
+    out = analyze(rows)
+    if not out:
+        print("No labelled data.")
+        print("RESULT " + json.dumps({"factors": []}))
+        return
+    top, base = out
+    print(f"Base rate of smelly methods (long method or feature envy): {base:.3f}")
+    print("Metric ranges most associated with smelly methods:")
+    factors = []
+    for sc, c, lo, hi, p, n in top:
+        print(f"  {c} in [{fmt(lo)}, {fmt(hi)}]: smell rate {p:.3f} over {n} methods")
+        if lo == hi:
+            factors.append({"column": c, "value": fmt(lo)})
+        else:
+            factors.append({"column": c, "lo": fmt(lo), "hi": fmt(hi)})
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+
+from ask1 import load, num, ranks, score_rows
+from ask4 import POS, NEG, GOALS
+
+
+def explain(rows, a, b):
+    scores = score_rows(rows)
+    better = "a" if scores[a] >= scores[b] else "b"
+    hi, lo = (a, b) if better == "a" else (b, a)
+    items = []
+    for c in POS + NEG:
+        if c not in rows[0]:
+            continue
+        rk = ranks([num(r.get(c)) for r in rows])
+        sign = 1 if c in POS else -1
+        contrib = sign * (rk[hi] - rk[lo])
+        if rows[a].get(c) != rows[b].get(c):
+            items.append((abs(contrib), contrib, c))
+    items.sort(key=lambda t: -t[0])
+    reasons = []
+    for g in GOALS:
+        if g in rows[0] and rows[a].get(g) != rows[b].get(g):
+            reasons.append(g)
+    for mag, contrib, c in items[:5]:
+        reasons.append(c)
+    return better, scores, reasons, items
+
+
+def main():
+    rows = load(sys.argv[1])
+    a, b = int(sys.argv[2]), int(sys.argv[3])
+    better, scores, reasons, items = explain(rows, a, b)
+    win = a if better == "a" else b
+    print(f"Row {win} is the smellier method (row a={a}: score {scores[a]:.3f}, "
+          f"row b={b}: score {scores[b]:.3f}).")
+    print("What the author can act on (columns where the two methods differ):")
+    for c in reasons:
+        print(f"  {c}: row {a} = {rows[a].get(c)}, row {b} = {rows[b].get(c)}")
+    print("Reduce size, complexity, nesting, local variables and foreign-data access "
+          "to lower the smell score.")
+    out = {"better": better,
+           "reasons": [{"column": c, "a": rows[a].get(c), "b": rows[b].get(c)}
+                       for c in reasons]}
+    print("RESULT " + json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask7.py ---
+import sys
+import json
+
+from ask1 import load, num, ranks
+
+
+LM_COLS = [("LOC_method", 1), ("CYCLO_method", 1), ("MAXNESTING_method", 1),
+           ("NOLV_method", 1), ("CC_method", 1)]
+FE_COLS = [("ATFD_method", 1), ("CFNAMM_method", 1), ("CINT_method", 1),
+           ("LAA_method", -1), ("FDP_method", -1)]
+
+
+def sub_score(rows, spec):
+    tot = [0.0] * len(rows)
+    used = 0
+    for c, sign in spec:
+        if c not in rows[0]:
+            continue
+        rk = ranks([num(r.get(c)) for r in rows])
+        used += 1
+        for i, x in enumerate(rk):
+            tot[i] += x if sign > 0 else 1 - x
+    return [t / max(used, 1) for t in tot]
+
+
+def heuristic(rows):
+    # Uses only metric columns, never the goal columns.
+    lm = sub_score(rows, LM_COLS)
+    fe = sub_score(rows, FE_COLS)
+    return [0.5 * (a + b) / 2 + 0.5 * max(a, b) for a, b in zip(lm, fe)]
+
+
+def pick(rows, cand, k=12):
+    s = heuristic(rows)
+    return sorted(cand, key=lambda i: -s[i])[:k], s
+
+
+def main():
+    rows = load(sys.argv[1])
+    cand = list(range(len(rows)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                if p.isdigit() and int(p) < len(rows):
+                    sel.append(int(p))
+        if sel:
+            cand = sel
+    if not rows:
+        print("No data.")
+        print("RESULT " + json.dumps({"labelled": [], "picks": []}))
+        return
+    picks, s = pick(rows, cand)
+    print("Twelve methods to deep-review (ranked from size/complexity/nesting and "
+          "foreign-data-access metrics; no goal labels were looked at):")
+    for i in picks:
+        r = rows[i]
+        print(f"row {i}: LOC={r.get('LOC_method')} CYCLO={r.get('CYCLO_method')} "
+              f"ATFD={r.get('ATFD_method')} score={s[i]:.3f}")
+    print("RESULT " + json.dumps({"labelled": [], "picks": picks}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask8.py ---
+import sys
+import json
+
+from ask1 import load
+from ask2 import to_num, GOALS
+
+
+def feat_cols(rows):
+    return [c for c in rows[0].keys()
+            if c and c not in GOALS and c[-1] not in "X+-" and c[0].isupper()]
+
+
+def gini(k, n):
+    if n == 0:
+        return 0.0
+    p = k / n
+    return 2 * p * (1 - p)
+
+
+def build(X, y, idx, cols, depth, maxd=5, minleaf=5):
+    n = len(idx)
+    k = sum(y[i] for i in idx)
+    node = {"p": k / n if n else 0.0}
+    if depth >= maxd or n < 2 * minleaf or k == 0 or k == n:
+        return node
+    best = None
+    base = gini(k, n)
+    for c in cols:
+        vals = sorted(set(X[i][c] for i in idx if X[i][c] is not None))
+        if len(vals) < 2:
+            continue
+        if len(vals) > 20:
+            vals = sorted(set(vals[int(j * (len(vals) - 1) / 19)] for j in range(20)))
+        for t in vals[:-1]:
+            ln = lk = 0
+            for i in idx:
+                v = X[i][c]
+                if v is not None and v <= t:
+                    ln += 1
+                    lk += y[i]
+            rn, rk = n - ln, k - lk
+            if ln < minleaf or rn < minleaf:
+                continue
+            gain = base - (ln * gini(lk, ln) + rn * gini(rk, rn)) / n
+            if best is None or gain > best[0]:
+                best = (gain, c, t)
+    if best is None or best[0] <= 1e-9:
+        return node
+    _, c, t = best
+    L = [i for i in idx if X[i][c] is not None and X[i][c] <= t]
+    R = [i for i in idx if not (X[i][c] is not None and X[i][c] <= t)]
+    node.update({"c": c, "t": t,
+                 "l": build(X, y, L, cols, depth + 1, maxd, minleaf),
+                 "r": build(X, y, R, cols, depth + 1, maxd, minleaf)})
+    return node
+
+
+def predict(node, x):
+    while "c" in node:
+        v = x.get(node["c"])
+        node = node["l"] if (v is not None and v <= node["t"]) else node["r"]
+    return node["p"]
+
+
+def used_cols(node, s):
+    if "c" in node:
+        s.add(node["c"])
+        used_cols(node["l"], s)
+        used_cols(node["r"], s)
+    return s
+
+
+def probs(trees, x):
+    return [predict(t, x) for t in trees]
+
+
+def main():
+    rows = load(sys.argv[1])
+    row = int(sys.argv[2])
+    cols = feat_cols(rows)
+    X = [{c: to_num(r.get(c)) for c in cols} for r in rows]
+    trees = []
+    for g in GOALS:
+        y = []
+        idx = []
+        for i, r in enumerate(rows):
+            v = to_num(r.get(g))
+            y.append(v if v is not None else 0)
+            if v is not None:
+                idx.append(i)
+        trees.append(build(X, y, idx, cols, 0) if idx else {"p": 0.0})
+    x = X[row]
+    cur = probs(trees, x)
+    thr = min(0.5, max(cur))
+    print(f"Row {row}: current estimated smell probabilities "
+          f"LM={cur[0]:.2f}, FE={cur[1]:.2f}")
+
+    def ok(xx):
+        return all(p < thr for p in probs(trees, xx))
+
+    used = set()
+    for t in trees:
+        used_cols(t, used)
+    used = sorted(used)
+    rng = {}
+    cand = {}
+    for c in used:
+        vals = sorted(set(v[c] for v in X if v[c] is not None))
+        if not vals:
+            continue
+        rng[c] = (vals[-1] - vals[0]) or 1.0
+        if len(vals) > 25:
+            vals = sorted(set(vals[int(j * (len(vals) - 1) / 24)] for j in range(25)))
+        cand[c] = [v for v in vals if x[c] is None or v != x[c]]
+    best = None
+    if cur[0] >= thr and cur[1] >= thr or max(cur) >= thr or True:
+        for c in cand:
+            for v in cand[c]:
+                xx = dict(x)
+                xx[c] = v
+                if ok(xx):
+                    cost = abs(v - (x[c] if x[c] is not None else 0)) / rng[c]
+                    if best is None or cost < best[0]:
+                        best = (cost, {c: v})
+        if best is None:
+            cl = list(cand)
+            for a in range(len(cl)):
+                for b in range(a + 1, len(cl)):
+                    for va in cand[cl[a]]:
+                        for vb in cand[cl[b]]:
+                            xx = dict(x)
+                            xx[cl[a]] = va
+                            xx[cl[b]] = vb
+                            if ok(xx):
+                                cost = sum(abs(v - (x[c] or 0)) / rng[c]
+                                           for c, v in ((cl[a], va), (cl[b], vb)))
+                                if best is None or cost < best[0]:
+                                    best = (cost, {cl[a]: va, cl[b]: vb})
+    changes = {}
+    if best:
+        for c, v in best[1].items():
+            changes[c] = int(v) if v == int(v) else v
+        print("Smallest change that un-flags it (both Is_LM+ and Is_FE+ -> 0):")
+        for c, v in changes.items():
+            print(f"  {c}: {rows[row].get(c)} -> {v}")
+    else:
+        print("No small change found in the metrics that un-flags this method.")
+    print("RESULT " + json.dumps({"changes": changes}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Which methods look nothing like the rest of the codebase? Generated code, maybe?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). RESULT {"strange": [the 5 strangest row numbers, strangest first]}.

@@ -1,0 +1,7 @@
+Top 5 smelliest methods (row numbers, 0-based), ranked by model score:
+row 0: score=1.000 known_smell_count=2
+row 2: score=1.000 known_smell_count=2
+row 4: score=1.000 known_smell_count=2
+row 11: score=1.000 known_smell_count=2
+row 17: score=1.000 known_smell_count=2
+RESULT {"best": [0, 2, 4, 11, 17]}

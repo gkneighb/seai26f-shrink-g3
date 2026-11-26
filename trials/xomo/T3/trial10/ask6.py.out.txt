@@ -1,0 +1,11 @@
+Plan A is recommended over plan B.
+Overall normalised goal score (0 best, 1 worst): A=0.082, B=0.317
+Outcome reasons (effort, months, defects, risks; lower is better):
+- EFFORT-: plan A is better (437.3 for A vs 797.57 for B)
+- MONTHS-: plan A is better (19.857 for A vs 20.434 for B)
+- RISKS-: plan A is better (1.072 for A vs 4.558 for B)
+Plan settings that help explain the difference:
+- SCED: A has 2.999, B has 1.181; across the data this setting is associated with better overall outcomes for the plan that chose it
+- TIME: A has 3.19, B has 5.793; across the data this setting is associated with better overall outcomes for the plan that chose it
+- LTEx: A has 3.536, B has 2.982; across the data this setting is associated with better overall outcomes for the plan that chose it
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "797.57"}, {"column": "MONTHS-", "a": "19.857", "b": "20.434"}, {"column": "RISKS-", "a": "1.072", "b": "4.558"}, {"column": "SCED", "a": "2.999", "b": "1.181"}, {"column": "TIME", "a": "3.19", "b": "5.793"}, {"column": "LTEx", "a": "3.536", "b": "2.982"}]}

@@ -1,0 +1,15 @@
+Comparing plan A (row 112) with plan B (row 317) on combined effort, months, defects and risk
+(score 0 = best on all four, 1 = worst on all):
+  A score 0.105, B score 0.389
+  EFFORT-: A=437.3, B=1287.125
+  MONTHS-: A=19.857, B=27.278
+  DEFECTS-: A=4912.834, B=10680.94
+  RISKS-: A=1.072, B=1.072
+Plan A is the better plan.
+Reasons favouring plan A (inputs where its setting predicts a better outcome):
+  KLOC: A=76.767, B=121.261
+  TIME: A=3.19, B=4.793
+  LTEx: A=3.536, B=2.134
+  SCED: A=2.999, B=2.002
+  RESL: A=2.815, B=1.019
+RESULT {"better": "a", "reasons": [{"column": "KLOC", "a": "76.767", "b": "121.261"}, {"column": "TIME", "a": "3.19", "b": "4.793"}, {"column": "LTEx", "a": "3.536", "b": "2.134"}, {"column": "SCED", "a": "2.999", "b": "2.002"}, {"column": "RESL", "a": "2.815", "b": "1.019"}]}

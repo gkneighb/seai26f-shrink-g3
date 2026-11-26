@@ -1,0 +1,8 @@
+Plans whose recorded effort, months, defects and risk look least consistent
+with their inputs (random forest, cross-validated; larger score = stranger):
+  row 130: strangeness 328853014270348.69
+  row 347: strangeness 328853014270348.69
+  row 289: strangeness 328853014270348.12
+  row 778: strangeness 310477480226626.25
+  row 115: strangeness 242856873469054.47
+RESULT {"strange": [130, 347, 289, 778, 115]}

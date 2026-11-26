@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (robust regression residuals):
+row 361: bill 1.091040611 is lower than expected by 127.3 (8.1 robust sigmas)
+row 212: bill 14.74821782 is lower than expected by 109.3 (6.9 robust sigmas)
+row 53: bill 124.2262843 is higher than expected by 101 (6.4 robust sigmas)
+row 419: bill 8.409592867 is lower than expected by 85.24 (5.4 robust sigmas)
+row 732: bill 32.52844572 is lower than expected by 74.84 (4.7 robust sigmas)
+RESULT {"strange": [361, 212, 53, 419, 732]}

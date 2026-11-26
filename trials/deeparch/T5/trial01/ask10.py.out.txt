@@ -1,0 +1,6 @@
+rows: 800 budget: 12 repeats: 20
+picker  median bill 2.8426  (rank 1)
+random  median bill 1.2656  (rank 1)
+best    bill        1.0452  (rank 0)
+picked row 76 with bill 2.8426; true best row 573
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 76}

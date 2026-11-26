@@ -1,0 +1,7 @@
+Smelliest methods (row, smell labels, heuristic score):
+row 266  labels=2  heuristic=7.857
+row 120  labels=2  heuristic=7.780
+row 0  labels=2  heuristic=7.739
+row 71  labels=2  heuristic=7.731
+row 61  labels=2  heuristic=7.627
+RESULT {"best": [266, 120, 0, 71, 61]}

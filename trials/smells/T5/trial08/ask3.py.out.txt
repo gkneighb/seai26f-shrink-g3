@@ -1,0 +1,5 @@
+LOC>50: n=146 mean smell score (LM+ + FE+) = 1.459
+LOC<=50: n=210 mean smell score = 0.133
+Long vs short methods: DIFFERENT
+Coin check heads n=172 (0.657) vs tails n=184 (0.696): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

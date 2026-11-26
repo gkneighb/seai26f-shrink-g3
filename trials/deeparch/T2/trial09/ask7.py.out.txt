@@ -1,0 +1,15 @@
+Looked at the bills of 12 rows; modelled the rest by nearest similar configs.
+Recommended runs (cheapest expected first):
+  row 393: bill 12.88 (actual)
+  row 772: bill 22.5 (predicted)
+  row 202: bill 22.51 (predicted)
+  row 756: bill 23.34 (predicted)
+  row 494: bill 23.72 (predicted)
+  row 374: bill 23.73 (predicted)
+  row 276: bill 23.79 (predicted)
+  row 246: bill 23.79 (predicted)
+  row 2: bill 23.81 (predicted)
+  row 754: bill 23.81 (predicted)
+  row 214: bill 23.83 (predicted)
+  row 685: bill 24.14 (predicted)
+RESULT {"labelled": [630, 412, 233, 306, 534, 70, 758, 23, 66, 489, 631, 393], "picks": [393, 772, 202, 756, 494, 374, 276, 246, 2, 754, 214, 685]}

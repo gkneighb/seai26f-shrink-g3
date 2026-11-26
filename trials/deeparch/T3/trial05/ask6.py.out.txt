@@ -1,0 +1,7 @@
+Row 573 bill: 1.045173168; row 326 bill: 47.08800507
+Launch row 573 (option 'a'): lower expected training bill.
+Settings that drive the difference (model-estimated effect on the bill):
+  conv_1_num_filters: a=0 vs b=1 (estimated effect +37.82)
+  batch_size: a=0 vs b=1 (estimated effect +6.676)
+  conv_3_filter_size: a=0 vs b=1 (estimated effect +0.8294)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

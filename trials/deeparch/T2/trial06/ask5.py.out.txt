@@ -1,0 +1,9 @@
+Overall mean bill: 55.4127
+Settings most associated with expensive runs (higher bill):
+conv_2_num_filters = 1: n=381, mean bill=81.3866, t=22.47
+conv_1_num_filters = 1: n=405, mean bill=74.0422, t=15.64
+conv_3_num_filters = 1: n=389, mean bill=67.0875, t=8.51
+conv_3_filter_size = 1: n=387, mean bill=65.7314, t=7.38
+conv_2_filter_size = 1: n=386, mean bill=65.2419, t=6.98
+log_beta_2 = 0: n=403, mean bill=57.4461, t=1.48
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_2", "value": 0}]}

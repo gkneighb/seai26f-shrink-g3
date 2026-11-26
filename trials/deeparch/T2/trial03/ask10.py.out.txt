@@ -1,0 +1,5 @@
+Picker (looked at 12 rows): chose row 651, bill 2.50743
+Random 12 rows: cheapest is row 366, bill 1.09104
+Cheapest config in the data: row 577, bill 1.04517
+The random sample beat the picker.
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 651}

@@ -1,0 +1,5 @@
+Row 145: RISKS- = 5.898, model estimate 5.90; riskiest-quarter threshold (75th percentile) = 4.56
+Smallest change found to leave the riskiest quarter:
+  SCED: 1.214 -> 2.0134999999999996
+Predicted RISKS- after change: 2.41 (threshold 4.56)
+RESULT {"changes": {"SCED": 2.0134999999999996}}

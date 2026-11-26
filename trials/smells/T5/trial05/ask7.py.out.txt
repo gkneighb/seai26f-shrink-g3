@@ -1,0 +1,14 @@
+Twelve methods to deep-review (heuristic, no goals inspected):
+row 121 score 1.111
+row 14 score 1.109
+row 209 score 1.106
+row 65 score 1.100
+row 92 score 1.090
+row 267 score 1.088
+row 0 score 1.078
+row 10 score 1.076
+row 158 score 1.071
+row 220 score 1.064
+row 223 score 1.057
+row 265 score 1.056
+RESULT {"labelled": [], "picks": [121, 14, 209, 65, 92, 267, 0, 10, 158, 220, 223, 265]}

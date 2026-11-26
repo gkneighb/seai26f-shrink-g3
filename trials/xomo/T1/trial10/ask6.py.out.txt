@@ -1,0 +1,7 @@
+Comparing plan A (row 110) with plan B (row 535)
+Normalised loss over goals (0 best, 1 worst): A=0.082 B=0.317
+Plan A is recommended.
+- EFFORT- (lower is better): A=437.3, B=797.57
+- MONTHS- (lower is better): A=19.857, B=20.434
+- RISKS- (lower is better): A=1.072, B=4.558
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "797.57"}, {"column": "MONTHS-", "a": "19.857", "b": "20.434"}, {"column": "RISKS-", "a": "1.072", "b": "4.558"}]}

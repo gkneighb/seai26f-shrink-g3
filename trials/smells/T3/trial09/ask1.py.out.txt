@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, number of smells flagged, heuristic score):
+row 73: smells=2 heuristic=1.796
+row 31: smells=2 heuristic=0.864
+row 270: smells=2 heuristic=0.822
+row 312: smells=2 heuristic=0.810
+row 119: smells=2 heuristic=0.757
+RESULT {"best": [73, 31, 270, 312, 119]}

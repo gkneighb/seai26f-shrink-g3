@@ -1,0 +1,5 @@
+Row 182: actual bill 170.6282685, model estimate 167.1, typical (median) 47.07
+Change conv_1_num_filters: 1 -> 0
+Change conv_2_num_filters: 1 -> 0
+Estimated bill after change: 33.83 (typical 47.07)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

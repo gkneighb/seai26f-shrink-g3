@@ -1,0 +1,10 @@
+LOC_method > 50 (n=140) vs LOC_method <= 50 (n=216)
+  Is_LM+ rate: 0.886 vs 0.000 -> DIFFERENT
+  Is_FE+ rate: 0.536 vs 0.144 -> DIFFERENT
+  combined distance to heaven -> DIFFERENT
+coin=heads (n=175) vs coin=tails (n=181)
+  Is_LM+ rate: 0.320 vs 0.376 -> SAME
+  Is_FE+ rate: 0.274 vs 0.320 -> SAME
+  combined distance to heaven -> SAME
+The data backs the senior dev: long methods differ in smell rates.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

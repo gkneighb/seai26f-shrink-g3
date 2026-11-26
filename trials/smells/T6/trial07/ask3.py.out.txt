@@ -1,0 +1,11 @@
+LOC_method > 50 vs <= 50: >50 n=146 vs <=50 n=210
+  Is_LM+ mean: 0.897 vs 0.000
+  Is_FE+ mean: 0.623 vs 0.124
+  distance-to-heaven mean (lower = smellier): 0.295 vs 0.749
+  verdict: DIFFERENT
+coin check: heads n=171 vs tails n=185
+  Is_LM+ mean: 0.374 vs 0.362
+  Is_FE+ mean: 0.298 vs 0.357
+  distance-to-heaven mean (lower = smellier): 0.569 vs 0.557
+  verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

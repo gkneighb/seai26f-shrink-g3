@@ -1,0 +1,6 @@
+Distance to heaven over all goals (0 is best), 20 trials each:
+picker (<=12 rows labelled): mean 0.228, pick row 76 (0.294)
+random 12 rows, best of them: mean 0.247
+true best row 499: 0.09
+Ranks (0 best, ties share): {'best': 0, 'picker': 1, 'random': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 76}

@@ -1,0 +1,7 @@
+SCED median = 1.9994999999999998
+Relaxed (SCED > median): n=400, mean risk=1.504, median=1.072
+Others: n=400, mean risk=4.597, median=4.558
+Permutation p=0.0002, Cliff's delta=-1.000
+The relaxed plans really differ: they carry less risk.
+Coin check: heads n=384, tails n=416, p=0.7676, delta=-0.012 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

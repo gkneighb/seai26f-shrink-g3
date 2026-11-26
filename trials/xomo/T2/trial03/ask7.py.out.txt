@@ -1,0 +1,16 @@
+Looked at the goals of 12 plans (rows 0, 311, 337, 379, 724, 125, 126, 552, 729, 27, 758, 655): a spread of dissimilar plans first, then plans most similar to the best ones found so far.
+Remaining plans were ranked by predicted closeness to the ideal (distance-weighted average of the 3 most similar looked-at plans).
+Recommended twelve for full review, best first:
+row 27: distance 0.2950 (known)
+row 126: distance 0.3180 (known)
+row 557: distance 0.3261 (predicted)
+row 619: distance 0.3268 (predicted)
+row 325: distance 0.3271 (predicted)
+row 44: distance 0.3279 (predicted)
+row 279: distance 0.3281 (predicted)
+row 511: distance 0.3282 (predicted)
+row 48: distance 0.3289 (predicted)
+row 204: distance 0.3299 (predicted)
+row 464: distance 0.3310 (predicted)
+row 528: distance 0.3312 (predicted)
+RESULT {"labelled": [0, 311, 337, 379, 724, 125, 126, 552, 729, 27, 758, 655], "picks": [27, 126, 557, 619, 325, 44, 279, 511, 48, 204, 464, 528]}

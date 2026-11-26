@@ -1,0 +1,8 @@
+Rows whose goal values (effort, months, defects, risks) fit their plan inputs worst,
+judged by comparing each plan with its most similar plans:
+row 137: score 39.35, goal deviations (z) {'EFFORT-': 2.71, 'MONTHS-': 1.56, 'DEFECTS-': 4.74, 'RISKS-': 2.68}
+row 639: score 19.86, goal deviations (z) {'EFFORT-': -2.16, 'MONTHS-': -3.4, 'DEFECTS-': 0.2, 'RISKS-': 1.9}
+row 99: score 19.25, goal deviations (z) {'EFFORT-': -3.26, 'MONTHS-': -2.63, 'DEFECTS-': -0.58, 'RISKS-': -1.16}
+row 747: score 18.87, goal deviations (z) {'EFFORT-': 2.57, 'MONTHS-': 3.19, 'DEFECTS-': 0.15, 'RISKS-': -1.43}
+row 594: score 18.39, goal deviations (z) {'EFFORT-': -1.21, 'MONTHS-': 1.05, 'DEFECTS-': -2.0, 'RISKS-': -3.44}
+RESULT {"strange": [137, 639, 99, 747, 594]}

@@ -1,0 +1,108 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [r for r in rows[1:] if r]
+    return header, data
+
+
+def goal_columns(header):
+    # goals: trailing '-' (minimise) or '+' (maximise); skip ignored columns ending in 'X'
+    goals = []
+    for i, h in enumerate(header):
+        if h.endswith("-"):
+            goals.append((i, -1))
+        elif h.endswith("+"):
+            goals.append((i, 1))
+    return goals
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def score_rows(header, data, candidates):
+    goals = goal_columns(header)
+    vals = {}
+    for r in candidates:
+        row = data[r]
+        vals[r] = [to_num(row[i]) if i < len(row) else None for i, _ in goals]
+    norm = []
+    for k, (i, sign) in enumerate(goals):
+        col = [vals[r][k] for r in candidates if vals[r][k] is not None]
+        lo, hi = (min(col), max(col)) if col else (0.0, 1.0)
+        norm.append((lo, hi))
+    scores = {}
+    for r in candidates:
+        tot = 0.0
+        for k, (i, sign) in enumerate(goals):
+            v = vals[r][k]
+            lo, hi = norm[k]
+            if v is None:
+                d = 1.0
+            else:
+                x = (v - lo) / (hi - lo) if hi > lo else 0.0
+                d = x if sign < 0 else 1 - x
+            tot += d * d
+        scores[r] = (tot / max(len(goals), 1)) ** 0.5
+    return scores, vals, goals
+
+
+def main():
+    path = sys.argv[1]
+    header, data = load(path)
+    if len(sys.argv) > 2:
+        cands = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    n = int(p)
+                except ValueError:
+                    continue
+                if 0 <= n < len(data):
+                    cands.append(n)
+    else:
+        cands = list(range(len(data)))
+    if not cands:
+        cands = list(range(len(data)))
+    scores, vals, goals = score_rows(header, data, cands)
+    ranked = sorted(cands, key=lambda r: (scores[r], r))
+    best = ranked[:5]
+    print("Best plans (lowest normalised distance to ideal on effort, months, defects, risks):")
+    for r in best:
+        parts = ", ".join(
+            f"{header[i]}={vals[r][k]}" for k, (i, _) in enumerate(goals)
+        )
+        print(f"row {r}: score={scores[r]:.4f}  {parts}")
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Here's a plan nobody has costed yet. Guess its effort, months, defects and risk before I send it to the estimators."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

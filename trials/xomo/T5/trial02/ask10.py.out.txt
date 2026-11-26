@@ -1,0 +1,8 @@
+rows in pool: 800, budget: 12, trials: 20
+distance to heaven (lower is better), mean over trials:
+  picker (acquire, <=12 labels): 0.2026
+  random 12 rows, best of them : 0.2254
+  best row in whole set        : 0.0911
+ranks (0 best, ties share): {'best': 0, 'picker': 1, 'random': 1}
+picked row: 511
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 511}

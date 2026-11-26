@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (robust distance from the median across all metrics; goal labels not used):
+row 160: strangeness=110.04; most unusual metrics: Number_private_visibility_methods, Number_not_abstract_not_final_methods, Num_not_final_not_static_attributes
+row 256: strangeness=106.94; most unusual metrics: CYCLO_method, Num_static_attributes, Num_final_attributes
+row 334: strangeness=92.04; most unusual metrics: Num_static_attributes, CYCLO_method, Number_private_visibility_methods
+row 194: strangeness=91.64; most unusual metrics: Num_static_attributes, Num_final_attributes, Number_private_visibility_methods
+row 197: strangeness=87.78; most unusual metrics: Num_static_attributes, Num_final_attributes, Number_private_visibility_methods
+Very large, flat or oddly uniform metric profiles can hint at generated code, but this is only a statistical hint; review these methods manually.
+RESULT {"strange": [160, 256, 334, 194, 197]}

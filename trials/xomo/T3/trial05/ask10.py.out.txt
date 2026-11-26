@@ -1,0 +1,6 @@
+800 rows; score = mean of normalised goals (0 best, 1 worst)
+picker: looked at rows [30, 64, 120, 137, 140, 175, 200, 243, 261, 384, 582, 782]; chose row 582, score 0.1297
+random: 12 random rows [10, 127, 165, 198, 276, 305, 377, 382, 426, 446, 579, 750]; best row 446, score 0.1788
+best in whole set: row 505, score 0.0746
+ranks (0 best, ties share): {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 582}

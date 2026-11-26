@@ -1,0 +1,7 @@
+Bill (Aws-theano-, lower is better): batch_size == 1 vs other
+  batch_size=1: n=412 mean=57.8329 median=46.3710
+  others:       n=388 mean=51.5482 median=46.8411
+  permutation p=0.0270, rank-test p=0.0882
+The data does not show a real difference for batch size 1; any gap is noise.
+Check, coin heads vs tails: n=381/419 mean 52.1887 vs 57.1455 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

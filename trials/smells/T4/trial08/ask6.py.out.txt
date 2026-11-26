@@ -1,0 +1,11 @@
+Row 53 is the smellier method (row 53 vs row 275).
+  row 53: known smell labels=2, estimated smell score=1.50
+  row 275: known smell labels=0, estimated smell score=0.00
+What drives the difference (metrics to act on):
+  NOAV_method: row 53=33, row 275=1; smell rate 0.03 when in [0, 11] vs 0.92 outside
+  CYCLO_method: row 53=50, row 275=2; smell rate 0.06 when in [1, 4.7] vs 0.93 outside
+  LOC_method: row 53=244, row 275=5; smell rate 0.08 when in [1, 31.7] vs 0.90 outside
+  MAXNESTING_method: row 53=8, row 275=2; smell rate 0.08 when in [1, 2] vs 0.87 outside
+  NOLV_method: row 53=32, row 275=0; smell rate 0.10 when in [0, 5] vs 0.89 outside
+To reduce smell, bring these metrics (size, complexity, foreign data access) toward the values of the less smelly method, e.g. by extracting methods.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "33", "b": "1"}, {"column": "CYCLO_method", "a": "50", "b": "2"}, {"column": "LOC_method", "a": "244", "b": "5"}, {"column": "MAXNESTING_method", "a": "8", "b": "2"}, {"column": "NOLV_method", "a": "32", "b": "0"}]}

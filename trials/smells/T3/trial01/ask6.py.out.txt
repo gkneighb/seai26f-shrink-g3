@@ -1,0 +1,12 @@
+Row a = 66, row b = 28
+Row a goals: Is_LM+=1, Is_FE+=1
+Row b goals: Is_LM+=0, Is_FE+=0
+Row a is more smelly (better for finding smells), based on actual smell labels.
+Model scores: a=2.000 b=0.000
+Main differing factors the author can act on:
+- CYCLO_method: a=25, b=1 (higher in a; importance 0.560)
+- ATFD_method: a=10, b=0 (higher in a; importance 0.305)
+- LOC_method: a=235, b=5 (higher in a; importance 0.072)
+- LAA_method: a=0, b=1 (higher in b; importance 0.032)
+- NOLV_method: a=24, b=1 (higher in a; importance 0.003)
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "25", "b": "1"}, {"column": "ATFD_method", "a": "10", "b": "0"}, {"column": "LOC_method", "a": "235", "b": "5"}, {"column": "LAA_method", "a": "0", "b": "1"}, {"column": "NOLV_method", "a": "24", "b": "1"}]}

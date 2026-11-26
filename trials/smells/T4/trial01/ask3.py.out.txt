@@ -1,0 +1,9 @@
+Rows with LOC_method > 50 vs the rest:
+  Is_LM+: >50 lines n=140 rate=0.9; others n=216 rate=0.0; p=0.0002
+  Is_FE+: >50 lines n=140 rate=0.6; others n=216 rate=0.13425925925925927; p=0.0002
+Verdict: the groups differ, the data backs the senior dev
+Check, coin heads vs tails:
+  Is_LM+: heads n=186 rate=0.3387096774193548; tails n=170 rate=0.37058823529411766; p=0.5763
+  Is_FE+: heads n=186 rate=0.3118279569892473; tails n=170 rate=0.3235294117647059; p=0.8138
+Coin verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

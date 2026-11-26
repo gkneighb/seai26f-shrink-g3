@@ -1,0 +1,10 @@
+Row 9 is the stronger smell candidate compared with row 306.
+  Is_LM+: row 9=1, row 306=0
+  Is_FE+: row 9=1, row 306=0
+What the author can act on (metrics where the two methods differ most):
+  CINT_method: row 9=25, row 306=0
+  FDP_method: row 9=7, row 306=0
+  FANOUT_method: row 9=8, row 306=0
+  ATFD_method: row 9=23, row 306=0
+Reduce size, branching/nesting and coupling to other classes' data (ATFD, FANOUT, FDP): split long methods and move envious logic to the class whose data it uses.
+RESULT {"better": "a", "reasons": [{"column": "CINT_method", "a": "25", "b": "0"}, {"column": "FDP_method", "a": "7", "b": "0"}, {"column": "FANOUT_method", "a": "8", "b": "0"}, {"column": "ATFD_method", "a": "23", "b": "0"}]}

@@ -1,0 +1,8 @@
+Worst quarter of plans (by distance to heaven over effort, months, defects, risks) are most marked by:
+  KLOC in 101.972..124.927  (separation 0.32, 38% of such plans are bad)
+  PMAT in 1.006..2.591  (separation 0.32, 36% of such plans are bad)
+  LTEx in 2.0..2.872  (separation 0.24, 35% of such plans are bad)
+  SCED in 1.001..1.966  (separation 0.22, 34% of such plans are bad)
+  RUSE in 2.865..4.0  (separation 0.20, 32% of such plans are bad)
+  DATA in 3.706..4.989  (separation 0.20, 33% of such plans are bad)
+RESULT {"factors": [{"column": "KLOC", "lo": 101.972, "hi": 124.927}, {"column": "PMAT", "lo": 1.006, "hi": 2.591}, {"column": "LTEx", "lo": 2.0, "hi": 2.872}, {"column": "SCED", "lo": 1.001, "hi": 1.966}, {"column": "RUSE", "lo": 2.865, "hi": 4.0}, {"column": "DATA", "lo": 3.706, "hi": 4.989}]}

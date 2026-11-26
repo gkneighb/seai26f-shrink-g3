@@ -1,0 +1,7 @@
+Bill (Aws-theano-, lower is better): batch_size == 1 vs other rows
+  batch_size=1: n=416, mean=58.81571064958654
+  others: n=384, mean=53.209534502153645
+  diff=5.6061761474328975, p(perm)=0.048317227590803064, p(MWU)=0.09438961123970528
+Verdict: no reliable difference in bill for batch size 1
+Check coin: heads n=375, tails n=425, p(perm)=0.34121959346884373, p(MWU)=0.37649562463659514 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

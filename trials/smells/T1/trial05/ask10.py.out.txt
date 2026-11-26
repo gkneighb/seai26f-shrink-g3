@@ -1,0 +1,6 @@
+Rows: 356; goals: ['Is_LM+', 'Is_FE+'] (score = sum of goals)
+Picker: examined 12 heuristic top rows, chose row 121 with score 2.0
+Random 12: best row 68 with score 2.0; smelly rows among them: 7/12
+Best in codebase: row 0 with score 2.0
+Smelly rows in top 12 of picker: 12/12
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 121}

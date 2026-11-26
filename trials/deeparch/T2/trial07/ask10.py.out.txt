@@ -1,0 +1,7 @@
+Picker looked at 12 rows; recommended twelve: [625, 158, 449, 437, 311, 61, 100, 790, 578, 496, 84, 217]
+  cheapest of picker's twelve: row 61, bill 1.1112; mean of twelve 18.3484
+Random twelve: [426, 750, 10, 305, 377, 198, 276, 579, 446, 165, 382, 127]
+  cheapest of random twelve: row 377, bill 1.0597; mean of twelve 44.2828
+Cheapest config in the data: row 564, bill 1.0452
+Ranks (0 = best): {'best': 0, 'random': 1, 'picker': 2}
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 61}

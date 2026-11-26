@@ -1,0 +1,15 @@
+Review these 12 methods (row numbers, most suspect first),
+ranked by size/complexity/coupling indicators, no goal labels used:
+267 11.434
+65 11.316
+0 11.289
+12 11.101
+161 11.059
+55 11.02
+265 10.807
+277 10.598
+14 10.554
+90 10.496
+10 10.468
+8 10.443
+RESULT {"labelled": [], "picks": [267, 65, 0, 12, 161, 55, 265, 277, 14, 90, 10, 8]}

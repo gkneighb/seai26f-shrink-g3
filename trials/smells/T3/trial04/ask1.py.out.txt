@@ -1,0 +1,7 @@
+Smelliest methods (rows numbered from 0), ranked by number of smells (Is_LM+, Is_FE+), ties broken by model-estimated smell probability:
+row 0: smells=['Is_LM+', 'Is_FE+'] LOC=391 CYCLO=54 score=2.500
+row 253: smells=['Is_LM+', 'Is_FE+'] LOC=118 CYCLO=21 score=2.499
+row 14: smells=['Is_LM+', 'Is_FE+'] LOC=339 CYCLO=39 score=2.498
+row 268: smells=['Is_LM+', 'Is_FE+'] LOC=115 CYCLO=20 score=2.498
+row 7: smells=['Is_LM+', 'Is_FE+'] LOC=135 CYCLO=23 score=2.496
+RESULT {"best": [0, 253, 14, 268, 7]}

@@ -1,0 +1,6 @@
+Rows: 800, riskiest quarter threshold RISKS- >= 4.558
+Row 145 RISKS- = 5.898
+Predicted baseline risk: 5.056
+Change TEAM: 2.525 -> 2.546
+Predicted risk after change: 4.366 (threshold 4.558)
+RESULT {"changes": {"TEAM": 2.546}}

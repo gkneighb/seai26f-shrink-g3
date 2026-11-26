@@ -1,0 +1,4 @@
+Recommended twelve plans for full review (best first): 310, 338, 688, 22, 481, 382, 41, 127, 126, 60, 175, 381
+Goals were looked at for only 12 rows: 0, 317, 344, 425, 316, 41, 697, 238, 370, 510, 310, 319
+Other rows were ranked by similarity to those costed plans.
+RESULT {"labelled": [0, 317, 344, 425, 316, 41, 697, 238, 370, 510, 310, 319], "picks": [310, 338, 688, 22, 481, 382, 41, 127, 126, 60, 175, 381]}

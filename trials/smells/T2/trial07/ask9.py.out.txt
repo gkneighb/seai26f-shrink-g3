@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (robust deviation across all metrics; goals ignored):
+row 220: strangeness=71.97 (Num_static_attributes=179, Number_package_visibility_methods=118, Number_protected_visibility_methods=143, Num_final_attributes=172)
+row 267: strangeness=68.13 (CYCLO_method=150, Num_static_attributes=56, Number_public_visibility_methods=216, Number_abstract_methods=4)
+row 75: strangeness=63.27 (CYCLO_method=248, LOC_method=1134, CINT_method=77, CFNAMM_method=70)
+row 334: strangeness=59.00 (Num_static_attributes=54, CYCLO_method=97, Number_private_visibility_methods=47, Number_private_visibility_attributes=94)
+row 139: strangeness=57.12 (IsStatic_type=2, Number_not_abstract_not_final_methods=897, Num_static_not_final_attributes=64, ATLD_method=75)
+Extreme size/complexity values with unusual shapes (very large, flat, or machine-like metrics) can hint at generated code, but the data alone cannot confirm it.
+RESULT {"strange": [220, 267, 75, 334, 139]}

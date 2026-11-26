@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (robust model residuals):
+row 197: bill=169.6424551 residual=167 score=10.79
+row 678: bill=124.1888609 residual=104.2 score=6.73
+row 133: bill=2.519323111 residual=-90.84 score=5.87
+row 769: bill=104.364496 residual=87.58 score=5.66
+row 404: bill=8.409592867 residual=-86.79 score=5.61
+RESULT {"strange": [197, 678, 133, 769, 404]}

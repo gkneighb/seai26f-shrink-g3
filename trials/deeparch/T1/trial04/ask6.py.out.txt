@@ -1,0 +1,9 @@
+Comparison of row 571 (a) and row 321 (b) on Aws-theano- (lower is better).
+Row a bill: 1.045173168
+Row b bill: 46.52079058
+Launch row a: it is cheaper by 45.48 (97.8% less than the other).
+Settings that differ, and what the historical data says about them (mean bill across all runs sharing that setting):
+  conv_1_num_filters: a=0, b=1; mean bill for the chosen row's value 36.06 vs 74.57 for the other
+  conv_3_num_filters: a=0, b=1; mean bill for the chosen row's value 43.29 vs 67.17 for the other
+  batch_size: a=0, b=1; mean bill for the chosen row's value 51.55 vs 57.83 for the other
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.045173168", "b": "46.52079058"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

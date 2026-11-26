@@ -1,0 +1,8 @@
+LOC_method > 50 vs the rest:
+  Is_LM+: LOC>50 rate=0.892 (n=148), LOC<=50 rate=0.000 (n=208), p=0.0005
+  Is_FE+: LOC>50 rate=0.595 (n=148), LOC<=50 rate=0.120 (n=208), p=0.0005
+Check: coin heads vs tails:
+  Is_LM+: heads rate=0.387 (n=168), tails rate=0.356 (n=188), p=0.5747
+  Is_FE+: heads rate=0.339 (n=168), tails rate=0.298 (n=188), p=0.4248
+The data supports the senior dev: methods over 50 lines differ in smell rates.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

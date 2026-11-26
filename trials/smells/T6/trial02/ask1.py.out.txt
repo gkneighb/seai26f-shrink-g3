@@ -1,0 +1,8 @@
+Smelliest methods (row numbers from 0), best first:
+row	Is_LM+	Is_FE+	d2h
+81	1	1	0.091
+34	1	1	0.091
+18	1	1	0.091
+239	1	1	0.091
+348	1	1	0.091
+RESULT {"best": [81, 34, 18, 239, 348]}

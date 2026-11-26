@@ -1,0 +1,11 @@
+
+== Senior dev's rule: LOC>50 vs LOC<=50 ==
+Is_LM+: LOC>50 rate=0.923 (n=142), LOC<=50 rate=0.000 (n=214), p=0.0002, effect h=+2.577 -> differ
+Is_FE+: LOC>50 rate=0.620 (n=142), LOC<=50 rate=0.126 (n=214), p=0.0002, effect h=+1.086 -> differ
+
+== Sanity check: heads vs tails ==
+Is_LM+: heads rate=0.414 (n=174), tails rate=0.324 (n=182), p=0.0932, effect h=+0.186 -> no real difference
+Is_FE+: heads rate=0.362 (n=174), tails rate=0.286 (n=182), p=0.1470, effect h=+0.163 -> no real difference
+
+Answer: yes, the data supports the senior dev - methods over 50 lines have a different smell rate than shorter ones.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

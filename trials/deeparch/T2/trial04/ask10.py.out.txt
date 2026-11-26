@@ -1,0 +1,6 @@
+Picker looked at 12 bills and chose row 638 (bill 12.48).
+Random 12 configs: typical best-of-12 bill 2.698 (5th-95th percentile 1.06 to 30.06).
+Cheapest config ever seen: row 571, bill 1.045.
+Picker vs random: indistinguishable.
+Picker vs best: best is cheaper.
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 1}, "pick": 638}

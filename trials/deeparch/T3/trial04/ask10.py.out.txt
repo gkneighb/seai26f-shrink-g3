@@ -1,0 +1,7 @@
+Rows in data: 800 (with a known bill: 800)
+Our pick (best of 12 inspected configs): row 356, bill 13.3044
+Best of 12 random configs: row 446, bill 1.10175
+Cheapest config in the data: row 571, bill 1.04517
+The random twelve did better than our pick this time.
+Our pick is 12.2593 above the cheapest config.
+RESULT {"ranks": {"picker": 88, "random": 12, "best": 0}, "pick": 356}

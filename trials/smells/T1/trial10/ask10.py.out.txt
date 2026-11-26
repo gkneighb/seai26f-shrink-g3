@@ -1,0 +1,8 @@
+Goals (summed, max 2): Is_LM+, Is_FE+
+Rows considered: 356
+Picker's 12 rows (by smell-like metrics): [0, 125, 78, 64, 56, 218, 160, 275, 163, 15, 282, 310]
+Picker's chosen row 0: goal sum 2
+Random 12 rows: best goal sum 2, mean 0.58
+True best row 0: goal sum 2
+Ranks (0 best): picker 0, random 0, best 0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

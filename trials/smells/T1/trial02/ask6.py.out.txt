@@ -1,0 +1,10 @@
+Row a (155): goals {'Is_LM+': '1', 'Is_FE+': '1'}
+Row b (144): goals {'Is_LM+': '0', 'Is_FE+': '0'}
+Row a is flagged more strongly as smelly (goal score a=2, b=0).
+Metrics that differ most between the two methods (what the author can act on):
+  Number_constructor_DefaultConstructor_methods: a=0, b=1
+  MAXNESTING_method: a=8, b=1
+  FANOUT_method: a=12, b=3
+  CYCLO_method: a=44, b=1
+  LOC_method: a=208, b=7
+RESULT {"better": "a", "reasons": [{"column": "Number_constructor_DefaultConstructor_methods", "a": "0", "b": "1"}, {"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "FANOUT_method", "a": "12", "b": "3"}, {"column": "CYCLO_method", "a": "44", "b": "1"}, {"column": "LOC_method", "a": "208", "b": "7"}]}

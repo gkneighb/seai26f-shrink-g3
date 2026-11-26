@@ -1,0 +1,7 @@
+SCED median = 2.0015
+Relaxed (SCED > median): n=400, median RISKS-=1.072
+Others: n=400, median RISKS-=4.558
+Mann-Whitney p=1.785e-137, Cliff's delta=-0.993
+Relaxed-schedule plans really differ in risk (lower).
+Coin check: p=0.2004, delta=-0.051 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

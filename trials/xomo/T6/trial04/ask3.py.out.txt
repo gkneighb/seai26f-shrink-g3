@@ -1,0 +1,7 @@
+SCED median = 2.01
+Relaxed (SCED > median): n=399, median RISKS-=1.07, mean=1.53
+Others: n=401, median RISKS-=4.56, mean=4.57
+cohen=3.76 cliffs=0.98 ks=13.9
+The groups really differ; relaxed-schedule plans carry LOWER risk.
+Check (coin heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

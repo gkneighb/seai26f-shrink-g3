@@ -1,0 +1,7 @@
+Distance to heaven (0 = best), lower is better; 20 repeats each
+picker (<=12 labels) median: 0.086
+random 12 median:            0.086
+best row in codebase:        0.086 (row 0)
+picked row: 338
+ranks (0 = best): {'best': 0, 'picker': 0, 'random': 1}
+RESULT {"ranks": {"picker": 0, "random": 1, "best": 0}, "pick": 338}

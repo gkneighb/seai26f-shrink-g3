@@ -1,0 +1,91 @@
+Guesses per new method (1 = has the smell): Is_LM+ = long method, Is_FE+ = feature envy; both 1 means both.
+row 6: neither
+row 9: feature envy
+row 14: neither
+row 21: long method
+row 24: neither
+row 28: neither
+row 34: neither
+row 36: neither
+row 37: neither
+row 43: neither
+row 49: neither
+row 65: neither
+row 80: both
+row 92: long method
+row 102: neither
+row 106: neither
+row 108: neither
+row 109: neither
+row 124: neither
+row 135: both
+row 141: long method
+row 142: long method
+row 145: neither
+row 149: long method
+row 157: feature envy
+row 165: neither
+row 168: neither
+row 176: neither
+row 177: neither
+row 178: neither
+row 187: both
+row 189: neither
+row 190: neither
+row 191: neither
+row 193: neither
+row 198: long method
+row 205: both
+row 206: neither
+row 213: neither
+row 215: neither
+row 220: neither
+row 221: neither
+row 225: both
+row 230: neither
+row 231: neither
+row 241: neither
+row 243: neither
+row 246: both
+row 248: neither
+row 249: neither
+row 260: both
+row 261: neither
+row 264: both
+row 272: neither
+row 275: long method
+row 277: long method
+row 282: feature envy
+row 283: both
+row 285: long method
+row 286: both
+row 290: neither
+row 295: neither
+row 296: neither
+row 311: neither
+row 312: neither
+row 322: both
+row 323: both
+row 330: neither
+row 331: neither
+row 340: neither
+row 350: neither
+row 351: both
+row 352: both
+row 358: both
+row 364: neither
+row 368: neither
+row 371: long method
+row 382: neither
+row 384: both
+row 387: neither
+row 393: neither
+row 396: neither
+row 398: neither
+row 404: neither
+row 418: neither
+row 423: neither
+row 435: neither
+row 436: long method
+row 442: neither
+RESULT {"guesses": {"6": {"Is_LM+": 0, "Is_FE+": 0}, "9": {"Is_LM+": 0, "Is_FE+": 1}, "14": {"Is_LM+": 0, "Is_FE+": 0}, "21": {"Is_LM+": 1, "Is_FE+": 0}, "24": {"Is_LM+": 0, "Is_FE+": 0}, "28": {"Is_LM+": 0, "Is_FE+": 0}, "34": {"Is_LM+": 0, "Is_FE+": 0}, "36": {"Is_LM+": 0, "Is_FE+": 0}, "37": {"Is_LM+": 0, "Is_FE+": 0}, "43": {"Is_LM+": 0, "Is_FE+": 0}, "49": {"Is_LM+": 0, "Is_FE+": 0}, "65": {"Is_LM+": 0, "Is_FE+": 0}, "80": {"Is_LM+": 1, "Is_FE+": 1}, "92": {"Is_LM+": 1, "Is_FE+": 0}, "102": {"Is_LM+": 0, "Is_FE+": 0}, "106": {"Is_LM+": 0, "Is_FE+": 0}, "108": {"Is_LM+": 0, "Is_FE+": 0}, "109": {"Is_LM+": 0, "Is_FE+": 0}, "124": {"Is_LM+": 0, "Is_FE+": 0}, "135": {"Is_LM+": 1, "Is_FE+": 1}, "141": {"Is_LM+": 1, "Is_FE+": 0}, "142": {"Is_LM+": 1, "Is_FE+": 0}, "145": {"Is_LM+": 0, "Is_FE+": 0}, "149": {"Is_LM+": 1, "Is_FE+": 0}, "157": {"Is_LM+": 0, "Is_FE+": 1}, "165": {"Is_LM+": 0, "Is_FE+": 0}, "168": {"Is_LM+": 0, "Is_FE+": 0}, "176": {"Is_LM+": 0, "Is_FE+": 0}, "177": {"Is_LM+": 0, "Is_FE+": 0}, "178": {"Is_LM+": 0, "Is_FE+": 0}, "187": {"Is_LM+": 1, "Is_FE+": 1}, "189": {"Is_LM+": 0, "Is_FE+": 0}, "190": {"Is_LM+": 0, "Is_FE+": 0}, "191": {"Is_LM+": 0, "Is_FE+": 0}, "193": {"Is_LM+": 0, "Is_FE+": 0}, "198": {"Is_LM+": 1, "Is_FE+": 0}, "205": {"Is_LM+": 1, "Is_FE+": 1}, "206": {"Is_LM+": 0, "Is_FE+": 0}, "213": {"Is_LM+": 0, "Is_FE+": 0}, "215": {"Is_LM+": 0, "Is_FE+": 0}, "220": {"Is_LM+": 0, "Is_FE+": 0}, "221": {"Is_LM+": 0, "Is_FE+": 0}, "225": {"Is_LM+": 1, "Is_FE+": 1}, "230": {"Is_LM+": 0, "Is_FE+": 0}, "231": {"Is_LM+": 0, "Is_FE+": 0}, "241": {"Is_LM+": 0, "Is_FE+": 0}, "243": {"Is_LM+": 0, "Is_FE+": 0}, "246": {"Is_LM+": 1, "Is_FE+": 1}, "248": {"Is_LM+": 0, "Is_FE+": 0}, "249": {"Is_LM+": 0, "Is_FE+": 0}, "260": {"Is_LM+": 1, "Is_FE+": 1}, "261": {"Is_LM+": 0, "Is_FE+": 0}, "264": {"Is_LM+": 1, "Is_FE+": 1}, "272": {"Is_LM+": 0, "Is_FE+": 0}, "275": {"Is_LM+": 1, "Is_FE+": 0}, "277": {"Is_LM+": 1, "Is_FE+": 0}, "282": {"Is_LM+": 0, "Is_FE+": 1}, "283": {"Is_LM+": 1, "Is_FE+": 1}, "285": {"Is_LM+": 1, "Is_FE+": 0}, "286": {"Is_LM+": 1, "Is_FE+": 1}, "290": {"Is_LM+": 0, "Is_FE+": 0}, "295": {"Is_LM+": 0, "Is_FE+": 0}, "296": {"Is_LM+": 0, "Is_FE+": 0}, "311": {"Is_LM+": 0, "Is_FE+": 0}, "312": {"Is_LM+": 0, "Is_FE+": 0}, "322": {"Is_LM+": 1, "Is_FE+": 1}, "323": {"Is_LM+": 1, "Is_FE+": 1}, "330": {"Is_LM+": 0, "Is_FE+": 0}, "331": {"Is_LM+": 0, "Is_FE+": 0}, "340": {"Is_LM+": 0, "Is_FE+": 0}, "350": {"Is_LM+": 0, "Is_FE+": 0}, "351": {"Is_LM+": 1, "Is_FE+": 1}, "352": {"Is_LM+": 1, "Is_FE+": 1}, "358": {"Is_LM+": 1, "Is_FE+": 1}, "364": {"Is_LM+": 0, "Is_FE+": 0}, "368": {"Is_LM+": 0, "Is_FE+": 0}, "371": {"Is_LM+": 1, "Is_FE+": 0}, "382": {"Is_LM+": 0, "Is_FE+": 0}, "384": {"Is_LM+": 1, "Is_FE+": 1}, "387": {"Is_LM+": 0, "Is_FE+": 0}, "393": {"Is_LM+": 0, "Is_FE+": 0}, "396": {"Is_LM+": 0, "Is_FE+": 0}, "398": {"Is_LM+": 0, "Is_FE+": 0}, "404": {"Is_LM+": 0, "Is_FE+": 0}, "418": {"Is_LM+": 0, "Is_FE+": 0}, "423": {"Is_LM+": 0, "Is_FE+": 0}, "435": {"Is_LM+": 0, "Is_FE+": 0}, "436": {"Is_LM+": 1, "Is_FE+": 0}, "442": {"Is_LM+": 0, "Is_FE+": 0}}}

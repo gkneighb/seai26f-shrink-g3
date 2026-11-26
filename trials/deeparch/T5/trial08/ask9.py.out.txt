@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (residual vs similar runs):
+row 197  bill=169.6424551  score=186.25
+row 678  bill=124.1888609  score=145.15
+row 769  bill=104.364496  score=118.52
+row 622  bill=108.6025603  score=103.59
+row 730  bill=32.52844572  score=102.48
+RESULT {"strange": [197, 678, 769, 622, 730]}

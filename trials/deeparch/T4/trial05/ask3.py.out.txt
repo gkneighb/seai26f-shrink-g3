@@ -1,0 +1,3 @@
+batch_size: batch=1 n=418 median 46.54 mean 57.68; others n=382 median 47.8 mean 54.21; p=0.385 -> SAME
+coin: heads n=383 median 46.64 mean 54.5; tails n=417 median 47.61 mean 57.43; p=0.323 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

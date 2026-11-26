@@ -1,0 +1,6 @@
+Picker's 12 rows (from metrics only): [11, 216, 60, 119, 161, 229, 268, 164, 236, 64, 270, 73]
+Best of those by goals: row 11 with smells flagged=2
+12 random rows: [32, 48, 60, 68, 107, 130, 194, 230, 241, 253, 291, 333]; best smells flagged=2
+Worst offender in whole codebase: smells flagged=2
+Ranks (0 is best, ties share): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 11}

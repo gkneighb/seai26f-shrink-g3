@@ -1,0 +1,7 @@
+Best plans: closest to ideal (all four goals minimised, normalised) 
+row 110: distance=0.0807  EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+row 511: distance=0.0934  EFFORT-=512.179, MONTHS-=20.717, DEFECTS-=2149.427, RISKS-=1.072
+row 777: distance=0.1006  EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072
+row 216: distance=0.1086  EFFORT-=534.773, MONTHS-=20.779, DEFECTS-=5244.979, RISKS-=1.072
+row 282: distance=0.1090  EFFORT-=559.502, MONTHS-=21.108, DEFECTS-=3439.334, RISKS-=1.072
+RESULT {"best": [110, 511, 777, 216, 282]}

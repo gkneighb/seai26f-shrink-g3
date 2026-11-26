@@ -1,0 +1,8 @@
+800 runs; median bill 46.75, mean 55.41, max 170.8
+Settings associated with higher bills (Welch t, mean inside vs outside):
+  conv_2_num_filters = 1: n=381, mean bill 81.39 vs 31.79 elsewhere (t=22.5)
+  conv_1_num_filters = 1: n=405, mean bill 74.04 vs 36.31 elsewhere (t=15.6)
+  conv_3_num_filters = 1: n=389, mean bill 67.09 vs 44.36 elsewhere (t=8.5)
+  conv_3_filter_size = 1: n=387, mean bill 65.73 vs 45.74 elsewhere (t=7.4)
+  conv_2_filter_size = 1: n=386, mean bill 65.24 vs 46.25 elsewhere (t=7.0)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}]}

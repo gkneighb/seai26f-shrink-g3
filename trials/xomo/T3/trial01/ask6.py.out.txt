@@ -1,0 +1,9 @@
+Plan A (row 110) is recommended over plan B.
+Overall normalized cost (0 best, 1 worst): plan A 0.075, plan B 0.326.
+- MONTHS- (goal): plan A = 19.857, plan B = 27.281
+- EFFORT- (goal): plan A = 437.3, plan B = 1152.382
+- DEFECTS- (goal): plan A = 4912.834, plan B = 13040.389
+- SCED (driver): plan A = 2.999, plan B = 2.378
+- KLOC (driver): plan A = 76.767, plan B = 123.948
+- TIME (driver): plan A = 3.19, plan B = 5.304
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": "19.857", "b": "27.281"}, {"column": "EFFORT-", "a": "437.3", "b": "1152.382"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13040.389"}, {"column": "SCED", "a": "2.999", "b": "2.378"}, {"column": "KLOC", "a": "76.767", "b": "123.948"}, {"column": "TIME", "a": "3.19", "b": "5.304"}]}

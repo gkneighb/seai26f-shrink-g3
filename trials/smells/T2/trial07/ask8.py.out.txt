@@ -1,0 +1,8 @@
+Row 2 current flags: Is_LM+=1, Is_FE+=1
+Estimated smell probability before: 1.00
+Estimated after change: 0.43
+Smallest recommended change:
+  NMCS_method: 0.0 -> 8
+  LAA_method: 0.142857 -> 1
+  MAXNESTING_method: 8.0 -> 3
+RESULT {"changes": {"NMCS_method": 8, "LAA_method": 1, "MAXNESTING_method": 3}}

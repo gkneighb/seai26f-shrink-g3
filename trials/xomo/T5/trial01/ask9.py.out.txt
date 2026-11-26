@@ -1,0 +1,7 @@
+Rows whose goals least fit their neighbours (similar plans):
+row 730  misfit 1.0638
+row 351  misfit 0.9983
+row 308  misfit 0.9268
+row 293  misfit 0.9164
+row 442  misfit 0.8319
+RESULT {"strange": [730, 351, 308, 293, 442]}

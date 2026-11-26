@@ -1,0 +1,6 @@
+Best-of-12 bill over 20 repeats (lower is better):
+  picker (active learning, 12 labels): mean 5.804, rank 1
+  random 12 configs:                   mean 11.61, rank 2
+  cheapest config ever seen:           1.045, rank 0
+Picker chose row 76 with bill 2.842599154
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 76}

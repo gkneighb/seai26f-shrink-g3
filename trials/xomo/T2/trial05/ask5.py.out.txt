@@ -1,0 +1,9 @@
+Worst quarter of plans (200 of 800) compared with the rest.
+Most distinguishing conditions (share of bad plans vs share of others):
+PMAT = 1.009 to 2.136: 74% of bad plans vs 25% of others
+SCED = 1.0 to 2.01: 84% of bad plans vs 40% of others
+LTEx = 2.0 to 2.971: 68% of bad plans vs 44% of others
+TIME = 4.479 to 5.995: 64% of bad plans vs 46% of others
+KLOC = 106.33 to 124.927: 50% of bad plans vs 33% of others
+ETAT = 1.002 to 3.007: 46% of bad plans vs 34% of others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.009, "hi": 2.136}, {"column": "SCED", "lo": 1.0, "hi": 2.01}, {"column": "LTEx", "lo": 2.0, "hi": 2.971}, {"column": "TIME", "lo": 4.479, "hi": 5.995}, {"column": "KLOC", "lo": 106.33, "hi": 124.927}, {"column": "ETAT", "lo": 1.002, "hi": 3.007}]}

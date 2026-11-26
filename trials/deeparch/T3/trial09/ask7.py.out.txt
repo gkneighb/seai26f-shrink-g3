@@ -1,0 +1,16 @@
+Rows evaluated (run) and their bills, cheapest first:
+  row 711: 4.359889507
+  row 641: 12.48324251
+  row 598: 31.37872458
+  row 604: 31.52550912
+  row 542: 31.93801594
+  row 316: 32.49669576
+  row 16: 36.34367013
+  row 684: 36.57535219
+  row 53: 46.86000204
+  row 356: 65.60255003
+  row 330: 70.84772062
+  row 99: 99.28564548
+Cheapest setup found: row 711 with bill 4.359889507
+Config: {'batch_size': 1.0, 'conv_1_num_filters': 0.0, 'conv_1_filter_size': 0.0, 'conv_2_num_filters': 1.0, 'conv_2_filter_size': 0.0, 'conv_3_num_filters': 0.0, 'conv_3_filter_size': 0.0, 'log_lr': 1.0, 'log_beta_1': 0.0, 'log_beta_2': 0.0, 'log_epsilon': 1.0, 'log_decay': 0.0}
+RESULT {"labelled": [684, 356, 604, 99, 330, 53, 316, 711, 598, 641, 16, 542], "picks": [711, 641, 598, 604, 542, 316, 16, 684, 53, 356, 330, 99]}

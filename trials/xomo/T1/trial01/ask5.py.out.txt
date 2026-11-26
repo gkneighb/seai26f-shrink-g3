@@ -1,0 +1,9 @@
+Rows: 800, 'bad' (worst quartile on combined effort/months/defects/risk): 200
+Factors most common among bad plans (most important first):
+  PMAT in 1.006..2.755 (score 0.604)
+  SCED in 1..1.966 (score 0.581)
+  KLOC in 82.167..124.927 (score 0.499)
+  RESL in 1.003..2.871 (score 0.493)
+  RUSE in 2.15..4 (score 0.488)
+  TEAM in 2.001..2.916 (score 0.485)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.755}, {"column": "SCED", "lo": 1, "hi": 1.966}, {"column": "KLOC", "lo": 82.167, "hi": 124.927}, {"column": "RESL", "lo": 1.003, "hi": 2.871}, {"column": "RUSE", "lo": 2.15, "hi": 4}, {"column": "TEAM", "lo": 2.001, "hi": 2.916}]}

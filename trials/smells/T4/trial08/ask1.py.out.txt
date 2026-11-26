@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, 0-based), review these first:
+row 71: smell labels=2, LOC=1134, CYCLO=248, ATFD=13
+row 120: smell labels=2, LOC=345, CYCLO=101, ATFD=35
+row 266: smell labels=2, LOC=394, CYCLO=92, ATFD=52
+row 0: smell labels=2, LOC=391, CYCLO=54, ATFD=42
+row 162: smell labels=2, LOC=289, CYCLO=34, ATFD=16
+RESULT {"best": [71, 120, 266, 0, 162]}

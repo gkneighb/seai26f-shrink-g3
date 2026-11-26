@@ -1,0 +1,9 @@
+Plans closest to the ideal (lowest effort, months, defects, risk together),
+ranked by normalised distance to the best possible point (0 = ideal):
+row	score	EFFORT-	MONTHS-	DEFECTS-	RISKS-
+112	0.1045	437.3	19.857	4912.83	1.072
+499	0.1208	512.179	20.717	2149.43	1.072
+776	0.1253	518.783	20.39	5507.54	1.072
+718	0.1310	506.762	20.722	5309.57	1.072
+216	0.1337	534.773	20.779	5244.98	1.072
+RESULT {"best": [112, 499, 776, 718, 216]}

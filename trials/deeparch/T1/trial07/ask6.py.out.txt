@@ -1,0 +1,7 @@
+Row 564 (a) vs row 472 (b), goal Aws-theano- (lower is better).
+Bill a = 1.045173168, bill b = 46.59075665; launch config a.
+Settings that differ and are associated with the lower bill:
+  conv_1_num_filters: a=0, b=1
+  conv_3_filter_size: a=0, b=1
+  batch_size: a=0, b=1
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.045173168", "b": "46.59075665"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

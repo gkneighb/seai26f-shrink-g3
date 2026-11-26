@@ -1,0 +1,7 @@
+Rows whose goal values fit their plan inputs worst (cross-validated prediction residuals, robust z-scores):
+row 778: score=78.3 (EFFORT- z=-2.8, MONTHS- z=-0.2, DEFECTS- z=-3.4, RISKS- z=-7.7)
+row 347: score=77.8 (EFFORT- z=-1.1, MONTHS- z=-3.5, DEFECTS- z=+3.2, RISKS- z=+7.4)
+row 289: score=75.7 (EFFORT- z=-2.2, MONTHS- z=+0.2, DEFECTS- z=-3.0, RISKS- z=-7.9)
+row 130: score=68.8 (EFFORT- z=+2.1, MONTHS- z=+0.9, DEFECTS- z=+4.0, RISKS- z=+6.9)
+row 201: score=37.0 (EFFORT- z=-3.1, MONTHS- z=-3.3, DEFECTS- z=-3.2, RISKS- z=-2.4)
+RESULT {"strange": [778, 347, 289, 130, 201]}

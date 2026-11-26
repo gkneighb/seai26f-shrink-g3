@@ -1,0 +1,9 @@
+Smelly = any of Is_LM+, Is_FE+ equal to 1; base rate 0.45 over 356 labelled rows.
+Metrics/ranges most associated with smelly methods:
+NOAV_method in [18, 179]: 0.95 smelly among 144 rows (score 6.02)
+CYCLO_method in [7, 248]: 0.94 smelly among 150 rows (score 6.01)
+MAXNESTING_method in [5, 11]: 0.97 smelly among 121 rows (score 5.69)
+CINT_method in [5, 77]: 0.95 smelly among 131 rows (score 5.69)
+LOC_method in [102, 1134]: 0.95 smelly among 126 rows (score 5.65)
+ATFD_method in [3, 83]: 0.94 smelly among 132 rows (score 5.63)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 18.0, "hi": 179.0}, {"column": "CYCLO_method", "lo": 7.0, "hi": 248.0}, {"column": "MAXNESTING_method", "lo": 5.0, "hi": 11.0}, {"column": "CINT_method", "lo": 5.0, "hi": 77.0}, {"column": "LOC_method", "lo": 102.0, "hi": 1134.0}, {"column": "ATFD_method", "lo": 3.0, "hi": 83.0}]}

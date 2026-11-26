@@ -1,0 +1,11 @@
+Row a (97): goal score 2, model estimate 1.965
+Row b (172): goal score 0, model estimate 0.000
+Goals (Is_LM+, Is_FE+): higher means more smelly, which is what the client wants to find.
+Row a is flagged more strongly.
+Metrics that differ most and matter most to the model:
+  CYCLO_method: a=75, b=1
+  ATFD_method: a=83, b=0
+  NOAV_method: a=101, b=4
+  FDP_method: a=8, b=0
+  LAA_method: a=0.023529, b=1
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "75", "b": "1"}, {"column": "ATFD_method", "a": "83", "b": "0"}, {"column": "NOAV_method", "a": "101", "b": "4"}, {"column": "FDP_method", "a": "8", "b": "0"}, {"column": "LAA_method", "a": "0.023529", "b": "1"}]}

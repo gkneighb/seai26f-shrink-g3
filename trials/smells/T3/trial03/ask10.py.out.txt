@@ -1,0 +1,6 @@
+Rows considered: 356; goals = Is_LM+ and Is_FE+ (score = sum, max 2)
+Picker looked at 12 rows and chose row 0 (score 2)
+12 random rows: best score 2 (rows [12, 17, 38, 70, 87, 179, 188, 204, 217, 250, 272, 331])
+Best row in codebase: row 0 (score 2)
+Smelly share overall: 0.458; in random 12: 0.33
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

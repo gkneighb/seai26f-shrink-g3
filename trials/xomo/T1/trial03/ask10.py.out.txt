@@ -1,0 +1,7 @@
+Goals (all minimised): EFFORT-, MONTHS-, DEFECTS-, RISKS-
+Score = distance from ideal (0 best, 1 worst) over goals normalised across 800 rows.
+picker       row 286   score 0.1686 rank 1  EFFORT-=580.7, MONTHS-=21.65, DEFECTS-=6946, RISKS-=1.072
+random(12)   row 624   score 0.1715 rank 1  EFFORT-=621.4, MONTHS-=22.25, DEFECTS-=4312, RISKS-=1.072
+best in set  row 105   score 0.1045 rank 0  EFFORT-=437.3, MONTHS-=19.86, DEFECTS-=4913, RISKS-=1.072
+Picker examined 12 rows: [41, 109, 144, 182, 239, 286, 449, 455, 554, 569, 580, 759]
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 1}, "pick": 286}

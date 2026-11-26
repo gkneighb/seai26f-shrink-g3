@@ -1,0 +1,5 @@
+Send these 12 plans for full review (best first):
+Rows: 656, 41, 732, 298, 768, 266, 284, 482, 417, 90, 781, 283
+Goals were examined for only 12 rows: 768, 646, 435, 61, 656, 41, 677, 732, 341, 783, 252, 298
+Method: diverse starting sample, then random forest on inputs picked the most promising plans next.
+RESULT {"labelled": [768, 646, 435, 61, 656, 41, 677, 732, 341, 783, 252, 298], "picks": [656, 41, 732, 298, 768, 266, 284, 482, 417, 90, 781, 283]}

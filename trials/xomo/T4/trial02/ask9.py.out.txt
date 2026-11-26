@@ -1,0 +1,8 @@
+Plans whose goals least fit their inputs (out-of-fold random forest residuals,
+robustly scaled per goal; higher = stranger):
+row 323: strangeness=3.07  EFFORT- z=-0.9, MONTHS- z=-1.0, DEFECTS- z=+5.9, RISKS- z=+0.9
+row 542: strangeness=3.06  EFFORT- z=+1.3, MONTHS- z=+0.5, DEFECTS- z=+5.9, RISKS- z=+0.3
+row 749: strangeness=3.04  EFFORT- z=+4.9, MONTHS- z=+3.4, DEFECTS- z=-0.3, RISKS- z=-1.2
+row 144: strangeness=3.04  EFFORT- z=+2.5, MONTHS- z=+1.1, DEFECTS- z=+5.3, RISKS- z=+1.1
+row 690: strangeness=2.63  EFFORT- z=-2.8, MONTHS- z=-1.3, DEFECTS- z=-3.6, RISKS- z=-2.3
+RESULT {"strange": [323, 542, 749, 144, 690]}

@@ -1,0 +1,7 @@
+Row a (579): Aws-theano- = 1.045173168, distance to heaven 0.086
+Row b (660): Aws-theano- = 46.75119424, distance to heaven 0.407
+Launch row a: it has the lower training bill.
+  batch_size: a=0 b=1 (normalised gap 1.00)
+  conv_1_num_filters: a=0 b=1 (normalised gap 1.00)
+  conv_2_filter_size: a=1 b=0 (normalised gap 1.00)
+RESULT {"better": "a", "reasons": [{"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_2_filter_size", "a": "1", "b": "0"}, {"column": "Aws-theano-", "a": "1.045173168", "b": "46.75119424"}]}

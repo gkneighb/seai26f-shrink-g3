@@ -1,0 +1,8 @@
+Plans closest to the ideal (all goals minimised, normalised; 0 = best on everything):
+row	score	EFFORT-	MONTHS-	DEFECTS-	RISKS-
+106	0.1116	437.3	19.857	4912.834	1.072
+506	0.1248	512.179	20.717	2149.427	1.072
+779	0.1332	518.783	20.39	5507.539	1.072
+725	0.1394	506.762	20.722	5309.571	1.072
+210	0.1416	534.773	20.779	5244.979	1.072
+RESULT {"best": [106, 506, 779, 725, 210]}

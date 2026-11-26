@@ -1,0 +1,9 @@
+Base rate of smelly methods (either smell): 0.452
+Metrics that best separate smelly methods from the rest:
+- NOAV_method in [18, 179] (score 0.328)
+- CYCLO_method in [12, 248] (score 0.328)
+- LOC_method in [101, 1134] (score 0.315)
+- NOLV_method in [12, 148] (score 0.313)
+- MAXNESTING_method in [5, 11] (score 0.312)
+- ATFD_method in [4, 56] (score 0.299)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 18, "hi": 179}, {"column": "CYCLO_method", "lo": 12, "hi": 248}, {"column": "LOC_method", "lo": 101, "hi": 1134}, {"column": "NOLV_method", "lo": 12, "hi": 148}, {"column": "MAXNESTING_method", "lo": 5, "hi": 11}, {"column": "ATFD_method", "lo": 4, "hi": 56}]}

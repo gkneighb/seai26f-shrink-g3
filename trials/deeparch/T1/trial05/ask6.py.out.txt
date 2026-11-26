@@ -1,0 +1,8 @@
+Compare row 573 (a) with row 326 (b) on training bill (lower is better).
+Row a bill: 1.045173168   Row b bill: 47.08800507
+Launch row 573 (a); it has the lower bill.
+Settings that differ and, across all runs in the data, go with lower bills for the chosen config:
+  conv_1_num_filters: a=0 (avg bill 36.91), b=1 (avg bill 75.04)
+  conv_3_filter_size: a=0 (avg bill 46.66), b=1 (avg bill 65.87)
+  batch_size: a=0 (avg bill 54.21), b=1 (avg bill 57.68)
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.045173168", "b": "47.08800507"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

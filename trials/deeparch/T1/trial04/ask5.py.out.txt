@@ -1,0 +1,11 @@
+800 runs, goal 'Aws-theano-': mean 54.78, min 1.045, max 170.8
+Expensive = top quartile (>= 70.63).
+
+Settings most associated with high cost:
+  conv_2_num_filters = 1: 377 runs, mean cost 81.8 vs 30.71 otherwise, 53% of them expensive (t=22.8)
+  conv_1_num_filters = 1: 389 runs, mean cost 74.57 vs 36.06 otherwise, 40% of them expensive (t=15.5)
+  conv_3_num_filters = 1: 385 runs, mean cost 67.17 vs 43.29 otherwise, 36% of them expensive (t=8.8)
+  conv_3_filter_size = 1: 388 runs, mean cost 66.17 vs 44.07 otherwise, 34% of them expensive (t=8.1)
+  conv_2_filter_size = 1: 398 runs, mean cost 64.18 vs 45.48 otherwise, 31% of them expensive (t=6.8)
+  conv_1_filter_size = 1: 392 runs, mean cost 58 vs 51.7 otherwise, 26% of them expensive (t=2.2)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}, {"column": "conv_1_filter_size", "value": "1"}]}

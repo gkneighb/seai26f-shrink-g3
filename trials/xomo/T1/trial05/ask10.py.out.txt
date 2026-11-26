@@ -1,0 +1,9 @@
+Goals (all minimised): EFFORT-, MONTHS-, DEFECTS-, RISKS-
+Score = normalised distance to the ideal point (0 best, 1 worst).
+Rows considered: 800; rows looked at by picker: 12
+Picker chose row 582: score 0.168, goals [484.868, 20.192, 9719.112, 1.072]
+Best of 12 random rows (row 399): score 0.230, goals [800.553, 23.88, 4992.53, 1.072]
+True best row 103: score 0.106, goals [437.3, 19.857, 4912.834, 1.072]
+Scores within 0.05 are treated as indistinguishable (shared rank).
+Ranks (0 best): best=0, picker=1, random=2
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 582}

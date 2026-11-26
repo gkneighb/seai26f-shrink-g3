@@ -1,0 +1,13 @@
+Question: does batch_size = 1 change the training bill (lower is better)?
+Batch size 1 vs all other batch sizes:
+  batch_size=1: n=421, mean=57.73, median=46.43
+  other: n=379, mean=53.15, median=47.51
+  difference in medians (batch_size=1 - other): -1.085
+  permutation rank test p-value: 0.282
+  => The data does not show a real difference for batch size 1.
+Check: coin heads vs tails:
+  heads: n=419, mean=56.29, median=46.9
+  tails: n=381, mean=54.75, median=46.75
+  difference in medians (heads - tails): 0.1532
+  permutation rank test p-value: 0.5445
+RESULT {"named": "SAME", "coin": "SAME"}

@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked by size/complexity and foreign-data-access indicators; no goal values were inspected):
+row 75: score=1.318
+row 0: score=1.313
+row 221: score=1.306
+row 63: score=1.298
+row 126: score=1.289
+row 249: score=1.279
+row 272: score=1.263
+row 36: score=1.263
+row 56: score=1.259
+row 185: score=1.258
+row 217: score=1.246
+row 263: score=1.240
+RESULT {"labelled": [], "picks": [75, 0, 221, 63, 126, 249, 272, 36, 56, 185, 217, 263]}

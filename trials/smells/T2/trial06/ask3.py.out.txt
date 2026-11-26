@@ -1,0 +1,8 @@
+Rows with LOC_method > 50 (group1) vs the rest (group2):
+LOC>50: Is_LM+ group1 n=146 rate=0.904; group2 n=210 rate=0.000; p=0.0005
+LOC>50: Is_FE+ group1 n=146 rate=0.582; group2 n=210 rate=0.114; p=0.0005
+Check: coin heads (group1) vs tails (group2):
+coin: Is_LM+ group1 n=174 rate=0.397; group2 n=182 rate=0.346; p=0.3713
+coin: Is_FE+ group1 n=174 rate=0.305; group2 n=182 rate=0.308; p=1.0000
+Yes: methods over 50 lines differ in smell rates from the rest.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

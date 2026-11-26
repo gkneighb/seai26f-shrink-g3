@@ -1,0 +1,8 @@
+Knob settings associated with expensive runs (overall mean bill 54.77):
+conv_2_num_filters = 1: 375 runs, mean bill 81.87, explains 42.6% of variance
+conv_1_num_filters = 1: 392 runs, mean bill 73.96, explains 23.2% of variance
+conv_3_num_filters = 1: 391 runs, mean bill 67.41, explains 10.0% of variance
+conv_3_filter_size = 1: 389 runs, mean bill 64.8, explains 6.3% of variance
+conv_2_filter_size = 1: 386 runs, mean bill 63.43, explains 4.6% of variance
+batch_size = 1: 420 runs, mean bill 58.08, explains 0.8% of variance
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "batch_size", "value": 1}]}

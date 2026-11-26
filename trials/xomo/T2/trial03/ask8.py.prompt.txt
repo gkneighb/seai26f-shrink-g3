@@ -1,0 +1,758 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+import math
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = [h.strip() for h in next(reader)]
+        rows = [r for r in reader if any(c.strip() for c in r)]
+    return header, rows
+
+
+def goal_columns(header):
+    cols = []
+    for i, h in enumerate(header):
+        if h.endswith("X"):
+            continue
+        if h.endswith("-") or h.endswith("+"):
+            cols.append((i, h, -1 if h.endswith("-") else 1))
+    return cols
+
+
+def score_rows(header, rows):
+    goals = goal_columns(header)
+    vals = {}
+    for n, r in enumerate(rows):
+        v = []
+        ok = True
+        for i, _, _ in goals:
+            try:
+                x = r[i].strip()
+                if x == "?" or x == "":
+                    ok = False
+                    break
+                v.append(float(x))
+            except (ValueError, IndexError):
+                ok = False
+                break
+        if ok:
+            vals[n] = v
+    if not vals:
+        return []
+    k = len(goals)
+    lo = [min(v[j] for v in vals.values()) for j in range(k)]
+    hi = [max(v[j] for v in vals.values()) for j in range(k)]
+    scored = []
+    for n, v in vals.items():
+        d = 0.0
+        for j in range(k):
+            span = hi[j] - lo[j]
+            z = (v[j] - lo[j]) / span if span else 0.0
+            if goals[j][2] > 0:
+                z = 1 - z
+            d += z * z
+        scored.append((math.sqrt(d / k), n))
+    scored.sort()
+    return scored
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    goals = goal_columns(header)
+    scored = score_rows(header, rows)
+    best = [n for _, n in scored[:5]]
+    print("Plans ranked by closeness to the ideal (0 = best on all of "
+          + ", ".join(g[1] for g in goals) + "), goals min-max normalised:")
+    for s, n in scored[:5]:
+        detail = ", ".join(f"{h}={rows[n][i]}" for i, h, _ in goals)
+        print(f"row {n}: distance {s:.4f}  ({detail})")
+    if len(sys.argv) > 2:
+        rank = {n: (k, s) for k, (s, n) in enumerate(scored)}
+        for a in sys.argv[2:]:
+            try:
+                n = int(a)
+            except ValueError:
+                continue
+            if n in rank:
+                print(f"row {n}: rank {rank[n][0]}, distance {rank[n][1]:.4f}")
+            else:
+                print(f"row {n}: not scored")
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, goal_columns
+
+
+def is_missing(x):
+    x = x.strip()
+    return x == "" or x == "?"
+
+
+def feature_columns(header, goals):
+    gi = {g[0] for g in goals}
+    cols = []
+    for i, h in enumerate(header):
+        if i in gi or h.endswith("X"):
+            continue
+        cols.append((i, h[:1].isupper()))
+    return cols
+
+
+def cell(r, i):
+    return r[i].strip() if i < len(r) else "?"
+
+
+def parse_features(rows, feats):
+    parsed = []
+    for r in rows:
+        p = []
+        for i, numeric in feats:
+            x = cell(r, i)
+            if is_missing(x):
+                p.append(None)
+            elif numeric:
+                try:
+                    p.append(float(x))
+                except ValueError:
+                    p.append(None)
+            else:
+                p.append(x)
+        parsed.append(p)
+    return parsed
+
+
+def goal_values(r, goals):
+    out = []
+    for i, _, _ in goals:
+        x = cell(r, i)
+        if is_missing(x):
+            out.append(None)
+            continue
+        try:
+            out.append(float(x))
+        except ValueError:
+            out.append(None)
+    return out
+
+
+def distance(a, b, feats, lo, hi):
+    tot = 0.0
+    cnt = 0
+    for j, (_, numeric) in enumerate(feats):
+        x, y = a[j], b[j]
+        if x is None or y is None:
+            d = 1.0
+        elif numeric:
+            span = hi[j] - lo[j]
+            d = abs(x - y) / span if span else 0.0
+        else:
+            d = 0.0 if x == y else 1.0
+        tot += d * d
+        cnt += 1
+    return (tot / cnt) ** 0.5 if cnt else 0.0
+
+
+def predict(header, rows, k=5):
+    goals = goal_columns(header)
+    feats = feature_columns(header, goals)
+    parsed = parse_features(rows, feats)
+    gvals = [goal_values(r, goals) for r in rows]
+    lo, hi = [], []
+    for j, (_, numeric) in enumerate(feats):
+        if numeric:
+            v = [p[j] for p in parsed if p[j] is not None]
+            lo.append(min(v) if v else 0.0)
+            hi.append(max(v) if v else 0.0)
+        else:
+            lo.append(0.0)
+            hi.append(0.0)
+    unknown = [n for n, g in enumerate(gvals) if all(x is None for x in g)]
+    known = [n for n, g in enumerate(gvals) if any(x is not None for x in g)]
+    guesses = {}
+    for n in unknown:
+        dists = sorted((distance(parsed[n], parsed[m], feats, lo, hi), m)
+                       for m in known)
+        guess = {}
+        for j, (_, name, _) in enumerate(goals):
+            nb = [(d, m) for d, m in dists if gvals[m][j] is not None][:k]
+            if not nb:
+                continue
+            ws = [1.0 / (d + 0.01) for d, _ in nb]
+            val = sum(w * gvals[m][j] for w, (_, m) in zip(ws, nb)) / sum(ws)
+            guess[name] = round(val, 4)
+        guesses[str(n)] = guess
+    return guesses
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    guesses = predict(header, rows)
+    print("Guesses for uncosted plans (distance-weighted average of the 5 "
+          "most similar costed plans):")
+    for n, g in guesses.items():
+        print(f"row {n}: " + ", ".join(f"{k}={v}" for k, v in g.items()))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+import math
+
+from ask1 import load
+
+
+def num(r, i):
+    if i >= len(r):
+        return None
+    x = r[i].strip()
+    if x == "" or x == "?":
+        return None
+    try:
+        return float(x)
+    except ValueError:
+        return None
+
+
+def compare(a, b):
+    """Mann-Whitney U (tie-corrected normal approx) plus Cliff's delta."""
+    n1, n2 = len(a), len(b)
+    if n1 == 0 or n2 == 0:
+        return 1.0, 0.0
+    allv = sorted([(v, 0) for v in a] + [(v, 1) for v in b])
+    n = len(allv)
+    ranks = [0.0] * n
+    tie_term = 0.0
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and allv[j + 1][0] == allv[i][0]:
+            j += 1
+        avg = (i + j) / 2.0 + 1
+        for k in range(i, j + 1):
+            ranks[k] = avg
+        t = j - i + 1
+        tie_term += t ** 3 - t
+        i = j + 1
+    r1 = sum(ranks[k] for k in range(n) if allv[k][1] == 0)
+    u1 = r1 - n1 * (n1 + 1) / 2.0
+    mu = n1 * n2 / 2.0
+    var = n1 * n2 / 12.0 * ((n + 1) - tie_term / (n * (n - 1))) if n > 1 else 0.0
+    if var <= 0:
+        return 1.0, 0.0
+    z = (u1 - mu) / math.sqrt(var)
+    p = math.erfc(abs(z) / math.sqrt(2))
+    delta = 2.0 * u1 / (n1 * n2) - 1.0
+    return p, delta
+
+
+def verdict(p, delta):
+    return "DIFFERENT" if (p < 0.05 and abs(delta) >= 0.147) else "SAME"
+
+
+def split_test(groups_a, groups_b):
+    p, d = compare(groups_a, groups_b)
+    return p, d, verdict(p, d)
+
+
+def analyse(header, rows):
+    ri = header.index("RISKS-")
+    si = header.index("SCED")
+    sced = [(num(r, si), num(r, ri)) for r in rows]
+    vals = sorted(s for s, _ in sced if s is not None)
+    out = {}
+    info = {}
+    if vals:
+        m = len(vals)
+        med = vals[m // 2] if m % 2 else (vals[m // 2 - 1] + vals[m // 2]) / 2.0
+        hi = [r for s, r in sced if s is not None and r is not None and s > med]
+        lo = [r for s, r in sced if s is not None and r is not None and s <= med]
+        info["named"] = (med, hi, lo)
+        out["named"] = split_test(hi, lo)
+    else:
+        out["named"] = (1.0, 0.0, "SAME")
+    if "coin" in header:
+        ci = header.index("coin")
+        h, t = [], []
+        for r in rows:
+            rk = num(r, ri)
+            if rk is None or ci >= len(r):
+                continue
+            c = r[ci].strip().lower()
+            if c == "heads":
+                h.append(rk)
+            elif c == "tails":
+                t.append(rk)
+        out["coin"] = split_test(h, t)
+        info["coin"] = (h, t)
+    else:
+        out["coin"] = (1.0, 0.0, "SAME")
+    return out, info
+
+
+def mean(v):
+    return sum(v) / len(v) if v else float("nan")
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    out, info = analyse(header, rows)
+    if "named" in info:
+        med, hi, lo = info["named"]
+        print(f"SCED median = {med}. Relaxed half (SCED > median): n={len(hi)}, "
+              f"mean RISKS-={mean(hi):.3f}; other rows: n={len(lo)}, "
+              f"mean RISKS-={mean(lo):.3f}")
+    p, d, v = out["named"]
+    print(f"Relaxed vs rest on RISKS-: Mann-Whitney p={p:.4g}, Cliff's delta={d:.3f} -> {v}")
+    if "coin" in info:
+        h, t = info["coin"]
+        print(f"Check, coin heads (n={len(h)}, mean {mean(h):.3f}) vs tails "
+              f"(n={len(t)}, mean {mean(t):.3f})")
+    p, d, v = out["coin"]
+    print(f"Coin check: p={p:.4g}, Cliff's delta={d:.3f} -> {v}")
+    if out["named"][2] == "DIFFERENT":
+        print("The relaxed-schedule plans differ in risk from the others "
+              "(see the means above for direction).")
+    else:
+        print("No real difference in risk: the gap is within noise.")
+    print("RESULT " + json.dumps({"named": out["named"][2], "coin": out["coin"][2]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+from ask1 import load, goal_columns, score_rows
+from ask2 import feature_columns, parse_features, distance
+
+
+def bounds(parsed, feats, upto):
+    lo, hi = [], []
+    for j, (_, numeric) in enumerate(feats):
+        if numeric:
+            v = [p[j] for p in parsed[:upto] if p[j] is not None]
+            lo.append(min(v) if v else 0.0)
+            hi.append(max(v) if v else 0.0)
+        else:
+            lo.append(0.0)
+            hi.append(0.0)
+    return lo, hi
+
+
+def run(header, rows, warm=8, k=5, quantile=0.25):
+    goals = goal_columns(header)
+    feats = feature_columns(header, goals)
+    parsed = parse_features(rows, feats)
+    flagged = []
+    for n in range(len(rows)):
+        if n < warm:
+            continue
+        # only rows before n, goals included
+        scored = score_rows(header, rows[:n])
+        if len(scored) < warm:
+            continue
+        scores = sorted(s for s, _ in scored)
+        thr = scores[max(0, int(len(scores) * quantile) - 1)]
+        lo, hi = bounds(parsed, feats, n + 1)
+        dists = sorted((distance(parsed[n], parsed[m], feats, lo, hi), s)
+                       for s, m in scored)[:k]
+        ws = [1.0 / (d + 0.01) for d, _ in dists]
+        pred = sum(w * s for w, (_, s) in zip(ws, dists)) / sum(ws)
+        if pred <= thr:
+            flagged.append(n)
+    return flagged
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    flagged = run(header, rows)
+    print("Each plan is judged on arrival, using only earlier plans: its "
+          "predicted closeness to the ideal (from the 5 most similar earlier "
+          "plans) is compared with the best quarter of earlier plans.")
+    print(f"Flagged {len(flagged)} of {len(rows)} plans as likely top-quarter: "
+          + ", ".join(map(str, flagged)))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+from ask1 import load, goal_columns, score_rows
+from ask2 import feature_columns, parse_features
+
+
+def candidates(vals):
+    d = sorted(set(vals))
+    if len(d) > 12:
+        c = sorted({d[int(round(i * (len(d) - 1) / 10))] for i in range(11)})
+    else:
+        c = d
+    return c
+
+
+def analyse(header, rows, frac=0.25):
+    goals = goal_columns(header)
+    feats = feature_columns(header, goals)
+    parsed = parse_features(rows, feats)
+    scored = score_rows(header, rows)
+    if len(scored) < 4:
+        return [], 0
+    nbad = max(1, int(len(scored) * frac))
+    bad = {n for _, n in scored[-nbad:]}
+    rest = {n for _, n in scored[:-nbad]}
+    B, R = len(bad), len(rest)
+    found = []
+    for j, (ci, numeric) in enumerate(feats):
+        name = header[ci]
+        best = None
+
+        def evaluate(test, spec):
+            nonlocal best
+            b = sum(1 for n in bad if parsed[n][j] is not None and test(parsed[n][j]))
+            r = sum(1 for n in rest if parsed[n][j] is not None and test(parsed[n][j]))
+            if b == 0:
+                return
+            pb, pr = b / B, (r / R if R else 0.0)
+            if pb <= pr:
+                return
+            s = pb * pb / (pb + pr)
+            if best is None or s > best[0]:
+                best = (s, spec, pb, pr)
+
+        if numeric:
+            vals = [p[j] for p in parsed if p[j] is not None]
+            if not vals:
+                continue
+            c = candidates(vals)
+            for a in range(len(c)):
+                for z in range(a, len(c)):
+                    lo, hi = c[a], c[z]
+                    if a == 0 and z == len(c) - 1:
+                        continue
+                    evaluate(lambda x, lo=lo, hi=hi: lo <= x <= hi,
+                             {"column": name, "lo": lo, "hi": hi})
+        else:
+            for v in sorted({p[j] for p in parsed if p[j] is not None}):
+                evaluate(lambda x, v=v: x == v, {"column": name, "value": v})
+        if best:
+            found.append(best)
+    found.sort(key=lambda t: -t[0])
+    return found[:6], nbad
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    top, nbad = analyse(header, rows)
+    print(f"Bad plans = the worst quarter ({nbad} plans) by distance from the "
+          "ideal on effort, months, defects and risks. Settings most "
+          "over-represented among them compared with the other plans:")
+    factors = []
+    for s, spec, pb, pr in top:
+        if "value" in spec:
+            desc = f"{spec['column']} = {spec['value']}"
+        else:
+            desc = f"{spec['column']} in {spec['lo']} .. {spec['hi']}"
+        print(f"{desc}: in {pb:.0%} of bad plans vs {pr:.0%} of the others")
+        factors.append(spec)
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+import math
+
+from ask1 import load, goal_columns, score_rows
+from ask2 import feature_columns, cell, is_missing
+
+
+def dist_map(header, rows):
+    """Distance to ideal per row (lower is better), over rows with all goals."""
+    return {n: s for s, n in score_rows(header, rows)}
+
+
+def partial_distance(header, rows, n):
+    """Fallback for a row with missing goals: use the goals it has."""
+    goals = goal_columns(header)
+    tot, cnt = 0.0, 0
+    for i, _, sign in goals:
+        vals = []
+        for r in rows:
+            try:
+                vals.append(float(cell(r, i)))
+            except ValueError:
+                pass
+        try:
+            x = float(cell(rows[n], i))
+        except ValueError:
+            continue
+        if not vals:
+            continue
+        lo, hi = min(vals), max(vals)
+        z = (x - lo) / (hi - lo) if hi > lo else 0.0
+        if sign > 0:
+            z = 1 - z
+        tot += z * z
+        cnt += 1
+    return math.sqrt(tot / cnt) if cnt else 1.0
+
+
+def pearson(xs, ys):
+    n = len(xs)
+    if n < 3:
+        return 0.0
+    mx, my = sum(xs) / n, sum(ys) / n
+    sx = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    sy = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if sx == 0 or sy == 0:
+        return 0.0
+    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy)
+
+
+def explain(header, rows, a, b):
+    dm = dist_map(header, rows)
+    da = dm[a] if a in dm else partial_distance(header, rows, a)
+    db = dm[b] if b in dm else partial_distance(header, rows, b)
+    better = "a" if da <= db else "b"
+    gi, wi = (a, b) if better == "a" else (b, a)
+    goals = goal_columns(header)
+    feats = feature_columns(header, goals)
+    cands = []
+    for ci, numeric in feats:
+        g, w = cell(rows[gi], ci), cell(rows[wi], ci)
+        if is_missing(g) or is_missing(w) or g == w:
+            continue
+        if numeric:
+            try:
+                gv, wv = float(g), float(w)
+            except ValueError:
+                continue
+            xs, ys = [], []
+            for n, s in dm.items():
+                try:
+                    xs.append(float(cell(rows[n], ci)))
+                    ys.append(s)
+                except ValueError:
+                    pass
+            if not xs:
+                continue
+            r = pearson(xs, ys)
+            span = max(xs) - min(xs)
+            if span == 0 or gv == wv:
+                continue
+            move = (gv - wv) / span
+            contrib = -r * move  # positive: better row moved toward lower distance
+            if contrib > 0:
+                cands.append((contrib, ci, r, True))
+        else:
+            sums = {}
+            for n, s in dm.items():
+                v = cell(rows[n], ci)
+                sums.setdefault(v, []).append(s)
+            if g in sums and w in sums:
+                gm = sum(sums[g]) / len(sums[g])
+                wm = sum(sums[w]) / len(sums[w])
+                if wm - gm > 0:
+                    cands.append((wm - gm, ci, 0.0, False))
+    cands.sort(key=lambda t: -t[0])
+    top = cands[:5]
+    return better, da, db, top, gi, wi
+
+
+def main():
+    if len(sys.argv) < 4:
+        print("usage: script.py <csv> <row a> <row b>")
+        return
+    header, rows = load(sys.argv[1])
+    a, b = int(sys.argv[2]), int(sys.argv[3])
+    better, da, db, top, gi, wi = explain(header, rows, a, b)
+    goals = goal_columns(header)
+    print(f"Plan {'A' if better == 'a' else 'B'} (row {gi}) is closer to the "
+          f"ideal on {', '.join(g[1] for g in goals)} than the other "
+          f"(row {wi}): distance {da if better == 'a' else db:.4f} vs "
+          f"{db if better == 'a' else da:.4f} (0 = best).")
+    print("Goal values:")
+    for i, h, _ in goals:
+        print(f"  {h}: row {a} = {cell(rows[a], i)}, row {b} = {cell(rows[b], i)}")
+    print("Reasons (settings that differ, and which across all plans go with "
+          "better results):")
+    reasons = []
+    for contrib, ci, r, numeric in top:
+        h = header[ci]
+        va, vb = cell(rows[a], ci), cell(rows[b], ci)
+        if numeric:
+            trend = "higher" if r < 0 else "lower"
+            why = (f"across all plans, {trend} {h} goes with better overall "
+                   f"results (correlation {r:+.2f})")
+        else:
+            why = f"plans with {cell(rows[gi], ci)} for {h} score better on average"
+        gv = cell(rows[gi], ci)
+        print(f"  {h}: row {a} = {va}, row {b} = {vb}; the backed plan has "
+              f"{gv}; {why}.")
+        reasons.append({"column": h, "a": va, "b": vb})
+    if not reasons:
+        print("  No single setting clearly explains the gap; it comes from the "
+              "combination of settings.")
+    print("RESULT " + json.dumps({"better": better, "reasons": reasons}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask7.py ---
+import sys
+import json
+
+from ask1 import load, goal_columns, score_rows
+from ask2 import feature_columns, parse_features, distance
+
+BUDGET = 12
+INIT = 5
+
+
+def bounds(parsed, feats):
+    lo, hi = [], []
+    for j, (_, numeric) in enumerate(feats):
+        if numeric:
+            v = [p[j] for p in parsed if p[j] is not None]
+            lo.append(min(v) if v else 0.0)
+            hi.append(max(v) if v else 0.0)
+        else:
+            lo.append(0.0)
+            hi.append(0.0)
+    return lo, hi
+
+
+def labelled_scores(header, rows, labelled):
+    sub = [rows[n] for n in labelled]
+    return {labelled[i]: s for s, i in score_rows(header, sub)}
+
+
+def predict(n, scores, D, k=3):
+    nb = sorted((D(n, m), s) for m, s in scores.items())[:k]
+    ws = [1.0 / (d + 0.01) for d, _ in nb]
+    return sum(w * s for w, (_, s) in zip(ws, nb)) / sum(ws)
+
+
+def select(header, rows):
+    goals = goal_columns(header)
+    feats = feature_columns(header, goals)
+    parsed = parse_features(rows, feats)
+    lo, hi = bounds(parsed, feats)
+    N = len(rows)
+    cache = {}
+
+    def D(a, b):
+        key = (a, b) if a < b else (b, a)
+        if key not in cache:
+            cache[key] = distance(parsed[a], parsed[b], feats, lo, hi)
+        return cache[key]
+
+    labelled = []
+    # diverse start: farthest-point sampling
+    if N == 0:
+        return [], [], {}
+    labelled.append(0)
+    while len(labelled) < min(INIT, N):
+        best = max((n for n in range(N) if n not in labelled),
+                   key=lambda n: min(D(n, m) for m in labelled))
+        labelled.append(best)
+    # exploit: label rows predicted best
+    while len(labelled) < min(BUDGET, N):
+        scores = labelled_scores(header, rows, labelled)
+        if not scores:
+            break
+        cand = [n for n in range(N) if n not in labelled]
+        nxt = min(cand, key=lambda n: predict(n, scores, D))
+        labelled.append(nxt)
+    scores = labelled_scores(header, rows, labelled)
+    combined = dict(scores)
+    if scores:
+        for n in range(N):
+            if n not in combined:
+                combined[n] = predict(n, scores, D)
+    order = sorted(combined, key=lambda n: (combined[n], n))
+    picks = order[:BUDGET]
+    return labelled, picks, combined, scores
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, rows = load(sys.argv[1])
+    labelled, picks, combined, scores = select(header, rows)
+    print(f"Looked at the goals of {len(labelled)} plans (rows "
+          + ", ".join(map(str, labelled)) + "): a spread of dissimilar plans "
+          "first, then plans most similar to the best ones found so far.")
+    print("Remaining plans were ranked by predicted closeness to the ideal "
+          "(distance-weighted average of the 3 most similar looked-at plans).")
+    print("Recommended twelve for full review, best first:")
+    for n in picks:
+        tag = "known" if n in scores else "predicted"
+        print(f"row {n}: distance {combined[n]:.4f} ({tag})")
+    print("RESULT " + json.dumps({"labelled": labelled, "picks": picks}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "This plan is in the riskiest quarter. What's the smallest change that gets it out?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). One row number follows the csv file name on the command line: the row the client is asking about. The riskiest quarter is the quarter of rows with the highest RISKS-. RESULT {"changes": {"<input column>": new value, ...}}: the smallest change you recommend, to input columns only.

@@ -1,0 +1,6 @@
+Plan A (row 114) is preferred over the other plan (row 683).
+Reasons, judged on the project goals (lower is better for each):
+- RISKS: preferred plan 1.072 versus 4.021 for the other plan.
+- DEFECTS: preferred plan 4912.834 versus 13805.015 for the other plan.
+- EFFORT: preferred plan 437.3 versus 758.464 for the other plan.
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13805.015"}, {"column": "EFFORT-", "a": "437.3", "b": "758.464"}]}

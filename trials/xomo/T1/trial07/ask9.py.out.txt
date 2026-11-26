@@ -1,0 +1,7 @@
+Rows whose goal values least fit their inputs (leave-one-out regression residuals):
+row 143: score 7.32; z by goal: [('EFFORT-', 2.78), ('MONTHS-', -0.86), ('DEFECTS-', 5.35), ('RISKS-', 4.06)]
+row 140: score 6.92; z by goal: [('EFFORT-', -3.88), ('MONTHS-', -4.33), ('DEFECTS-', -3.3), ('RISKS-', -1.8)]
+row 424: score 6.92; z by goal: [('EFFORT-', 5.27), ('MONTHS-', 4.25), ('DEFECTS-', 1.34), ('RISKS-', -0.49)]
+row 277: score 5.89; z by goal: [('EFFORT-', 1.02), ('MONTHS-', -0.93), ('DEFECTS-', 4.6), ('RISKS-', 3.4)]
+row 353: score 5.49; z by goal: [('EFFORT-', 1.19), ('MONTHS-', -0.52), ('DEFECTS-', 3.33), ('RISKS-', 4.18)]
+RESULT {"strange": [143, 140, 424, 277, 353]}

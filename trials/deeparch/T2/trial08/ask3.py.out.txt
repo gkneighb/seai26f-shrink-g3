@@ -1,0 +1,6 @@
+batch_size == 1 vs others: batch=1 n=408 median=46.42 mean=58.22; others n=392 median=47.01 mean=53.09
+  Mann-Whitney p=0.2, permutation (mean) p=0.06898
+coin heads vs tails: heads n=373 median=46.75 mean=56.34; tails n=427 median=46.64 mean=55.15
+  Mann-Whitney p=0.6205, permutation (mean) p=0.6708
+No real difference in bill between batch size 1 and the rest.
+RESULT {"named": "SAME", "coin": "SAME"}

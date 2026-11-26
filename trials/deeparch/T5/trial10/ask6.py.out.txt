@@ -1,0 +1,6 @@
+Row a (569): bill 1.045173168, distance to ideal 0.084
+Row b (336): bill 47.08800507, distance to ideal 0.403
+Launch config a: its training bill (Aws-theano-) is lower.
+Settings that differ and that the data's cost tree splits on:
+  conv_1_num_filters: a=0 b=1
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}]}

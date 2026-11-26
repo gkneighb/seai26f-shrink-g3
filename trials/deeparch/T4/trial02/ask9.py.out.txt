@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (recorded vs. cross-validated model estimate):
+row 427: recorded bill 2.6655, expected from settings 115.4103
+row 140: recorded bill 72.5895, expected from settings 169.8079
+row 290: recorded bill 101.1512, expected from settings 13.1695
+row 732: recorded bill 32.5284, expected from settings 119.3561
+row 416: recorded bill 124.0105, expected from settings 51.4966
+RESULT {"strange": [427, 140, 290, 732, 416]}

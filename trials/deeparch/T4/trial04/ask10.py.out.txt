@@ -1,0 +1,20 @@
+Looked at the bill of 12 configs; recommended runs, cheapest first:
+  row 505: bill 1.057
+  row 691: bill 1.074
+  row 534: bill 1.094
+  row 127: bill 1.115
+  row 135: bill 2.698
+  row 511: bill 28.96
+  row 168: bill 31.28
+  row 117: bill 31.35
+  row 515: bill 36.97
+  row 781: bill 46.36
+  row 755: bill 48.47
+  row 130: bill 104.2
+Picker (looked at <= 12 bills) chose row 505: bill 1.057
+Random 12 configs: best of one draw is row 124 with bill 2.703; over many draws the best-of-12 bill has median 2.698 (middle half 1.233 to 13.3)
+Cheapest config ever seen: row 571, bill 1.045
+  picker: rank 1
+  random: rank 2
+  best: rank 0
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 505}

@@ -1,0 +1,6 @@
+Row 426: bill = 170.7705, median bill = 46.8406
+Smallest knob change predicted to bring the bill under the median:
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+Predicted bill after change: 31.5083 (median 46.8406)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

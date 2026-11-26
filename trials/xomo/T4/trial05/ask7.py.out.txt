@@ -1,0 +1,15 @@
+Send these 12 plans for full cost review (best expected first):
+row 505 distance to ideal 0.1176 {'EFFORT-': 512.179, 'MONTHS-': 20.717, 'DEFECTS-': 2149.427, 'RISKS-': 1.072}
+row 683 distance to ideal 0.2112 {'EFFORT-': 606.915, 'MONTHS-': 21.466, 'DEFECTS-': 6528.936, 'RISKS-': 1.072}
+row 57 distance to ideal 0.2902 {'EFFORT-': 674.105, 'MONTHS-': 18.786, 'DEFECTS-': 5869.792, 'RISKS-': 3.485}
+row 38 distance to ideal 0.2931 {'EFFORT-': 732.341, 'MONTHS-': 22.571, 'DEFECTS-': 6088.051, 'RISKS-': 1.072}
+row 534 distance to ideal 0.2993 {'EFFORT-': 722.361, 'MONTHS-': 19.635, 'DEFECTS-': 4719.066, 'RISKS-': 3.485}
+row 650 distance to ideal 0.3104 {'EFFORT-': 727.682, 'MONTHS-': 23.255, 'DEFECTS-': 3669.64, 'RISKS-': 1.072}
+row 603 distance to ideal 0.4801 {'EFFORT-': 774.249, 'MONTHS-': 23.823, 'DEFECTS-': 14209.545, 'RISKS-': 1.072}
+row 730 distance to ideal 0.5584 {'EFFORT-': 980.231, 'MONTHS-': 26.128, 'DEFECTS-': 6659.299, 'RISKS-': 1.072}
+row 771 distance to ideal 0.5852 {'EFFORT-': 1001.115, 'MONTHS-': 25.568, 'DEFECTS-': 11662.062, 'RISKS-': 1.072}
+row 239 distance to ideal 0.5893 {'EFFORT-': 1151.142, 'MONTHS-': 22.772, 'DEFECTS-': 9999.491, 'RISKS-': 3.485}
+row 246 distance to ideal 0.7926 {'EFFORT-': 1240.84, 'MONTHS-': 26.996, 'DEFECTS-': 15170.965, 'RISKS-': 2.413}
+row 707 distance to ideal 0.9313 {'EFFORT-': 1263.168, 'MONTHS-': 24.408, 'DEFECTS-': 20673.91, 'RISKS-': 5.898}
+Method: 6 diverse plans were costed first, then a model trained on them chose the most promising plan each round until the budget of 12 was used.
+RESULT {"labelled": [239, 246, 730, 707, 771, 603, 534, 505, 38, 57, 683, 650], "picks": [505, 683, 57, 38, 534, 650, 603, 730, 771, 239, 246, 707]}

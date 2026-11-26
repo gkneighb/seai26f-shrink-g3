@@ -1,0 +1,14 @@
+Looked at the bill for 12 setups; recommended runs (cheapest first):
+  row 398: Aws-theano- = 1.09203
+  row 774: Aws-theano- = 1.70446
+  row 367: Aws-theano- = 2.51932
+  row 1: Aws-theano- = 2.57587
+  row 765: Aws-theano- = 12.6353
+  row 679: Aws-theano- = 12.8015
+  row 30: Aws-theano- = 12.8379
+  row 309: Aws-theano- = 12.9158
+  row 56: Aws-theano- = 28.1673
+  row 5: Aws-theano- = 48.2383
+  row 4: Aws-theano- = 124.757
+  row 343: Aws-theano- = 170.107
+RESULT {"labelled": [1, 4, 5, 774, 679, 398, 367, 309, 343, 56, 765, 30], "picks": [398, 774, 367, 1, 765, 679, 30, 309, 56, 5, 4, 343]}

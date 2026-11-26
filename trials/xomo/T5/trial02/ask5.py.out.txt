@@ -1,0 +1,8 @@
+rows 800 bad (worst third by distance to heaven) 266 base rate 0.33
+KLOC in 110.06..124.855: 55% bad (n=240)
+PMAT in 1.006..2.198: 50% bad (n=325)
+LTEx in 2.0..2.364: 52% bad (n=163)
+DATA in 4.11..4.991: 46% bad (n=239)
+SCED in 1.001..1.605: 45% bad (n=247)
+ETAT in 1.579..2.656: 47% bad (n=163)
+RESULT {"factors": [{"column": "KLOC", "lo": 110.06, "hi": 124.855}, {"column": "PMAT", "lo": 1.006, "hi": 2.198}, {"column": "LTEx", "lo": 2.0, "hi": 2.364}, {"column": "DATA", "lo": 4.11, "hi": 4.991}, {"column": "SCED", "lo": 1.001, "hi": 1.605}, {"column": "ETAT", "lo": 1.579, "hi": 2.656}]}

@@ -1,0 +1,7 @@
+Top plans by distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS- (lower is better):
+row 502  d2h=0.0916
+row 114  d2h=0.1046
+row 472  d2h=0.1125
+row 722  d2h=0.1204
+row 780  d2h=0.1209
+RESULT {"best": [502, 114, 472, 722, 780]}

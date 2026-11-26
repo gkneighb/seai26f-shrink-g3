@@ -1,0 +1,6 @@
+Distance to heaven (lower is better), over 20 repeats:
+  picker (12 labels): median 0.2295, chosen row 324 (d2h 0.2372)
+  random 12 (best of them): median 0.2014
+  best plan in set: row 505, 0.0882
+Ranks (0 best, ties share): {'best': 0, 'random': 1, 'picker': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 324}

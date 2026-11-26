@@ -1,0 +1,9 @@
+Row a (569): recorded bill 1.0452 (model estimate 1.1646)
+Row b (336): recorded bill 47.0880 (model estimate 47.2976)
+Launch row 569 (a): it has the lower expected bill.
+Settings that explain the difference (estimated saving in bill from the better row's value):
+  conv_1_num_filters: a=0 b=1 (model effect 31.2117)
+  conv_3_filter_size: a=0 b=1 (model effect 1.2759)
+  log_beta_2: a=0 b=1 (model effect 0.3209)
+  log_lr: a=0 b=1 (model effect 0.2949)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "log_beta_2", "a": "0", "b": "1"}, {"column": "log_lr", "a": "0", "b": "1"}]}

@@ -1,0 +1,7 @@
+Question: do plans with SCED above its median (relaxed) carry different RISKS- than the rest?
+SCED median = 1.9994999999999998; relaxed group n=400, other group n=400
+Median RISKS-: relaxed=1.072, other=4.558
+Mann-Whitney p=3.623e-139, Cliff's delta=-1.000 -> DIFFERENT
+The relaxed plans really differ in risk (lower).
+Check, coin heads (n=384) vs tails (n=416): median RISKS- 2.949 vs 2.949, p=0.7685, delta=-0.012 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

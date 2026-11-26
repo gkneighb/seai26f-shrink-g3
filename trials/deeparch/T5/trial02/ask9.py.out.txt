@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (cross-validated tree residual, in normalized goal units):
+row 427 residual 0.8091 Aws-theano-=2.665466309
+row 290 residual 0.7298 Aws-theano-=101.1511567
+row 420 residual 0.6894 Aws-theano-=8.409592867
+row 416 residual 0.6800 Aws-theano-=124.0105414
+row 182 residual 0.6725 Aws-theano-=123.2410793
+RESULT {"strange": [427, 290, 420, 416, 182]}

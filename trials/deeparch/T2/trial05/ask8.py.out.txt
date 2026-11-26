@@ -1,0 +1,5 @@
+Typical (median) bill: 47.0707; row 175 bill: 170.6283
+Smallest change found (estimated bill 47.0082):
+ conv_2_num_filters: 1 -> 0
+ conv_2_filter_size: 1 -> 0
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_2_filter_size": 0}}

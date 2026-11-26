@@ -1,0 +1,7 @@
+Question: do plans with a more relaxed schedule (SCED above median 2.03) carry less risk?
+Relaxed group: n=400, median RISKS- = 1.072, mean = 1.511
+Other rows:    n=400, median RISKS- = 4.021, mean = 4.521
+Mann-Whitney p = 3.425e-133, Cliff's delta = -0.977
+Relaxed-schedule plans really differ in risk (they tend to be lower risk).
+Check (coin heads vs tails): p = 0.09162, delta = -0.067 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

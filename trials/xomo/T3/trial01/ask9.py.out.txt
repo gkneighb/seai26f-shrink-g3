@@ -1,0 +1,7 @@
+Rows whose goal values (effort, months, defects, risks) fit worst with what the plan inputs predict:
+  row 156: score 1000030.8 (EFFORT-: z=4.4, MONTHS-: z=3.2, DEFECTS-: z=-1.1, RISKS-: z=2123768044725.4)
+  row 730: score 1000023.9 (EFFORT-: z=3.1, MONTHS-: z=3.2, DEFECTS-: z=2.0, RISKS-: z=370315483873774.2)
+  row 308: score 1000022.2 (EFFORT-: z=4.4, MONTHS-: z=1.5, DEFECTS-: z=1.1, RISKS-: z=814362686013244.1)
+  row 99: score 1000022.1 (EFFORT-: z=2.3, MONTHS-: z=1.8, DEFECTS-: z=3.7, RISKS-: z=7414594140204.2)
+  row 621: score 1000021.6 (EFFORT-: z=-1.0, MONTHS-: z=-0.9, DEFECTS-: z=4.4, RISKS-: z=-3700393351160.1)
+RESULT {"strange": [156, 730, 308, 99, 621]}

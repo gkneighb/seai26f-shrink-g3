@@ -1,0 +1,9 @@
+Row 256 is the smellier method (smells LM+/FE+ = 2, model score 1.978) versus row 257 (smells = 0, score 0.002).
+Metrics the author can act on (values for row 256 vs row 257):
+  NOAV_method: 28 vs 1
+  CYCLO_method: 25 vs 1
+  LOC_method: 122 vs 4
+  MAXNESTING_method: 6 vs 1
+  NOLV_method: 16 vs 0
+Reducing these (shorter, less complex, fewer foreign-data accesses) lowers the chance of being flagged.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "28", "b": "1"}, {"column": "CYCLO_method", "a": "25", "b": "1"}, {"column": "LOC_method", "a": "122", "b": "4"}, {"column": "MAXNESTING_method", "a": "6", "b": "1"}, {"column": "NOLV_method", "a": "16", "b": "0"}]}

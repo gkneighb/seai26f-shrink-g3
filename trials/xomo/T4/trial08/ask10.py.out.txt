@@ -1,0 +1,6 @@
+Score = combined normalised distance to ideal over effort, months, defects, risk (lower is better).
+Picker looked at goals of 12 rows and chose row 656: score 0.0324
+Random: best of 12 random rows, over 500 draws: median 0.0483 (10%-90%: 0.0198-0.0766)
+True best plan in the set: row 115: score 0.0116
+Ranks (0 best, ties shared): picker=1, random=1, best=0
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 1}, "pick": 656}

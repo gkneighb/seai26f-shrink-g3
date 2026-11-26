@@ -1,0 +1,6 @@
+rows: 800 trials: 20
+median bill  picker=2.733620882 random=2.731889725 best=1.045173168
+picker's choice: row 583 bill 2.733620882
+cheapest ever seen: row 573 bill 1.045173168
+ranks (0 best): {'best': 0, 'random': 1, 'picker': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 583}

@@ -1,0 +1,7 @@
+Plans whose goal numbers fit their inputs worst (cross-validated random forest residuals, all goals combined):
+row 132: oddness=10.746
+row 417: oddness=10.187
+row 420: oddness=9.539
+row 665: oddness=9.375
+row 362: oddness=8.477
+RESULT {"strange": [132, 417, 420, 665, 362]}

@@ -1,0 +1,7 @@
+Plan a (row 115) is preferred over plan b (row 677).
+Reasons (goals are minimised, so lower is better):
+- EFFORT- is better for plan a (437.3) than plan b (1254.393).
+- MONTHS- is better for plan a (19.857) than plan b (27.116).
+- DEFECTS- is better for plan a (4912.834) than plan b (10182.853).
+Largest differences in project inputs: TEAM (a=2.9, b=2.016); PREC (a=1.875, b=1.119); KLOC (a=76.767, b=112.451).
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1254.393"}, {"column": "MONTHS-", "a": "19.857", "b": "27.116"}, {"column": "DEFECTS-", "a": "4912.834", "b": "10182.853"}, {"column": "TEAM", "a": "2.9", "b": "2.016"}, {"column": "PREC", "a": "1.875", "b": "1.119"}, {"column": "KLOC", "a": "76.767", "b": "112.451"}]}

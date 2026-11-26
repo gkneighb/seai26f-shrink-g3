@@ -1,0 +1,7 @@
+Score = normalised distance to ideal over all goals (lower is better).
+Rows in set: 800
+Picker looked at rows [137, 415, 154, 425, 184, 585, 482, 388, 316, 543, 723, 492]; chose row 492, score 0.2134
+Random 12 rows [582, 782, 64, 261, 120, 507, 779, 460, 483, 667, 388, 214]; best of them row 483, score 0.1864
+Best row in whole set: row 114, score 0.0996
+Ranks (0 best): {'picker': 2, 'random': 1, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 492}

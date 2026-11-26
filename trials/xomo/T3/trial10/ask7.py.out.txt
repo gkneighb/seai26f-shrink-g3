@@ -1,0 +1,14 @@
+Send these 12 plans for full cost review (best first, by normalised distance to ideal on effort, months, defects, risks):
+row 779 {'EFFORT-': 518.783, 'MONTHS-': 20.39, 'DEFECTS-': 5507.539, 'RISKS-': 1.072}
+row 44 {'EFFORT-': 598.899, 'MONTHS-': 21.607, 'DEFECTS-': 2508.514, 'RISKS-': 1.072}
+row 682 {'EFFORT-': 606.915, 'MONTHS-': 21.466, 'DEFECTS-': 6528.936, 'RISKS-': 1.072}
+row 578 {'EFFORT-': 588.092, 'MONTHS-': 18.24, 'DEFECTS-': 4429.234, 'RISKS-': 3.485}
+row 556 {'EFFORT-': 792.348, 'MONTHS-': 24.099, 'DEFECTS-': 6802.408, 'RISKS-': 1.072}
+row 769 {'EFFORT-': 830.023, 'MONTHS-': 21.141, 'DEFECTS-': 7958.714, 'RISKS-': 4.021}
+row 727 {'EFFORT-': 980.231, 'MONTHS-': 26.128, 'DEFECTS-': 6659.299, 'RISKS-': 1.072}
+row 57 {'EFFORT-': 1173.844, 'MONTHS-': 27.093, 'DEFECTS-': 5942.121, 'RISKS-': 2.413}
+row 293 {'EFFORT-': 633.827, 'MONTHS-': 19.419, 'DEFECTS-': 9637.118, 'RISKS-': 5.362}
+row 639 {'EFFORT-': 1518.487, 'MONTHS-': 29.131, 'DEFECTS-': 11374.496, 'RISKS-': 1.072}
+row 678 {'EFFORT-': 1114.972, 'MONTHS-': 27.036, 'DEFECTS-': 24375.158, 'RISKS-': 2.413}
+row 430 {'EFFORT-': 2240.573, 'MONTHS-': 29.748, 'DEFECTS-': 12019.357, 'RISKS-': 5.898}
+RESULT {"labelled": [769, 639, 430, 57, 293, 678, 727, 779, 44, 682, 578, 556], "picks": [779, 44, 682, 578, 556, 769, 727, 57, 293, 639, 678, 430]}

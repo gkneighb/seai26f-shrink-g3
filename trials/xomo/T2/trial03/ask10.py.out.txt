@@ -1,0 +1,6 @@
+Distance to the ideal (0 = best) of the best plan in each set, computed from the true goals of every plan:
+Picker (looked at goals of 12 plans), twelve [27, 126, 557, 619, 325, 44, 279, 511, 48, 204, 464, 528]: best distance 0.1397, rank 1
+Random twelve [137, 582, 782, 64, 261, 120, 507, 779, 460, 483, 667, 388]: best distance 0.2717, rank 2
+Best plan in the whole set (row 105): distance 0.1045, rank 0
+Picker's top choice: row 27
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 27}

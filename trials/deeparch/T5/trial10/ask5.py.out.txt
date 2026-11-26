@@ -1,0 +1,8 @@
+rows=800 expensive=200 (bill >= 77.17)
+conv_2_num_filters     1..1  P(expensive)=0.51 covers 100% of expensive (n=390, base 0.25)
+conv_1_num_filters     1..1  P(expensive)=0.38 covers 77% of expensive (n=403, base 0.25)
+conv_3_num_filters     1..1  P(expensive)=0.37 covers 72% of expensive (n=387, base 0.25)
+conv_2_filter_size     1..1  P(expensive)=0.32 covers 64% of expensive (n=394, base 0.25)
+conv_3_filter_size     1..1  P(expensive)=0.31 covers 60% of expensive (n=386, base 0.25)
+log_beta_1             1..1  P(expensive)=0.27 covers 52% of expensive (n=387, base 0.25)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "log_beta_1", "value": 1}]}

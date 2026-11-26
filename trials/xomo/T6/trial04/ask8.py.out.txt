@@ -1,0 +1,4 @@
+Row 428: RISKS-=5.9; riskiest-quarter threshold 4.56; model estimate 3.64
+Smallest recommended change (estimated RISKS- after: 3.64):
+  ETAT: 5.32 -> 5.31
+RESULT {"changes": {"ETAT": 5.308}}

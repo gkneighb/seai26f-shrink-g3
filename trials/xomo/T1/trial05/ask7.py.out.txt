@@ -1,0 +1,15 @@
+Recommended plans to send for full cost review (best first), row numbers from 0:
+  row 767: score 0.188 (evaluated)
+  row 794: score 0.196 (evaluated)
+  row 522: score 0.212 (predicted)
+  row 776: score 0.214 (predicted)
+  row 225: score 0.219 (predicted)
+  row 524: score 0.219 (predicted)
+  row 488: score 0.220 (predicted)
+  row 37: score 0.220 (predicted)
+  row 542: score 0.225 (predicted)
+  row 772: score 0.259 (predicted)
+  row 351: score 0.260 (predicted)
+  row 675: score 0.261 (predicted)
+Goals were inspected for 12 rows only.
+RESULT {"labelled": [0, 140, 145, 314, 315, 330, 343, 381, 391, 548, 767, 794], "picks": [767, 794, 522, 776, 225, 524, 488, 37, 542, 772, 351, 675]}

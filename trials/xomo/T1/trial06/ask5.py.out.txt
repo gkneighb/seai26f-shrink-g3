@@ -1,0 +1,9 @@
+800 plans analysed; 199 worst plans (top quartile of combined normalised EFFORT/MONTHS/DEFECTS/RISKS) ; base rate 0.25
+Factors common among bad plans:
+  PMAT in [1.006, 1.872]: 47% bad vs 25% overall (241 plans)
+  SCED in [1, 2.014]: 41% bad vs 25% overall (401 plans)
+  KLOC in [104.444, 124.927]: 35% bad vs 25% overall (320 plans)
+  LTEx in [2, 2.949]: 34% bad vs 25% overall (401 plans)
+  ETAT in [1.6, 2.686]: 37% bad vs 25% overall (161 plans)
+  TIME in [5.016, 5.995]: 34% bad vs 25% overall (240 plans)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 1.872}, {"column": "SCED", "lo": 1, "hi": 2.014}, {"column": "KLOC", "lo": 104.444, "hi": 124.927}, {"column": "LTEx", "lo": 2, "hi": 2.949}, {"column": "ETAT", "lo": 1.6, "hi": 2.686}, {"column": "TIME", "lo": 5.016, "hi": 5.995}]}

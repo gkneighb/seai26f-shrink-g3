@@ -1,0 +1,14 @@
+Twelve methods to deep-review, worst first (row numbers from 0):
+row 126 smell flags found: 2
+row 63 smell flags found: 2
+row 0 smell flags found: 2
+row 221 smell flags found: 2
+row 165 smell flags found: 2
+row 75 smell flags found: 2
+row 167 smell flags found: 2
+row 272 smell flags found: 2
+row 56 smell flags found: 2
+row 49 smell flags found: 2
+row 263 smell flags found: 2
+row 237 smell flags found: 2
+RESULT {"labelled": [126, 63, 0, 221, 165, 75, 167, 272, 56, 49, 263, 237], "picks": [126, 63, 0, 221, 165, 75, 167, 272, 56, 49, 263, 237]}

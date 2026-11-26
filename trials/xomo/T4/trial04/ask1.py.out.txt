@@ -1,0 +1,7 @@
+Best plans (lowest normalised distance to ideal on effort, months, defects, risks):
+row 106: score=0.1116  EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+row 506: score=0.1248  EFFORT-=512.179, MONTHS-=20.717, DEFECTS-=2149.427, RISKS-=1.072
+row 779: score=0.1332  EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072
+row 725: score=0.1394  EFFORT-=506.762, MONTHS-=20.722, DEFECTS-=5309.571, RISKS-=1.072
+row 210: score=0.1416  EFFORT-=534.773, MONTHS-=20.779, DEFECTS-=5244.979, RISKS-=1.072
+RESULT {"best": [106, 506, 779, 725, 210]}

@@ -1,0 +1,7 @@
+SCED median = 1.9994999999999998
+Relaxed half (SCED > median): n=400, mean RISKS=1.504
+Other rows: n=400, mean RISKS=4.597
+Verdict: DIFFERENT {'cohen': 4.0854, 'cliffs': 1.0, 'ks': 14.1421}
+The relaxed-schedule plans really do differ in risk.
+Check, coin heads (n=384, mean 3.040) vs tails (n=416, mean 3.061): SAME {'cohen': 0.0124, 'cliffs': 0.0117, 'ks': 0.8039}
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

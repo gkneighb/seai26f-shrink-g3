@@ -1,0 +1,8 @@
+Plans whose goal numbers least match those of the most similar plans
+(by their settings), strangest first:
+row 721: mismatch 0.510
+row 422: mismatch 0.466
+row 451: mismatch 0.436
+row 406: mismatch 0.432
+row 417: mismatch 0.428
+RESULT {"strange": [721, 422, 451, 406, 417]}
