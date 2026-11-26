@@ -62,7 +62,8 @@ CLIENTS = {
     "goals": ["RISKS-"],
     "blame": "worst",
     "fix": lambda table: [not mark for mark in table.quarter_marks(
-        worst=True, goals=[g for g in table.columns.goals if g.name == "RISKS-"])]},
+        worst=True, goals=[g for g in table.columns.goals if g.name == "RISKS-"])],
+    "spot": "outcome"},
 }
 
 
