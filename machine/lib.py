@@ -163,23 +163,32 @@ class Table:
                 cuts.append((cut[0], column.position, column))
         return [column for _, _, column in sorted(cuts, key=lambda c: (c[0], c[1]))]
 
-    def quarter_edge(self, worst=False, goals=None):
+    def quarter_edge(self, worst=False, goals=None, share=0.25):
         """The distance to best that a quarter of the rows are at or under;
         with worst, at or over. goals limits it to some goal columns."""
         distances = sorted((self.ideal_distance(row, goals) for row in self.rows),
                         reverse=worst)
-        return distances[len(distances) // 4]
+        return distances[int(len(distances) * share)]
 
-    def estimate_distance(self, row, k=5, goals=None, rows=None):
+    def estimate_distance(self, row, k=5, goals=None, rows=None, columns=None):
         """The average distance to best of the k nearest rows to row;
         goals limits it to some goal columns;
-        rows limits the neighbors to those rows (the default is all of them)."""
-        neighbors = self.nearest_rows(row, rows)[:k]
+        rows limits the neighbors to those rows (the default is all of them).
+        columns limits nearness to those inputs (default: all inputs)."""
+        candidates = self.rows if rows is None else rows
+        if columns is None:
+            neighbors = self.nearest_rows(row, candidates)[:k]
+        else:
+            neighbors = sorted(
+                (other for other in candidates if other is not row),
+                key=lambda other: minkowski(
+                    columns,
+                    lambda c: c.distance(row[c.position], other[c.position])))[:k]
         return sum(self.ideal_distance(n, goals) for n in neighbors) / len(neighbors)
 
-    def quarter_marks(self, worst=False, goals=None):
+    def quarter_marks(self, worst=False, goals=None, share=0.25):
         """True for each row in the best quarter (with worst, the worst); False otherwise."""
-        edge = self.quarter_edge(worst, goals)
+        edge = self.quarter_edge(worst, goals, share)
         distances = [self.ideal_distance(row, goals) for row in self.rows]
         return [(d >= edge) if worst else (d <= edge) for d in distances]
 
