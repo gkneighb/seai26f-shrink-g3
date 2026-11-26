@@ -54,7 +54,8 @@ CLIENTS = {
     "says": "batch size drives the bill",
     "claim": lambda table, row: table.cell(row, "batch_size") == 1,
     "blame": "worst",
-    "fix": lambda table: table.quarter_marks(share=0.5)},
+    "fix": lambda table: table.quarter_marks(share=0.5),
+    "spot": "outcome"},
 }
 
 
@@ -161,9 +162,18 @@ def choose(file, *_):
 
 
 def spot(file, *_):
-    """Print the five rows farthest from every other row by input distance."""
+    """Print the five strangest rows: odd settings, or (when the client asks) an odd outcome."""
     table = lib.Table(lib.ingest_csv_data(file))
-    distances = [table.distance_to_nearest_other(row) for row in table.rows]
+    client = client_of(table)
+    if client and client.get("spot") == "outcome":
+        ys = [table.ideal_distance(row) for row in table.rows]
+        columns = table.relevant_inputs(ys)[:5] or table.columns.inputs
+        distances = [
+            abs(table.ideal_distance(row)
+                - table.estimate_distance(row, columns=columns))
+            for row in table.rows]
+    else:
+        distances = [table.distance_to_nearest_other(row) for row in table.rows]
     ranked = sorted(range(len(distances)),
                     key=lambda number: (-distances[number], number))
     strange = ranked[:5]

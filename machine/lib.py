@@ -170,11 +170,20 @@ class Table:
                         reverse=worst)
         return distances[int(len(distances) * share)]
 
-    def estimate_distance(self, row, k=5, goals=None, rows=None):
+    def estimate_distance(self, row, k=5, goals=None, rows=None, columns=None):
         """The average distance to best of the k nearest rows to row;
         goals limits it to some goal columns;
-        rows limits the neighbors to those rows (the default is all of them)."""
-        neighbors = self.nearest_rows(row, rows)[:k]
+        rows limits the neighbors to those rows (the default is all of them).
+        columns limits nearness to those inputs (default: all inputs)."""
+        candidates = self.rows if rows is None else rows
+        if columns is None:
+            neighbors = self.nearest_rows(row, candidates)[:k]
+        else:
+            neighbors = sorted(
+                (other for other in candidates if other is not row),
+                key=lambda other: minkowski(
+                    columns,
+                    lambda c: c.distance(row[c.position], other[c.position])))[:k]
         return sum(self.ideal_distance(n, goals) for n in neighbors) / len(neighbors)
 
     def quarter_marks(self, worst=False, goals=None, share=0.25):
