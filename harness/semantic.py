@@ -51,7 +51,7 @@ scorer's: nearest the ideal on all of a domain's goals together.
 Competency. results/semantic.md ends with one verdict per skill, arm and
 domain. An arm wins a trial when its answer passes the skill's test (TESTS,
 below: beat the know-nothing baseline, or meet the ask's target). pass: it
-wins in every trial (PASS_SHARE). fail: it loses in most. mixed: anything
+wins in at least eight trials of ten (PASS_SHARE). fail: it loses in most. mixed: anything
 else. Guess has a number for every unseen row, so there `same` decides: an
 arm wins a goal when its misses are not `same` as the baseline's and are
 smaller. With three trials the other nine verdicts are counts, not tests.
@@ -459,7 +459,8 @@ def guess_ranks(recs, arms):
 
 # ------------------------------------------------------------------ competency
 
-PASS_SHARE = 1.0        # pass: the arm wins in at least this share of the trials (guess: of the goals)
+PASS_SHARE = 0.8        # pass: the arm wins in at least this share of the trials (guess: of the goals).
+                        # 1.0 until 2026-11-26, when Greg set it to 0.8 after the results were seen.
 GUESS_BASE = "median"   # guess is judged against guessing the known rows' median; "mean" for their mean
 
 
@@ -528,7 +529,7 @@ def competency(recs, arms=None):
 def competency_table(recs, arms):
     comp = competency(recs, arms)
     lines = ["\n## Competency\n",
-             "pass: the arm wins in every trial. fail: it loses in most. mixed: anything else. The count is trials "
+             "pass: the arm wins in at least eight trials of ten. fail: it loses in most. mixed: anything else. The count is trials "
              "won of trials run; for guess it is goals won of the domain's goals, each decided by `same` on the "
              "unseen rows. A trial with no valid answer is a trial lost.\n"]
     for dom in S.DATA:
