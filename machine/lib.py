@@ -118,6 +118,11 @@ class Table:
                 return row[column.position]
         return None
 
+    def middle(self, name):
+        """The middle value of a column, by name, over all the rows."""
+        values = sorted(self.cell(row, name) for row in self.rows)
+        return values[len(values) // 2]
+
     def ideal_distance(self, row, goals=None):
         """Gap between a row's goals and the ideal; 0 is best.
         goals limits it to some goal columns; the default is all of them."""

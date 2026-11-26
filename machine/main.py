@@ -56,6 +56,14 @@ CLIENTS = {
     "blame": "worst",
     "fix": lambda table: table.quarter_marks(share=0.5),
     "spot": "outcome"},
+    "RISKS-": {"name": "xomo",
+    "says": "a relaxed schedule (SCED above its median) carries less risk",
+    "claim": lambda table, row: table.cell(row, "SCED") > table.middle("SCED"),
+    "goals": ["RISKS-"],
+    "blame": "worst",
+    "fix": lambda table: [not mark for mark in table.quarter_marks(
+        worst=True, goals=[g for g in table.columns.goals if g.name == "RISKS-"])],
+    "spot": "outcome"},
 }
 
 
