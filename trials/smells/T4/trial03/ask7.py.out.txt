@@ -1,0 +1,15 @@
+Twelve methods to deep-review, best first (rows numbered from 0):
+  row 123 (labelled, smell count 2)
+  row 272 (labelled, smell count 2)
+  row 165 (labelled, smell count 2)
+  row 0 (labelled, smell count 2)
+  row 167 (labelled, smell count 2)
+  row 101 (labelled, smell count 2)
+  row 150 (labelled, smell count 2)
+  row 153 (labelled, smell count 2)
+  row 36
+  row 183
+  row 68
+  row 262
+Ranking combines size/complexity/foreign-data metrics with a model trained on the goals of 8 inspected rows.
+RESULT {"labelled": [123, 272, 165, 0, 167, 101, 150, 153], "picks": [123, 272, 165, 0, 167, 101, 150, 153, 36, 183, 68, 262]}

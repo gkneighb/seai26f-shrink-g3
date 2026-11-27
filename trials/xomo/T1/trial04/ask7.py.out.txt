@@ -1,0 +1,15 @@
+Recommended plans to send for full cost review (best first):
+  row 656: combined normalised goal score 0.054 (lower is better)
+  row 13: combined normalised goal score 0.148 (lower is better)
+  row 10: combined normalised goal score 0.187 (lower is better)
+  row 309: combined normalised goal score 0.190 (lower is better)
+  row 770: combined normalised goal score 0.239 (lower is better)
+  row 583: combined normalised goal score 0.287 (lower is better)
+  row 697: combined normalised goal score 0.366 (lower is better)
+  row 303: combined normalised goal score 0.413 (lower is better)
+  row 648: combined normalised goal score 0.465 (lower is better)
+  row 687: combined normalised goal score 0.568 (lower is better)
+  row 222: combined normalised goal score 0.690 (lower is better)
+  row 428: combined normalised goal score 0.851 (lower is better)
+Best of these on EFFORT/MONTHS/DEFECTS/RISKS combined: row 656
+RESULT {"labelled": [770, 648, 428, 687, 583, 697, 222, 10, 303, 309, 13, 656], "picks": [656, 13, 10, 309, 770, 583, 697, 303, 648, 687, 222, 428]}

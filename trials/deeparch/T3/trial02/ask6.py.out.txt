@@ -1,0 +1,8 @@
+Comparing row 209 (a) with row 623 (b) on Aws-theano- (training bill, lower is better).
+Observed Aws-theano-: a = 1.054672718, b = 46.8211689
+Launch config a: it has the lower bill.
+Settings that differ and, per a model fitted on the other runs, push the bill toward the chosen config:
+  conv_1_num_filters: a = 0, b = 1 (estimated bill effect +44.84)
+  batch_size: a = 0, b = 1 (estimated bill effect +13.8)
+  conv_3_filter_size: a = 0, b = 1 (estimated bill effect +0.5108)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

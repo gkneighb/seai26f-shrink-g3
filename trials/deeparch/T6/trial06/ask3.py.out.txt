@@ -1,0 +1,9 @@
+batch_size == 1 (A) vs other batch sizes (B)
+  group A: n=414 mean bill=57.12 sd=37.62 median=46.36
+  group B: n=386 mean bill=53.58 sd=40.57 median=47.57
+  verdict: DIFFERENT
+coin heads (A) vs tails (B), sanity check
+  group A: n=404 mean bill=56.73 sd=40.11 median=46.84
+  group B: n=396 mean bill=54.07 sd=38.02 median=46.55
+  verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

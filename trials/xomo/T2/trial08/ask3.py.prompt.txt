@@ -1,0 +1,177 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [[c.strip() for c in r] for r in rows[1:] if r]
+    return header, data
+
+
+def goal_indices(header):
+    return [i for i, h in enumerate(header) if h and h[-1] == "-" and not h.endswith("X")]
+
+
+def to_num(s):
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def score_rows(header, data, candidates):
+    gi = goal_indices(header)
+    vals = {}
+    for r in candidates:
+        row = data[r]
+        v = []
+        for i in gi:
+            x = to_num(row[i]) if i < len(row) else None
+            if x is None:
+                v = None
+                break
+            v.append(x)
+        if v is not None:
+            vals[r] = v
+    if not vals:
+        return [], gi
+    lo = [min(v[k] for v in vals.values()) for k in range(len(gi))]
+    hi = [max(v[k] for v in vals.values()) for k in range(len(gi))]
+    scored = []
+    for r, v in vals.items():
+        n = []
+        for k, x in enumerate(v):
+            span = hi[k] - lo[k]
+            n.append((x - lo[k]) / span if span > 0 else 0.0)
+        d = (sum(t * t for t in n) / len(n)) ** 0.5
+        scored.append((d, r))
+    scored.sort()
+    return scored, gi
+
+
+def main():
+    header, data = load(sys.argv[1])
+    if len(sys.argv) > 2:
+        cands = [int(a) for a in sys.argv[2:] if a.strip().lstrip("-").isdigit()]
+        cands = [c for c in cands if 0 <= c < len(data)]
+    else:
+        cands = list(range(len(data)))
+    scored, gi = score_rows(header, data, cands)
+    top = scored[:5]
+    print("Best plans (closest to ideal on all of effort, months, defects, risk; lower distance is better):")
+    for d, r in top:
+        goals = ", ".join(f"{header[i]}={data[r][i]}" for i in gi)
+        print(f"row {r}: distance={d:.4f}; {goals}")
+    print("RESULT " + json.dumps({"best": [r for _, r in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, goal_indices, to_num
+
+
+def feature_indices(header):
+    gi = set(goal_indices(header))
+    out = []
+    for i, h in enumerate(header):
+        if i in gi or not h or h.endswith("X") or h == "DATA":
+            continue
+        out.append(i)
+    return out
+
+
+def build_ranges(header, data, feats):
+    ranges = {}
+    for i in feats:
+        if header[i][0].isupper():
+            vals = [to_num(r[i]) for r in data if i < len(r)]
+            vals = [v for v in vals if v is not None]
+            if vals:
+                ranges[i] = (min(vals), max(vals))
+    return ranges
+
+
+def distance(header, a, b, feats, ranges):
+    total = 0.0
+    n = 0
+    for i in feats:
+        x = a[i] if i < len(a) else "?"
+        y = b[i] if i < len(b) else "?"
+        if header[i][0].isupper():
+            xv, yv = to_num(x), to_num(y)
+            if xv is None or yv is None or i not in ranges:
+                d = 1.0
+            else:
+                lo, hi = ranges[i]
+                d = abs(xv - yv) / (hi - lo) if hi > lo else 0.0
+        else:
+            d = 1.0 if (x == "?" or y == "?" or x != y) else 0.0
+        total += d * d
+        n += 1
+    return (total / n) ** 0.5 if n else 0.0
+
+
+def predict(header, data, k=5):
+    gi = goal_indices(header)
+    feats = feature_indices(header)
+    ranges = build_ranges(header, data, feats)
+    train, targets = [], []
+    for r, row in enumerate(data):
+        vals = [to_num(row[i]) if i < len(row) else None for i in gi]
+        if all(v is not None for v in vals):
+            train.append((r, vals))
+        elif all(v is None for v in vals):
+            targets.append(r)
+    guesses = {}
+    for t in targets:
+        if not train:
+            break
+        ds = sorted(
+            (distance(header, data[t], data[r], feats, ranges), r, v) for r, v in train
+        )[:k]
+        ws = [1.0 / (d + 1e-6) for d, _, _ in ds]
+        sw = sum(ws)
+        g = {}
+        for j, i in enumerate(gi):
+            g[header[i]] = round(sum(w * v[j] for w, (_, _, v) in zip(ws, ds)) / sw, 4)
+        guesses[str(t)] = g
+    return guesses
+
+
+def main():
+    header, data = load(sys.argv[1])
+    guesses = predict(header, data)
+    if not guesses:
+        print("No rows with unknown goals found.")
+    for r, g in guesses.items():
+        print(f"row {r} guessed: " + ", ".join(f"{k}={v}" for k, v in g.items()))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

@@ -1,0 +1,5 @@
+Row 419: actual bill 170.7705431, model estimate 168.8116, typical (median) 46.5111
+Smallest change found (2 knob(s)): predicted bill 32.6164 < typical 46.5111
+  conv_2_num_filters: 1 -> 0
+  conv_3_filter_size: 1 -> 0
+RESULT {"changes": {"conv_2_num_filters": "0", "conv_3_filter_size": "0"}}

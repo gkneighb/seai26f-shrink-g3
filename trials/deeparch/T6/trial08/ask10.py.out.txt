@@ -1,0 +1,6 @@
+Cheapest bill found (Aws-theano-, lower is better):
+  picker (12 labels): row 411, bill 13.0482626
+  12 random configs : best bill 2.698436737 (row 138)
+  cheapest ever seen: row 197, bill 1.054672718
+Ranks (0 best, ties shared; tie if gap <= 0.35 sd = 13.88): {'best': 0, 'random': 0, 'picker': 0}
+RESULT {"ranks": {"best": 0, "random": 0, "picker": 0}, "pick": 411}

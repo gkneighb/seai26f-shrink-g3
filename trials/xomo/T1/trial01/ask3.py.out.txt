@@ -1,0 +1,6 @@
+SCED median = 2.0134999999999996
+Relaxed half (SCED > median): n=400, mean RISKS-=1.531, median=1.072
+Other rows: n=400, mean RISKS-=4.588, median=4.558
+Mann-Whitney p=1.506e-135, Cliff's delta=-0.987
+Relaxed-schedule plans do carry less risk.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

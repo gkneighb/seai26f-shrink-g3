@@ -1,0 +1,9 @@
+161 of 356 methods have at least one smell (Long Method or Feature Envy).
+Metrics that best separate smelly methods (value range, smell rate inside vs outside):
+  NOAV_method in [12, 179]: smell rate 0.93 inside (n=168) vs 0.03 outside
+  CYCLO_method in [5, 150]: smell rate 0.94 inside (n=159) vs 0.06 outside
+  LOC_method in [22.6, 722]: smell rate 0.88 inside (n=171) vs 0.06 outside
+  MAXNESTING_method in [3, 11]: smell rate 0.88 inside (n=164) vs 0.08 outside
+  NOLV_method in [6, 148]: smell rate 0.87 inside (n=162) vs 0.10 outside
+  CINT_method in [3.9, 77]: smell rate 0.90 inside (n=150) vs 0.13 outside
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 150}, {"column": "LOC_method", "lo": 22.6, "hi": 722}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 6, "hi": 148}, {"column": "CINT_method", "lo": 3.9, "hi": 77}]}

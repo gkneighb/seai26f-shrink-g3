@@ -1,0 +1,7 @@
+Picker's twelve: [120, 209, 61, 266, 84, 0, 56, 264, 231, 162, 225, 222]
+  best of them (labels inspected for these 12 rows only): row 120, smell labels=2
+Random twelve: [197, 215, 20, 132, 261, 248, 207, 155, 244, 183, 298, 111]
+  best of them: row 111, smell labels=2
+Worst offender in whole codebase: row 0, smell labels=2
+Rank 0 is best; equal scores share a rank.
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 120}

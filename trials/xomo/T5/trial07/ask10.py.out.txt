@@ -1,0 +1,6 @@
+Mean distance-to-heaven (lower is better), 20 repeats:
+  picker  median 0.2633  mean 0.2382  rank 1
+  random  median 0.2455  mean 0.2504  rank 1
+  best    median 0.0916  mean 0.0916  rank 0
+picker chose row 176 ; true best row 502
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 176}

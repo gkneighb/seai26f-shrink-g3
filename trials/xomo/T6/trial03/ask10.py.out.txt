@@ -1,0 +1,6 @@
+Distance to heaven (0 = ideal); lower is better. 20 repeats each.
+picker (<=12 rows labelled): mean best d2h=0.2  rank 1
+random 12 rows:              mean best d2h=0.22  rank 2
+true best row (510):           d2h=0.09  rank 0
+Picker's chosen row: 688 (d2h=0.16)
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 688}

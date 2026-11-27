@@ -1,0 +1,8 @@
+Row a (573): bill 1.045173168, distance-to-heaven 0.091
+Row b (658): bill 46.41188264, distance-to-heaven 0.416
+Launch config a: it has the lower training bill (1.045173168 vs 46.41188264).
+Settings that differ most between the two:
+  batch_size: a=0 b=1 (normalized gap 1.00)
+  conv_1_filter_size: a=0 b=1 (normalized gap 1.00)
+  conv_2_num_filters: a=0 b=1 (normalized gap 1.00)
+RESULT {"better": "a", "reasons": [{"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}, {"column": "conv_2_num_filters", "a": "0", "b": "1"}]}

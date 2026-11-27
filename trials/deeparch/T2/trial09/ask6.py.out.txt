@@ -1,0 +1,9 @@
+Row a (570): bill 1.045 (actual)
+Row b (53): bill 46.86 (actual)
+Launch row a: about 97.8% cheaper than the alternative.
+Knobs that differ and favour the chosen config (based on trend across known runs):
+  conv_1_num_filters: a=0, b=1 (higher values tend to cost more, corr=0.48)
+  conv_3_num_filters: a=0, b=1 (higher values tend to cost more, corr=0.31)
+  conv_1_filter_size: a=0, b=1 (higher values tend to cost more, corr=0.06)
+  log_lr: a=0, b=1 (higher values tend to cost more, corr=0.05)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}, {"column": "log_lr", "a": "0", "b": "1"}]}

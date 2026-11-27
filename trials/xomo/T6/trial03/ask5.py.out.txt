@@ -1,0 +1,9 @@
+Bad plans = worst quarter by distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS- (200 bad, 600 other).
+What the bad plans have in common (most telling first):
+  PMAT in 1.01..2.47: holds for 76% of bad plans vs 42% of the others
+  KLOC in 100.13..124.93: holds for 76% of bad plans vs 42% of the others
+  LTEx in 2..2.96: holds for 70% of bad plans vs 44% of the others
+  DATA in 3.57..4.99: holds for 64% of bad plans vs 45% of the others
+  RUSE in 2.91..4: holds for 64% of bad plans vs 45% of the others
+  SCED in 1..2: holds for 64% of bad plans vs 46% of the others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.007, "hi": 2.468}, {"column": "KLOC", "lo": 100.128, "hi": 124.927}, {"column": "LTEx", "lo": 2.002, "hi": 2.962}, {"column": "DATA", "lo": 3.572, "hi": 4.991}, {"column": "RUSE", "lo": 2.908, "hi": 4.0}, {"column": "SCED", "lo": 1.001, "hi": 2.001}]}

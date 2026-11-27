@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, best first):
+row 0 goal sum 2.0 score 21.0
+row 8 goal sum 2.0 score 21.0
+row 9 goal sum 2.0 score 21.0
+row 38 goal sum 2.0 score 21.0
+row 64 goal sum 2.0 score 21.0
+RESULT {"best": [0, 8, 9, 38, 64]}

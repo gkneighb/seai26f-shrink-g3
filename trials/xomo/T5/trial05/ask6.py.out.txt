@@ -1,0 +1,12 @@
+Plan a is preferred over plan b.
+Distance to heaven (0 = best): plan a = 0.103, plan b = 0.467.
+Goal reasons (lower is better):
+  RISKS-: plan a has 1.072 versus 4.021 for the other plan.
+  EFFORT-: plan a has 437.3 versus 1023.402 for the other plan.
+  DEFECTS-: plan a has 4912.834 versus 7781.761 for the other plan.
+  MONTHS-: plan a has 19.857 versus 22.087 for the other plan.
+Main differing project factors:
+  PREC: plan a = 1.875, plan b = 1.107
+  STOR: plan a = 4.579, plan b = 3.025
+  TIME: plan a = 3.19, plan b = 5.403
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "EFFORT-", "a": "437.3", "b": "1023.402"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7781.761"}, {"column": "MONTHS-", "a": "19.857", "b": "22.087"}, {"column": "PREC", "a": "1.875", "b": "1.107"}, {"column": "STOR", "a": "4.579", "b": "3.025"}, {"column": "TIME", "a": "3.19", "b": "5.403"}]}

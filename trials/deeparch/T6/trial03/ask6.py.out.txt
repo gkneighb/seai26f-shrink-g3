@@ -1,0 +1,7 @@
+Recommendation: launch row 577, not row 109.
+Expected Aws-theano-: row 577 = 1.045 vs row 109 = 46.99 (97.8% cheaper).
+Settings that differ and the history says drive the bill:
+  conv_1_num_filters: row 577 = 0, row 109 = 1 (similar past runs differ by 0.92 sd)
+  conv_3_filter_size: row 577 = 0, row 109 = 1 (similar past runs differ by 0.44 sd)
+  batch_size: row 577 = 0, row 109 = 1 (similar past runs differ by 0.28 sd)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_filter_size", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}]}

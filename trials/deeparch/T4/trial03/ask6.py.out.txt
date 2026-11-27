@@ -1,0 +1,6 @@
+Comparing row 577 vs row 109 on Aws-theano- (lower is better).
+Row 577: recorded bill 1.0452; row 109: recorded bill 46.9918.
+Launch row 577: it is expected to cost 45.9466 less.
+Settings that explain the difference:
+  conv_1_num_filters: row 577=0, row 109=1 (est. saving 37.4326)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}]}

@@ -1,0 +1,8 @@
+Row 573 (a): actual bill 1.045
+Row 658 (b): actual bill 46.41
+Launch row 573: it has the lower bill by 45.37.
+Main differences favouring the chosen config (estimated bill saving):
+  conv_2_num_filters: a=0, b=1, est. effect 30.34
+  conv_1_filter_size: a=0, b=1, est. effect 11.67
+  batch_size: a=0, b=1, est. effect 4.415
+RESULT {"better": "a", "reasons": [{"column": "conv_2_num_filters", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

@@ -1,0 +1,10 @@
+Goal: Aws-theano- (lower is better)
+Row a (579): 1.045173168   Row b (660): 46.75119424
+Launch row a: its bill is lower (1.045173168 vs 46.75119424).
+Main settings behind the difference (estimated from a model fit on all runs;
+effect = predicted change in bill from swapping that setting alone):
+  conv_1_num_filters: a=0, b=1 (est. effect 31.02)
+  conv_3_num_filters: a=0, b=1 (est. effect 8.069)
+  batch_size: a=0, b=1 (est. effect 6.598)
+Note: this is a statistical estimate from past runs, not a controlled test.
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

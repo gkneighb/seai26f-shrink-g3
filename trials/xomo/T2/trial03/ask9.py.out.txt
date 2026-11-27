@@ -1,0 +1,7 @@
+Strange plans: goal numbers that differ most from what the 5 most similar other plans (by settings) would suggest. Errors are in standard deviations of each goal.
+row 752: strangeness 5.521  EFFORT-=2482.01 (expected 1.29e+03, off 3.72 sd), MONTHS-=35.061 (expected 27, off 2.83 sd), DEFECTS-=13242.1 (expected 1.37e+04, off 0.09 sd), RISKS-=1.072 (expected 1.91, off 0.49 sd)
+row 174: strangeness 3.954  EFFORT-=2252 (expected 1.15e+03, off 3.45 sd), MONTHS-=27.885 (expected 24, off 1.36 sd), DEFECTS-=12312.6 (expected 8.85e+03, off 0.74 sd), RISKS-=5.898 (expected 3.76, off 1.23 sd)
+row 542: strangeness 3.920  EFFORT-=1544.42 (expected 1.15e+03, off 1.21 sd), MONTHS-=25.724 (expected 23.2, off 0.89 sd), DEFECTS-=33002.2 (expected 1.59e+04, off 3.66 sd), RISKS-=4.558 (expected 4.77, off 0.12 sd)
+row 331: strangeness 3.431  EFFORT-=2101.34 (expected 1.1e+03, off 3.13 sd), MONTHS-=27.821 (expected 24.9, off 1.02 sd), DEFECTS-=18971.5 (expected 1.15e+04, off 1.60 sd), RISKS-=3.485 (expected 2.45, off 0.60 sd)
+row 660: strangeness 3.211  EFFORT-=2052.15 (expected 1.08e+03, off 3.03 sd), MONTHS-=27.088 (expected 23, off 1.44 sd), DEFECTS-=11065.3 (expected 5.64e+03, off 1.16 sd), RISKS-=4.021 (expected 3.21, off 0.47 sd)
+RESULT {"strange": [752, 174, 542, 331, 660]}

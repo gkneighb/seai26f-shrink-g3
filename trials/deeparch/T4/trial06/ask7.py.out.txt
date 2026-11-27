@@ -1,0 +1,16 @@
+Looked at the bill of 12 rows (budget 12): 736, 742, 503, 657, 363, 116, 551, 546, 3, 135, 540, 8
+Method: spread-out initial sample (k-means), then random-forest guided choice of the next rows to measure; final picks ranked by measured bill or forest estimate (lower is better).
+Recommended twelve runs, best first:
+  row 540: measured bill 1.092
+  row 546: measured bill 1.094
+  row 135: measured bill 1.115
+  row 551: measured bill 1.116
+  row 8: measured bill 1.25
+  row 668: estimated bill 4.614
+  row 371: estimated bill 11.4
+  row 114: estimated bill 12.02
+  row 106: estimated bill 12.2
+  row 723: estimated bill 12.91
+  row 38: estimated bill 13.06
+  row 516: estimated bill 13.09
+RESULT {"labelled": [736, 742, 503, 657, 363, 116, 551, 546, 3, 135, 540, 8], "picks": [540, 546, 135, 551, 8, 668, 371, 114, 106, 723, 38, 516]}

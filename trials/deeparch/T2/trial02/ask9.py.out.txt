@@ -1,0 +1,7 @@
+Rows whose bill is least consistent with what similar configs cost (leave-one-out nearest-neighbour prediction):
+  row 683: actual bill 169.622, expected 65.1587, gap 104.463
+  row 329: actual bill 168.399, expected 71.3511, gap 97.0479
+  row 450: actual bill 169.721, expected 74.9264, gap 94.7941
+  row 290: actual bill 101.151, expected 12.8462, gap 88.305
+  row 427: actual bill 2.66547, expected 89.6579, gap 86.9924
+RESULT {"strange": [683, 329, 450, 290, 427]}

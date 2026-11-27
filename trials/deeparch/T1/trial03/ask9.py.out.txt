@@ -1,0 +1,12 @@
+Rows whose bill fits their settings worst (additive robust model residuals):
+row 474: score 6.49, bill minus expected +96.3847
+row 346: score 6.08, bill minus expected +90.1698
+row 747: score 5.65, bill minus expected -86.2311
+row 412: score 5.61, bill minus expected -85.7230
+row 739: score 4.62, bill minus expected -70.8297
+row 302: score 4.34, bill minus expected -66.5175
+row 193: score 3.86, bill minus expected -59.2934
+row 58: score 3.67, bill minus expected -56.5205
+row 527: score 3.55, bill minus expected -54.7052
+row 140: score 3.27, bill minus expected -50.5382
+RESULT {"strange": [474, 346, 747, 412, 739]}

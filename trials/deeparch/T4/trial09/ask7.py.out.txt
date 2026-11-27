@@ -1,0 +1,15 @@
+Recommended 12 runs (best first), with known or predicted bill:
+row 446: actual bill = 1.1017
+row 95: actual bill = 12.6310
+row 682: actual bill = 12.8844
+row 537: predicted bill = 20.1570
+row 610: predicted bill = 20.5049
+row 65: predicted bill = 22.1703
+row 9: predicted bill = 23.3172
+row 165: predicted bill = 24.1262
+row 641: predicted bill = 24.4623
+row 734: predicted bill = 24.5324
+row 231: predicted bill = 25.2073
+row 596: predicted bill = 26.5076
+Looked at the bills of 10 rows: [630, 412, 233, 306, 534, 70, 95, 657, 446, 682]
+RESULT {"labelled": [630, 412, 233, 306, 534, 70, 95, 657, 446, 682], "picks": [446, 95, 682, 537, 610, 65, 9, 165, 641, 734, 231, 596]}

@@ -1,0 +1,7 @@
+Question: does batch size drive the bill (Aws-theano-, lower is better)?
+batch_size=1 vs others: batch_size=1 (n=412) mean=57.83 median=46.37 | other (n=388) mean=51.55 median=46.84
+  Mann-Whitney p=0.08822, permutation (mean) p=0.02639, P(group1 > group2)=0.535
+Answer: no clear difference between batch_size=1 and the rest.
+check coin heads vs tails: heads (n=381) mean=52.19 median=46.38 | tails (n=419) mean=57.15 median=46.82
+  Mann-Whitney p=0.1695, permutation (mean) p=0.08478, P(group1 > group2)=0.472
+RESULT {"named": "SAME", "coin": "SAME"}

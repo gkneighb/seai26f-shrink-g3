@@ -1,0 +1,15 @@
+Looked at the bill of 12 rows; ranked the rest with a model.
+Recommended twelve runs (cheapest expected first):
+row 632: actual bill 14.4352
+row 403: actual bill 15.0318
+row 115: actual bill 15.7146
+row 428: actual bill 16.0987
+row 765: actual bill 16.5086
+row 56: estimated bill 16.7363
+row 515: estimated bill 17.3723
+row 714: estimated bill 20.4438
+row 637: estimated bill 20.5816
+row 224: estimated bill 20.6406
+row 90: estimated bill 20.7292
+row 369: estimated bill 20.9316
+RESULT {"labelled": [397, 88, 235, 719, 187, 110, 632, 403, 115, 428, 352, 765], "picks": [632, 403, 115, 428, 765, 56, 515, 714, 637, 224, 90, 369]}

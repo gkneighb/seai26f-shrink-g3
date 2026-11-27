@@ -1,0 +1,90 @@
+row 6: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 9: probability Is_LM+=0.00, Is_FE+=0.08 -> guess: neither
+row 14: probability Is_LM+=0.97, Is_FE+=0.53 -> guess: both long method and feature envy
+row 21: probability Is_LM+=0.98, Is_FE+=0.60 -> guess: both long method and feature envy
+row 24: probability Is_LM+=0.01, Is_FE+=0.03 -> guess: neither
+row 28: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 34: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 36: probability Is_LM+=0.01, Is_FE+=0.06 -> guess: neither
+row 37: probability Is_LM+=0.01, Is_FE+=0.01 -> guess: neither
+row 43: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 49: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 65: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 80: probability Is_LM+=1.00, Is_FE+=0.99 -> guess: both long method and feature envy
+row 92: probability Is_LM+=0.98, Is_FE+=0.30 -> guess: long method
+row 102: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 106: probability Is_LM+=0.01, Is_FE+=0.00 -> guess: neither
+row 108: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 109: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 124: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 135: probability Is_LM+=0.85, Is_FE+=0.96 -> guess: both long method and feature envy
+row 141: probability Is_LM+=1.00, Is_FE+=0.30 -> guess: long method
+row 142: probability Is_LM+=0.99, Is_FE+=0.34 -> guess: long method
+row 145: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 149: probability Is_LM+=0.56, Is_FE+=0.37 -> guess: long method
+row 157: probability Is_LM+=0.14, Is_FE+=0.84 -> guess: feature envy
+row 165: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 168: probability Is_LM+=0.04, Is_FE+=0.54 -> guess: feature envy
+row 176: probability Is_LM+=0.00, Is_FE+=0.01 -> guess: neither
+row 177: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 178: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 187: probability Is_LM+=0.99, Is_FE+=0.72 -> guess: both long method and feature envy
+row 189: probability Is_LM+=0.99, Is_FE+=0.19 -> guess: long method
+row 190: probability Is_LM+=0.02, Is_FE+=0.74 -> guess: feature envy
+row 191: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 193: probability Is_LM+=0.00, Is_FE+=0.72 -> guess: feature envy
+row 198: probability Is_LM+=0.94, Is_FE+=0.05 -> guess: long method
+row 205: probability Is_LM+=0.98, Is_FE+=0.81 -> guess: both long method and feature envy
+row 206: probability Is_LM+=0.01, Is_FE+=0.04 -> guess: neither
+row 213: probability Is_LM+=0.01, Is_FE+=0.00 -> guess: neither
+row 215: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 220: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 221: probability Is_LM+=0.00, Is_FE+=0.01 -> guess: neither
+row 225: probability Is_LM+=0.99, Is_FE+=0.93 -> guess: both long method and feature envy
+row 230: probability Is_LM+=0.01, Is_FE+=0.04 -> guess: neither
+row 231: probability Is_LM+=0.00, Is_FE+=0.01 -> guess: neither
+row 241: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 243: probability Is_LM+=0.90, Is_FE+=0.30 -> guess: long method
+row 246: probability Is_LM+=0.99, Is_FE+=0.97 -> guess: both long method and feature envy
+row 248: probability Is_LM+=0.76, Is_FE+=0.20 -> guess: long method
+row 249: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 260: probability Is_LM+=0.98, Is_FE+=0.99 -> guess: both long method and feature envy
+row 261: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 264: probability Is_LM+=1.00, Is_FE+=0.90 -> guess: both long method and feature envy
+row 272: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 275: probability Is_LM+=0.01, Is_FE+=0.01 -> guess: neither
+row 277: probability Is_LM+=0.98, Is_FE+=0.04 -> guess: long method
+row 282: probability Is_LM+=0.03, Is_FE+=0.85 -> guess: feature envy
+row 283: probability Is_LM+=0.99, Is_FE+=0.89 -> guess: both long method and feature envy
+row 285: probability Is_LM+=0.94, Is_FE+=0.05 -> guess: long method
+row 286: probability Is_LM+=0.99, Is_FE+=0.98 -> guess: both long method and feature envy
+row 290: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 295: probability Is_LM+=0.06, Is_FE+=0.13 -> guess: neither
+row 296: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 311: probability Is_LM+=0.80, Is_FE+=0.04 -> guess: long method
+row 312: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 322: probability Is_LM+=0.95, Is_FE+=0.86 -> guess: both long method and feature envy
+row 323: probability Is_LM+=0.91, Is_FE+=0.97 -> guess: both long method and feature envy
+row 330: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 331: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 340: probability Is_LM+=0.00, Is_FE+=0.01 -> guess: neither
+row 350: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 351: probability Is_LM+=0.92, Is_FE+=0.81 -> guess: both long method and feature envy
+row 352: probability Is_LM+=0.97, Is_FE+=0.92 -> guess: both long method and feature envy
+row 358: probability Is_LM+=1.00, Is_FE+=0.94 -> guess: both long method and feature envy
+row 364: probability Is_LM+=0.17, Is_FE+=0.54 -> guess: feature envy
+row 368: probability Is_LM+=0.04, Is_FE+=0.15 -> guess: neither
+row 371: probability Is_LM+=0.94, Is_FE+=0.69 -> guess: both long method and feature envy
+row 382: probability Is_LM+=0.32, Is_FE+=0.04 -> guess: neither
+row 384: probability Is_LM+=0.94, Is_FE+=0.94 -> guess: both long method and feature envy
+row 387: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 393: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 396: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 398: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 404: probability Is_LM+=0.00, Is_FE+=0.01 -> guess: neither
+row 418: probability Is_LM+=0.00, Is_FE+=0.03 -> guess: neither
+row 423: probability Is_LM+=0.00, Is_FE+=0.04 -> guess: neither
+row 435: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+row 436: probability Is_LM+=0.83, Is_FE+=0.03 -> guess: long method
+row 442: probability Is_LM+=0.00, Is_FE+=0.00 -> guess: neither
+RESULT {"guesses": {"6": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "9": {"Is_LM+": 0.0, "Is_FE+": 0.08}, "14": {"Is_LM+": 0.975, "Is_FE+": 0.53}, "21": {"Is_LM+": 0.98, "Is_FE+": 0.6}, "24": {"Is_LM+": 0.01, "Is_FE+": 0.03}, "28": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "34": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "36": {"Is_LM+": 0.01, "Is_FE+": 0.06}, "37": {"Is_LM+": 0.005, "Is_FE+": 0.005}, "43": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "49": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "65": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "80": {"Is_LM+": 1.0, "Is_FE+": 0.995}, "92": {"Is_LM+": 0.985, "Is_FE+": 0.305}, "102": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "106": {"Is_LM+": 0.005, "Is_FE+": 0.0}, "108": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "109": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "124": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "135": {"Is_LM+": 0.85, "Is_FE+": 0.96}, "141": {"Is_LM+": 1.0, "Is_FE+": 0.3}, "142": {"Is_LM+": 0.995, "Is_FE+": 0.345}, "145": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "149": {"Is_LM+": 0.555, "Is_FE+": 0.37}, "157": {"Is_LM+": 0.135, "Is_FE+": 0.845}, "165": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "168": {"Is_LM+": 0.045, "Is_FE+": 0.535}, "176": {"Is_LM+": 0.0, "Is_FE+": 0.005}, "177": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "178": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "187": {"Is_LM+": 0.995, "Is_FE+": 0.725}, "189": {"Is_LM+": 0.995, "Is_FE+": 0.19}, "190": {"Is_LM+": 0.02, "Is_FE+": 0.74}, "191": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "193": {"Is_LM+": 0.0, "Is_FE+": 0.72}, "198": {"Is_LM+": 0.935, "Is_FE+": 0.05}, "205": {"Is_LM+": 0.985, "Is_FE+": 0.81}, "206": {"Is_LM+": 0.01, "Is_FE+": 0.04}, "213": {"Is_LM+": 0.005, "Is_FE+": 0.0}, "215": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "220": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "221": {"Is_LM+": 0.0, "Is_FE+": 0.005}, "225": {"Is_LM+": 0.99, "Is_FE+": 0.925}, "230": {"Is_LM+": 0.015, "Is_FE+": 0.04}, "231": {"Is_LM+": 0.0, "Is_FE+": 0.01}, "241": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "243": {"Is_LM+": 0.9, "Is_FE+": 0.3}, "246": {"Is_LM+": 0.99, "Is_FE+": 0.97}, "248": {"Is_LM+": 0.76, "Is_FE+": 0.205}, "249": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "260": {"Is_LM+": 0.98, "Is_FE+": 0.99}, "261": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "264": {"Is_LM+": 1.0, "Is_FE+": 0.895}, "272": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "275": {"Is_LM+": 0.01, "Is_FE+": 0.005}, "277": {"Is_LM+": 0.98, "Is_FE+": 0.035}, "282": {"Is_LM+": 0.025, "Is_FE+": 0.85}, "283": {"Is_LM+": 0.995, "Is_FE+": 0.89}, "285": {"Is_LM+": 0.935, "Is_FE+": 0.05}, "286": {"Is_LM+": 0.99, "Is_FE+": 0.98}, "290": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "295": {"Is_LM+": 0.055, "Is_FE+": 0.13}, "296": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "311": {"Is_LM+": 0.795, "Is_FE+": 0.035}, "312": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "322": {"Is_LM+": 0.955, "Is_FE+": 0.865}, "323": {"Is_LM+": 0.905, "Is_FE+": 0.975}, "330": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "331": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "340": {"Is_LM+": 0.0, "Is_FE+": 0.005}, "350": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "351": {"Is_LM+": 0.92, "Is_FE+": 0.81}, "352": {"Is_LM+": 0.97, "Is_FE+": 0.915}, "358": {"Is_LM+": 1.0, "Is_FE+": 0.94}, "364": {"Is_LM+": 0.17, "Is_FE+": 0.54}, "368": {"Is_LM+": 0.035, "Is_FE+": 0.155}, "371": {"Is_LM+": 0.935, "Is_FE+": 0.695}, "382": {"Is_LM+": 0.32, "Is_FE+": 0.045}, "384": {"Is_LM+": 0.94, "Is_FE+": 0.935}, "387": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "393": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "396": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "398": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "404": {"Is_LM+": 0.0, "Is_FE+": 0.005}, "418": {"Is_LM+": 0.0, "Is_FE+": 0.03}, "423": {"Is_LM+": 0.0, "Is_FE+": 0.035}, "435": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "436": {"Is_LM+": 0.83, "Is_FE+": 0.025}, "442": {"Is_LM+": 0.0, "Is_FE+": 0.0}}}

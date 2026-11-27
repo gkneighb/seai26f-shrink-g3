@@ -1,0 +1,7 @@
+SCED median = 2.042
+Rows with SCED above median: 400, mean RISKS- = 1.541
+Other rows: 400, mean RISKS- = 4.521
+Mean difference = -2.979, permutation p = 0.0002, Cliff's delta = -0.963
+The relaxed-schedule plans really carry lower risk (lower is better).
+Check (coin heads vs tails): mean diff = -0.055, p = 0.6469, delta = -0.012 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

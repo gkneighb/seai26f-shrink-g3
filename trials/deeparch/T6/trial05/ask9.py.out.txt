@@ -1,0 +1,7 @@
+Runs whose bill is least explained by their settings (leave-one-out nearest-neighbour prediction vs actual bill):
+row 7: bill=124.3, expected from settings=18.15, gap=106.1
+row 550: bill=1.238, expected from settings=96.51, gap=95.27
+row 728: bill=32.53, expected from settings=122.5, gap=90
+row 411: bill=8.41, expected from settings=83.47, gap=75.06
+row 665: bill=98.8, expected from settings=30.25, gap=68.55
+RESULT {"strange": [7, 550, 728, 411, 665]}

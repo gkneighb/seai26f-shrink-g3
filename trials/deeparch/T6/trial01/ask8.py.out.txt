@@ -1,0 +1,5 @@
+Row 430: Aws-theano- = 170.7705431; typical (median) = 46.41188264; model estimate 169.8
+Recommended change (predicted bill 32.53):
+  conv_2_filter_size: 1 -> 0
+  log_beta_1: 0 -> 1
+RESULT {"changes": {"conv_2_filter_size": 0, "log_beta_1": 1}}

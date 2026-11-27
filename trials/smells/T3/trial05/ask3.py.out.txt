@@ -1,0 +1,9 @@
+Rows: 356; LOC_method > 50: 148; others: 208
+Smell rates (1 = smelly), long (>50 LOC) vs short:
+  LOC>50 Is_LM+: group1 n=148 mean=0.892; group2 n=208 mean=0.000; p=0.0002, effect d=1.847
+  LOC>50 Is_FE+: group1 n=148 mean=0.595; group2 n=208 mean=0.120; p=0.0002, effect d=1.019
+Check with coin (heads vs tails):
+  coin Is_LM+: group1 n=168 mean=0.387; group2 n=188 mean=0.356; p=0.5914, effect d=0.063
+  coin Is_FE+: group1 n=168 mean=0.339; group2 n=188 mean=0.298; p=0.4164, effect d=0.089
+Answer: yes, methods over 50 lines differ in smell rate from the rest.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

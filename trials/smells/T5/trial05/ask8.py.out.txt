@@ -1,0 +1,5 @@
+row 10 Is_LM+ 1 Is_FE+ 1
+Smallest change found (leaf flagged rate 0.00):
+  LAA_method: 0 -> 0.428571
+  CYCLO_method: 17 -> 9
+RESULT {"changes": {"LAA_method": 0.428571, "CYCLO_method": 9}}

@@ -1,0 +1,7 @@
+Score = mean of min-max normalised goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-); lower is better.
+Picker looked at 12 rows: [27, 64, 120, 137, 261, 521, 556, 582, 601, 613, 646, 782]
+My picker          row 261   score 0.1924 rank 1  goals [487.02, 17.5, 6263.77, 3.48]
+Best of 12 random  row 165   score 0.1692 rank 1  goals [753.53, 23.67, 4964.9, 1.07]
+Best in whole set  row 510   score 0.0746 rank 0  goals [512.18, 20.72, 2149.43, 1.07]
+Ranks share a value when scores differ by less than 0.0472.
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 261}

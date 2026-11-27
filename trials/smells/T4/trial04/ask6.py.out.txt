@@ -1,0 +1,26 @@
+Smelly methods (any of the goals = 1): 163 of 356 (rate 0.458)
+Metrics that best separate smelly methods:
+  NOAV_method in [18, 179]: smell rate 0.980 (148 methods)
+  CYCLO_method in [8, 248]: smell rate 0.972 (143 methods)
+  LOC_method in [30.25, 1134]: smell rate 0.931 (160 methods)
+  NOLV_method in [11.75, 148]: smell rate 0.992 (125 methods)
+  CINT_method in [6, 77]: smell rate 0.984 (127 methods)
+  MAXNESTING_method in [5, 11]: smell rate 0.976 (126 methods)
+  CDISP_method in [0.125, 0.732143]: smell rate 0.937 (143 methods)
+  ATFD_method in [4, 83]: smell rate 0.955 (132 methods)
+  CFNAMM_method in [4, 70]: smell rate 0.947 (133 methods)
+  FDP_method in [2, 13]: smell rate 0.950 (121 methods)
+  FANOUT_method in [4, 30]: smell rate 0.935 (123 methods)
+  LAA_method in [0.0278935, 0.685898]: smell rate 0.927 (124 methods)
+  NOP_method in [4, 29]: smell rate 0.930 (86 methods)
+  CLNAMM_method in [2, 18]: smell rate 0.897 (87 methods)
+  ATLD_method in [5, 35]: smell rate 0.827 (75 methods)
+Row 290 is more likely smelly than row 302 (score 2.016 vs 0.000).
+What the author can act on (metrics where the two methods differ):
+  NOAV_method: row 290 = 35, row 302 = 3
+  CYCLO_method: row 290 = 20, row 302 = 1
+  LOC_method: row 290 = 177, row 302 = 4
+  NOLV_method: row 290 = 13, row 302 = 1
+  CINT_method: row 290 = 20, row 302 = 0
+Reducing size, complexity, nesting and coupling to other classes' data in these metrics should lower the smell likelihood.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "35", "b": "3"}, {"column": "CYCLO_method", "a": "20", "b": "1"}, {"column": "LOC_method", "a": "177", "b": "4"}, {"column": "NOLV_method", "a": "13", "b": "1"}, {"column": "CINT_method", "a": "20", "b": "0"}]}

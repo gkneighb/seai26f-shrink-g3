@@ -1,0 +1,7 @@
+Plan A (row 106) is preferred over plan B (row 650).
+Basis: all four goals (effort, months, defects, risks) are lower-is-better; each was scaled to the range seen across all plans in the data, and the plans were compared on the combined result.
+- EFFORT-: plan A has 437.3 versus 1091.088 for plan B (better).
+- MONTHS-: plan A has 19.857 versus 22.889 for plan B (better).
+- DEFECTS-: plan A has 4912.834 versus 6693.447 for plan B (better).
+- RISKS-: plan A has 1.072 versus 4.021 for plan B (better).
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1091.088"}, {"column": "MONTHS-", "a": "19.857", "b": "22.889"}, {"column": "DEFECTS-", "a": "4912.834", "b": "6693.447"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}]}

@@ -1,0 +1,10 @@
+Row a distance to heaven (0 = best): 0.11
+Row b distance to heaven (0 = best): 0.43
+Plan A is the better plan.
+- RISKS-: a=1.072, b=4.558; the better plan is closer to the goal (lower is better).
+- EFFORT-: a=437.3, b=797.57; the better plan is closer to the goal (lower is better).
+- MONTHS-: a=19.857, b=20.434; the better plan is closer to the goal (lower is better).
+- SCED differs most among the inputs: a=2.999, b=1.181.
+- TIME differs most among the inputs: a=3.19, b=5.793.
+- PREC differs most among the inputs: a=1.875, b=1.03.
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.558"}, {"column": "EFFORT-", "a": "437.3", "b": "797.57"}, {"column": "MONTHS-", "a": "19.857", "b": "20.434"}, {"column": "SCED", "a": "2.999", "b": "1.181"}, {"column": "TIME", "a": "3.19", "b": "5.793"}, {"column": "PREC", "a": "1.875", "b": "1.03"}]}

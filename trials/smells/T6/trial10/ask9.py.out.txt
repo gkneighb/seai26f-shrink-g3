@@ -1,0 +1,8 @@
+Methods least like the rest (by distance on code metrics only,
+goal columns ignored). Possibly generated or unusual code:
+ row 194: strangeness 8.650 {'NOP_method': 0, 'ATFD_method': 4, 'MAXNESTING_method': 9, 'LOC_method': 267, 'CYCLO_method': 37}
+ row 256: strangeness 8.364 {'NOP_method': 4, 'ATFD_method': 41, 'MAXNESTING_method': 6, 'LOC_method': 381, 'CYCLO_method': 150}
+ row 331: strangeness 8.084 {'NOP_method': 4, 'ATFD_method': 11, 'MAXNESTING_method': 7, 'LOC_method': 429, 'CYCLO_method': 97}
+ row 344: strangeness 7.986 {'NOP_method': 3, 'ATFD_method': 0, 'MAXNESTING_method': 6, 'LOC_method': 134, 'CYCLO_method': 22}
+ row 69: strangeness 7.820 {'NOP_method': 4, 'ATFD_method': 8, 'MAXNESTING_method': 7, 'LOC_method': 251, 'CYCLO_method': 66}
+RESULT {"strange": [194, 256, 331, 344, 69]}

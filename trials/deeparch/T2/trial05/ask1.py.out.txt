@@ -1,0 +1,9 @@
+Rows considered: 800
+Median bill: 47.0880, lower quartile: 31.3228
+Cheapest configs (row, bill):
+ row 573 bill 1.0452 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '0', 'log_beta_1': '1', 'log_beta_2': '0', 'log_epsilon': '0', 'log_decay': '0'}
+ row 527 bill 1.0593 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '0', 'log_beta_1': '0', 'log_beta_2': '0', 'log_epsilon': '1', 'log_decay': '1'}
+ row 381 bill 1.0597 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '1', 'log_beta_1': '1', 'log_beta_2': '0', 'log_epsilon': '0', 'log_decay': '1'}
+ row 379 bill 1.0629 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '0', 'log_beta_1': '1', 'log_beta_2': '1', 'log_epsilon': '0', 'log_decay': '0'}
+ row 652 bill 1.0733 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '1', 'log_beta_1': '1', 'log_beta_2': '0', 'log_epsilon': '0', 'log_decay': '0'}
+RESULT {"best": [573, 527, 381, 379, 652]}

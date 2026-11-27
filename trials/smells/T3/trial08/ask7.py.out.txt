@@ -1,0 +1,14 @@
+Twelve methods to deep-review (best first), ranked by smell labels checked and size/coupling heuristic:
+row 71: smells found=2, heuristic=45.33
+row 120: smells found=2, heuristic=28.07
+row 266: smells found=2, heuristic=25.11
+row 0: smells found=2, heuristic=19.49
+row 162: smells found=2, heuristic=18.91
+row 231: smells found=2, heuristic=17.49
+row 239: smells found=2, heuristic=16.82
+row 61: smells found=2, heuristic=16.52
+row 254: smells found=2, heuristic=16.23
+row 16: smells found=2, heuristic=15.82
+row 296: smells found=2, heuristic=15.46
+row 305: smells found=2, heuristic=15.20
+RESULT {"labelled": [71, 120, 266, 0, 162, 231, 239, 61, 254, 16, 296, 305], "picks": [71, 120, 266, 0, 162, 231, 239, 61, 254, 16, 296, 305]}

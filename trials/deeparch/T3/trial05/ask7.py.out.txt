@@ -1,0 +1,15 @@
+Recommended runs (best first), with actual (measured) or predicted bill:
+  row 652: 1.073 (measured)
+  row 284: 1.09 (measured)
+  row 776: 1.704 (measured)
+  row 573: 6.725 (predicted)
+  row 786: 8.324 (predicted)
+  row 765: 9.383 (predicted)
+  row 485: 9.912 (predicted)
+  row 308: 9.945 (predicted)
+  row 456: 10.04 (predicted)
+  row 65: 10.34 (predicted)
+  row 178: 10.35 (predicted)
+  row 251: 10.92 (predicted)
+Measured 12 rows; best measured: 1.073
+RESULT {"labelled": [684, 346, 355, 610, 428, 776, 521, 443, 408, 766, 284, 652], "picks": [652, 284, 776, 573, 786, 765, 485, 308, 456, 65, 178, 251]}

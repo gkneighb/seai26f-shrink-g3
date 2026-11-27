@@ -1,0 +1,8 @@
+Distance to ideal (lower is better), judged by the best plan found in each set of twelve.
+Picker: costed 12 plans (rows [40, 55, 290, 412, 428, 493, 647, 648, 681, 687, 704, 770]); chosen plan row 40 with distance 0.1560.
+Picker's twelve (best first): [40, 647, 681, 412, 690, 14, 69, 707, 121, 583, 84, 106]; best distance among them 0.1116.
+Random twelve (e.g. rows [13, 32, 59, 139, 213, 244, 404, 503, 518, 648, 671, 730]): over 2000 random draws, the best of twelve has median distance 0.2294 (5th-95th percentile 0.1394-0.3136).
+Share of random draws at least as good as the picker's choice: 0.123.
+Best plan in the whole set: row 106 with distance 0.1116.
+Ranks (0 is best, shared when indistinguishable): picker=1, random=1, best=0.
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 40}

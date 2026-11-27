@@ -1,0 +1,14 @@
+Recommended plans for review (best first), rows numbered from 0:
+row 277: goals {'EFFORT-': 559.502, 'MONTHS-': 21.108, 'DEFECTS-': 3439.334, 'RISKS-': 1.072} score 0.012
+row 655: goals {'EFFORT-': 727.682, 'MONTHS-': 23.255, 'DEFECTS-': 3669.64, 'RISKS-': 1.072} score 0.101
+row 464: goals {'EFFORT-': 818.301, 'MONTHS-': 20.659, 'DEFECTS-': 4358.549, 'RISKS-': 4.021} score 0.211
+row 766: goals {'EFFORT-': 830.023, 'MONTHS-': 21.141, 'DEFECTS-': 7958.714, 'RISKS-': 4.021} score 0.301
+row 581: goals {'EFFORT-': 1144.985, 'MONTHS-': 25.912, 'DEFECTS-': 7170.152, 'RISKS-': 1.072} score 0.310
+row 682: goals {'EFFORT-': 1145.006, 'MONTHS-': 27.529, 'DEFECTS-': 5128.46, 'RISKS-': 1.072} score 0.311
+row 316: goals {'EFFORT-': 983.315, 'MONTHS-': 26.153, 'DEFECTS-': 10095.027, 'RISKS-': 1.072} score 0.354
+row 389: goals {'EFFORT-': 885.915, 'MONTHS-': 25.339, 'DEFECTS-': 10123.342, 'RISKS-': 2.413} score 0.387
+row 52: goals {'EFFORT-': 1173.844, 'MONTHS-': 27.093, 'DEFECTS-': 5942.121, 'RISKS-': 2.413} score 0.390
+row 640: goals {'EFFORT-': 1518.487, 'MONTHS-': 29.131, 'DEFECTS-': 11374.496, 'RISKS-': 1.072} score 0.542
+row 392: goals {'EFFORT-': 1453.547, 'MONTHS-': 25.276, 'DEFECTS-': 15358.522, 'RISKS-': 5.362} score 0.732
+row 427: goals {'EFFORT-': 2240.573, 'MONTHS-': 29.748, 'DEFECTS-': 12019.357, 'RISKS-': 5.898} score 0.930
+RESULT {"labelled": [52, 277, 316, 389, 392, 427, 464, 581, 640, 655, 682, 766], "picks": [277, 655, 464, 766, 581, 682, 316, 389, 52, 640, 392, 427]}

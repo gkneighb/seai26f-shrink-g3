@@ -1,0 +1,5 @@
+Row 10: flagged = True
+Model-predicted flag risk before: 1.00, after: 0.00
+Change CYCLO_method: 17 -> 3
+Change ATFD_method: 19 -> 8
+RESULT {"changes": {"CYCLO_method": 3, "ATFD_method": 8}}

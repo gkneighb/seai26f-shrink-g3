@@ -1,0 +1,91 @@
+Guesses for new methods (estimated probability of each smell):
+row 4: long method=0.71 (yes), feature envy=0.43 (no) -> long method
+row 7: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 16: long method=1.00 (yes), feature envy=0.87 (yes) -> both long method and feature envy
+row 17: long method=1.00 (yes), feature envy=0.87 (yes) -> both long method and feature envy
+row 20: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 25: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 29: long method=0.10 (no), feature envy=0.10 (no) -> neither
+row 37: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 45: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 48: long method=0.58 (yes), feature envy=0.57 (yes) -> both long method and feature envy
+row 55: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 58: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 68: long method=0.87 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 69: long method=0.10 (no), feature envy=0.09 (no) -> neither
+row 71: long method=1.00 (yes), feature envy=0.86 (yes) -> both long method and feature envy
+row 73: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 75: long method=1.00 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 85: long method=1.00 (yes), feature envy=0.43 (no) -> long method
+row 89: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 94: long method=1.00 (yes), feature envy=0.57 (yes) -> both long method and feature envy
+row 102: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 105: long method=1.00 (yes), feature envy=0.75 (yes) -> both long method and feature envy
+row 120: long method=0.00 (no), feature envy=0.14 (no) -> neither
+row 127: long method=0.85 (yes), feature envy=0.14 (no) -> long method
+row 139: long method=0.42 (no), feature envy=1.00 (yes) -> feature envy
+row 153: long method=0.23 (no), feature envy=0.10 (no) -> neither
+row 155: long method=0.51 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 175: long method=0.00 (no), feature envy=0.15 (no) -> neither
+row 186: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 190: long method=0.14 (no), feature envy=0.14 (no) -> neither
+row 193: long method=0.00 (no), feature envy=0.15 (no) -> neither
+row 195: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 196: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 198: long method=1.00 (yes), feature envy=0.00 (no) -> long method
+row 201: long method=0.70 (yes), feature envy=0.14 (no) -> long method
+row 207: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 212: long method=0.60 (yes), feature envy=0.69 (yes) -> both long method and feature envy
+row 219: long method=0.86 (yes), feature envy=0.44 (no) -> long method
+row 221: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 222: long method=0.86 (yes), feature envy=0.28 (no) -> long method
+row 230: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 242: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 243: long method=1.00 (yes), feature envy=0.22 (no) -> long method
+row 245: long method=0.44 (no), feature envy=0.00 (no) -> neither
+row 254: long method=0.15 (no), feature envy=0.58 (yes) -> feature envy
+row 257: long method=1.00 (yes), feature envy=0.00 (no) -> long method
+row 263: long method=1.00 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 265: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 277: long method=0.89 (yes), feature envy=0.00 (no) -> long method
+row 289: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 290: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 293: long method=1.00 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 300: long method=0.27 (no), feature envy=0.86 (yes) -> feature envy
+row 304: long method=1.00 (yes), feature envy=0.44 (no) -> long method
+row 309: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 312: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 315: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 321: long method=0.10 (no), feature envy=0.11 (no) -> neither
+row 324: long method=0.00 (no), feature envy=0.11 (no) -> neither
+row 326: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 330: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 333: long method=0.71 (yes), feature envy=0.00 (no) -> long method
+row 334: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 337: long method=1.00 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 340: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 342: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 356: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 359: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 360: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 361: long method=0.30 (no), feature envy=0.43 (no) -> neither
+row 371: long method=1.00 (yes), feature envy=0.14 (no) -> long method
+row 372: long method=1.00 (yes), feature envy=0.00 (no) -> long method
+row 374: long method=0.13 (no), feature envy=0.00 (no) -> neither
+row 378: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 386: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 392: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 393: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 396: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 398: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 405: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 407: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 410: long method=0.00 (no), feature envy=0.13 (no) -> neither
+row 418: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 425: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 426: long method=1.00 (yes), feature envy=1.00 (yes) -> both long method and feature envy
+row 430: long method=0.00 (no), feature envy=0.00 (no) -> neither
+row 437: long method=0.42 (no), feature envy=0.27 (no) -> neither
+row 439: long method=0.87 (yes), feature envy=0.00 (no) -> long method
+row 442: long method=0.00 (no), feature envy=0.00 (no) -> neither
+RESULT {"guesses": {"4": {"Is_LM+": 0.7145, "Is_FE+": 0.4316}, "7": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "16": {"Is_LM+": 1.0, "Is_FE+": 0.8744}, "17": {"Is_LM+": 1.0, "Is_FE+": 0.8689}, "20": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "25": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "29": {"Is_LM+": 0.0955, "Is_FE+": 0.0955}, "37": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "45": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "48": {"Is_LM+": 0.5803, "Is_FE+": 0.575}, "55": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "58": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "68": {"Is_LM+": 0.8734, "Is_FE+": 1.0}, "69": {"Is_LM+": 0.0961, "Is_FE+": 0.0897}, "71": {"Is_LM+": 1.0, "Is_FE+": 0.8645}, "73": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "75": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "85": {"Is_LM+": 1.0, "Is_FE+": 0.4326}, "89": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "94": {"Is_LM+": 1.0, "Is_FE+": 0.5688}, "102": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "105": {"Is_LM+": 1.0, "Is_FE+": 0.7539}, "120": {"Is_LM+": 0.0, "Is_FE+": 0.1425}, "127": {"Is_LM+": 0.8462, "Is_FE+": 0.1369}, "139": {"Is_LM+": 0.4156, "Is_FE+": 1.0}, "153": {"Is_LM+": 0.2265, "Is_FE+": 0.096}, "155": {"Is_LM+": 0.5137, "Is_FE+": 1.0}, "175": {"Is_LM+": 0.0, "Is_FE+": 0.1493}, "186": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "190": {"Is_LM+": 0.1359, "Is_FE+": 0.1398}, "193": {"Is_LM+": 0.0, "Is_FE+": 0.1532}, "195": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "196": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "198": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "201": {"Is_LM+": 0.7028, "Is_FE+": 0.1372}, "207": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "212": {"Is_LM+": 0.5991, "Is_FE+": 0.6878}, "219": {"Is_LM+": 0.8563, "Is_FE+": 0.4354}, "221": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "222": {"Is_LM+": 0.8635, "Is_FE+": 0.2768}, "230": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "242": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "243": {"Is_LM+": 1.0, "Is_FE+": 0.2158}, "245": {"Is_LM+": 0.4413, "Is_FE+": 0.0}, "254": {"Is_LM+": 0.1497, "Is_FE+": 0.5777}, "257": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "263": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "265": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "277": {"Is_LM+": 0.8859, "Is_FE+": 0.0}, "289": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "290": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "293": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "300": {"Is_LM+": 0.2729, "Is_FE+": 0.8574}, "304": {"Is_LM+": 1.0, "Is_FE+": 0.4427}, "309": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "312": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "315": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "321": {"Is_LM+": 0.0999, "Is_FE+": 0.1119}, "324": {"Is_LM+": 0.0, "Is_FE+": 0.1057}, "326": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "330": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "333": {"Is_LM+": 0.7146, "Is_FE+": 0.0}, "334": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "337": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "340": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "342": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "356": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "359": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "360": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "361": {"Is_LM+": 0.2953, "Is_FE+": 0.4288}, "371": {"Is_LM+": 1.0, "Is_FE+": 0.1375}, "372": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "374": {"Is_LM+": 0.1346, "Is_FE+": 0.0}, "378": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "386": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "392": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "393": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "396": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "398": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "405": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "407": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "410": {"Is_LM+": 0.0, "Is_FE+": 0.1302}, "418": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "425": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "426": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "430": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "437": {"Is_LM+": 0.4198, "Is_FE+": 0.2731}, "439": {"Is_LM+": 0.8728, "Is_FE+": 0.0}, "442": {"Is_LM+": 0.0, "Is_FE+": 0.0}}}

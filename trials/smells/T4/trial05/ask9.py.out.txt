@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (outlier score from metrics only; goal columns not used), strangest first:
+row 160: anomaly score 0.624; most unusual: MaMCL_method (6.5 robust SDs), Number_abstract_methods (6.3 robust SDs), Number_private_visibility_methods (6.1 robust SDs)
+row 219: anomaly score 0.605; most unusual: Num_final_not_static_attributes (8.1 robust SDs), MaMCL_method (5.5 robust SDs), Number_constructor_NotDefaultConstructor_methods (4.9 robust SDs)
+row 256: anomaly score 0.603; most unusual: Number_abstract_methods (6.3 robust SDs), MeMCL_method (4.5 robust SDs), Number_public_visibility_methods (4.1 robust SDs)
+row 197: anomaly score 0.602; most unusual: Number_final_static_methods (8.9 robust SDs), Number_final_methods (6.3 robust SDs), Number_final_not_static_methods (5.8 robust SDs)
+row 194: anomaly score 0.597; most unusual: Number_final_static_methods (8.9 robust SDs), Number_final_methods (6.3 robust SDs), Number_final_not_static_methods (5.8 robust SDs)
+Extreme size, complexity or odd attribute/method mixes can hint at generated code, but review these rows to confirm.
+RESULT {"strange": [160, 219, 256, 197, 194]}

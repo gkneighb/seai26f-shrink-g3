@@ -1,0 +1,6 @@
+Row 140: RISKS- = 5.898; riskiest-quarter cutoff (75th percentile) = 4.558.
+Model-predicted RISKS- now: 5.898
+Smallest recommended change:
+  set PMAT to 2.017
+Model-predicted RISKS- after change: 4.558 (below cutoff 4.558)
+RESULT {"changes": {"PMAT": 2.017}}

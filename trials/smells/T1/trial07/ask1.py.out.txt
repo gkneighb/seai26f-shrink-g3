@@ -1,0 +1,8 @@
+Smelliest methods (ranked by a correlation-weighted score of code metrics against the Is_LM+ / Is_FE+ labels):
+  row 75: score=7.124, smell labels sum=2
+  row 126: score=4.948, smell labels sum=2
+  row 36: score=4.915, smell labels sum=2
+  row 0: score=4.634, smell labels sum=2
+  row 249: score=4.613, smell labels sum=2
+Most influential metrics: MAXNESTING_method (+0.82), FDP_method (+0.78), NOAV_method (+0.77), CINT_method (+0.73), FANOUT_method (+0.69)
+RESULT {"best": [75, 126, 36, 0, 249]}

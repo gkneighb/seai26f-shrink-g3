@@ -1,0 +1,8 @@
+Row 573: actual bill 1.045 (model estimate 1.1)
+Row 326: actual bill 47.09 (model estimate 47.41)
+Launch row 573 (option a); it is the cheaper config (1.045 vs 47.09, 45.05x).
+Main knob differences driving the gap:
+- conv_1_num_filters: a=0, b=1 (model-estimated effect 37.9 on bill)
+- batch_size: a=0, b=1 (model-estimated effect 6.62 on bill)
+- conv_3_filter_size: a=0, b=1 (model-estimated effect 0.78 on bill)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

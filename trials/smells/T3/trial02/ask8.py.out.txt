@@ -1,0 +1,7 @@
+Row 155: model says flagged = True
+Smallest change found that makes the model predict Is_LM+ = 0 and Is_FE+ = 0:
+  CYCLO_method: 44 -> 1
+  ATFD_method: 7 -> 0
+  LAA_method: 0.3 -> 0.6711
+  LOC_method: 208 -> 23.5
+RESULT {"changes": {"CYCLO_method": 1, "ATFD_method": 0, "LAA_method": 0.6711, "LOC_method": 23.5}}

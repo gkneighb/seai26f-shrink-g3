@@ -1,0 +1,7 @@
+goal: Aws-theano- (lower is better)
+rows: 800, budget 12 labels, 20 repeated trials
+picker  median bill: 3.078507185 (first pick row 770, bill 1.227599144)
+random  median best-of-12 bill: 2.64603591
+best    bill (row 579): 1.045173168
+ranks: {'best': 0, 'random': 1, 'picker': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 770}

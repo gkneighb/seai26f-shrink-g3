@@ -1,0 +1,7 @@
+Row 342: smallest change to un-flag it (greedy search):
+  set Number_standard_design_methods: 10 -> 8
+  set Number_public_visibility_methods: 9 -> 8
+  set Number_not_final_not_static_methods: 11 -> 9
+  set LOC_method: 95 -> 101
+  set Number_final_methods: 0 -> 1
+RESULT {"changes": {"Number_standard_design_methods": 8, "Number_public_visibility_methods": 8, "Number_not_final_not_static_methods": 9, "LOC_method": 101, "Number_final_methods": 1}}

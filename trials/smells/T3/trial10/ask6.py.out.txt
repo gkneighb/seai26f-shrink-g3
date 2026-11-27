@@ -1,0 +1,9 @@
+Row a (327): Is_LM+=1, Is_FE+=1
+Row b (170): Is_LM+=0, Is_FE+=0
+Row a is the more smelly one (higher is better for the client).
+Main differences driving the flag (model-weighted):
+  NOAV_method: a=65 b=6
+  CYCLO_method: a=97 b=3
+  LOC_method: a=429 b=18
+  ATFD_method: a=11 b=0
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "65", "b": "6"}, {"column": "CYCLO_method", "a": "97", "b": "3"}, {"column": "LOC_method", "a": "429", "b": "18"}, {"column": "ATFD_method", "a": "11", "b": "0"}]}

@@ -1,0 +1,7 @@
+Smelliest methods (row, goals hit, heuristic complexity):
+row 76: smells=2 complexity=33.99
+row 180: smells=2 complexity=25.93
+row 270: smells=2 complexity=25.59
+row 310: smells=2 complexity=23.43
+row 255: smells=2 complexity=23.11
+RESULT {"best": [76, 180, 270, 310, 255]}

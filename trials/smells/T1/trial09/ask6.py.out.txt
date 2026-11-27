@@ -1,0 +1,11 @@
+Row a = 97, row b = 172
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the stronger smell candidate (goal score a=2, b=0).
+Main differences the author can act on (largest standardized gaps):
+  ATFD_method: a=83 b=0  (gap 8.58 std devs)
+  CM_method: a=0 b=10  (gap 6.60 std devs)
+  NOAV_method: a=101 b=4  (gap 3.71 std devs)
+  FDP_method: a=8 b=0  (gap 3.26 std devs)
+  CYCLO_method: a=75 b=1  (gap 3.14 std devs)
+RESULT {"better": "a", "reasons": [{"column": "ATFD_method", "a": "83", "b": "0"}, {"column": "CM_method", "a": "0", "b": "10"}, {"column": "NOAV_method", "a": "101", "b": "4"}, {"column": "FDP_method", "a": "8", "b": "0"}, {"column": "CYCLO_method", "a": "75", "b": "1"}]}

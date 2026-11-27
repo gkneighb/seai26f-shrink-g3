@@ -1,0 +1,13 @@
+Row a=255 distance-to-heaven 0.090; row b=305 0.776 (lower = smellier)
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the one flagged as smellier.
+Metrics that differ most between the two methods:
+  FDP_method: a=8 b=0 (smellier row has 8)
+  MeMCL_method: a=2 b=0 (smellier row has 2)
+  MaMCL_method: a=2 b=0 (smellier row has 2)
+  CINT_method: a=32 b=4 (smellier row has 32)
+  LAA_method: a=0.277778 b=1 (smellier row has 0.277778)
+  NMCS_method: a=2 b=0 (smellier row has 2)
+To act: reduce the flagged method's size, complexity, nesting and foreign-data access toward the values in the other row.
+RESULT {"better": "a", "reasons": [{"column": "FDP_method", "a": 8, "b": 0}, {"column": "MeMCL_method", "a": 2, "b": 0}, {"column": "MaMCL_method", "a": 2, "b": 0}, {"column": "CINT_method", "a": 32, "b": 4}, {"column": "LAA_method", "a": 0.277778, "b": 1}, {"column": "NMCS_method", "a": 2, "b": 0}]}

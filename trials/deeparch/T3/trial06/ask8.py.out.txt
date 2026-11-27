@@ -1,0 +1,6 @@
+Row 429: actual bill 170.7705, model estimate 163.9619, typical (median) 46.7505
+Smallest change found (2 knob(s)), predicted bill 33.9444 < 46.7505:
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+(Prediction comes from a random-forest model; treat as an estimate.)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

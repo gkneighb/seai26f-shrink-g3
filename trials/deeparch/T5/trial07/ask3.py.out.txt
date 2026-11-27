@@ -1,0 +1,7 @@
+batch_size==1: n=420 median=46.54083347
+batch_size!=1: n=380 median=46.77627063
+tests (cohen, cliffs, ks): (0.1788329565571618, 0.0831453634085213, 2.4620433115951523)
+batch_size effect on bill: DIFFERENT
+coin heads n=410, tails n=390, tests: (0.030765019802857025, 0.0020762976860537836, 0.9000746963651955)
+coin effect: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

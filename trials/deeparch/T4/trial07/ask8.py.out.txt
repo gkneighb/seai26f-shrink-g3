@@ -1,0 +1,6 @@
+Row 415: actual bill 170.7705, model estimate 164.6002; typical (median) bill 46.5837
+Smallest knob change that gets it under the typical bill:
+  set conv_1_num_filters -> 0
+  set conv_2_num_filters -> 0
+Estimated bill after change: 30.0924
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

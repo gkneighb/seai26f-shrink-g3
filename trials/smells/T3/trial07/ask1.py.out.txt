@@ -1,0 +1,7 @@
+Smelliest methods (rows, 0-indexed), ranked by number of goal smells (Is_LM+, Is_FE+) with size/complexity as tie-breaker:
+row 75 score 2.0141
+row 36 score 2.0075
+row 185 score 2.0072
+row 17 score 2.0070
+row 249 score 2.0066
+RESULT {"best": [75, 36, 185, 17, 249]}

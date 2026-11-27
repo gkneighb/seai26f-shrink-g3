@@ -1,0 +1,11 @@
+Row a (290): goal score 2; row b (302): goal score 0
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the more smelly method (higher is better).
+Main factors separating the two methods:
+  MAXNESTING_method: a=7 b=1 (higher values go with more smells)
+  CINT_method: a=20 b=0 (higher values go with more smells)
+  LAA_method: a=0.428571 b=1 (higher values go with fewer smells)
+  NOAV_method: a=35 b=3 (higher values go with more smells)
+  MaMCL_method: a=1 b=0 (higher values go with more smells)
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": "7", "b": "1"}, {"column": "CINT_method", "a": "20", "b": "0"}, {"column": "LAA_method", "a": "0.428571", "b": "1"}, {"column": "NOAV_method", "a": "35", "b": "3"}, {"column": "MaMCL_method", "a": "1", "b": "0"}]}

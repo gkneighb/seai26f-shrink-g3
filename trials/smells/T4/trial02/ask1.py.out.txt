@@ -1,0 +1,7 @@
+Smelliest methods (Is_LM+ = long method, Is_FE+ = feature envy), best first:
+row 0: Is_LM+=1 Is_FE+=1 model_score=1.00
+row 2: Is_LM+=1 Is_FE+=1 model_score=1.00
+row 10: Is_LM+=1 Is_FE+=1 model_score=1.00
+row 13: Is_LM+=1 Is_FE+=1 model_score=1.00
+row 14: Is_LM+=1 Is_FE+=1 model_score=1.00
+RESULT {"best": [0, 2, 10, 13, 14]}

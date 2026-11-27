@@ -1,0 +1,12 @@
+Plan A distance to heaven (0 = best): 0.104
+Plan B distance to heaven (0 = best): 0.655
+The data supports backing plan A.
+Goal EFFORT-: a=437.3 b=1152.382 -> lower is better, favours plan a
+Goal MONTHS-: a=19.857 b=27.281 -> lower is better, favours plan a
+Goal DEFECTS-: a=4912.834 b=13040.389 -> lower is better, favours plan a
+Input KLOC differs: a=76.767 b=123.948 (normalised gap 0.88)
+Input TIME differs: a=3.19 b=5.304 (normalised gap 0.77)
+Input RUSE differs: a=3.711 b=2.45 (normalised gap 0.73)
+Input RESL differs: a=2.815 b=1.676 (normalised gap 0.63)
+Input PREC differs: a=1.875 b=1.328 (normalised gap 0.63)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1152.382"}, {"column": "MONTHS-", "a": "19.857", "b": "27.281"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13040.389"}, {"column": "KLOC", "a": "76.767", "b": "123.948"}, {"column": "TIME", "a": "3.19", "b": "5.304"}, {"column": "RUSE", "a": "3.711", "b": "2.45"}, {"column": "RESL", "a": "2.815", "b": "1.676"}, {"column": "PREC", "a": "1.875", "b": "1.328"}]}

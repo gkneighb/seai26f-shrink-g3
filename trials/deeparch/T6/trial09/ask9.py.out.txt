@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (actual vs. bill of similar configs):
+row 612: bill 123.4365306, similar configs suggest about 26.112 (gap 97.324)
+row 416: bill 8.409592867, similar configs suggest about 87.182 (gap 78.772)
+row 396: bill 169.8940532, similar configs suggest about 97.247 (gap 72.648)
+row 135: bill 2.500688791, similar configs suggest about 72.916 (gap 70.416)
+row 795: bill 14.44440556, similar configs suggest about 84.517 (gap 70.072)
+RESULT {"strange": [612, 416, 396, 135, 795]}

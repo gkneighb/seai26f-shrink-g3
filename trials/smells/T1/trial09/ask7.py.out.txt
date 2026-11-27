@@ -1,0 +1,14 @@
+Recommended methods to deep-review (row numbers, worst first), ranked by size, complexity, foreign data access and low locality:
+row 119: score 10.34
+row 161: score 10.14
+row 60: score 10.13
+row 73: score 10.03
+row 164: score 10.03
+row 270: score 9.92
+row 268: score 9.87
+row 236: score 9.81
+row 86: score 9.74
+row 216: score 9.71
+row 280: score 9.69
+row 234: score 9.62
+RESULT {"labelled": [], "picks": [119, 161, 60, 73, 164, 270, 268, 236, 86, 216, 280, 234]}

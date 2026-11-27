@@ -1,0 +1,7 @@
+Rows whose bill deviates most from what their settings predict (out-of-fold model residuals):
+row 135: actual 2.501, expected 104.4, residual -101.9
+row 612: actual 123.4, expected 30.4, residual +93.04
+row 458: actual 14.83, expected 103.9, residual -89.11
+row 732: actual 32.53, expected 119.8, residual -87.25
+row 416: actual 8.41, expected 75.91, residual -67.5
+RESULT {"strange": [135, 612, 458, 732, 416]}

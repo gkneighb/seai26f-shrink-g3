@@ -1,0 +1,195 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+import statistics
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = [r for r in reader if r]
+    return header, rows
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    if v != v:
+        return None
+    return v
+
+
+def analyze(path, subset=None):
+    header, rows = load(path)
+    gname = "Aws-theano-"
+    gi = header.index(gname) if gname in header else len(header) - 1
+    ignore = {i for i, h in enumerate(header) if h.endswith("X")}
+    vals = []
+    for n, r in enumerate(rows):
+        if len(r) <= gi:
+            continue
+        v = to_num(r[gi])
+        if v is None:
+            continue
+        if subset is not None and n not in subset:
+            continue
+        vals.append((v, n))
+    if not vals:
+        print("No usable rows.")
+        print("RESULT " + json.dumps({"best": []}))
+        return
+    costs = [v for v, _ in vals]
+    med = statistics.median(costs)
+    q = statistics.quantiles(costs, n=4) if len(costs) >= 2 else [costs[0]] * 3
+    q1, q3 = q[0], q[2]
+    iqr = q3 - q1
+    fence = q1 - 1.5 * iqr
+    vals.sort(key=lambda t: (t[0], t[1]))
+    best = vals[:5]
+    print(f"Rows with a bill: {len(vals)}; median {med:.4g}, "
+          f"Q1 {q1:.4g}, Q3 {q3:.4g}, min {costs and min(costs):.4g}, max {max(costs):.4g}")
+    print(f"Statistical low-outlier fence (Q1-1.5*IQR): {fence:.4g}")
+    print("The 5 cheapest past training configs:")
+    for v, n in best:
+        cfg = ", ".join(f"{header[i]}={rows[n][i]}" for i in range(len(header))
+                        if i != gi and i not in ignore and i < len(rows[n]))
+        flag = " (unusually cheap)" if v < fence else ""
+        print(f"  row {n}: bill {v:.4g} ({v / med:.2f}x median){flag}\n    {cfg}")
+    print("RESULT " + json.dumps({"best": [n for _, n in best]}))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    analyze(sys.argv[1], subset)
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+import math
+import statistics
+
+from ask1 import load, to_num
+
+GOAL = "Aws-theano-"
+
+
+def build_features(header, rows, gi):
+    ignore = {i for i, h in enumerate(header) if h.endswith("X")}
+    cols = []
+    for i, h in enumerate(header):
+        if i == gi or i in ignore:
+            continue
+        raw = [r[i].strip() if i < len(r) else "?" for r in rows]
+        nums = [to_num(x) for x in raw]
+        good = [v for v in nums if v is not None]
+        present = [x for x in raw if x not in ("?", "")]
+        if good and len(good) >= 0.8 * max(1, len(present)):
+            sd = statistics.pstdev(good) if len(good) > 1 else 0.0
+            cols.append((i, "num", nums, sd if sd > 0 else 1.0))
+        else:
+            cols.append((i, "cat", [x if x not in ("?", "") else None for x in raw], 1.0))
+    return cols
+
+
+def dist(cols, a, b):
+    s = 0.0
+    n = 0
+    for _, kind, vals, sd in cols:
+        x, y = vals[a], vals[b]
+        if x is None or y is None:
+            continue
+        if kind == "num":
+            d = (x - y) / sd
+            s += d * d
+        else:
+            s += 0.0 if x == y else 1.0
+        n += 1
+    if n == 0:
+        return float("inf")
+    return math.sqrt(s / n)
+
+
+def predict(path, subset=None, k=5):
+    header, rows = load(path)
+    gi = header.index(GOAL) if GOAL in header else len(header) - 1
+    goals = [to_num(r[gi]) if gi < len(r) else None for r in rows]
+    cols = build_features(header, rows, gi)
+    known = [n for n, g in enumerate(goals) if g is not None]
+    targets = [n for n, g in enumerate(goals) if g is None]
+    if subset is not None:
+        targets = [n for n in targets if n in subset]
+    fallback = statistics.median([goals[n] for n in known]) if known else 0.0
+    guesses = {}
+    for t in targets:
+        ds = sorted((dist(cols, t, n), n) for n in known)
+        ds = [(d, n) for d, n in ds if d != float("inf")][:k]
+        if not ds:
+            guess = fallback
+        else:
+            ws = [1.0 / (d + 1e-6) for d, _ in ds]
+            guess = sum(w * goals[n] for w, (_, n) in zip(ws, ds)) / sum(ws)
+        guesses[str(t)] = {GOAL: round(guess, 6)}
+    return guesses
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    subset.add(int(p))
+                except ValueError:
+                    pass
+    guesses = predict(sys.argv[1], subset)
+    print("Estimated training bill for each config not yet run "
+          "(nearest-neighbour average of similar past runs):")
+    for n, g in guesses.items():
+        print(f"  row {n}: about {g[GOAL]:.4g}")
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Everyone says batch size drives the bill. Does the data agree?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where batch_size is 1, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

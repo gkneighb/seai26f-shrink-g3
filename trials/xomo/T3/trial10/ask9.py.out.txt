@@ -1,0 +1,7 @@
+Rows whose goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-) least fit what their plan inputs predict:
+row 721: strangeness 291799153507492.50  {'EFFORT-': 1021.919, 'MONTHS-': 21.774, 'DEFECTS-': 7865.7, 'RISKS-': 5.898}
+row 422: strangeness 291799153507491.81  {'EFFORT-': 801.038, 'MONTHS-': 23.415, 'DEFECTS-': 7728.44, 'RISKS-': 1.072}
+row 451: strangeness 152950127466460.78  {'EFFORT-': 1433.73, 'MONTHS-': 25.279, 'DEFECTS-': 5289.978, 'RISKS-': 5.898}
+row 273: strangeness 145034105646005.53  {'EFFORT-': 648.942, 'MONTHS-': 21.914, 'DEFECTS-': 5557.82, 'RISKS-': 1.072}
+row 190: strangeness 141296228080495.06  {'EFFORT-': 778.349, 'MONTHS-': 24.511, 'DEFECTS-': 7932.479, 'RISKS-': 1.072}
+RESULT {"strange": [721, 422, 451, 273, 190]}

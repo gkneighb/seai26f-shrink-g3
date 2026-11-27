@@ -1,0 +1,15 @@
+Looked at the bill of 12 runs: [767, 357, 793, 644, 311, 705, 355, 630, 581, 123, 410, 400]
+Recommended twelve runs (best first):
+row 767: actual bill 12.64 | 1,0,0,0,0,0,0,1,0,0,0,0
+row 355: actual bill 13.11 | 1,0,1,0,0,0,0,1,0,0,0,0
+row 63: predicted bill 13.45 | 0,0,0,0,0,0,0,0,0,0,1,1
+row 637: predicted bill 13.46 | 1,0,0,0,0,0,0,0,0,0,1,0
+row 777: predicted bill 13.46 | 0,0,0,0,0,0,0,0,0,0,0,0
+row 766: predicted bill 13.96 | 0,0,0,0,1,0,1,1,0,0,1,0
+row 778: predicted bill 13.96 | 0,0,0,0,0,0,1,1,0,1,1,0
+row 710: predicted bill 13.96 | 1,0,0,0,1,0,1,1,1,1,0,0
+row 21: predicted bill 13.96 | 0,0,0,0,0,0,1,1,1,0,0,1
+row 385: predicted bill 13.96 | 0,0,0,0,0,0,1,1,0,1,0,1
+row 713: predicted bill 13.96 | 1,0,0,0,0,0,1,1,1,1,0,1
+row 379: predicted bill 13.96 | 1,0,0,0,1,0,1,1,0,1,0,0
+RESULT {"labelled": [767, 357, 793, 644, 311, 705, 355, 630, 581, 123, 410, 400], "picks": [767, 355, 63, 637, 777, 766, 778, 710, 21, 385, 713, 379]}

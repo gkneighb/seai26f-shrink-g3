@@ -1,0 +1,16 @@
+Row a (row 114): distance to heaven 0.105
+Row b (row 683): distance to heaven 0.556
+The data supports backing plan A (row 114) over plan B.
+Lower distance to heaven means better across all goals together.
+
+Goal comparison (lower is better):
+  EFFORT-    a=437.3 b=758.464 (favours winner)
+  MONTHS-    a=19.857 b=19.827 (favours loser)
+  DEFECTS-   a=4912.834 b=13805.015 (favours winner)
+  RISKS-     a=1.072 b=4.021 (favours winner)
+
+Biggest differences in project drivers:
+  SCED   a=2.999 b=1.034 (gap 0.89)
+  RUSE   a=3.711 b=2.479 (gap 0.71)
+  KLOC   a=76.767 b=106.41 (gap 0.62)
+RESULT {"better": "a", "reasons": [{"column": "DEFECTS-", "a": "4912.834", "b": "13805.015"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "EFFORT-", "a": "437.3", "b": "758.464"}, {"column": "SCED", "a": "2.999", "b": "1.034"}, {"column": "RUSE", "a": "3.711", "b": "2.479"}, {"column": "KLOC", "a": "76.767", "b": "106.41"}]}

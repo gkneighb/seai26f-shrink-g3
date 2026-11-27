@@ -1,0 +1,7 @@
+Does batch size 1 vs other batch sizes change the training bill?
+batch_size==1 vs others: n=415 vs 385, mean 57.1436 vs 53.3216, median 46.5408 vs 47.1226, p(perm)=0.1666, p(log perm)=0.0002, p(MW)=0.2916
+  verdict: SAME (combined p=0.1666)
+Check: coin heads vs tails
+coin heads vs tails: n=400 vs 400, mean 56.5176 vs 54.0909, median 47.0957 vs 46.7512, p(perm)=0.3765, p(log perm)=0.9250, p(MW)=0.7488
+  verdict: SAME (combined p=0.7488)
+RESULT {"named": "SAME", "coin": "SAME"}

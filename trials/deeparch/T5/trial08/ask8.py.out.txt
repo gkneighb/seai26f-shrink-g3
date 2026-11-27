@@ -1,0 +1,5 @@
+row 416: Aws-theano- = 170.7705431, median = 46.74986076
+change conv_1_num_filters: 1 -> 0
+change conv_2_num_filters: 1 -> 0
+model-predicted cost: 34.84 (was predicted 161.6)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

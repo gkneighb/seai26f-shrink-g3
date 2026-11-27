@@ -1,0 +1,6 @@
+Smallest change to un-flag row 57:
+Current max smell probability 0.99; after the change it is about 0.60.
+  LOC_method: 132 -> 1
+  ATFD_method: 13 -> 3.2105
+Estimated from a model of Is_LM+ / Is_FE+; apply by refactoring (e.g. extract methods).
+RESULT {"changes": {"LOC_method": 1, "ATFD_method": 3.2105}}

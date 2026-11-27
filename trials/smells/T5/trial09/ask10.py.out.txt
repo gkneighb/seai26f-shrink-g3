@@ -1,0 +1,8 @@
+rows: 356 goals: ['Is_LM+', 'Is_FE+']
+distance to heaven (lower is better), median over 20 trials
+  picker (12 labels): 0.079
+  random 12         : 0.079
+  true best row 0   : 0.079
+picked row: 102
+ranks: {'best': 0, 'picker': 0, 'random': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 102}

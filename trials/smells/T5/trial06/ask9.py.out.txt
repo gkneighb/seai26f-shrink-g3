@@ -1,0 +1,7 @@
+Methods least like the rest of the codebase (mean distance over x columns):
+  row 54  strangeness 0.4
+  row 258  strangeness 0.39
+  row 333  strangeness 0.37
+  row 196  strangeness 0.37
+  row 78  strangeness 0.36
+RESULT {"strange": [54, 258, 333, 196, 78]}

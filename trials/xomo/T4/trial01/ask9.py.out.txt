@@ -1,0 +1,7 @@
+Plans whose goals least fit their settings (cross-validated random forest residuals, strangest first):
+  row 549: EFFORT- off by 0.6, MONTHS- off by 2.6, DEFECTS- off by 0.5, RISKS- off by 1002419989904401.4
+  row 1: EFFORT- off by 3.2, MONTHS- off by 0.4, DEFECTS- off by 1.7, RISKS- off by 1002419989904400.2
+  row 308: EFFORT- off by 4.5, MONTHS- off by 1.6, DEFECTS- off by 1.3, RISKS- off by 689076118934283.5
+  row 250: EFFORT- off by 1.3, MONTHS- off by 1.2, DEFECTS- off by 0.3, RISKS- off by 333449518529866.0
+  row 730: EFFORT- off by 3.2, MONTHS- off by 3.2, DEFECTS- off by 1.9, RISKS- off by 313343870970116.7
+RESULT {"strange": [549, 1, 308, 250, 730]}

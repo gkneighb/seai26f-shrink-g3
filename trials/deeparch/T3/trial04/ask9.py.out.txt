@@ -1,0 +1,7 @@
+Rows whose bill is most inconsistent with their settings (out-of-fold random forest residual, robust z-score):
+row 253: actual 12.84, expected 169.1, score 104.66
+row 730: actual 1.091, expected 117.1, score 77.77
+row 134: actual 72.59, expected 169.8, score 65.22
+row 732: actual 32.53, expected 124, score 61.39
+row 205: actual 104.1, expected 13.55, score 60.18
+RESULT {"strange": [253, 730, 134, 732, 205]}

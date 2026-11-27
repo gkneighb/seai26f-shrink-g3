@@ -1,0 +1,10 @@
+Row a=97: smells flagged=2, complexity score=3.588
+Row b=172: smells flagged=0, complexity score=1.403
+Row 97 is the smellier method (the one more worth flagging). Metrics the author can act on:
+  CYCLO_method: a=75, b=1; risky range [13, 248] (98% smelly) -> a in, b outside
+  NOAV_method: a=101, b=4; risky range [18, 179] (95% smelly) -> a in, b outside
+  CINT_method: a=5, b=0; risky range [5, 77] (95% smelly) -> a in, b outside
+  MAXNESTING_method: a=6, b=1; risky range [6, 11] (97% smelly) -> a in, b outside
+  LOC_method: a=257, b=4; risky range [102, 1134] (95% smelly) -> a in, b outside
+Reduce these metrics (split the method, move logic closer to the data it uses, flatten nesting) to remove the smell.
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "75", "b": "1"}, {"column": "NOAV_method", "a": "101", "b": "4"}, {"column": "CINT_method", "a": "5", "b": "0"}, {"column": "MAXNESTING_method", "a": "6", "b": "1"}, {"column": "LOC_method", "a": "257", "b": "4"}]}

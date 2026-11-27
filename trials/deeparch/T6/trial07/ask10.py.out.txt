@@ -1,0 +1,7 @@
+Mean cheapest bill found (lower is better):
+picker (<=12 looks): 9.108
+12 random configs: 8.949
+cheapest ever seen (row 564): 1.045
+Ranks (0 best, ties share): picker=1 random=1 best=0
+Picker chose row 507
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 507}

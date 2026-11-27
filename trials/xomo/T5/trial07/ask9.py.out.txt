@@ -1,0 +1,7 @@
+Rows whose goals do not fit what similar plans show (row, misfit score):
+  row 140  score 3.006
+  row 143  score 2.943
+  row 303  score 2.064
+  row 353  score 2.027
+  row 424  score 2.009
+RESULT {"strange": [140, 143, 303, 353, 424]}

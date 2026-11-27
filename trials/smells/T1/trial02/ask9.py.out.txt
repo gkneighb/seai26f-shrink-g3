@@ -1,0 +1,8 @@
+Strangest methods (robust z-score outlier ranking over log-scaled metrics; goals excluded):
+1. row 72 score=2.539  most unusual: Num_final_not_static_attributes(z=10.0), Number_final_static_methods(z=10.0), Number_final_methods(z=9.7), Number_protected_visibility_attributes(z=9.2)
+2. row 97 score=2.360  most unusual: Num_final_not_static_attributes(z=10.0), Number_final_methods(z=10.0), Number_final_static_methods(z=10.0), Number_final_not_static_methods(z=10.0)
+3. row 327 score=2.298  most unusual: NMCS_method(z=10.0), MaMCL_method(z=10.0), MeMCL_method(z=10.0), Number_protected_visibility_attributes(z=10.0)
+4. row 257 score=2.256  most unusual: MaMCL_method(z=10.0), MeMCL_method(z=10.0), Number_abstract_methods(z=10.0), NMCS_method(z=6.6)
+5. row 340 score=2.102  most unusual: Number_final_methods(z=10.0), Number_final_static_methods(z=10.0), Number_final_not_static_methods(z=10.0), Num_final_not_static_attributes(z=9.3)
+Very large, complex, heavily coupled methods in this list may be generated code or God-method style code; review them manually.
+RESULT {"strange": [72, 97, 327, 257, 340]}

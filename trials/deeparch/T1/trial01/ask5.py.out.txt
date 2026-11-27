@@ -1,0 +1,9 @@
+Rows: 800, cost mean 54.3, median 46.41, max 170.8
+Expensive = cost >= 69.92 (top quartile, 200 runs)
+
+Values most associated with expensive runs:
+  conv_2_num_filters = 1: 379 runs, 53% expensive (baseline 25%), mean cost 80.61
+  conv_1_num_filters = 1: 392 runs, 42% expensive (baseline 25%), mean cost 74.72
+  conv_3_num_filters = 1: 380 runs, 34% expensive (baseline 25%), mean cost 66.82
+  conv_3_filter_size = 1: 379 runs, 34% expensive (baseline 25%), mean cost 64.28
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}]}

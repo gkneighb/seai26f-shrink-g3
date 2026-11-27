@@ -1,0 +1,7 @@
+Strangest plans: goals (effort, months, defects, risk) differ most from what the 5 most similar plans (by inputs) would predict, after normalising each goal to 0..1.
+row 179: misfit=0.3939  EFFORT-=2251.998, MONTHS-=27.885, DEFECTS-=12312.619, RISKS-=5.898
+row 549: misfit=0.3897  EFFORT-=942.715, MONTHS-=25.066, DEFECTS-=11308.677, RISKS-=1.072
+row 451: misfit=0.3804  EFFORT-=1199.042, MONTHS-=26.199, DEFECTS-=4671.867, RISKS-=1.072
+row 679: misfit=0.3753  EFFORT-=956.382, MONTHS-=22.983, DEFECTS-=10078.774, RISKS-=5.362
+row 690: misfit=0.3694  EFFORT-=758.523, MONTHS-=20.654, DEFECTS-=6588.584, RISKS-=5.362
+RESULT {"strange": [179, 549, 451, 679, 690]}

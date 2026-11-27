@@ -1,0 +1,10 @@
+batch_size == 1 vs others (bill, lower is better)
+  group A: n=418 mean=57.68 median=46.55 sd=37.73
+  group B: n=382 mean=54.21 median=47.98 sd=41.26
+  verdict: DIFFERENT
+coin heads vs tails (check)
+  group A: n=383 mean=54.5 median=46.64 sd=38.68
+  group B: n=417 mean=57.43 median=47.61 sd=40.18
+  verdict: SAME
+The data says batch size 1 does change the bill.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

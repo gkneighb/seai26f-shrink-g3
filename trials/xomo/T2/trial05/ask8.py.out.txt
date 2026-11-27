@@ -1,0 +1,6 @@
+Riskiest-quarter threshold: RISKS- >= 4.558
+Row 144: RISKS-=5.898, predicted 5.006
+Recommended smallest change:
+  RESL: 1.322 -> 1.399
+Predicted RISKS- after change: 4.178 (gets out of the riskiest quarter)
+RESULT {"changes": {"RESL": 1.399}}

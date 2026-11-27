@@ -1,0 +1,7 @@
+Knobs whose settings are associated with a higher training bill:
+  conv_2_num_filters = 1.0: mean bill 82.1959 inside vs 31.3253 outside (t=23.8)
+  conv_1_num_filters = 1.0: mean bill 75.1515 inside vs 36.8105 outside (t=15.9)
+  conv_3_num_filters = 1.0: mean bill 69.1818 inside vs 43.8897 outside (t=9.5)
+  conv_3_filter_size = 1.0: mean bill 65.3227 inside vs 47.5489 outside (t=6.5)
+  conv_2_filter_size = 1.0: mean bill 64.7691 inside vs 47.7359 outside (t=6.3)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}]}

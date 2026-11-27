@@ -1,0 +1,4 @@
+batch_size==1 vs other: n=414 vs n=386; mean bill 57.12 vs 53.58; median 46.33 vs 47.54; p=0.416
+coin heads vs tails: n=404 vs n=396; mean bill 56.73 vs 54.07; median 46.83 vs 46.54; p=0.5559
+No clear evidence that batch_size 1 changes the bill versus other sizes.
+RESULT {"named": "SAME", "coin": "SAME"}

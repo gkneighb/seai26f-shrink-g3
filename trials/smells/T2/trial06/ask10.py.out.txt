@@ -1,0 +1,5 @@
+Picker's choice: row 76 (smell flags=2) from 12 heuristically chosen rows
+Random 12 rows: best is row 107 (smell flags=2)
+Best in whole codebase: row 0 (smell flags=2)
+Ranks (0 is best, ties share): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 76}

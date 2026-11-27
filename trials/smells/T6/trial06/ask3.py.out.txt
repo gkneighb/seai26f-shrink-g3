@@ -1,0 +1,6 @@
+LOC>50 vs rest | Is_LM+: group A n=146 rate=0.904, group B n=210 rate=0.000 -> DIFFERENT
+LOC>50 vs rest | Is_FE+: group A n=146 rate=0.582, group B n=210 rate=0.114 -> DIFFERENT
+coin heads vs tails | Is_LM+: group A n=174 rate=0.397, group B n=182 rate=0.346 -> SAME
+coin heads vs tails | Is_FE+: group A n=174 rate=0.305, group B n=182 rate=0.308 -> SAME
+Methods over 50 LOC differ from the rest in smell rates: the data supports the senior dev.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

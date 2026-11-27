@@ -1,0 +1,24 @@
+Rows with a valid bill: 800, mean Aws-theano- = 56.39, expensive = top quarter (>= 76.21)
+
+How much of the bill's variation each knob explains:
+  conv_2_num_filters      41.7%
+  conv_1_num_filters      22.9%
+  conv_3_num_filters      10.5%
+  conv_3_filter_size       5.9%
+  conv_2_filter_size       5.2%
+  log_beta_1               0.7%
+  batch_size               0.5%
+  log_beta_2               0.4%
+  conv_1_filter_size       0.3%
+  log_decay                0.1%
+  log_epsilon              0.1%
+  log_lr                   0.1%
+
+Settings that go with expensive runs:
+  conv_2_num_filters = 1: 387 runs, mean bill 82.65 (overall 56.39), 52% of them in the expensive quarter
+  conv_1_num_filters = 1: 405 runs, mean bill 75.01 (overall 56.39), 38% of them in the expensive quarter
+  conv_3_num_filters = 1: 387 runs, mean bill 69.56 (overall 56.39), 37% of them in the expensive quarter
+  conv_3_filter_size = 1: 390 runs, mean bill 66.22 (overall 56.39), 31% of them in the expensive quarter
+  conv_2_filter_size = 1: 400 runs, mean bill 65.37 (overall 56.39), 32% of them in the expensive quarter
+  log_beta_1 = 1: 385 runs, mean bill 59.71 (overall 56.39), 29% of them in the expensive quarter
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_1", "value": 1}]}

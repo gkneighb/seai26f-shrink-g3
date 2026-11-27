@@ -1,0 +1,4 @@
+batch_size=1 vs other: n=420 vs 380; mean bill 58.08 vs 51.12; median 46.53 vs 46.71; effect size d=0.18; p(mean)=0.0125, p(rank)=0.0429
+coin heads vs tails: n=410 vs 390; mean bill 54.19 vs 55.39; median 46.53 vs 46.66; effect size d=-0.03; p(mean)=0.6634, p(rank)=0.9562
+Answer: no clear evidence that batch size 1 changes the bill; the gap is within noise.
+RESULT {"named": "SAME", "coin": "SAME"}

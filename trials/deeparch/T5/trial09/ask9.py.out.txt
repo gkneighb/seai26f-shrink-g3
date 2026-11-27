@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (distance from the bill of similar runs, in sd units):
+row 612  bill=123.4365306  strangeness=2.503
+row 416  bill=8.409592867  strangeness=2.026
+row 396  bill=169.8940532  strangeness=1.868
+row 135  bill=2.500688791  strangeness=1.811
+row 795  bill=14.44440556  strangeness=1.802
+RESULT {"strange": [612, 416, 396, 135, 795]}

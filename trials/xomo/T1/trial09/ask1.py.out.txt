@@ -1,0 +1,8 @@
+Best plans: closest to the ideal (all goals minimised, normalised 0..1).
+row  distance  EFFORT-  MONTHS-  DEFECTS-  RISKS-
+99  0.1058  437.3  19.857  4912.83  1.072
+506  0.1208  512.179  20.717  2149.43  1.072
+775  0.1269  518.783  20.39  5507.54  1.072
+209  0.1350  534.773  20.779  5244.98  1.072
+277  0.1360  559.502  21.108  3439.33  1.072
+RESULT {"best": [99, 506, 775, 209, 277]}

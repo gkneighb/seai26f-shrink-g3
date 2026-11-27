@@ -1,0 +1,8 @@
+Goals summed per method: Is_LM+, Is_FE+ (max 2)
+Methods considered: 356; average goal score: 0.691
+Picker looked at 12 methods chosen by a size/complexity/foreign-data heuristic.
+  picked row 72, score 2; smelly among the 12: 12
+Random 12 methods: best score 2 (row 215); smelly among them: 7
+Best in codebase: row 0, score 2
+Ranks (0 is best): picker 0, random 0, best 0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 72}

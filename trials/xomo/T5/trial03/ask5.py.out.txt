@@ -1,0 +1,8 @@
+rows: 800, bad (worst quarter by distance to heaven): 200
+PMAT in 1.007..2.781: 36% bad (base 25%), 481 rows
+KLOC in 100.128..124.927: 38% bad (base 25%), 400 rows
+LTEx in 2.002..2.962: 35% bad (base 25%), 402 rows
+SCED in 1.001..2.241: 31% bad (base 25%), 494 rows
+TIME in 4.188..5.995: 30% bad (base 25%), 485 rows
+RUSE in 2.912..4.0: 32% bad (base 25%), 399 rows
+RESULT {"factors": [{"column": "PMAT", "lo": 1.007, "hi": 2.781}, {"column": "KLOC", "lo": 100.128, "hi": 124.927}, {"column": "LTEx", "lo": 2.002, "hi": 2.962}, {"column": "SCED", "lo": 1.001, "hi": 2.241}, {"column": "TIME", "lo": 4.188, "hi": 5.995}, {"column": "RUSE", "lo": 2.912, "hi": 4.0}]}

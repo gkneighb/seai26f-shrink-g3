@@ -1,0 +1,9 @@
+Relaxed schedule (SCED above median) vs the rest, on RISKS- only:
+  SCED median: 2.0134999999999996
+  relaxed: n=400 mean=1.531 median=1.072
+  others : n=400 mean=4.588 median=4.558
+  permutation p=0.0001, Cliff's delta=-0.987 -> DIFFERENT
+Check, coin heads vs tails on RISKS-:
+  heads: n=389 mean=3.055; tails: n=411 mean=3.064
+  permutation p=0.9080, Cliff's delta=-0.005 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

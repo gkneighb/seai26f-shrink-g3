@@ -1,0 +1,10 @@
+Row a: bill 1.04517
+Row b: bill 46.9918
+Launch row a: its bill is lower (1.04517 vs 46.9918, saving 45.9466).
+Reason: the costlier row has conv_1_num_filters = 1.0, a setting linked to higher bills (mean 75.0057 vs 37.3036 elsewhere, 405 runs, t=15.5); the chosen row does not.
+Reason: the costlier row has conv_3_filter_size = 1.0, a setting linked to higher bills (mean 66.2225 vs 47.0378 elsewhere, 390 runs, t=7.0); the chosen row does not.
+Reason: the costlier row has batch_size = 1.0, a setting linked to higher bills (mean 59.1614 vs 53.5061 elsewhere, 408 runs, t=2.0); the chosen row does not.
+  conv_1_num_filters: a=0, b=1
+  conv_3_filter_size: a=0, b=1
+  batch_size: a=0, b=1
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

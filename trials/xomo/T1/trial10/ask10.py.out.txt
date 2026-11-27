@@ -1,0 +1,7 @@
+Goals (normalised, lower is better): EFFORT-, MONTHS-, DEFECTS-, RISKS-
+Score = root-mean-square of normalised goals (0 best, 1 worst)
+Picker (best of 12 looked at, row 779): 0.1350
+12 random rows (mean score): 0.4597
+Best row in set (row 110): 0.1126
+Ranks (0 best, ties shared): {'picker': 1, 'random': 2, 'best': 0}
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 779}

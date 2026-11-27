@@ -1,0 +1,6 @@
+Launch config (row 570) rather than row 53.
+Training bill: row 570 = 1.045173168, row 53 = 46.86000204 (lower is better).
+  conv_1_num_filters: a=0, b=1 (across all past runs, the row 570 value goes with cheaper bills; score 0.96)
+  conv_3_num_filters: a=0, b=1 (across all past runs, the row 570 value goes with cheaper bills; score 0.61)
+  conv_1_filter_size: a=0, b=1 (across all past runs, the row 570 value goes with cheaper bills; score 0.12)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_num_filters", "a": 0, "b": 1}, {"column": "conv_1_filter_size", "a": 0, "b": 1}]}

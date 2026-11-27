@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (distance to nearest neighbours
+over size/coupling/structure metrics; large = unusual, possibly generated):
+row 323: strangeness=2.685
+row 33: strangeness=2.208
+row 227: strangeness=2.012
+row 48: strangeness=1.893
+row 196: strangeness=1.749
+RESULT {"strange": [323, 33, 227, 48, 196]}

@@ -1,0 +1,7 @@
+Smelliest methods (best first; row numbers from 0):
+row 185  distance-to-heaven 0.090  LM+=1 FE+=1
+row 263  distance-to-heaven 0.090  LM+=1 FE+=1
+row 126  distance-to-heaven 0.090  LM+=1 FE+=1
+row 310  distance-to-heaven 0.090  LM+=1 FE+=1
+row 221  distance-to-heaven 0.090  LM+=1 FE+=1
+RESULT {"best": [185, 263, 126, 310, 221]}

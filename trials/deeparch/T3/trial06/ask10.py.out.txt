@@ -1,0 +1,7 @@
+Rows with a known bill: 800
+Our picker (12 evaluations) chose row 493: bill 12.7811
+Best of 12 random configs: row 579: bill 1.04517
+Cheapest config ever seen: row 579: bill 1.04517
+Our twelve were more expensive than the random twelve.
+Gap to the cheapest known config: 11.7359
+RESULT {"ranks": {"picker": 1, "random": 0, "best": 0}, "pick": 493}

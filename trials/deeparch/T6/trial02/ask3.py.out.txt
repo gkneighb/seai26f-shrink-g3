@@ -1,0 +1,12 @@
+Does batch size (1 vs all others) change the training bill?
+batch_size=1 vs others: n=421 vs n=379
+  median bill: 46.4257164 vs 47.5107851
+  mean bill: 57.73 vs 53.15
+  cohen=0.116 cliffs=0.044 ks=2.224
+  verdict: DIFFERENT
+coin heads vs tails (check): n=419 vs n=381
+  median bill: 46.903018 vs 46.74986076
+  mean bill: 56.29 vs 54.75
+  cohen=0.039 cliffs=0.025 ks=0.790
+  verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,10 @@
+Row 155: smell score 2.49 (model probability 0.99)
+Row 144: smell score 0.00 (model probability 0.01)
+Row a is the stronger smell candidate (higher is better for the client).
+What drives the difference, in terms the author can act on:
+  CYCLO_method: row 155=44, row 144=1 (row a is higher; reduce or split to lessen the smell)
+  MAXNESTING_method: row 155=8, row 144=1 (row a is higher; reduce or split to lessen the smell)
+  LOC_method: row 155=208, row 144=7 (row a is higher; reduce or split to lessen the smell)
+  NOAV_method: row 155=36, row 144=3 (row a is higher; reduce or split to lessen the smell)
+  NOLV_method: row 155=29, row 144=2 (row a is higher; reduce or split to lessen the smell)
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "44", "b": "1"}, {"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "LOC_method", "a": "208", "b": "7"}, {"column": "NOAV_method", "a": "36", "b": "3"}, {"column": "NOLV_method", "a": "29", "b": "2"}]}

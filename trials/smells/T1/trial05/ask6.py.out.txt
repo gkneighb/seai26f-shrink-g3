@@ -1,0 +1,11 @@
+Row a (256): goals {'Is_LM+': '1', 'Is_FE+': '1'}, smell-likeness score 12.81
+Row b (257): goals {'Is_LM+': '0', 'Is_FE+': '0'}, smell-likeness score -10.92
+Row a is more smelly (better for finding smells).
+Metrics that most separate the two methods (and how they relate to smelly methods):
+  MAXNESTING_method: a=6 b=1 (smelly methods tend to have higher values; pushes toward a)
+  Number_package_visibility_attributes: a=28 b=0 (smelly methods tend to have higher values; pushes toward a)
+  FDP_method: a=5 b=1 (smelly methods tend to have higher values; pushes toward a)
+  NOAV_method: a=28 b=1 (smelly methods tend to have higher values; pushes toward a)
+  CYCLO_method: a=25 b=1 (smelly methods tend to have higher values; pushes toward a)
+To act: reduce the metrics above that are high in the flagged method (e.g. size, complexity, foreign data access) by extracting or moving code.
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": "6", "b": "1"}, {"column": "Number_package_visibility_attributes", "a": "28", "b": "0"}, {"column": "FDP_method", "a": "5", "b": "1"}, {"column": "NOAV_method", "a": "28", "b": "1"}, {"column": "CYCLO_method", "a": "25", "b": "1"}]}

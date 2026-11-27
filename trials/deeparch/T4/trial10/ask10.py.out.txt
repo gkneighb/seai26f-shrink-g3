@@ -1,0 +1,7 @@
+Rows whose bill the picker looked up: [84, 406, 18, 666, 617, 187, 290, 532, 81, 71, 538, 620]
+Picker's twelve: [71, 18, 212, 3, 138, 787, 8, 511, 694, 769, 102, 112]
+Picker's choice: row 71, true bill 2.8426
+Twelve random configs: typical (median) bill of the cheapest of them 2.7032
+Cheapest config ever seen: row 569, bill 1.0452
+Ranks (0 = best, ties share): {'picker': 2, 'random': 1, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 71}

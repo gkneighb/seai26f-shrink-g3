@@ -1,0 +1,9 @@
+Recommendation: launch row 209 (a), not row 623 (b)
+Past Aws-theano-: row 209 = 1.054672718 vs row 623 = 46.8211689 (lower is better)
+Row 209 cost 97.7% less than row 623 in its past run
+Across all 800 past runs, median bill is about 46.82 and mean 55.56
+Settings that differ and why they matter:
+  conv_1_num_filters: a=0, b=1; similar past runs averaged 36.49 for the chosen value vs 73.14 for the other
+  conv_3_filter_size: a=0, b=1; similar past runs averaged 49.17 for the chosen value vs 64.99 for the other
+  batch_size: a=0, b=1; similar past runs averaged 50.78 for the chosen value vs 59.21 for the other
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_filter_size", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}]}

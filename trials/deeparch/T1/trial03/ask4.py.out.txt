@@ -1,0 +1,3 @@
+Flagged 0 of 800 configs as likely cheap (best quarter by bill).
+Flagged rows: []
+RESULT {"flagged": []}

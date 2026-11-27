@@ -1,0 +1,6 @@
+Scores = normalised distance to ideal over all goals (0 is best).
+Picker (looked at 12 rows' goals): row 19, score 0.317
+Random 12 (best of 12, 200 repeats): median 0.218, 10th-90th pct 0.150..0.287
+Best in whole set: row 99, score 0.106
+Ranks (0 best, ties shared): picker=2, random=1, best=0
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 19}

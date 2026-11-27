@@ -1,0 +1,9 @@
+Row 564 bill=1.045173168 vs row 472 bill=46.59075665
+Launch row 564: it has the lower predicted/recorded training bill.
+Settings that differ most in their link to the bill:
+conv_1_num_filters: row 564 = 0, row 472 = 1
+conv_3_filter_size: row 564 = 0, row 472 = 1
+batch_size: row 564 = 0, row 472 = 1
+log_epsilon: row 564 = 0, row 472 = 1
+log_beta_2: row 564 = 0, row 472 = 1
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_filter_size", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}, {"column": "log_epsilon", "a": 0, "b": 1}, {"column": "log_beta_2", "a": 0, "b": 1}]}

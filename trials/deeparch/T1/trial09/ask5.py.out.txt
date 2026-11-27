@@ -1,0 +1,37 @@
+Mean bill: 55.3 (sd 38.81)
+Knobs ranked by how much of the bill variation they explain (adjusted R^2):
+  conv_2_num_filters     0.402
+  conv_1_num_filters     0.230
+  conv_3_num_filters     0.093
+  conv_3_filter_size     0.051
+  conv_2_filter_size     0.049
+  conv_1_filter_size     0.002
+  log_lr                 0.002
+  batch_size             0.001
+  log_beta_1             0.001
+  log_beta_2             0.000
+  log_epsilon            -0.000
+  log_decay              -0.001
+
+conv_2_num_filters: costliest settings
+  1 -> mean 80.1 (n=397)
+  0 -> mean 30.87 (n=403)
+
+conv_1_num_filters: costliest settings
+  1 -> mean 74.49 (n=389)
+  0 -> mean 37.15 (n=411)
+
+conv_3_num_filters: costliest settings
+  1 -> mean 67.63 (n=386)
+  0 -> mean 43.81 (n=414)
+
+conv_3_filter_size: costliest settings
+  1 -> mean 64.64 (n=380)
+  0 -> mean 46.85 (n=420)
+
+conv_2_filter_size: costliest settings
+  1 -> mean 64.14 (n=393)
+  0 -> mean 46.78 (n=407)
+
+Expensive runs are driven mainly by: conv_2_num_filters; conv_1_num_filters; conv_3_num_filters; conv_3_filter_size; conv_2_filter_size
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

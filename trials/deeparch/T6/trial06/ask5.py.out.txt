@@ -1,0 +1,9 @@
+Rows: 800, mean bill 55.41, sd 39.09
+Factors most associated with expensive runs:
+  conv_2_num_filters = 1: n=381, mean bill 81.39 (overall 55.41), score 9.39
+  conv_1_num_filters = 1: n=405, mean bill 74.04 (overall 55.41), score 6.74
+  conv_3_num_filters = 1: n=389, mean bill 67.09 (overall 55.41), score 4.22
+  conv_3_filter_size = 1: n=387, mean bill 65.73 (overall 55.41), score 3.73
+  conv_2_filter_size = 1: n=386, mean bill 65.24 (overall 55.41), score 3.55
+  log_beta_2 = 0: n=403, mean bill 57.45 (overall 55.41), score 0.74
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_2", "value": 0}]}

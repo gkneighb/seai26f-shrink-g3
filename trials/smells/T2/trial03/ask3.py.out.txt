@@ -1,0 +1,8 @@
+[LOC_method > 50 (A) vs others (B)] group A n=148, group B n=208
+  Is_LM+: rate A=0.905 (n=148), rate B=0.000 (n=208), effect d=+1.87, permutation p=0.0003
+  Is_FE+: rate A=0.615 (n=148), rate B=0.111 (n=208), effect d=+1.08, permutation p=0.0003
+[coin heads (A) vs tails (B)] group A n=164, group B n=192
+  Is_LM+: rate A=0.396 (n=164), rate B=0.359 (n=192), effect d=+0.08, permutation p=0.5392
+  Is_FE+: rate A=0.360 (n=164), rate B=0.286 (n=192), effect d=+0.16, permutation p=0.1789
+Answer: yes, methods over 50 lines differ in smell rates from the rest, so the data supports the senior dev (see rates above).
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

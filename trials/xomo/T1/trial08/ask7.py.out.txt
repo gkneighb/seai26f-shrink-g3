@@ -1,0 +1,14 @@
+Labelled 12 plans; recommended review list (best first):
+row 769  score 0.173 (measured)
+row 773  score 0.198 (predicted)
+row 670  score 0.198 (predicted)
+row 429  score 0.198 (predicted)
+row 263  score 0.198 (predicted)
+row 690  score 0.198 (predicted)
+row 384  score 0.198 (predicted)
+row 586  score 0.198 (predicted)
+row 230  score 0.198 (predicted)
+row 742  score 0.198 (predicted)
+row 156  score 0.199 (predicted)
+row 580  score 0.200 (predicted)
+RESULT {"labelled": [0, 68, 342, 405, 449, 533, 561, 645, 647, 728, 769, 778], "picks": [769, 773, 670, 429, 263, 690, 384, 586, 230, 742, 156, 580]}

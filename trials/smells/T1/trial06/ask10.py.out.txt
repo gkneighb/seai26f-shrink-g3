@@ -1,0 +1,7 @@
+Goals: Is_LM+, Is_FE+ (summed; higher is better)
+Rows considered: 356
+Picker: examined 12 rows, chose row 76, goal score 2
+Random 12 (best of them): row 130, goal score 2
+True best in codebase: row 0, goal score 2
+Rank (0 = best): picker 0, random 0, best 0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 76}

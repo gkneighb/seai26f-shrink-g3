@@ -1,0 +1,5 @@
+Typical (median) Aws-theano-: 46.5111
+Row 419 Aws-theano-: 170.7705431
+Recommended change (1 knob(s)), model-predicted Aws-theano-: 23.4859
+  conv_2_num_filters: 1 -> 0
+RESULT {"changes": {"conv_2_num_filters": "0"}}

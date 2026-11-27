@@ -1,0 +1,9 @@
+800 plans; 'bad' = worst quarter (200 plans) by mean normalised effort/months/defects/risk (score >= 0.423).
+Ranges most over-represented among bad plans:
+  SCED in [1.0, 2.025]: 167/200 bad plans vs 233 good; 42% of plans in range are bad (separation 0.45)
+  PMAT in [1.006, 2.507]: 161/200 bad plans vs 239 good; 40% of plans in range are bad (separation 0.41)
+  LTEx in [2.0, 2.942]: 135/200 bad plans vs 265 good; 34% of plans in range are bad (separation 0.23)
+  KLOC in [100.028, 124.927]: 132/200 bad plans vs 268 good; 33% of plans in range are bad (separation 0.21)
+  TIME in [4.481, 5.995]: 131/200 bad plans vs 269 good; 33% of plans in range are bad (separation 0.21)
+  ETAT in [1.002, 3.051]: 104/200 bad plans vs 216 good; 32% of plans in range are bad (separation 0.16)
+RESULT {"factors": [{"column": "SCED", "lo": 1.0, "hi": 2.025}, {"column": "PMAT", "lo": 1.006, "hi": 2.507}, {"column": "LTEx", "lo": 2.0, "hi": 2.942}, {"column": "KLOC", "lo": 100.028, "hi": 124.927}, {"column": "TIME", "lo": 4.481, "hi": 5.995}, {"column": "ETAT", "lo": 1.002, "hi": 3.051}]}

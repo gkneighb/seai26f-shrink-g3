@@ -1,0 +1,5 @@
+LOC_method > 50: 142 rows, mean distance to smelly 0.288
+LOC_method <= 50: 214 rows, mean distance to smelly 0.747
+Over-50 vs rest: DIFFERENT
+Check, coin heads vs tails: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

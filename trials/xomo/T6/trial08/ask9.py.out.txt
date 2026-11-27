@@ -1,0 +1,7 @@
+Plans whose goals least fit their inputs (neighbour-based misfit):
+  row 752: misfit 5.217, goals [2482.014, 35.061, 13242.116, 1.072]
+  row 303: misfit 3.778, goals [1156.286, 22.802, 25276.831, 5.362]
+  row 621: misfit 3.752, goals [989.092, 21.804, 27493.017, 4.558]
+  row 172: misfit 3.747, goals [2174.68, 27.876, 5689.032, 3.485]
+  row 199: misfit 3.674, goals [1285.795, 28.821, 19942.019, 2.413]
+RESULT {"strange": [752, 303, 621, 172, 199]}

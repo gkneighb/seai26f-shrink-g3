@@ -1,0 +1,6 @@
+Goals summed: Is_LM+ + Is_FE+
+Rows considered: 356
+Picker chose row 267 (score 2.0) after inspecting 12 rows
+12 random rows [20, 111, 132, 155, 183, 197, 207, 215, 244, 248, 261, 298]: best score 2.0
+Best row in the data: row 0 (score 2.0)
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 267}

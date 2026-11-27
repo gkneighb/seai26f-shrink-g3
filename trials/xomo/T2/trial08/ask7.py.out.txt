@@ -1,0 +1,14 @@
+Send these rows for full cost review (best first, ranked by distance to ideal among reviewed rows):
+row 320: distance=0.2551
+row 768: distance=0.3517
+row 751: distance=0.3880
+row 61: distance=0.4025
+row 358: distance=0.4217
+row 285: distance=0.4473
+row 755: distance=0.5012
+row 449: distance=0.5496
+row 63: distance=0.6042
+row 646: distance=0.6102
+row 329: distance=0.6215
+row 435: distance=0.9297
+RESULT {"labelled": [768, 646, 435, 61, 449, 329, 751, 63, 358, 755, 320, 285], "picks": [320, 768, 751, 61, 358, 285, 755, 449, 63, 646, 329, 435]}

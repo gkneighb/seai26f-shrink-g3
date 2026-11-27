@@ -1,0 +1,7 @@
+Smell score = Is_LM+ + Is_FE+ (0..2), higher is smellier.
+Picker's 12 rows: [267, 0, 65, 55, 161, 277, 265, 90, 12, 14, 106, 211]
+Picker's scores: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]; chosen row 267 (score 2.0)
+Random 12 (median best-of-12 over 30 draws): 2.0
+Worst offender in whole codebase: row 0 (score 2.0)
+Ranks (0 = best, ties share): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 267}

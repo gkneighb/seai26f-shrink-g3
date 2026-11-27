@@ -1,0 +1,7 @@
+Rows with LOC_method > 50: 151; others: 205
+[LOC>50 vs rest] Is_LM+: rate in group A=0.907, group B=0.000, diff=0.907, permutation p=0.0002
+[LOC>50 vs rest] Is_FE+: rate in group A=0.603, group B=0.127, diff=0.476, permutation p=0.0002
+[coin heads vs tails] Is_LM+: rate in group A=0.406, group B=0.366, diff=0.040, permutation p=0.4395
+[coin heads vs tails] Is_FE+: rate in group A=0.315, group B=0.340, diff=-0.025, permutation p=0.6443
+Answer: yes, methods over 50 lines differ in smell rates, so the data supports the senior dev.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

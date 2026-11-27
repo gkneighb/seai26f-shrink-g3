@@ -1,0 +1,5 @@
+Relaxed schedule (SCED > 2.0134999999999996): n=400, mean risk=1.515
+Other rows: n=400, mean risk=4.571
+Relaxed vs other plans: DIFFERENT
+Coin check (heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

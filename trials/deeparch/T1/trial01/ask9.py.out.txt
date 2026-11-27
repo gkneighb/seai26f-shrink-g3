@@ -1,0 +1,7 @@
+Rows whose bill is least consistent with their settings (robust quadratic fit residual, in robust sigmas):
+row 449: bill=1.244 expected=113.7 score=17.73
+row 372: bill=28.56 expected=123.6 score=14.98
+row 124: bill=104.5 expected=10.12 score=14.88
+row 728: bill=32.53 expected=122.7 score=14.21
+row 137: bill=72.59 expected=162.7 score=14.20
+RESULT {"strange": [449, 372, 124, 728, 137]}

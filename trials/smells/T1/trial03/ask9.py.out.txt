@@ -1,0 +1,8 @@
+Strangest methods (robust distance from the typical method, median/MAD per metric; goal columns excluded):
+row 243 score 17.86; most unusual: ATFD_method=195, CFNAMM_method=111, Number_private_visibility_attributes=279, Num_not_final_not_static_attributes=273
+row 141 score 17.18; most unusual: Num_static_attributes=143, Number_package_visibility_methods=255, Number_standard_design_methods=1333, CC_method=61
+row 142 score 16.77; most unusual: CFNAMM_method=127, Number_private_visibility_attributes=267, Num_not_final_not_static_attributes=222, Num_static_not_final_attributes=79
+row 173 score 14.96; most unusual: Number_private_visibility_methods=357, Number_standard_design_methods=477, Number_not_abstract_not_final_methods=379, Number_not_final_not_static_methods=378
+row 212 score 14.96; most unusual: Number_private_visibility_methods=357, Number_standard_design_methods=477, Number_not_abstract_not_final_methods=379, Number_not_final_not_static_methods=378
+Very large, deeply nested or extreme-metric methods at the top are candidates for generated code; check them manually.
+RESULT {"strange": [243, 141, 142, 173, 212]}

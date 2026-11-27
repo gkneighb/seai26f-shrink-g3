@@ -1,0 +1,10 @@
+800 runs; mean Aws-theano- = 55.56; 'expensive' = top quartile (>= 70.93)
+Baseline share of expensive runs: 25%
+Knob settings most associated with expensive runs:
+  conv_2_num_filters = 1: 384 runs, mean cost 82.09, 52% are expensive
+  conv_1_num_filters = 1: 397 runs, mean cost 74.91, 39% are expensive
+  conv_3_num_filters = 1: 384 runs, mean cost 67.63, 36% are expensive
+  conv_3_filter_size = 1: 395 runs, mean cost 65.36, 32% are expensive
+  conv_2_filter_size = 1: 396 runs, mean cost 65.09, 34% are expensive
+  log_beta_2 = 0: 387 runs, mean cost 58.21, 28% are expensive
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}, {"column": "log_beta_2", "value": "0"}]}

@@ -1,0 +1,8 @@
+Plans whose goal values (effort, months, defects, risks) differ most from
+those of the most similar plans (by inputs) - i.e. numbers that don't fit the plan:
+row 542: strangeness 6.099; per-goal deviation {'EFFORT-': 1.291, 'MONTHS-': 0.718, 'DEFECTS-': 4.013, 'RISKS-': 0.077}
+row 314: strangeness 5.609; per-goal deviation {'EFFORT-': 0.465, 'MONTHS-': 1.372, 'DEFECTS-': 2.925, 'RISKS-': 0.846}
+row 752: strangeness 5.232; per-goal deviation {'EFFORT-': 2.691, 'MONTHS-': 2.146, 'DEFECTS-': 0.395, 'RISKS-': 0.0}
+row 140: strangeness 4.693; per-goal deviation {'EFFORT-': 1.238, 'MONTHS-': 0.594, 'DEFECTS-': 2.592, 'RISKS-': 0.269}
+row 190: strangeness 4.581; per-goal deviation {'EFFORT-': 2.081, 'MONTHS-': 1.146, 'DEFECTS-': 1.353, 'RISKS-': 0.0}
+RESULT {"strange": [542, 314, 752, 140, 190]}

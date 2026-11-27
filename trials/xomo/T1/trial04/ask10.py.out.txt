@@ -1,0 +1,7 @@
+Comparison over 800 candidate rows (score = normalised distance to ideal, 0 best)
+Goals: EFFORT-, MONTHS-, DEFECTS-, RISKS-
+picker (12 looked at)        row 740   score 0.2775 rank 2  EFFORT-=778.349, MONTHS-=24.511, DEFECTS-=7932.48, RISKS-=1.072
+random (best of 12 random)   row 40    score 0.1560 rank 1  EFFORT-=598.899, MONTHS-=21.607, DEFECTS-=2508.51, RISKS-=1.072
+true best of all rows        row 106   score 0.1116 rank 0  EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.83, RISKS-=1.072
+Rank 0 is best; equal scores share a rank.
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 740}

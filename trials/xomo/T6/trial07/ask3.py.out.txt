@@ -1,0 +1,6 @@
+SCED median = 2.026
+Rows with SCED above median: n=399, mean RISKS-=1.509
+All other rows: n=401, mean RISKS-=4.516
+Relaxed vs other schedule on risk: DIFFERENT
+Coin check (heads vs tails): SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

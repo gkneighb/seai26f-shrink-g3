@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked by size, complexity, nesting and coupling metrics only; no goal values were looked at):
+row 81: combined score 7.838
+row 268: combined score 7.830
+row 0: combined score 7.725
+row 127: combined score 7.628
+row 163: combined score 7.423
+row 232: combined score 7.418
+row 14: combined score 7.411
+row 216: combined score 7.394
+row 166: combined score 7.379
+row 278: combined score 7.332
+row 16: combined score 7.294
+row 266: combined score 7.273
+RESULT {"labelled": [], "picks": [81, 268, 0, 127, 163, 232, 14, 216, 166, 278, 16, 266]}

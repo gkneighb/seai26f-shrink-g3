@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (out-of-fold forest prediction vs actual):
+row 7: actual bill 124.3, expected from settings 1.234, robust score 96.0
+row 728: actual bill 32.53, expected from settings 120, robust score 68.7
+row 775: actual bill 31.31, expected from settings 115.8, robust score 66.3
+row 665: actual bill 98.8, expected from settings 16.29, robust score 64.3
+row 550: actual bill 1.238, expected from settings 78.25, robust score 60.5
+RESULT {"strange": [7, 728, 775, 665, 550]}

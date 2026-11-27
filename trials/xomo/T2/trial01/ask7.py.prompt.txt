@@ -1,0 +1,624 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [r for r in rows[1:] if any(c.strip() for c in r)]
+    return header, data
+
+
+def goal_indexes(header):
+    return [i for i, h in enumerate(header) if h.endswith("-") or h.endswith("+")]
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def score_rows(header, data, candidates):
+    goals = goal_indexes(header)
+    vals = {}
+    for n in candidates:
+        r = data[n]
+        v = []
+        ok = True
+        for g in goals:
+            x = to_num(r[g]) if g < len(r) else None
+            if x is None:
+                ok = False
+                break
+            v.append(x)
+        if ok:
+            vals[n] = v
+    if not vals:
+        return []
+    lo = [min(v[k] for v in vals.values()) for k in range(len(goals))]
+    hi = [max(v[k] for v in vals.values()) for k in range(len(goals))]
+    scored = []
+    for n, v in vals.items():
+        tot = 0.0
+        for k, g in enumerate(goals):
+            span = hi[k] - lo[k]
+            z = (v[k] - lo[k]) / span if span > 0 else 0.0
+            if header[g].endswith("+"):
+                z = 1 - z
+            tot += z * z
+        d = (tot / len(goals)) ** 0.5
+        scored.append((d, n))
+    scored.sort()
+    return scored
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    if len(sys.argv) > 2:
+        cands = [int(a) for a in sys.argv[2:] if a.lstrip("-").isdigit()]
+        cands = [c for c in cands if 0 <= c < len(data)]
+    else:
+        cands = list(range(len(data)))
+    scored = score_rows(header, data, cands)
+    top = scored[:5]
+    goals = goal_indexes(header)
+    print("Best plans: closest to the ideal (minimum effort, months, defects, risk) "
+          "after normalising each goal to 0..1 (lower distance is better).")
+    for d, n in top:
+        gs = ", ".join(f"{header[g]}={data[n][g]}" for g in goals)
+        print(f"row {n}: distance={d:.4f}  {gs}")
+    print("RESULT " + json.dumps({"best": [n for _, n in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, goal_indexes, to_num
+
+
+def feature_indexes(header, goals):
+    out = []
+    for i, h in enumerate(header):
+        if i in goals or h.endswith("X"):
+            continue
+        out.append(i)
+    return out
+
+
+def is_numeric_col(h):
+    return h[:1].isupper()
+
+
+def build_features(header, data, feats):
+    cols = {}
+    for i in feats:
+        if is_numeric_col(header[i]):
+            vals = [to_num(r[i]) for r in data if i < len(r)]
+            vals = [v for v in vals if v is not None]
+            if not vals:
+                continue
+            lo, hi = min(vals), max(vals)
+            cols[i] = ("n", lo, hi)
+        else:
+            cols[i] = ("s", 0, 0)
+    return cols
+
+
+def row_vec(row, cols):
+    v = {}
+    for i, (kind, lo, hi) in cols.items():
+        if i >= len(row):
+            continue
+        s = row[i].strip()
+        if s == "?" or s == "":
+            continue
+        if kind == "n":
+            x = to_num(s)
+            if x is None:
+                continue
+            v[i] = (x - lo) / (hi - lo) if hi > lo else 0.0
+        else:
+            v[i] = s
+    return v
+
+
+def dist(a, b):
+    tot = 0.0
+    n = 0
+    for i, x in a.items():
+        if i not in b:
+            continue
+        y = b[i]
+        if isinstance(x, str) or isinstance(y, str):
+            d = 0.0 if x == y else 1.0
+        else:
+            d = abs(x - y)
+        tot += d * d
+        n += 1
+    if n == 0:
+        return 1.0
+    return (tot / n) ** 0.5
+
+
+def goal_vals(row, goals):
+    out = []
+    for g in goals:
+        out.append(to_num(row[g]) if g < len(row) else None)
+    return out
+
+
+def predict(header, data, k=5):
+    goals = goal_indexes(header)
+    train = []
+    targets = []
+    for n, r in enumerate(data):
+        gv = goal_vals(r, goals)
+        if all(x is None for x in gv):
+            targets.append(n)
+        elif all(x is not None for x in gv):
+            train.append((n, gv))
+    feats = feature_indexes(header, set(goals))
+    cols = build_features(header, data, feats)
+    tvecs = [(row_vec(data[n], cols), gv) for n, gv in train]
+    guesses = {}
+    for n in targets:
+        v = row_vec(data[n], cols)
+        g = {}
+        if tvecs:
+            ds = sorted(((dist(v, tv), idx) for idx, (tv, _) in enumerate(tvecs)))
+            near = ds[:k]
+            ws = [1.0 / (d + 1e-6) for d, _ in near]
+            sw = sum(ws)
+            for j, gi in enumerate(goals):
+                est = sum(w * tvecs[idx][1][j] for w, (_, idx) in zip(ws, near)) / sw
+                g[header[gi]] = round(est, 4)
+        guesses[str(n)] = g
+    return guesses
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    guesses = predict(header, data)
+    print("Guessed goals for uncosted plans (distance-weighted average of the 5 most "
+          "similar costed plans):")
+    for n, g in guesses.items():
+        print(f"row {n}: " + ", ".join(f"{k}={v}" for k, v in g.items()))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+import math
+
+from ask1 import load, to_num
+
+
+def ranks(vals):
+    order = sorted(range(len(vals)), key=lambda i: vals[i])
+    r = [0.0] * len(vals)
+    i = 0
+    tie_term = 0.0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and vals[order[j + 1]] == vals[order[i]]:
+            j += 1
+        avg = (i + j) / 2 + 1
+        for k in range(i, j + 1):
+            r[order[k]] = avg
+        t = j - i + 1
+        tie_term += t ** 3 - t
+        i = j + 1
+    return r, tie_term
+
+
+def compare(a, b):
+    """Mann-Whitney U test (normal approx) plus Cliff's delta."""
+    n1, n2 = len(a), len(b)
+    if n1 < 2 or n2 < 2:
+        return 1.0, 0.0
+    r, tie = ranks(a + b)
+    u1 = sum(r[:n1]) - n1 * (n1 + 1) / 2
+    n = n1 + n2
+    mu = n1 * n2 / 2
+    var = n1 * n2 / 12 * ((n + 1) - tie / (n * (n - 1)))
+    if var <= 0:
+        return 1.0, 0.0
+    z = (u1 - mu) / math.sqrt(var)
+    p = math.erfc(abs(z) / math.sqrt(2))
+    delta = (2 * u1 / (n1 * n2)) - 1
+    return p, delta
+
+
+def verdict(a, b):
+    p, d = compare(a, b)
+    diff = p < 0.05 and abs(d) >= 0.147
+    return ("DIFFERENT" if diff else "SAME"), p, d
+
+
+def median(v):
+    s = sorted(v)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def mean(v):
+    return sum(v) / len(v) if v else float("nan")
+
+
+def analyse(header, data):
+    ri = header.index("RISKS-")
+    out = {}
+    if "SCED" in header:
+        si = header.index("SCED")
+        pairs = []
+        for r in data:
+            s = to_num(r[si]) if si < len(r) else None
+            k = to_num(r[ri]) if ri < len(r) else None
+            if s is not None and k is not None:
+                pairs.append((s, k))
+        med = median([s for s, _ in pairs])
+        hi = [k for s, k in pairs if s > med]
+        lo = [k for s, k in pairs if s <= med]
+        v, p, d = verdict(hi, lo)
+        out["named"] = v
+        print(f"SCED median={med}. Relaxed (SCED above median): n={len(hi)}, "
+              f"mean RISKS={mean(hi):.3f}, median={median(hi) if hi else float('nan'):.3f}")
+        print(f"Others: n={len(lo)}, mean RISKS={mean(lo):.3f}, "
+              f"median={median(lo) if lo else float('nan'):.3f}")
+        print(f"Mann-Whitney p={p:.4g}, Cliff's delta={d:.3f} -> {v}")
+        if v == "DIFFERENT":
+            print("Relaxed plans carry " + ("less" if mean(hi) < mean(lo) else "more") + " risk.")
+        else:
+            print("No real difference in risk: the gap is noise.")
+    else:
+        out["named"] = "SAME"
+    if "coin" in header:
+        ci = header.index("coin")
+        h, t = [], []
+        for r in data:
+            k = to_num(r[ri]) if ri < len(r) else None
+            if k is None or ci >= len(r):
+                continue
+            c = r[ci].strip().lower()
+            if c == "heads":
+                h.append(k)
+            elif c == "tails":
+                t.append(k)
+        v, p, d = verdict(h, t)
+        out["coin"] = v
+        print(f"Check coin heads (n={len(h)}, mean={mean(h):.3f}) vs tails "
+              f"(n={len(t)}, mean={mean(t):.3f}): p={p:.4g}, delta={d:.3f} -> {v}")
+    else:
+        out["coin"] = "SAME"
+    return out
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    out = analyse(header, data)
+    print("RESULT " + json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+from ask1 import load, goal_indexes, to_num, score_rows
+from ask2 import feature_indexes, build_features, row_vec, dist
+
+
+def run(header, data, k=5, warmup=8, frac=0.25):
+    goals = goal_indexes(header)
+    feats = feature_indexes(header, set(goals))
+    flagged = []
+    hist = []  # row numbers with complete goals
+    for n in range(len(data)):
+        if len(hist) >= warmup:
+            scored = score_rows(header, data, hist)
+            ds = sorted(d for d, _ in scored)
+            thr = ds[max(0, int(len(ds) * frac) - 1)]
+            cols = build_features(header, data[:n], feats)
+            v = row_vec(data[n], cols)
+            sc = {m: d for d, m in scored}
+            near = sorted((dist(v, row_vec(data[m], cols)), m) for m in sc)[:k]
+            ws = [1.0 / (d + 1e-6) for d, _ in near]
+            pred = sum(w * sc[m] for w, (_, m) in zip(ws, near)) / sum(ws)
+            if pred <= thr:
+                flagged.append(n)
+        r = data[n]
+        if all(g < len(r) and to_num(r[g]) is not None for g in goals):
+            hist.append(n)
+    return flagged
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    flagged = run(header, data)
+    print("Rows flagged on arrival as likely top-quarter plans (predicted from the "
+          "most similar earlier plans' normalised goal distance):")
+    print(", ".join(map(str, flagged)) if flagged else "none")
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+import math
+
+from ask1 import load, goal_indexes, to_num, score_rows
+from ask2 import feature_indexes
+
+
+def candidates(header, data, feats, bad):
+    base = len(bad) / max(1, len(bad | set()) or 1)
+    return base
+
+
+def analyse(header, data):
+    goals = goal_indexes(header)
+    scored = score_rows(header, data, list(range(len(data))))
+    if len(scored) < 8:
+        return []
+    scored.sort(reverse=True)
+    nbad = max(1, len(scored) // 4)
+    bad = set(n for _, n in scored[:nbad])
+    ids = [n for _, n in scored]
+    base = nbad / len(ids)
+    minsup = max(3, int(0.05 * len(ids)))
+    feats = feature_indexes(header, set(goals))
+    found = []
+    for i in feats:
+        h = header[i]
+        if h[:1].isupper():
+            pts = []
+            for n in ids:
+                x = to_num(data[n][i]) if i < len(data[n]) else None
+                if x is not None:
+                    pts.append((x, n))
+            if not pts:
+                continue
+            dv = sorted(set(x for x, _ in pts))
+            if len(dv) > 12:
+                cut = sorted(set(dv[int(q * (len(dv) - 1) / 10)] for q in range(11)))
+            else:
+                cut = dv
+            for a in range(len(cut)):
+                for b in range(a, len(cut)):
+                    lo, hi = cut[a], cut[b]
+                    if lo == cut[0] and hi == cut[-1]:
+                        continue
+                    m = [n for x, n in pts if lo <= x <= hi]
+                    if len(m) < minsup:
+                        continue
+                    nb = sum(1 for n in m if n in bad)
+                    p = nb / len(m)
+                    if p <= base:
+                        continue
+                    found.append(((p - base) * math.sqrt(len(m)), h,
+                                  {"column": h, "lo": lo, "hi": hi}, p, len(m)))
+        else:
+            groups = {}
+            for n in ids:
+                s = data[n][i].strip() if i < len(data[n]) else "?"
+                if s in ("?", ""):
+                    continue
+                groups.setdefault(s, []).append(n)
+            for v, m in groups.items():
+                if len(m) < minsup or len(groups) < 2:
+                    continue
+                nb = sum(1 for n in m if n in bad)
+                p = nb / len(m)
+                if p <= base:
+                    continue
+                found.append(((p - base) * math.sqrt(len(m)), h,
+                              {"column": h, "value": v}, p, len(m)))
+    found.sort(key=lambda t: -t[0])
+    out = []
+    used = set()
+    for sc, h, f, p, n in found:
+        if h in used:
+            continue
+        used.add(h)
+        out.append((f, p, n))
+        if len(out) >= 6:
+            break
+    return out, base, nbad, len(ids)
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    res = analyse(header, data)
+    if not res:
+        print("Not enough complete plans to analyse.")
+        print("RESULT " + json.dumps({"factors": []}))
+        return
+    out, base, nbad, total = res
+    print(f"Bad plans = worst quarter ({nbad} of {total}) by normalised distance "
+          f"from ideal on effort, months, defects and risk. Base rate {base:.0%}.")
+    print("Settings most over-represented among bad plans:")
+    for f, p, n in out:
+        if "value" in f:
+            d = f"{f['column']} = {f['value']}"
+        else:
+            d = f"{f['column']} in [{f['lo']}, {f['hi']}]"
+        print(f"  {d}: {p:.0%} of the {n} plans with this are bad")
+    print("RESULT " + json.dumps({"factors": [f for f, _, _ in out]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask6.py ---
+import sys
+import json
+import math
+
+from ask1 import load, goal_indexes, to_num, score_rows
+from ask2 import feature_indexes
+
+
+def pearson(xs, ys):
+    n = len(xs)
+    if n < 3:
+        return 0.0
+    mx, my = sum(xs) / n, sum(ys) / n
+    sx = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    sy = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if sx == 0 or sy == 0:
+        return 0.0
+    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy)
+
+
+def cell(data, n, i):
+    return data[n][i].strip() if i < len(data[n]) else "?"
+
+
+def analyse(header, data, a, b):
+    goals = goal_indexes(header)
+    scored = score_rows(header, data, list(range(len(data))))
+    dist = {n: d for d, n in scored}
+    if a in dist and b in dist:
+        better = "a" if dist[a] <= dist[b] else "b"
+    elif a in dist:
+        better = "a"
+    elif b in dist:
+        better = "b"
+    else:
+        better = "a"
+    w, l = (a, b) if better == "a" else (b, a)
+
+    reasons = []
+    used = set()
+
+    def add(i):
+        used.add(i)
+        reasons.append({"column": header[i], "a": cell(data, a, i), "b": cell(data, b, i)})
+
+    # goals where the winner is better
+    for g in goals:
+        xw, xl = to_num(cell(data, w, g)), to_num(cell(data, l, g))
+        if xw is None or xl is None or xw == xl:
+            continue
+        good = xw > xl if header[g].endswith("+") else xw < xl
+        if good:
+            add(g)
+
+    # input settings that differ, favourable according to the data
+    feats = feature_indexes(header, set(goals))
+    cands = []
+    for i in feats:
+        h = header[i]
+        vw, vl = cell(data, w, i), cell(data, l, i)
+        if vw == vl or vw in ("?", "") or vl in ("?", ""):
+            continue
+        if h[:1].isupper():
+            xw, xl = to_num(vw), to_num(vl)
+            if xw is None or xl is None:
+                continue
+            xs, ys = [], []
+            for n, d in dist.items():
+                x = to_num(cell(data, n, i))
+                if x is not None:
+                    xs.append(x)
+                    ys.append(d)
+            if not xs:
+                continue
+            c = pearson(xs, ys)
+            rng = max(xs) - min(xs)
+            if rng == 0:
+                continue
+            if (xw - xl) * c < 0:
+                cands.append((abs(c) * abs(xw - xl) / rng, i))
+        else:
+            groups = {}
+            for n, d in dist.items():
+                groups.setdefault(cell(data, n, i), []).append(d)
+            if vw in groups and vl in groups:
+                mw = sum(groups[vw]) / len(groups[vw])
+                ml = sum(groups[vl]) / len(groups[vl])
+                if mw < ml:
+                    cands.append((ml - mw, i))
+    cands.sort(reverse=True)
+    for _, i in cands[:3]:
+        if i not in used:
+            add(i)
+    return better, reasons, dist
+
+
+def main():
+    if len(sys.argv) < 4:
+        print("usage: script.py <csv> <row a> <row b>")
+        return
+    header, data = load(sys.argv[1])
+    a, b = int(sys.argv[2]), int(sys.argv[3])
+    better, reasons, dist = analyse(header, data, a, b)
+    name = {"a": a, "b": b}[better]
+    print(f"Plan {better.upper()} (row {name}) is the better plan.")
+    if a in dist and b in dist:
+        print(f"Normalised distance from the ideal (lower is better): "
+              f"row {a}={dist[a]:.4f}, row {b}={dist[b]:.4f}.")
+    print("Reasons:")
+    for r in reasons:
+        print(f"  {r['column']}: plan A = {r['a']}, plan B = {r['b']}")
+    print("RESULT " + json.dumps({"better": better, "reasons": reasons}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "A full cost review is expensive. I can send twelve plans for review. Which twelve, so the best one is among them?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). Treat the goal columns as hidden: looking at a row's goal values costs money, and you may look at the goals of no more than 12 rows. RESULT {"labelled": [every row number whose goals you looked at], "picks": [the row numbers you recommend, best first]}.

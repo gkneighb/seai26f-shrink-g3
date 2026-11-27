@@ -1,0 +1,7 @@
+Rows whose goals (effort, months, defects, risks) least match what similar plans (by their inputs) show; higher = stranger:
+  row 488  strangeness 1.584
+  row 420  strangeness 1.571
+  row 175  strangeness 1.445
+  row 282  strangeness 1.410
+  row 358  strangeness 1.394
+RESULT {"strange": [488, 420, 175, 282, 358]}

@@ -1,0 +1,11 @@
+Row 290 (a): Is_LM+=1, Is_FE+=1
+Row 302 (b): Is_LM+=0, Is_FE+=0
+Distance to heaven (lower is better): a=0.088 b=0.775
+Row a is the smellier-free-to-act-on winner by the goals (a is better).
+The columns below differ most between the two methods; change these to move the flagged method toward the better one:
+  MAXNESTING_method: a=7 b=1 (normalised gap 0.73)
+  CINT_method: a=20 b=0 (normalised gap 0.58)
+  MeMCL_method: a=1 b=0 (normalised gap 0.54)
+  MaMCL_method: a=1 b=0 (normalised gap 0.52)
+  LOC_method: a=177 b=4 (normalised gap 0.52)
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": "7", "b": "1"}, {"column": "CINT_method", "a": "20", "b": "0"}, {"column": "MeMCL_method", "a": "1", "b": "0"}, {"column": "MaMCL_method", "a": "1", "b": "0"}, {"column": "LOC_method", "a": "177", "b": "4"}]}

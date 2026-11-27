@@ -1,0 +1,12 @@
+Rows whose numbers fit their plan least (residual outlier score, higher = stranger):
+row 84 score 2.47; most off: EFFORT-(4.6), MONTHS-(4.1), RISKS-(2.9)
+row 420 score 2.21; most off: PMAT(3.1), KLOC(3.1), SCED(3.0)
+row 172 score 2.16; most off: EFFORT-(4.9), MONTHS-(3.0), RISKS-(2.1)
+row 417 score 2.09; most off: KLOC(2.7), LTEx(2.6), TIME(2.5)
+row 132 score 2.02; most off: RISKS-(3.8), PMAT(3.4), SCED(2.6)
+row 362 score 2.02; most off: SCED(3.7), DEFECTS-(3.3), ETAT(2.4)
+row 733 score 1.88; most off: EFFORT-(4.3), RISKS-(3.2), MONTHS-(3.1)
+row 0 score 1.87; most off: MONTHS-(3.2), EFFORT-(2.6), RISKS-(2.5)
+row 155 score 1.77; most off: DEFECTS-(4.7), TIME(3.0), ETAT(1.8)
+row 346 score 1.68; most off: EFFORT-(4.0), MONTHS-(3.0), RISKS-(2.4)
+RESULT {"strange": [84, 420, 172, 417, 132]}

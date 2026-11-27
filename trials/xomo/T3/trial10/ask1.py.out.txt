@@ -1,0 +1,7 @@
+Plans closest to the ideal (lowest effort, months, defects, risk together), best first:
+row 110: distance-to-ideal=0.1126; EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+row 501: distance-to-ideal=0.1322; EFFORT-=512.179, MONTHS-=20.717, DEFECTS-=2149.427, RISKS-=1.072
+row 779: distance-to-ideal=0.1350; EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072
+row 721: distance-to-ideal=0.1415; EFFORT-=506.762, MONTHS-=20.722, DEFECTS-=5309.571, RISKS-=1.072
+row 217: distance-to-ideal=0.1446; EFFORT-=534.773, MONTHS-=20.779, DEFECTS-=5244.979, RISKS-=1.072
+RESULT {"best": [110, 501, 779, 721, 217]}

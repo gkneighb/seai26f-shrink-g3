@@ -1,0 +1,9 @@
+Row a is the smellier method (distance to heaven: a=0.09, b=0.78).
+Goals -> Is_LM+: a=1 b=0, Is_FE+: a=1 b=0
+Features that differ most between the two methods (act on these first):
+  MAXNESTING_method: a=8 b=1 (normalized gap 0.78)
+  Number_constructor_DefaultConstructor_methods: a=0 b=1 (normalized gap 0.62)
+  CYCLO_method: a=44 b=1 (normalized gap 0.62)
+  LOC_method: a=208 b=7 (normalized gap 0.58)
+  NOLV_method: a=29 b=2 (normalized gap 0.57)
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": 8, "b": 1}, {"column": "Number_constructor_DefaultConstructor_methods", "a": 0, "b": 1}, {"column": "CYCLO_method", "a": 44, "b": 1}, {"column": "LOC_method", "a": 208, "b": 7}, {"column": "NOLV_method", "a": 29, "b": 2}]}

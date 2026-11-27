@@ -1,0 +1,7 @@
+RISKS- for plans with SCED above its median (2.009) vs the rest:
+  relaxed half: n=399, mean=1.499, median=1.072
+  other rows:   n=401, mean=4.600, median=4.558
+  Mann-Whitney p=2.865e-136, Cliff's delta=-0.989 -> DIFFERENT
+  The relaxed plans carry less risk: not folklore.
+Check, coin heads (n=425, mean=3.155) vs tails (n=375, mean=2.939): p=0.08128, delta=0.069 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

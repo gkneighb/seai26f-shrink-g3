@@ -1,0 +1,7 @@
+Methods that look least like the rest of the codebase (robust outlier score over all metrics; possibly generated code or unusual hand-written code):
+row 54: strangeness=13.040
+row 258: strangeness=11.994
+row 78: strangeness=11.941
+row 333: strangeness=10.761
+row 166: strangeness=10.269
+RESULT {"strange": [54, 258, 78, 333, 166]}

@@ -1,0 +1,345 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal = header.index("Aws-theano-")
+    vals = []
+    for i, r in enumerate(rows):
+        if len(r) <= goal:
+            continue
+        v = r[goal].strip()
+        if v == "?" or v == "":
+            continue
+        try:
+            x = float(v)
+        except ValueError:
+            continue
+        if x != x:
+            continue
+        vals.append((x, i))
+    vals.sort()
+    best = vals[:5]
+    print("Cheapest past training configs (lowest training bill):")
+    for x, i in best:
+        print("row %d: bill %s" % (i, x))
+    print("RESULT " + json.dumps({"best": [i for _, i in best]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def to_float(s):
+    try:
+        x = float(s.strip())
+    except (ValueError, AttributeError):
+        return None
+    if x != x:
+        return None
+    return x
+
+
+def is_ignored(name):
+    return name.endswith("X")
+
+
+def build_features(header, rows, feat_idx):
+    n = len(rows)
+    cols = []
+    for j in feat_idx:
+        raw = [(r[j].strip() if j < len(r) else "?") for r in rows]
+        # numeric view (if parseable) for ordering information
+        nums = [to_float(v) if v != "?" else None for v in raw]
+        good = [x for x in nums if x is not None]
+        if good:
+            med = float(np.median(good))
+            cols.append(np.array([x if x is not None else med for x in nums], dtype=float))
+        # symbol view: one-hot of the values
+        cats = sorted(set(raw))
+        if len(cats) <= 50:
+            for c in cats:
+                cols.append(np.array([1.0 if v == c else 0.0 for v in raw]))
+    if not cols:
+        return np.zeros((n, 1))
+    return np.column_stack(cols)
+
+
+def predict_rows(header, rows, targets):
+    goal = header.index(GOAL)
+    feat_idx = [j for j, h in enumerate(header) if j != goal and not is_ignored(h)]
+    X = build_features(header, rows, feat_idx)
+    y = []
+    train = []
+    for i, r in enumerate(rows):
+        if i in targets:
+            continue
+        v = to_float(r[goal]) if len(r) > goal else None
+        if v is None:
+            continue
+        train.append(i)
+        y.append(v)
+    out = {}
+    if not train:
+        for t in targets:
+            out[t] = 0.0
+        return out
+    y = np.array(y)
+    if len(train) < 3:
+        for t in targets:
+            out[t] = float(y.mean())
+        return out
+    model = RandomForestRegressor(n_estimators=300, random_state=0, n_jobs=1)
+    model.fit(X[train], y)
+    preds = model.predict(X[sorted(targets)])
+    for t, p in zip(sorted(targets), preds):
+        out[t] = float(p)
+    return out
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal = header.index(GOAL)
+    if len(sys.argv) > 2:
+        targets = set()
+        for a in sys.argv[2:]:
+            for part in a.replace(",", " ").split():
+                try:
+                    k = int(part)
+                except ValueError:
+                    continue
+                if 0 <= k < len(rows):
+                    targets.add(k)
+    else:
+        targets = set()
+        for i, r in enumerate(rows):
+            if len(r) <= goal or to_float(r[goal]) is None:
+                targets.add(i)
+    preds = predict_rows(header, rows, targets)
+    print("Guessed training bill for the configs to be launched:")
+    guesses = {}
+    for t in sorted(preds):
+        guesses[str(t)] = {GOAL: preds[t]}
+        print("row %d: estimated bill %.4f" % (t, preds[t]))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import to_float, GOAL
+
+ALPHA = 0.01
+N_PERM = 20000
+
+
+def avg_ranks(v):
+    order = np.argsort(v, kind="mergesort")
+    sv = v[order]
+    ranks = np.empty(len(v), dtype=float)
+    i = 0
+    n = len(v)
+    while i < n:
+        j = i
+        while j + 1 < n and sv[j + 1] == sv[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2.0 + 1.0
+        i = j + 1
+    return ranks
+
+
+def perm_test(a, b, seed=0):
+    """Two-sided permutation test on mean rank difference (robust to skew)."""
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    if len(a) < 2 or len(b) < 2:
+        return 1.0, 0.0
+    allv = np.concatenate([a, b])
+    r = avg_ranks(allv)
+    na = len(a)
+    obs = abs(r[:na].mean() - r[na:].mean())
+    rng = np.random.RandomState(seed)
+    cnt = 0
+    for _ in range(N_PERM):
+        p = rng.permutation(len(r))
+        d = abs(r[p[:na]].mean() - r[p[na:]].mean())
+        if d >= obs - 1e-12:
+            cnt += 1
+    return (cnt + 1.0) / (N_PERM + 1.0), obs
+
+
+def compare(label, a, b):
+    if len(a) < 2 or len(b) < 2:
+        print("%s: not enough rows (%d vs %d) -> SAME" % (label, len(a), len(b)))
+        return "SAME"
+    p, _ = perm_test(a, b)
+    verdict = "DIFFERENT" if p < ALPHA else "SAME"
+    print("%s: n=%d vs n=%d, mean bill %.4f vs %.4f, median %.4f vs %.4f, p=%.4g -> %s"
+          % (label, len(a), len(b), np.mean(a), np.mean(b),
+             np.median(a), np.median(b), p, verdict))
+    return verdict
+
+
+def analyse(header, rows):
+    goal = header.index(GOAL)
+    bi = header.index("batch_size") if "batch_size" in header else None
+    ci = header.index("coin") if "coin" in header else None
+    named_a, named_b, coin_a, coin_b = [], [], [], []
+    for r in rows:
+        if len(r) <= goal:
+            continue
+        y = to_float(r[goal])
+        if y is None:
+            continue
+        if bi is not None and bi < len(r):
+            b = to_float(r[bi])
+            if b is not None:
+                (named_a if b == 1 else named_b).append(y)
+        if ci is not None and ci < len(r):
+            c = r[ci].strip().lower()
+            if c == "heads":
+                coin_a.append(y)
+            elif c == "tails":
+                coin_b.append(y)
+    print("Does batch size (1 vs. others) change the training bill?")
+    named = compare("batch_size=1 vs other", named_a, named_b)
+    coin = compare("coin heads vs tails (control)", coin_a, coin_b)
+    return named, coin
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    named, coin = analyse(header, rows)
+    print("RESULT " + json.dumps({"named": named, "coin": coin}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
+
+from ask1 import load
+from ask2 import to_float, GOAL, is_ignored
+
+WARMUP = 10
+REFIT_EVERY = 5
+QUANT = 0.3
+
+
+def parse(header, rows):
+    goal = header.index(GOAL)
+    feat = [j for j, h in enumerate(header) if j != goal and not is_ignored(h)]
+    X = np.full((len(rows), len(feat)), np.nan)
+    y = [None] * len(rows)
+    for i, r in enumerate(rows):
+        for k, j in enumerate(feat):
+            if j < len(r):
+                v = to_float(r[j])
+                if v is not None:
+                    X[i, k] = v
+        if len(r) > goal:
+            y[i] = to_float(r[goal])
+    return X, y
+
+
+def impute(X, med):
+    X = X.copy()
+    idx = np.where(np.isnan(X))
+    X[idx] = med[idx[1]]
+    return X
+
+
+def flag_stream(header, rows):
+    X, y = parse(header, rows)
+    flagged = []
+    model = None
+    med = None
+    thr = None
+    last_fit = -1
+    seen = []  # indices with known goal among earlier rows
+    for i in range(len(rows)):
+        # decide before seeing the goal of row i
+        if len(seen) >= WARMUP and (model is None or len(seen) - last_fit >= REFIT_EVERY):
+            Xt = X[seen]
+            med = np.nanmedian(np.where(np.isnan(Xt), np.nan, Xt), axis=0)
+            med = np.where(np.isnan(med), 0.0, med)
+            yt = np.array([y[k] for k in seen])
+            model = RandomForestRegressor(n_estimators=100, random_state=0, n_jobs=1)
+            model.fit(impute(Xt, med), yt)
+            last_fit = len(seen)
+        if model is not None:
+            yt = np.array([y[k] for k in seen])
+            thr = np.quantile(yt, QUANT)
+            p = model.predict(impute(X[i:i + 1], med))[0]
+            if p <= thr:
+                flagged.append(i)
+        if y[i] is not None:
+            seen.append(i)
+    return flagged
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    flagged = flag_stream(header, rows)
+    print("Configs flagged as likely cheap (predicted to be in the lowest-bill quarter):")
+    for i in flagged:
+        print("row %d" % i)
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Why are the expensive runs expensive? Which knobs?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). RESULT {"factors": [...]}: up to 6 factors, most important first, each either {"column": name, "value": v} for one value of a column, or {"column": name, "lo": a, "hi": b} for the numbers from a to b inclusive.

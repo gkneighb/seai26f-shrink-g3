@@ -1,0 +1,7 @@
+Goal: Aws-theano- (training bill, lower is better)
+Our picker (12 evaluated configs): best bill 1.0593 at row 523
+12 random configs: best bill 1.08551 at row 276
+Cheapest config ever seen: bill 1.04517 at row 570
+Our twelve match or beat the random twelve.
+Our pick is 0.0141234 above the cheapest config.
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 523}

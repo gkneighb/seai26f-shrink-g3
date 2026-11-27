@@ -1,0 +1,4 @@
+Deep-review these 12 methods (row numbers from 0), best first:
+268 0 81 127 216 58 163 166 232 278 266 14
+Goals were looked at for 12 rows; 12 of them smelly.
+RESULT {"labelled": [268, 0, 81, 127, 216, 58, 163, 166, 232, 278, 266, 14], "picks": [268, 0, 81, 127, 216, 58, 163, 166, 232, 278, 266, 14]}

@@ -1,0 +1,6 @@
+LOC_method > 50 vs <= 50: n=148 vs n=208, mean distance-to-smelly 0.296 vs 0.752 (lower = smellier) -> DIFFERENT
+  cohen=2.735 cliffs=0.935 ks=8.419
+coin heads vs tails: n=164 vs n=192, mean distance-to-smelly 0.541 vs 0.581 (lower = smellier) -> SAME
+  cohen=0.144 cliffs=0.061 ks=0.621
+The data supports the senior dev: methods over 50 lines differ in smelliness.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,4 @@
+800 rows; goals: EFFORT-, MONTHS-, DEFECTS-, RISKS-; bad = worst quarter on combined goal rank (200 rows)
+PMAT in [1.006, 2.7398000000000002] -> 35% bad (480 rows)
+KLOC in [89.5348, 124.927] -> 47% bad (327 rows)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.7398000000000002}, {"column": "KLOC", "lo": 89.5348, "hi": 124.927}]}

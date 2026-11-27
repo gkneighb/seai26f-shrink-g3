@@ -1,0 +1,15 @@
+Recommended plans to send for full cost review (best first):
+  row 685 (evaluated, score 0.506)
+  row 676 (evaluated, score 0.532)
+  row 412 (evaluated, score 0.554)
+  row 73 (evaluated, score 0.556)
+  row 217 (evaluated, score 0.570)
+  row 643 (evaluated, score 0.577)
+  row 90 (predicted, score 0.668)
+  row 15 (predicted, score 0.668)
+  row 46 (predicted, score 0.674)
+  row 780 (predicted, score 0.680)
+  row 157 (predicted, score 0.691)
+  row 349 (predicted, score 0.692)
+Goals were inspected for 12 rows.
+RESULT {"labelled": [770, 425, 332, 482, 77, 73, 798, 676, 643, 685, 412, 217], "picks": [685, 676, 412, 73, 217, 643, 90, 15, 46, 780, 157, 349]}

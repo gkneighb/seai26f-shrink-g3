@@ -1,0 +1,5 @@
+median cost 46.41, row 430 cost 170.8
+Smallest change found (predicted cost 28.1):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

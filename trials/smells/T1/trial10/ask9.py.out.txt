@@ -1,0 +1,8 @@
+Strangest methods (robust outlier score over log-scaled code metrics;
+high scores with extreme size/complexity/coupling can suggest generated code):
+row 344: score 9.74; most unusual: IsStatic_type (z=9.8), Number_abstract_methods (z=7.9), Number_final_not_static_methods (z=7.6)
+row 266: score 7.06; most unusual: IsStatic_type (z=10.0), NMCS_method (z=7.7), Number_protected_visibility_attributes (z=5.1)
+row 279: score 6.79; most unusual: Number_package_visibility_methods (z=8.3), Number_abstract_methods (z=8.2), Number_package_visibility_attributes (z=6.3)
+row 189: score 6.09; most unusual: Number_final_static_methods (z=10.0), Number_abstract_methods (z=8.2), Number_final_not_static_methods (z=7.4)
+row 194: score 6.01; most unusual: Number_final_static_methods (z=8.8), Number_final_methods (z=6.5), Number_final_not_static_methods (z=5.1)
+RESULT {"strange": [344, 266, 279, 189, 194]}

@@ -1,0 +1,14 @@
+Twelve runs to launch (best first); rows with a recorded bill were looked at, others are model estimates:
+row 5: recorded bill 14.3516
+row 241: recorded bill 14.5510
+row 202: recorded bill 15.0930
+row 237: recorded bill 15.7536
+row 504: recorded bill 16.2255
+row 551: estimated bill 17.0092
+row 65: estimated bill 18.3042
+row 518: estimated bill 18.4051
+row 753: estimated bill 18.9593
+row 405: estimated bill 19.0987
+row 10: estimated bill 19.1246
+row 718: estimated bill 19.1775
+RESULT {"labelled": [90, 98, 550, 237, 611, 5, 715, 592, 504, 202, 561, 241], "picks": [5, 241, 202, 237, 504, 551, 65, 518, 753, 405, 10, 718]}

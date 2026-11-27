@@ -1,0 +1,8 @@
+Bad plans = worst quarter (200) by normalised distance to ideal on effort, months, defects, risks. Settings most characteristic of them (share of bad plans minus share of other plans inside the range):
+  PMAT in [1.006, 2.1534000000000004]  (separation 0.43)
+  SCED in [1.001, 2.009]  (separation 0.39)
+  LTEx in [2.0, 2.963]  (separation 0.28)
+  KLOC in [99.674, 124.927]  (separation 0.22)
+  TIME in [4.436, 5.995]  (separation 0.17)
+  RESL in [1.003, 2.0075000000000003]  (separation 0.16)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.1534000000000004}, {"column": "SCED", "lo": 1.001, "hi": 2.009}, {"column": "LTEx", "lo": 2.0, "hi": 2.963}, {"column": "KLOC", "lo": 99.674, "hi": 124.927}, {"column": "TIME", "lo": 4.436, "hi": 5.995}, {"column": "RESL", "lo": 1.003, "hi": 2.0075000000000003}]}

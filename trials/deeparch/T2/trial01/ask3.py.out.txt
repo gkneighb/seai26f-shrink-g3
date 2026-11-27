@@ -1,0 +1,4 @@
+batch_size==1 vs other: n=414 vs n=386 | mean 56.96 vs 51.44 | median 46.25 vs 46.86 | p=0.118 -> SAME
+coin heads vs tails: n=376 vs n=424 | mean 54.89 vs 53.77 | median 46.69 vs 46.17 | p=0.465 -> SAME
+Batch size 1 does not clearly differ from the rest in training bill.
+RESULT {"named": "SAME", "coin": "SAME"}

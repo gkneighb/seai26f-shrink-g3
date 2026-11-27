@@ -1,0 +1,7 @@
+Comparing plan A (row 106) with plan B (row 650); all goals are minimised (lower is better).
+- EFFORT-: A=437.3, B=1091.088; plan A is lower by 60%
+- MONTHS-: A=19.857, B=22.889; plan A is lower by 13%
+- DEFECTS-: A=4912.834, B=6693.447; plan A is lower by 27%
+- RISKS-: A=1.072, B=4.021; plan A is lower by 73%
+Overall, on normalised goals plan A scores better (A=0.307, B=1.518, lower is better).
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1091.088"}, {"column": "MONTHS-", "a": "19.857", "b": "22.889"}, {"column": "DEFECTS-", "a": "4912.834", "b": "6693.447"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}]}

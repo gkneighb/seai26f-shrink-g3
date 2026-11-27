@@ -1,0 +1,14 @@
+Recommended 12 methods for deep review (best first), ranked by size, complexity and foreign-data-access metrics (no goal values were read):
+row 121: risk score 10.12
+row 65: risk score 9.90
+row 158: risk score 9.89
+row 209: risk score 9.78
+row 267: risk score 9.77
+row 14: risk score 9.69
+row 0: risk score 9.69
+row 228: risk score 9.68
+row 160: risk score 9.67
+row 265: risk score 9.60
+row 13: risk score 9.47
+row 223: risk score 9.29
+RESULT {"labelled": [], "picks": [121, 65, 158, 209, 267, 14, 0, 228, 160, 265, 13, 223]}

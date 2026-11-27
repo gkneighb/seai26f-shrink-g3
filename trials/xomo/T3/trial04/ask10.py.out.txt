@@ -1,0 +1,7 @@
+Score = distance to ideal over normalised goals ['EFFORT-', 'MONTHS-', 'DEFECTS-', 'RISKS-'] (0 is best)
+Rows considered: 800
+picker (12 looks, surrogate-guided)    row 228    score 0.1893  goals [584.531, 21.461, 7965.844, 1.072]
+random (best of 12 random rows)        row 740    score 0.2775  goals [778.349, 24.511, 7932.479, 1.072]
+best row in whole set                  row 106    score 0.1116  goals [437.3, 19.857, 4912.834, 1.072]
+Median score of all rows: 0.4095
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 228}

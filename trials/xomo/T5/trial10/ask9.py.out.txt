@@ -1,0 +1,8 @@
+Rows whose goals (effort, months, defects, risk) disagree most
+with those of plans having similar inputs:
+row 417  strangeness 0.539
+row 96  strangeness 0.501
+row 335  strangeness 0.489
+row 183  strangeness 0.482
+row 285  strangeness 0.472
+RESULT {"strange": [417, 96, 335, 183, 285]}

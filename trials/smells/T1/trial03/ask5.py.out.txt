@@ -1,0 +1,12 @@
+356 methods, 163 smelly (45.8%) [Is_LM+ or Is_FE+]
+  Is_LM+: 134
+  Is_FE+: 114
+
+Metrics most associated with smelly methods:
+  NOAV_method in [18, 179]: 151 methods, 96.7% smelly (base 45.8%)
+  CYCLO_method in [12, 150]: 137 methods, 98.5% smelly (base 45.8%)
+  LOC_method in [84, 673]: 138 methods, 97.1% smelly (base 45.8%)
+  NOLV_method in [12, 148]: 126 methods, 99.2% smelly (base 45.8%)
+  MAXNESTING_method in [5, 11]: 131 methods, 96.9% smelly (base 45.8%)
+  CINT_method in [6, 77]: 128 methods, 95.3% smelly (base 45.8%)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 18.0, "hi": 179.0}, {"column": "CYCLO_method", "lo": 12.0, "hi": 150.0}, {"column": "LOC_method", "lo": 84.0, "hi": 673.0}, {"column": "NOLV_method", "lo": 12.0, "hi": 148.0}, {"column": "MAXNESTING_method", "lo": 5.0, "hi": 11.0}, {"column": "CINT_method", "lo": 6.0, "hi": 77.0}]}

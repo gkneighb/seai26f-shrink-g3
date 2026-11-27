@@ -1,0 +1,8 @@
+Batch size 1 (A) vs all other batch sizes (B):
+batch_size: group A n=408 median bill=46.52; group B n=392 median bill=47.83
+  cohen=0.144 cliffs=0.048 ks=2.034 -> DIFFERENT
+Check: coin heads (A) vs tails (B):
+coin: group A n=382 median bill=47.6; group B n=418 median bill=46.75
+  cohen=0.129 cliffs=0.066 ks=1.046 -> SAME
+The data agrees: batch size 1 rows have a different bill.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,5 @@
+Row 422: bill 170.7705 vs typical (median) 46.9780.
+Smallest change found (2 knob(s)); estimated Aws-theano- about 38.2413 (typical 46.9780):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

@@ -1,0 +1,12 @@
+Row a (327): distance to heaven 0.093; row b (170): 0.780 (lower is better).
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the more smelly method (goals: Is_LM+, Is_FE+).
+Features that differ most between the two methods:
+  ATLD_method: a=19 b=0
+  CLNAMM_method: a=12 b=0
+  LOC_method: a=429 b=18
+  Number_private_visibility_attributes: a=94 b=0
+  CYCLO_method: a=97 b=3
+Act on these: reduce size, complexity, coupling and foreign-data access in the flagged method.
+RESULT {"better": "a", "reasons": [{"column": "ATLD_method", "a": "19", "b": "0"}, {"column": "CLNAMM_method", "a": "12", "b": "0"}, {"column": "LOC_method", "a": "429", "b": "18"}, {"column": "Number_private_visibility_attributes", "a": "94", "b": "0"}, {"column": "CYCLO_method", "a": "97", "b": "3"}]}

@@ -1,0 +1,16 @@
+Recommended methods to deep-review (row numbers, most suspect first),
+ranked by size/complexity/nesting (long method) and foreign-data
+access/low locality (feature envy) heuristics; no goal labels were read:
+  row 123: score 1.359
+  row 220: score 1.349
+  row 68: score 1.336
+  row 14: score 1.330
+  row 272: score 1.313
+  row 165: score 1.312
+  row 0: score 1.302
+  row 271: score 1.302
+  row 233: score 1.292
+  row 91: score 1.291
+  row 167: score 1.274
+  row 318: score 1.271
+RESULT {"labelled": [], "picks": [123, 220, 68, 14, 272, 165, 0, 271, 233, 91, 167, 318]}

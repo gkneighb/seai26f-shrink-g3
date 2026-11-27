@@ -1,0 +1,6 @@
+Picker: reviewed 12 methods [75, 0, 221, 63, 126, 249, 272, 36, 56, 185, 217, 263]; best of them is row 75 with smell score 2
+Random: 12 random methods [213, 5, 152, 188, 99, 138, 289, 223, 82, 191, 63, 221]; best of them is row 191 with smell score 2
+Best in whole codebase: row 0 with smell score 2
+(smell score = Is_LM+ plus Is_FE+; ties share a rank, 0 is best)
+Ranks: picker=0, random=0, best=0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 75}

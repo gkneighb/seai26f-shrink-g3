@@ -1,0 +1,9 @@
+Bad plans: 266 of 800 rows (base rate 0.33)
+Factors most common among the bad plans:
+  {"column": "KLOC", "lo": 106.414, "hi": 124.927} -> 51% bad among 297 matching rows
+  {"column": "PMAT", "lo": 1.009, "hi": 1.945} -> 53% bad among 254 matching rows
+  {"column": "LTEx", "lo": 2.0, "hi": 2.592} -> 47% bad among 254 matching rows
+  {"column": "SCED", "lo": 1.0, "hi": 1.972} -> 43% bad among 385 matching rows
+  {"column": "TIME", "lo": 4.54, "hi": 5.995} -> 42% bad among 386 matching rows
+  {"column": "ETAT", "lo": 1.571, "hi": 2.484} -> 50% bad among 130 matching rows
+RESULT {"factors": [{"column": "KLOC", "lo": 106.414, "hi": 124.927}, {"column": "PMAT", "lo": 1.009, "hi": 1.945}, {"column": "LTEx", "lo": 2.0, "hi": 2.592}, {"column": "SCED", "lo": 1.0, "hi": 1.972}, {"column": "TIME", "lo": 4.54, "hi": 5.995}, {"column": "ETAT", "lo": 1.571, "hi": 2.484}]}

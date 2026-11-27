@@ -1,0 +1,15 @@
+Recommended training runs (row numbers, cheapest observed first):
+  row 632: bill 14.4352
+  row 460: bill 28.1884
+  row 496: bill 28.2230
+  row 84: bill 28.7608
+  row 637: bill 30.0435
+  row 187: bill 30.1616
+  row 367: bill 30.9164
+  row 397: bill 31.2929
+  row 235: bill 33.2241
+  row 650: bill 70.9673
+  row 719: bill 78.2475
+  row 88: bill 104.7795
+Cheapest setup found: row 632 with bill 14.4352
+RESULT {"labelled": [84, 88, 187, 235, 367, 397, 460, 496, 632, 637, 650, 719], "picks": [632, 460, 496, 84, 637, 187, 367, 397, 235, 650, 719, 88]}

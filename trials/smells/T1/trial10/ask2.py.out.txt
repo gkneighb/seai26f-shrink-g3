@@ -1,0 +1,90 @@
+Row 7: likely neither smell
+Row 16: likely both long method and feature envy
+Row 20: likely neither smell
+Row 21: likely long method
+Row 30: likely neither smell
+Row 34: likely neither smell
+Row 35: likely neither smell
+Row 36: likely neither smell
+Row 38: likely neither smell
+Row 43: likely neither smell
+Row 45: likely neither smell
+Row 50: likely neither smell
+Row 52: likely neither smell
+Row 56: likely neither smell
+Row 74: likely neither smell
+Row 79: likely both long method and feature envy
+Row 86: likely neither smell
+Row 100: likely neither smell
+Row 112: likely both long method and feature envy
+Row 117: likely both long method and feature envy
+Row 120: likely neither smell
+Row 130: likely neither smell
+Row 131: likely both long method and feature envy
+Row 135: likely both long method and feature envy
+Row 139: likely feature envy
+Row 145: likely neither smell
+Row 153: likely neither smell
+Row 154: likely both long method and feature envy
+Row 157: likely feature envy
+Row 158: likely neither smell
+Row 160: likely neither smell
+Row 161: likely long method
+Row 165: likely neither smell
+Row 169: likely neither smell
+Row 170: likely neither smell
+Row 177: likely neither smell
+Row 182: likely both long method and feature envy
+Row 191: likely neither smell
+Row 192: likely neither smell
+Row 207: likely neither smell
+Row 213: likely neither smell
+Row 217: likely neither smell
+Row 221: likely neither smell
+Row 225: likely both long method and feature envy
+Row 227: likely neither smell
+Row 229: likely long method
+Row 236: likely neither smell
+Row 239: likely neither smell
+Row 240: likely neither smell
+Row 242: likely neither smell
+Row 256: likely long method
+Row 274: likely neither smell
+Row 277: likely long method
+Row 281: likely neither smell
+Row 285: likely long method
+Row 290: likely neither smell
+Row 292: likely neither smell
+Row 293: likely both long method and feature envy
+Row 299: likely neither smell
+Row 300: likely feature envy
+Row 303: likely neither smell
+Row 306: likely both long method and feature envy
+Row 308: likely neither smell
+Row 311: likely neither smell
+Row 317: likely neither smell
+Row 319: likely long method
+Row 329: likely neither smell
+Row 331: likely neither smell
+Row 335: likely both long method and feature envy
+Row 337: likely both long method and feature envy
+Row 340: likely neither smell
+Row 342: likely neither smell
+Row 344: likely feature envy
+Row 349: likely neither smell
+Row 351: likely both long method and feature envy
+Row 356: likely neither smell
+Row 379: likely neither smell
+Row 380: likely feature envy
+Row 389: likely long method
+Row 392: likely neither smell
+Row 394: likely neither smell
+Row 402: likely neither smell
+Row 405: likely neither smell
+Row 407: likely neither smell
+Row 423: likely neither smell
+Row 433: likely neither smell
+Row 434: likely both long method and feature envy
+Row 438: likely long method
+Row 443: likely neither smell
+RESULT {"guesses": {"7": {"Is_LM+": 0, "Is_FE+": 0}, "16": {"Is_LM+": 1, "Is_FE+": 1}, "20": {"Is_LM+": 0, "Is_FE+": 0}, "21": {"Is_LM+": 1, "Is_FE+": 0}, "30": {"Is_LM+": 0, "Is_FE+": 0}, "34": {"Is_LM+": 0, "Is_FE+": 0}, "35": {"Is_LM+": 0, "Is_FE+": 0}, "36": {"Is_LM+": 0, "Is_FE+": 0}, "38": {"Is_LM+": 0, "Is_FE+": 0}, "43": {"Is_LM+": 0, "Is_FE+": 0}, "45": {"Is_LM+": 0, "Is_FE+": 0}, "50": {"Is_LM+": 0, "Is_FE+": 0}, "52": {"Is_LM+": 0, "Is_FE+": 0}, "56": {"Is_LM+": 0, "Is_FE+": 0}, "74": {"Is_LM+": 0, "Is_FE+": 0}, "79": {"Is_LM+": 1, "Is_FE+": 1}, "86": {"Is_LM+": 0, "Is_FE+": 0}, "100": {"Is_LM+": 0, "Is_FE+": 0}, "112": {"Is_LM+": 1, "Is_FE+": 1}, "117": {"Is_LM+": 1, "Is_FE+": 1}, "120": {"Is_LM+": 0, "Is_FE+": 0}, "130": {"Is_LM+": 0, "Is_FE+": 0}, "131": {"Is_LM+": 1, "Is_FE+": 1}, "135": {"Is_LM+": 1, "Is_FE+": 1}, "139": {"Is_LM+": 0, "Is_FE+": 1}, "145": {"Is_LM+": 0, "Is_FE+": 0}, "153": {"Is_LM+": 0, "Is_FE+": 0}, "154": {"Is_LM+": 1, "Is_FE+": 1}, "157": {"Is_LM+": 0, "Is_FE+": 1}, "158": {"Is_LM+": 0, "Is_FE+": 0}, "160": {"Is_LM+": 0, "Is_FE+": 0}, "161": {"Is_LM+": 1, "Is_FE+": 0}, "165": {"Is_LM+": 0, "Is_FE+": 0}, "169": {"Is_LM+": 0, "Is_FE+": 0}, "170": {"Is_LM+": 0, "Is_FE+": 0}, "177": {"Is_LM+": 0, "Is_FE+": 0}, "182": {"Is_LM+": 1, "Is_FE+": 1}, "191": {"Is_LM+": 0, "Is_FE+": 0}, "192": {"Is_LM+": 0, "Is_FE+": 0}, "207": {"Is_LM+": 0, "Is_FE+": 0}, "213": {"Is_LM+": 0, "Is_FE+": 0}, "217": {"Is_LM+": 0, "Is_FE+": 0}, "221": {"Is_LM+": 0, "Is_FE+": 0}, "225": {"Is_LM+": 1, "Is_FE+": 1}, "227": {"Is_LM+": 0, "Is_FE+": 0}, "229": {"Is_LM+": 1, "Is_FE+": 0}, "236": {"Is_LM+": 0, "Is_FE+": 0}, "239": {"Is_LM+": 0, "Is_FE+": 0}, "240": {"Is_LM+": 0, "Is_FE+": 0}, "242": {"Is_LM+": 0, "Is_FE+": 0}, "256": {"Is_LM+": 1, "Is_FE+": 0}, "274": {"Is_LM+": 0, "Is_FE+": 0}, "277": {"Is_LM+": 1, "Is_FE+": 0}, "281": {"Is_LM+": 0, "Is_FE+": 0}, "285": {"Is_LM+": 1, "Is_FE+": 0}, "290": {"Is_LM+": 0, "Is_FE+": 0}, "292": {"Is_LM+": 0, "Is_FE+": 0}, "293": {"Is_LM+": 1, "Is_FE+": 1}, "299": {"Is_LM+": 0, "Is_FE+": 0}, "300": {"Is_LM+": 0, "Is_FE+": 1}, "303": {"Is_LM+": 0, "Is_FE+": 0}, "306": {"Is_LM+": 1, "Is_FE+": 1}, "308": {"Is_LM+": 0, "Is_FE+": 0}, "311": {"Is_LM+": 0, "Is_FE+": 0}, "317": {"Is_LM+": 0, "Is_FE+": 0}, "319": {"Is_LM+": 1, "Is_FE+": 0}, "329": {"Is_LM+": 0, "Is_FE+": 0}, "331": {"Is_LM+": 0, "Is_FE+": 0}, "335": {"Is_LM+": 1, "Is_FE+": 1}, "337": {"Is_LM+": 1, "Is_FE+": 1}, "340": {"Is_LM+": 0, "Is_FE+": 0}, "342": {"Is_LM+": 0, "Is_FE+": 0}, "344": {"Is_LM+": 0, "Is_FE+": 1}, "349": {"Is_LM+": 0, "Is_FE+": 0}, "351": {"Is_LM+": 1, "Is_FE+": 1}, "356": {"Is_LM+": 0, "Is_FE+": 0}, "379": {"Is_LM+": 0, "Is_FE+": 0}, "380": {"Is_LM+": 0, "Is_FE+": 1}, "389": {"Is_LM+": 1, "Is_FE+": 0}, "392": {"Is_LM+": 0, "Is_FE+": 0}, "394": {"Is_LM+": 0, "Is_FE+": 0}, "402": {"Is_LM+": 0, "Is_FE+": 0}, "405": {"Is_LM+": 0, "Is_FE+": 0}, "407": {"Is_LM+": 0, "Is_FE+": 0}, "423": {"Is_LM+": 0, "Is_FE+": 0}, "433": {"Is_LM+": 0, "Is_FE+": 0}, "434": {"Is_LM+": 1, "Is_FE+": 1}, "438": {"Is_LM+": 1, "Is_FE+": 0}, "443": {"Is_LM+": 0, "Is_FE+": 0}}}

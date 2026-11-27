@@ -1,0 +1,14 @@
+Looked at goals of 12 plans; recommended plans for review (best first):
+  row 511 (measured score 0.000)
+  row 282 (measured score 0.032)
+  row 481 (measured score 0.039)
+  row 649 (measured score 0.094)
+  row 234 (predicted score 0.144)
+  row 417 (predicted score 0.147)
+  row 200 (predicted score 0.161)
+  row 72 (predicted score 0.170)
+  row 735 (predicted score 0.183)
+  row 555 (predicted score 0.188)
+  row 138 (predicted score 0.188)
+  row 529 (predicted score 0.188)
+RESULT {"labelled": [769, 640, 434, 678, 649, 124, 481, 40, 282, 45, 372, 511], "picks": [511, 282, 481, 649, 234, 417, 200, 72, 735, 555, 138, 529]}

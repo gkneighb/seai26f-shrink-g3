@@ -1,0 +1,9 @@
+Rows: 356, smelly (Is_LM+ or Is_FE+): 167 (46.9%)
+Metrics most associated with smelly methods (interval, precision, recall):
+  NOAV_method: 13..179  precision=0.92 recall=0.95 (n=172, F1=0.94)
+  CYCLO_method: 6..248  precision=0.93 recall=0.90 (n=161, F1=0.91)
+  LOC_method: 32..1134  precision=0.91 recall=0.90 (n=164, F1=0.91)
+  MAXNESTING_method: 3..11  precision=0.87 recall=0.90 (n=173, F1=0.89)
+  CINT_method: 3..77  precision=0.86 recall=0.89 (n=173, F1=0.88)
+  NOLV_method: 7..148  precision=0.88 recall=0.86 (n=163, F1=0.87)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 13, "hi": 179}, {"column": "CYCLO_method", "lo": 6, "hi": 248}, {"column": "LOC_method", "lo": 32, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "CINT_method", "lo": 3, "hi": 77}, {"column": "NOLV_method", "lo": 7, "hi": 148}]}

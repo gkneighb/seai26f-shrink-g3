@@ -1,0 +1,12 @@
+Row 290 vs row 302: row 290 is the stronger smell candidate.
+  Is_LM+: row 290 = 1, row 302 = 0
+  Is_FE+: row 290 = 1, row 302 = 0
+  heuristic smell score: row 290 = 0.725, row 302 = 0.205
+What the author can act on (metrics that differ most):
+  CINT_method: row 290 = 20, row 302 = 0 (higher is smellier)
+  MAXNESTING_method: row 290 = 7, row 302 = 1 (higher is smellier)
+  LOC_method: row 290 = 177, row 302 = 4 (higher is smellier)
+  CFNAMM_method: row 290 = 5, row 302 = 0 (higher is smellier)
+  CYCLO_method: row 290 = 20, row 302 = 1 (higher is smellier)
+Suggestions: split long methods, reduce nesting and branching, and move logic that touches other classes' data into those classes.
+RESULT {"better": "a", "reasons": [{"column": "CINT_method", "a": "20", "b": "0"}, {"column": "MAXNESTING_method", "a": "7", "b": "1"}, {"column": "LOC_method", "a": "177", "b": "4"}, {"column": "CFNAMM_method", "a": "5", "b": "0"}, {"column": "CYCLO_method", "a": "20", "b": "1"}]}

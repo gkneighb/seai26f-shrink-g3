@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (neighbour-based residual):
+ row 53  bill=98.97705293  score=6.240
+ row 240  bill=15.71456909  score=5.678
+ row 254  bill=99.58830953  score=4.305
+ row 719  bill=1.246614933  score=3.665
+ row 406  bill=8.409592867  score=3.013
+RESULT {"strange": [53, 240, 254, 719, 406]}

@@ -1,0 +1,6 @@
+Typical (median) Aws-theano-: 46.7987
+Row 428 Aws-theano-: 170.7705431
+Smallest change found: 2 knob(s), confirmed by an observed run costing 32.5284.
+  conv_2_filter_size: 1 -> 0
+  log_beta_1: 0 -> 1
+RESULT {"changes": {"conv_2_filter_size": "0", "log_beta_1": "1"}}

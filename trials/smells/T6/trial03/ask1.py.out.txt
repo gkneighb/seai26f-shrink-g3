@@ -1,0 +1,7 @@
+Smelliest methods (both Is_LM+ and Is_FE+ preferred):
+row 36: Is_LM+=1, Is_FE+=1
+row 19: Is_LM+=1, Is_FE+=1
+row 183: Is_LM+=1, Is_FE+=1
+row 245: Is_LM+=1, Is_FE+=1
+row 262: Is_LM+=1, Is_FE+=1
+RESULT {"best": [36, 19, 183, 245, 262]}

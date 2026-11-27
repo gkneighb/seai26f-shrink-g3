@@ -1,0 +1,10 @@
+Plan A (row 110) is the better plan.
+Normalised distance from the ideal (lower is better): row 110=0.1035, row 339=0.3871.
+Reasons:
+  EFFORT-: plan A = 437.3, plan B = 1152.382
+  MONTHS-: plan A = 19.857, plan B = 27.281
+  DEFECTS-: plan A = 4912.834, plan B = 13040.389
+  KLOC: plan A = 76.767, plan B = 123.948
+  SCED: plan A = 2.999, plan B = 2.378
+  TIME: plan A = 3.19, plan B = 5.304
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1152.382"}, {"column": "MONTHS-", "a": "19.857", "b": "27.281"}, {"column": "DEFECTS-", "a": "4912.834", "b": "13040.389"}, {"column": "KLOC", "a": "76.767", "b": "123.948"}, {"column": "SCED", "a": "2.999", "b": "2.378"}, {"column": "TIME", "a": "3.19", "b": "5.304"}]}

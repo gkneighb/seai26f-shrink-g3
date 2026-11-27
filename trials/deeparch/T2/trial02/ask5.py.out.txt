@@ -1,0 +1,7 @@
+Expensive = bill >= 70.9673 (top quarter of 800 runs)
+conv_2_num_filters = 1.0: 384 runs, 52% expensive (baseline 25%), score 12.3
+conv_1_num_filters = 1.0: 397 runs, 39% expensive (baseline 25%), score 6.2
+conv_3_num_filters = 1.0: 384 runs, 36% expensive (baseline 25%), score 5.1
+conv_2_filter_size = 1.0: 396 runs, 34% expensive (baseline 25%), score 3.9
+conv_3_filter_size = 1.0: 395 runs, 32% expensive (baseline 25%), score 3.1
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}]}

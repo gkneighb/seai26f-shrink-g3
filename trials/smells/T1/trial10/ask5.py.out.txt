@@ -1,0 +1,11 @@
+356 methods, 170 smelly (47.8%) [Is_LM+ or Is_FE+]
+  Is_LM+: 137
+  Is_FE+: 117
+Metrics that best separate smelly methods (smell rate inside vs outside range):
+  NOAV_method in [12, 179]: 94.3% smelly vs 2.2% outside (gain 0.4240)
+  CYCLO_method in [5, 248]: 92.9% smelly vs 6.5% outside (gain 0.3733)
+  LOC_method in [33, 1134]: 92.8% smelly vs 8.4% outside (gain 0.3541)
+  MAXNESTING_method in [3, 11]: 89.1% smelly vs 8.2% outside (gain 0.3266)
+  NOLV_method in [6, 148]: 89.4% smelly vs 9.7% outside (gain 0.3172)
+  CINT_method in [4, 77]: 91.6% smelly vs 13.9% outside (gain 0.2967)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12.0, "hi": 179.0}, {"column": "CYCLO_method", "lo": 5.0, "hi": 248.0}, {"column": "LOC_method", "lo": 33.0, "hi": 1134.0}, {"column": "MAXNESTING_method", "lo": 3.0, "hi": 11.0}, {"column": "NOLV_method", "lo": 6.0, "hi": 148.0}, {"column": "CINT_method", "lo": 4.0, "hi": 77.0}]}

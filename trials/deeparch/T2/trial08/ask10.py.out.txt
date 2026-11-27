@@ -1,0 +1,6 @@
+Picker's twelve: [144, 208, 3, 58, 722, 66, 546, 631, 368, 589, 310, 597]
+  chosen row 144, bill 12.65; best of its twelve 12.65
+Random twelve: [481, 186, 745, 592, 311, 205, 740, 419, 775, 733, 776, 271]; cheapest bill among them 8.558
+Cheapest ever seen: row 197, bill 1.055
+Ranks (0 is best): {'picker': 2, 'random': 1, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 144}

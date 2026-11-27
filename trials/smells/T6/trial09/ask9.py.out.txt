@@ -1,0 +1,8 @@
+Strangest methods (most unlike the rest of the codebase, by code metrics only):
+row 338: mean distance to others 0.374, LOC=429
+row 74: mean distance to others 0.373, LOC=1134
+row 196: mean distance to others 0.367, LOC=267
+row 120: mean distance to others 0.355, LOC=345
+row 164: mean distance to others 0.352, LOC=722
+These are outliers; check whether they are generated code.
+RESULT {"strange": [338, 74, 196, 120, 164]}

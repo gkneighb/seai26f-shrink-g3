@@ -1,0 +1,9 @@
+Worst quarter of plans (by distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS-: 199 of 800 rows)
+Factors most over-represented in bad plans:
+  PMAT in 1.01..2.34  (separation 0.32)
+  KLOC in 102.32..124.93  (separation 0.31)
+  LTEx in 2..2.89  (separation 0.25)
+  RUSE in 2.88..4  (separation 0.2)
+  TIME in 4.52..6  (separation 0.19)
+  DATA in 3.68..4.99  (separation 0.19)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.341}, {"column": "KLOC", "lo": 102.321, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.889}, {"column": "RUSE", "lo": 2.882, "hi": 4.0}, {"column": "TIME", "lo": 4.517, "hi": 5.995}, {"column": "DATA", "lo": 3.676, "hi": 4.991}]}

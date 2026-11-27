@@ -1,0 +1,7 @@
+Row 222: Is_LM+=1, Is_FE+=1
+Smallest change found (learned from 356 methods; a decision tree of smell patterns):
+  CYCLO_method: 18 -> 11
+  LAA_method: 0.0769 -> 0.3947
+Similar methods in that region: 5, of which 0 flagged.
+This is a model-based estimate, not a guarantee.
+RESULT {"changes": {"CYCLO_method": 11, "LAA_method": 0.3947}}

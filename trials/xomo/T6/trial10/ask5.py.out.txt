@@ -1,0 +1,9 @@
+Bad plans = worst quarter by distance to heaven (200 of 800 labelled plans).
+Features most common among bad plans, compared with the rest:
+  {"column": "PMAT", "lo": 1.006, "hi": 3.009}: in 89% of bad plans vs 60% of others
+  {"column": "KLOC", "lo": 80.063, "hi": 124.734}: in 98% of bad plans vs 86% of others
+  {"column": "LTEx", "lo": 2.002, "hi": 3.286}: in 85% of bad plans vs 61% of others
+  {"column": "RESL", "lo": 1.005, "hi": 2.802}: in 94% of bad plans vs 86% of others
+  {"column": "DATA", "lo": 2.336, "hi": 4.989}: in 94% of bad plans vs 88% of others
+  {"column": "SCED", "lo": 1.0, "hi": 2.78}: in 94% of bad plans vs 88% of others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 3.009}, {"column": "KLOC", "lo": 80.063, "hi": 124.734}, {"column": "LTEx", "lo": 2.002, "hi": 3.286}, {"column": "RESL", "lo": 1.005, "hi": 2.802}, {"column": "DATA", "lo": 2.336, "hi": 4.989}, {"column": "SCED", "lo": 1.0, "hi": 2.78}]}

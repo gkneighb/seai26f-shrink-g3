@@ -1,0 +1,7 @@
+Row a (570): Aws-theano- = 1.045173168, distance to heaven 0.085
+Row b (53): Aws-theano- = 46.86000204, distance to heaven 0.409
+Launch row a (row 570): lower bill (1.045173168 vs 46.86000204).
+  conv_1_num_filters: a=0 b=1 (normalized gap 1.00)
+  conv_1_filter_size: a=0 b=1 (normalized gap 1.00)
+  conv_2_filter_size: a=1 b=0 (normalized gap 1.00)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_1_filter_size", "a": "0", "b": "1"}, {"column": "conv_2_filter_size", "a": "1", "b": "0"}]}

@@ -1,0 +1,9 @@
+Analysed 361 methods using 46 numeric features.
+Strangest methods (row numbers, most unusual first), by isolation forest + Mahalanobis rank:
+  row 344: score 1.995; most extreme: Number_final_not_static_methods=496, Number_static_methods=150, CM_method=59
+  row 279: score 1.992; most extreme: Number_package_visibility_methods=257, Number_protected_visibility_methods=150, Number_package_visibility_attributes=72
+  row 266: score 1.990; most extreme: Number_protected_visibility_attributes=216, Number_protected_visibility_methods=138, Number_not_final_not_static_methods=951
+  row 189: score 1.987; most extreme: Number_final_not_static_methods=420, Number_protected_visibility_attributes=275, Number_final_static_methods=168
+  row 200: score 1.970; most extreme: Number_final_methods=125, Number_final_static_methods=64, Number_static_methods=64
+These methods differ most from the rest of the codebase; check them for generated code.
+RESULT {"strange": [344, 279, 266, 189, 200]}

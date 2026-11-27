@@ -1,0 +1,11 @@
+Row a (256): goals {'Is_LM+': '1', 'Is_FE+': '1'}, model score 1.946
+Row b (257): goals {'Is_LM+': '0', 'Is_FE+': '0'}, model score 0.000
+Row a is more smelly (better for finding smelly methods).
+Main differing metrics (weighted by model importance):
+  CYCLO_method: a=25 b=1 (importance 0.469)
+  LOC_method: a=122 b=4 (importance 0.173)
+  ATFD_method: a=7 b=1 (importance 0.278)
+  LAA_method: a=0.2 b=0 (importance 0.040)
+  MAXNESTING_method: a=6 b=1 (importance 0.009)
+To act: reduce the metrics above (size, complexity, foreign data access, coupling) in the flagged method.
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "25", "b": "1"}, {"column": "LOC_method", "a": "122", "b": "4"}, {"column": "ATFD_method", "a": "7", "b": "1"}, {"column": "LAA_method", "a": "0.2", "b": "0"}, {"column": "MAXNESTING_method", "a": "6", "b": "1"}]}

@@ -1,0 +1,7 @@
+Comparing row 197 (a) and row 63 (b) on Aws-theano- (lower is better).
+Row a bill: 1.054672718; row b bill: 46.74986076.
+Launch row 197 (a): its bill is lower than row 63's.
+Settings that differ and are associated with lower bills across all runs:
+- conv_1_num_filters: chosen=0 (avg bill 36.93, n=404) vs rejected=1 (avg bill 74.86, n=396)
+- log_decay: chosen=1 (avg bill 55.41, n=416) vs rejected=0 (avg bill 56.02, n=384)
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.054672718", "b": "46.74986076"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "log_decay", "a": "1", "b": "0"}]}

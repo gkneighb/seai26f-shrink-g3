@@ -1,0 +1,7 @@
+Methods that look least like the rest of the codebase (outliers by isolation forest on the metrics; possible generated code), strangest first:
+row 327: anomaly score 0.614; most unusual: Number_package_visibility_attributes (robust z=+6.1), MeMCL_method (robust z=+6.1), Number_protected_visibility_attributes (robust z=+5.9)
+row 257: anomaly score 0.609; most unusual: Number_abstract_methods (robust z=+6.3), Num_final_static_attributes (robust z=+4.1), MeMCL_method (robust z=+4.0)
+row 249: anomaly score 0.595; most unusual: Number_final_not_static_methods (robust z=+9.5), Number_package_visibility_methods (robust z=+7.7), CM_method (robust z=+7.2)
+row 204: anomaly score 0.591; most unusual: Number_final_methods (robust z=+8.1), Number_final_not_static_methods (robust z=+7.4), Number_private_visibility_methods (robust z=+5.0)
+row 123: anomaly score 0.577; most unusual: Number_final_static_methods (robust z=+12.1), Number_package_visibility_methods (robust z=+7.9), Number_private_visibility_methods (robust z=+5.9)
+RESULT {"strange": [327, 257, 249, 204, 123]}

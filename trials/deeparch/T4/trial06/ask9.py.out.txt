@@ -1,0 +1,8 @@
+Checked 800 runs: each bill compared with a random forest prediction from the settings (out-of-fold).
+Strangest runs (bill far from what settings predict):
+  row 361: bill 1.091, expected 169.6, robust z=-163.8
+  row 212: bill 14.75, expected 157.4, robust z=-138.8
+  row 53: bill 124.2, expected 3.023, robust z=117.3
+  row 732: bill 32.53, expected 123.9, robust z=-89.0
+  row 142: bill 72.59, expected 155.9, robust z=-81.1
+RESULT {"strange": [361, 212, 53, 732, 142]}

@@ -1,0 +1,9 @@
+Plan A is recommended over plan B.
+Overall normalised cost (effort, months, defects, risks; lower is better): A=0.078, B=0.309.
+- EFFORT-: plan A is lower (437.3 vs 1307.2).
+- MONTHS-: plan A is lower (19.857 vs 27.825).
+- DEFECTS-: plan A is lower (4912.83 vs 7428.19).
+- KLOC: plan A has the lower setting, which across the data goes with better (lower) outcomes.
+- SCED: plan A has the higher setting, which across the data goes with better (lower) outcomes.
+- LTEx: plan A has the higher setting, which across the data goes with better (lower) outcomes.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1307.203"}, {"column": "MONTHS-", "a": "19.857", "b": "27.825"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7428.195"}, {"column": "KLOC", "a": "76.767", "b": "117.16"}, {"column": "SCED", "a": "2.999", "b": "2.086"}, {"column": "LTEx", "a": "3.536", "b": "2.452"}]}

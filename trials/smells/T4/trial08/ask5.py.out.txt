@@ -1,0 +1,9 @@
+Smelly = Is_LM+ or Is_FE+ set; 46.1% of 356 labelled methods.
+Metric ranges that best separate smelly methods:
+  NOAV_method in [0, 11]: smell rate 0.03 (n=184) vs 0.92 outside
+  CYCLO_method in [1, 4.7]: smell rate 0.06 (n=192) vs 0.93 outside
+  LOC_method in [1, 31.7]: smell rate 0.08 (n=192) vs 0.90 outside
+  MAXNESTING_method in [1, 2]: smell rate 0.08 (n=185) vs 0.87 outside
+  NOLV_method in [0, 5]: smell rate 0.10 (n=193) vs 0.89 outside
+  CINT_method in [0, 5]: smell rate 0.17 (n=223) vs 0.95 outside
+RESULT {"factors": [{"column": "NOAV_method", "lo": 0, "hi": 11}, {"column": "CYCLO_method", "lo": 1, "hi": 4.7}, {"column": "LOC_method", "lo": 1, "hi": 31.7}, {"column": "MAXNESTING_method", "lo": 1, "hi": 2}, {"column": "NOLV_method", "lo": 0, "hi": 5}, {"column": "CINT_method", "lo": 0, "hi": 5}]}

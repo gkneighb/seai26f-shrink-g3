@@ -1,0 +1,15 @@
+Labelled 12 rows (goal: Aws-theano-).
+row 21: Aws-theano- = 1.265648365
+row 488: Aws-theano- = 12.78105354
+row 714: Aws-theano- = 14.63553882
+row 183: Aws-theano- = 14.8597703
+row 443: Aws-theano- = 31.87196326
+row 55: Aws-theano- = 33.28295922
+row 199: Aws-theano- = 33.31361437
+row 166: Aws-theano- = 45.36753774
+row 483: Aws-theano- = 46.77627063
+row 203: Aws-theano- = 51.84098816
+row 35: Aws-theano- = 78.49709678
+row 96: Aws-theano- = 104.7794642
+Cheapest setup found: row 21
+RESULT {"labelled": [21, 35, 55, 96, 166, 183, 199, 203, 443, 483, 488, 714], "picks": [21, 488, 714, 183, 443, 55, 199, 166, 483, 203, 35, 96]}

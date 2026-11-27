@@ -1,0 +1,5 @@
+Score = sum of Is_LM+ and Is_FE+ (0..2, higher = smellier).
+Picker (labelled 12 rows): chose row 121, score 2
+Random 12: best score 2, mean 0.833
+True best in codebase: score 2 (codebase mean 0.688)
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 121}

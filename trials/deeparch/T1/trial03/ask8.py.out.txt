@@ -1,0 +1,7 @@
+Row 422: Aws-theano- = 170.771; typical (median) = 46.978
+Change conv_2_num_filters: 1 -> 0
+Change conv_1_num_filters: 1 -> 0
+Change conv_3_num_filters: 1 -> 0
+Change conv_2_filter_size: 1 -> 0
+Predicted Aws-theano-: about 43.0185 (typical 46.978); 4 knob(s) changed. Estimate from an additive model fit to the data.
+RESULT {"changes": {"conv_2_num_filters": "0", "conv_1_num_filters": "0", "conv_3_num_filters": "0", "conv_2_filter_size": "0"}}

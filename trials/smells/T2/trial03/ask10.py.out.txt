@@ -1,0 +1,6 @@
+Smell score = Is_LM+ + Is_FE+ (2 is worst, 0 is clean).
+Picker (12 methods chosen by metrics, then checked their labels): best is row 272, score 2
+Random (12 random methods, labels checked): best is row 68, score 2
+Worst offender in whole codebase: row 0, score 2
+Rank 0 is best; equal scores share a rank: picker=0, random=0, best=0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 272}

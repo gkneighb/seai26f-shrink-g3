@@ -1,0 +1,8 @@
+Rows with a bill checked: 800
+Rows whose bill fits their settings worst (actual vs. what similar configs cost):
+  row 719: actual bill 1.2466, expected about 98.0245 (deviation score 3.74)
+  row 240: actual bill 15.7146, expected about 103.8933 (deviation score 3.40)
+  row 733: actual bill 32.5284, expected about 115.0849 (deviation score 3.19)
+  row 254: actual bill 99.5883, expected about 24.9922 (deviation score 2.88)
+  row 406: actual bill 8.4096, expected about 77.4894 (deviation score 2.67)
+RESULT {"strange": [719, 240, 733, 254, 406]}

@@ -1,0 +1,6 @@
+Comparison of three ways of choosing (score = number of smells, Is_LM+ and Is_FE+, of the best row found):
+Picker: 12 methods ranked by size/complexity/coupling; smelly among them: 12 of 12; chose row 81 (score 2).
+Random: 12 random rows; smelly among them: 7 of 12; best score 2.
+Best in whole codebase: row 0 (score 2); overall 46.9% of methods are smelly.
+Rank 0 is best; equal scores share a rank: picker=0, random=0, best=0.
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 81}

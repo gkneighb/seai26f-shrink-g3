@@ -1,0 +1,5 @@
+Row 182 bill 170.6282685, median bill 47.08800507
+Smallest recommended change (predicted bill 38.69 vs median 47.09):
+  conv_2_num_filters: 1 -> 0
+  conv_3_num_filters: 1 -> 0
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_3_num_filters": 0}}

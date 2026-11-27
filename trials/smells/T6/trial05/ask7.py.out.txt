@@ -1,0 +1,4 @@
+Twelve methods to deep-review (row numbers, worst suspected first):
+[121, 14, 158, 65, 209, 267, 0, 160, 317, 228, 13, 92]
+Ranked from size/complexity/foreign-data-access metrics; 8 rows had goals checked.
+RESULT {"labelled": [121, 14, 158, 65, 209, 267, 0, 160], "picks": [121, 14, 158, 65, 209, 267, 0, 160, 317, 228, 13, 92]}

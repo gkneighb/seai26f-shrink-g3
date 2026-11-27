@@ -1,0 +1,6 @@
+Plan A (row 112) is preferred over row 317.
+Reasons (goals where the preferred plan is better; lower is better for '-' goals):
+- EFFORT: plan A = 437.3, plan B = 1287.125; the preferred plan has the lower, better value (437.3 vs 1287.125).
+- MONTHS: plan A = 19.857, plan B = 27.278; the preferred plan has the lower, better value (19.857 vs 27.278).
+- DEFECTS: plan A = 4912.834, plan B = 10680.94; the preferred plan has the lower, better value (4912.834 vs 10680.94).
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1287.125"}, {"column": "MONTHS-", "a": "19.857", "b": "27.278"}, {"column": "DEFECTS-", "a": "4912.834", "b": "10680.94"}]}

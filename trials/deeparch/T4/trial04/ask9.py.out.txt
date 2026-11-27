@@ -1,0 +1,8 @@
+Checked 800 runs: each bill compared with what a model trained on the other runs expects from the settings (log scale).
+Runs whose bill fits their settings worst, strangest first:
+  row 730: bill 1.091, expected about 72.52 (lower than expected), score 121.8
+  row 253: bill 12.84, expected about 169.1 (lower than expected), score 74.9
+  row 471: bill 122.9, expected about 10.78 (higher than expected), score 70.2
+  row 659: bill 4.396, expected about 46.22 (lower than expected), score 68.4
+  row 80: bill 2.843, expected about 29.02 (lower than expected), score 67.5
+RESULT {"strange": [730, 253, 471, 659, 80]}

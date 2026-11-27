@@ -1,0 +1,15 @@
+Recommended 12 methods to deep-review (row numbers, worst first),
+ranked by size/complexity/foreign-data-access/low-locality indicators:
+  row 118: score 9.09
+  row 220: score 8.93
+  row 157: score 8.87
+  row 277: score 8.77
+  row 12: score 8.75
+  row 0: score 8.74
+  row 275: score 8.71
+  row 159: score 8.65
+  row 72: score 8.53
+  row 235: score 8.50
+  row 53: score 8.45
+  row 87: score 8.28
+RESULT {"labelled": [], "picks": [118, 220, 157, 277, 12, 0, 275, 159, 72, 235, 53, 87]}

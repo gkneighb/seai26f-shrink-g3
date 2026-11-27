@@ -1,0 +1,9 @@
+Rows with a bill: 800; median bill 46.5111, min 1.04517, max 170.771
+Unusually cheap threshold (Q1 - 1.5*IQR): -28.706; rows below it: 0
+Cheapest 5 configs (lowest bill first):
+  row 571: bill 1.04517 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=0
+  row 200: bill 1.05467 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 505: bill 1.05694 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 378: bill 1.05973 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=1
+  row 376: bill 1.06295 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=1, log_beta_2=1, log_epsilon=0, log_decay=0
+RESULT {"best": [571, 200, 505, 378, 376]}

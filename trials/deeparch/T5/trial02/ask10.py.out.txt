@@ -1,0 +1,5 @@
+bill (lower is better), 20 repeats
+picker median 1.266, random-12 median 4.396, true best 1.055
+chosen row 734 with bill 2.655
+ranks: {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 734}

@@ -1,0 +1,7 @@
+Methods farthest (over the x columns) from the typical method:
+row 258 distance 0.328
+row 196 distance 0.299
+row 335 distance 0.294
+row 271 distance 0.292
+row 10 distance 0.284
+RESULT {"strange": [258, 196, 335, 271, 10]}

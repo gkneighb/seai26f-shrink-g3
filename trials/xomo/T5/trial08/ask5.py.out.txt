@@ -1,0 +1,9 @@
+Worst third of plans (by distance to heaven on effort, months, defects, risks)
+are most distinguished by:
+  KLOC in 109.655..124.927     55% of matching rows are bad
+  PMAT in 1.006..1.89          51% of matching rows are bad
+  LTEx in 2.0..2.574           48% of matching rows are bad
+  SCED in 1.0..2.001           43% of matching rows are bad
+  TIME in 5.021..5.995         46% of matching rows are bad
+  DATA in 4.074..4.989         45% of matching rows are bad
+RESULT {"factors": [{"column": "KLOC", "lo": 109.655, "hi": 124.927}, {"column": "PMAT", "lo": 1.006, "hi": 1.89}, {"column": "LTEx", "lo": 2.0, "hi": 2.574}, {"column": "SCED", "lo": 1.0, "hi": 2.001}, {"column": "TIME", "lo": 5.021, "hi": 5.995}, {"column": "DATA", "lo": 4.074, "hi": 4.989}]}

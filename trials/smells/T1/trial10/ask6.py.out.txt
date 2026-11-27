@@ -1,0 +1,10 @@
+Row 327: Is_LM+=1, Is_FE+=1
+Row 170: Is_LM+=0, Is_FE+=0
+Row a is the more smelly method (higher goal score), so it is the one to flag.
+Main differences the author can act on:
+  Num_static_not_final_attributes: row 327 = 31, row 170 = 0
+  Number_private_visibility_attributes: row 327 = 94, row 170 = 0
+  Number_constructor_NotDefaultConstructor_methods: row 327 = 8, row 170 = 1
+  Num_static_attributes: row 327 = 54, row 170 = 0
+  CLNAMM_method: row 327 = 12, row 170 = 0
+RESULT {"better": "a", "reasons": [{"column": "Num_static_not_final_attributes", "a": "31", "b": "0"}, {"column": "Number_private_visibility_attributes", "a": "94", "b": "0"}, {"column": "Number_constructor_NotDefaultConstructor_methods", "a": "8", "b": "1"}, {"column": "Num_static_attributes", "a": "54", "b": "0"}, {"column": "CLNAMM_method", "a": "12", "b": "0"}]}

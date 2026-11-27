@@ -1,0 +1,5 @@
+Rows: 356; score = Is_LM+ plus Is_FE+ (max 2)
+Picker (looked at 12 rows chosen by size/complexity/coupling heuristics): row 73, score 2, rank 0
+12 random methods: best score 1, rank 1; mean score 0.58
+Best in codebase: score 2, rank 0
+RESULT {"ranks": {"picker": 0, "random": 1, "best": 0}, "pick": 73}

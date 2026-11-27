@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, by known smell labels then size/complexity/envy metrics):
+row 125: LM+=1 FE+=1 LOC=345 CYCLO=101 ATFD=35 score=20.813
+row 218: LM+=1 FE+=1 LOC=374 CYCLO=87 ATFD=24 score=20.807
+row 64: LM+=1 FE+=1 LOC=363 CYCLO=47 ATFD=32 score=20.802
+row 15: LM+=1 FE+=1 LOC=413 CYCLO=89 ATFD=19 score=20.800
+row 160: LM+=1 FE+=1 LOC=204 CYCLO=25 ATFD=27 score=20.788
+RESULT {"best": [125, 218, 64, 15, 160]}

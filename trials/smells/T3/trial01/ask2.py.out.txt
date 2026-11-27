@@ -1,0 +1,91 @@
+Trained on 356 labelled methods; guessed 89 new methods.
+Row 1: P(long method)=0.75 P(feature envy)=0.39 -> long method
+Row 4: P(long method)=0.96 P(feature envy)=0.81 -> both
+Row 5: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 14: P(long method)=0.98 P(feature envy)=0.48 -> long method
+Row 16: P(long method)=0.99 P(feature envy)=0.98 -> both
+Row 20: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 27: P(long method)=0.68 P(feature envy)=0.05 -> long method
+Row 30: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 35: P(long method)=0.01 P(feature envy)=0.00 -> neither
+Row 36: P(long method)=0.01 P(feature envy)=0.06 -> neither
+Row 38: P(long method)=0.07 P(feature envy)=0.09 -> neither
+Row 54: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 63: P(long method)=0.40 P(feature envy)=0.21 -> neither
+Row 64: P(long method)=0.99 P(feature envy)=0.43 -> long method
+Row 66: P(long method)=0.09 P(feature envy)=0.25 -> neither
+Row 83: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 84: P(long method)=0.00 P(feature envy)=0.04 -> neither
+Row 88: P(long method)=0.62 P(feature envy)=0.07 -> long method
+Row 95: P(long method)=0.97 P(feature envy)=0.62 -> both
+Row 104: P(long method)=0.01 P(feature envy)=0.07 -> neither
+Row 106: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 108: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 113: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 124: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 128: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 134: P(long method)=0.98 P(feature envy)=0.99 -> both
+Row 137: P(long method)=0.99 P(feature envy)=0.41 -> long method
+Row 139: P(long method)=0.14 P(feature envy)=0.98 -> feature envy
+Row 148: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 151: P(long method)=0.99 P(feature envy)=0.93 -> both
+Row 152: P(long method)=0.08 P(feature envy)=0.74 -> feature envy
+Row 157: P(long method)=0.11 P(feature envy)=0.89 -> feature envy
+Row 167: P(long method)=0.98 P(feature envy)=0.87 -> both
+Row 170: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 178: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 179: P(long method)=0.00 P(feature envy)=0.02 -> neither
+Row 182: P(long method)=0.97 P(feature envy)=0.51 -> both
+Row 189: P(long method)=0.99 P(feature envy)=0.16 -> long method
+Row 193: P(long method)=0.01 P(feature envy)=0.84 -> feature envy
+Row 195: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 199: P(long method)=0.99 P(feature envy)=0.97 -> both
+Row 211: P(long method)=0.00 P(feature envy)=0.03 -> neither
+Row 212: P(long method)=0.96 P(feature envy)=0.17 -> long method
+Row 216: P(long method)=0.01 P(feature envy)=0.04 -> neither
+Row 223: P(long method)=0.00 P(feature envy)=0.02 -> neither
+Row 226: P(long method)=0.87 P(feature envy)=0.06 -> long method
+Row 233: P(long method)=0.00 P(feature envy)=0.02 -> neither
+Row 235: P(long method)=0.92 P(feature envy)=0.81 -> both
+Row 241: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 245: P(long method)=0.95 P(feature envy)=0.13 -> long method
+Row 246: P(long method)=0.99 P(feature envy)=0.96 -> both
+Row 250: P(long method)=0.94 P(feature envy)=0.21 -> long method
+Row 255: P(long method)=0.84 P(feature envy)=0.18 -> long method
+Row 267: P(long method)=0.01 P(feature envy)=0.00 -> neither
+Row 269: P(long method)=0.98 P(feature envy)=0.97 -> both
+Row 273: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 276: P(long method)=0.93 P(feature envy)=0.86 -> both
+Row 286: P(long method)=1.00 P(feature envy)=0.96 -> both
+Row 288: P(long method)=0.99 P(feature envy)=0.94 -> both
+Row 289: P(long method)=0.01 P(feature envy)=0.01 -> neither
+Row 293: P(long method)=0.99 P(feature envy)=0.97 -> both
+Row 299: P(long method)=0.00 P(feature envy)=0.03 -> neither
+Row 300: P(long method)=0.30 P(feature envy)=0.87 -> feature envy
+Row 314: P(long method)=0.00 P(feature envy)=0.02 -> neither
+Row 316: P(long method)=0.03 P(feature envy)=0.01 -> neither
+Row 317: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 323: P(long method)=0.79 P(feature envy)=0.96 -> both
+Row 328: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 329: P(long method)=0.00 P(feature envy)=0.03 -> neither
+Row 332: P(long method)=0.86 P(feature envy)=0.87 -> both
+Row 345: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 353: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 358: P(long method)=0.99 P(feature envy)=0.96 -> both
+Row 359: P(long method)=0.10 P(feature envy)=0.09 -> neither
+Row 369: P(long method)=0.00 P(feature envy)=0.47 -> neither
+Row 374: P(long method)=0.88 P(feature envy)=0.06 -> long method
+Row 382: P(long method)=0.37 P(feature envy)=0.05 -> neither
+Row 387: P(long method)=0.01 P(feature envy)=0.00 -> neither
+Row 388: P(long method)=0.99 P(feature envy)=0.95 -> both
+Row 408: P(long method)=0.88 P(feature envy)=0.97 -> both
+Row 410: P(long method)=0.00 P(feature envy)=0.13 -> neither
+Row 430: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 434: P(long method)=0.95 P(feature envy)=0.89 -> both
+Row 435: P(long method)=0.00 P(feature envy)=0.01 -> neither
+Row 438: P(long method)=0.92 P(feature envy)=0.05 -> long method
+Row 439: P(long method)=0.96 P(feature envy)=0.09 -> long method
+Row 441: P(long method)=0.15 P(feature envy)=0.84 -> feature envy
+Row 443: P(long method)=0.00 P(feature envy)=0.00 -> neither
+Row 444: P(long method)=0.00 P(feature envy)=0.01 -> neither
+RESULT {"guesses": {"1": {"Is_LM+": 0.7533367123783821, "Is_FE+": 0.3862589709285068}, "4": {"Is_LM+": 0.9635597600751626, "Is_FE+": 0.8114090066581373}, "5": {"Is_LM+": 0.0, "Is_FE+": 0.012469682617095907}, "14": {"Is_LM+": 0.9803884667289549, "Is_FE+": 0.48353654475502034}, "16": {"Is_LM+": 0.9930021213110168, "Is_FE+": 0.9821095732882335}, "20": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "27": {"Is_LM+": 0.677460011570249, "Is_FE+": 0.04722050319118025}, "30": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "35": {"Is_LM+": 0.007507676563255312, "Is_FE+": 0.0}, "36": {"Is_LM+": 0.01068861533377396, "Is_FE+": 0.06278934054480746}, "38": {"Is_LM+": 0.06522838084975696, "Is_FE+": 0.08531243134011807}, "54": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "63": {"Is_LM+": 0.395795423945675, "Is_FE+": 0.2121402972204697}, "64": {"Is_LM+": 0.9934595149540053, "Is_FE+": 0.43322508142764254}, "66": {"Is_LM+": 0.09218848615894437, "Is_FE+": 0.25425121883209406}, "83": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "84": {"Is_LM+": 0.0, "Is_FE+": 0.03617771218003905}, "88": {"Is_LM+": 0.6210496950299226, "Is_FE+": 0.06846499665927605}, "95": {"Is_LM+": 0.9746131820248644, "Is_FE+": 0.6179860598938769}, "104": {"Is_LM+": 0.01153998466730411, "Is_FE+": 0.07242741441532047}, "106": {"Is_LM+": 0.0, "Is_FE+": 0.007469682617095907}, "108": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "113": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "124": {"Is_LM+": 0.0, "Is_FE+": 0.0025906183368869934}, "128": {"Is_LM+": 0.0, "Is_FE+": 0.014902702066668154}, "134": {"Is_LM+": 0.9823126248198559, "Is_FE+": 0.9918286162794423}, "137": {"Is_LM+": 0.9877839302380741, "Is_FE+": 0.4140154113005249}, "139": {"Is_LM+": 0.13540248539632313, "Is_FE+": 0.9829524849751086}, "148": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "151": {"Is_LM+": 0.9850015434367413, "Is_FE+": 0.934497923111122}, "152": {"Is_LM+": 0.08477511700506499, "Is_FE+": 0.7393325255000229}, "157": {"Is_LM+": 0.1068221553132337, "Is_FE+": 0.8949379710641719}, "167": {"Is_LM+": 0.9819076906353382, "Is_FE+": 0.8692257413285448}, "170": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "178": {"Is_LM+": 0.0, "Is_FE+": 0.006748201438848921}, "179": {"Is_LM+": 0.0, "Is_FE+": 0.020181236673773986}, "182": {"Is_LM+": 0.9659593075856812, "Is_FE+": 0.5074977072223059}, "189": {"Is_LM+": 0.9932276665853064, "Is_FE+": 0.1551086796201547}, "193": {"Is_LM+": 0.01300212131101683, "Is_FE+": 0.844529496649917}, "195": {"Is_LM+": 0.0, "Is_FE+": 0.00809116855118098}, "199": {"Is_LM+": 0.9896582733757991, "Is_FE+": 0.9674631078236942}, "211": {"Is_LM+": 0.0, "Is_FE+": 0.02577483692728536}, "212": {"Is_LM+": 0.956530375566649, "Is_FE+": 0.16962972099543105}, "216": {"Is_LM+": 0.01038558883307129, "Is_FE+": 0.04147690844229007}, "223": {"Is_LM+": 0.0, "Is_FE+": 0.016948945289906966}, "226": {"Is_LM+": 0.8683624440759178, "Is_FE+": 0.06379007768020604}, "233": {"Is_LM+": 0.0, "Is_FE+": 0.02197379105989442}, "235": {"Is_LM+": 0.9242843057536438, "Is_FE+": 0.8107838111517863}, "241": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "245": {"Is_LM+": 0.9481432724870509, "Is_FE+": 0.12871207157195083}, "246": {"Is_LM+": 0.9926939997228407, "Is_FE+": 0.9616979333167042}, "250": {"Is_LM+": 0.9432517804170637, "Is_FE+": 0.21348009432714307}, "255": {"Is_LM+": 0.8392143531918519, "Is_FE+": 0.17973837279601795}, "267": {"Is_LM+": 0.005, "Is_FE+": 0.0025906183368869934}, "269": {"Is_LM+": 0.9802873476293946, "Is_FE+": 0.9740202099307101}, "273": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "276": {"Is_LM+": 0.9322243696318158, "Is_FE+": 0.8629451610705507}, "286": {"Is_LM+": 0.9974582782551222, "Is_FE+": 0.9588339595743521}, "288": {"Is_LM+": 0.9882303370786516, "Is_FE+": 0.9404987655992686}, "289": {"Is_LM+": 0.007385892116182573, "Is_FE+": 0.007751741124050522}, "293": {"Is_LM+": 0.9886907366447908, "Is_FE+": 0.9711433614647372}, "299": {"Is_LM+": 0.0, "Is_FE+": 0.027911462163084152}, "300": {"Is_LM+": 0.30196522599142017, "Is_FE+": 0.8716664357853102}, "314": {"Is_LM+": 0.0, "Is_FE+": 0.02282938238183081}, "316": {"Is_LM+": 0.027076903352137627, "Is_FE+": 0.0100603009539829}, "317": {"Is_LM+": 0.003924914675767918, "Is_FE+": 0.011286436543797478}, "323": {"Is_LM+": 0.7886583848058897, "Is_FE+": 0.956628796004735}, "328": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "329": {"Is_LM+": 0.0, "Is_FE+": 0.02577483692728536}, "332": {"Is_LM+": 0.8638285351657674, "Is_FE+": 0.8669736963047443}, "345": {"Is_LM+": 0.002385892116182573, "Is_FE+": 0.007268865539753369}, "353": {"Is_LM+": 0.0, "Is_FE+": 0.006647379605668295}, "358": {"Is_LM+": 0.9949732271741161, "Is_FE+": 0.9629200717724786}, "359": {"Is_LM+": 0.10263869174613272, "Is_FE+": 0.09117149508916615}, "369": {"Is_LM+": 0.003924914675767918, "Is_FE+": 0.4660774813148511}, "374": {"Is_LM+": 0.8760281957983561, "Is_FE+": 0.05564949069328266}, "382": {"Is_LM+": 0.3703664482223161, "Is_FE+": 0.05315995420994001}, "387": {"Is_LM+": 0.007507676563255312, "Is_FE+": 0.0}, "388": {"Is_LM+": 0.9898160874530249, "Is_FE+": 0.9529187859526422}, "408": {"Is_LM+": 0.8818587015537322, "Is_FE+": 0.9723291664937364}, "410": {"Is_LM+": 0.0, "Is_FE+": 0.1295610366105457}, "430": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "434": {"Is_LM+": 0.9513237016658419, "Is_FE+": 0.8936622288499347}, "435": {"Is_LM+": 0.0, "Is_FE+": 0.008948994230656144}, "438": {"Is_LM+": 0.9240482685155265, "Is_FE+": 0.053568696641068614}, "439": {"Is_LM+": 0.9634579697655706, "Is_FE+": 0.09169831778972919}, "441": {"Is_LM+": 0.15137952772937868, "Is_FE+": 0.8429146137660473}, "443": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "444": {"Is_LM+": 0.0, "Is_FE+": 0.007741899970642397}}}

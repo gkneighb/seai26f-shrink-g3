@@ -1,0 +1,11 @@
+Row 327 is the smellier method (row a=327: score 20.698, row b=170: score 0.440).
+What the author can act on (columns where the two methods differ):
+  Is_LM+: row 327 = 1, row 170 = 0
+  Is_FE+: row 327 = 1, row 170 = 0
+  ATFD_method: row 327 = 11, row 170 = 0
+  CFNAMM_method: row 327 = 6, row 170 = 0
+  LOC_method: row 327 = 429, row 170 = 18
+  CINT_method: row 327 = 6, row 170 = 0
+  CYCLO_method: row 327 = 97, row 170 = 3
+Reduce size, complexity, nesting, local variables and foreign-data access to lower the smell score.
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": "1", "b": "0"}, {"column": "Is_FE+", "a": "1", "b": "0"}, {"column": "ATFD_method", "a": "11", "b": "0"}, {"column": "CFNAMM_method", "a": "6", "b": "0"}, {"column": "LOC_method", "a": "429", "b": "18"}, {"column": "CINT_method", "a": "6", "b": "0"}, {"column": "CYCLO_method", "a": "97", "b": "3"}]}

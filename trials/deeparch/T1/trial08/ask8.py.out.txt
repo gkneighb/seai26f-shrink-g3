@@ -1,0 +1,7 @@
+Median Aws-theano-: 46.7176; row 416 cost: 170.7705431
+Smallest recommended change (estimated cost ~64.8051, below median 46.7176):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+  conv_3_num_filters: 1 -> 0
+Note: no change confidently reaches the target; this is the best estimate found.
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0, "conv_3_num_filters": 0}}

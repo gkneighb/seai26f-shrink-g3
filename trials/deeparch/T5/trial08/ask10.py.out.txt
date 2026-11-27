@@ -1,0 +1,6 @@
+rows: 800, labels used by picker: 12
+best bill (cheapest ever seen): 1.054672718 at row 197
+picker chose row 794 with bill 1.237433434
+median over 20 trials: picker 1.265648365, random-12 3.106265306
+ranks (0 best): {'best': 0, 'picker': 1, 'random': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 794}

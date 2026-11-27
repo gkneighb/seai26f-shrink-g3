@@ -1,0 +1,9 @@
+Rows used: 356
+Question: methods with LOC_method > 50 vs. all others (smell rates):
+  Is_LM+: >50 rate=0.907 (n=151), <=50 rate=0.000 (n=205), diff=+0.907, Fisher p=4.26e-83 -> differs
+  Is_FE+: >50 rate=0.603 (n=151), <=50 rate=0.127 (n=205), diff=+0.476, Fisher p=2.303e-21 -> differs
+Check: coin heads vs tails:
+  Is_LM+: heads rate=0.406 (n=165), tails rate=0.366 (n=191), diff=+0.040, Fisher p=0.4472 -> no real difference
+  Is_FE+: heads rate=0.315 (n=165), tails rate=0.340 (n=191), diff=-0.025, Fisher p=0.6516 -> no real difference
+Answer: yes, long methods (>50 LOC) have a clearly different smell rate than short ones.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

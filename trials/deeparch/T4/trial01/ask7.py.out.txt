@@ -1,0 +1,14 @@
+Looked at the bill of 12 rows to learn; recommending 12 runs (cheapest expected first):
+  row 767: actual bill 12.64
+  row 222: actual bill 12.98
+  row 426: actual bill 13.05
+  row 355: actual bill 13.11
+  row 356: actual bill 14.13
+  row 630: actual bill 14.66
+  row 311: actual bill 16.54
+  row 525: actual bill 16.82
+  row 419: predicted bill 16.89
+  row 752: predicted bill 17.72
+  row 5: predicted bill 17.93
+  row 233: predicted bill 19.64
+RESULT {"labelled": [767, 357, 793, 644, 311, 705, 426, 355, 630, 356, 525, 222], "picks": [767, 222, 426, 355, 356, 630, 311, 525, 419, 752, 5, 233]}

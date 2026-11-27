@@ -1,0 +1,8 @@
+Score = distance to ideal over normalised EFFORT, MONTHS, DEFECTS, RISKS (lower is better).
+Picker (saw goals of 12 rows): chose row 46, score=0.1235
+Random 12 (137, 582, 782, 64, 261, 120, 507, 779, 460, 483, 667, 388): best is row 120, score=0.2376
+  (average best-of-12 over 200 random draws: 0.1915)
+Best in whole set: row 110, score=0.0807
+Scores within 0.01 are treated as indistinguishable and share a rank.
+Ranks (0 is best): picker=1, random=2, best=0
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 46}

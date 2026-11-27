@@ -1,0 +1,223 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+import math
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [[c.strip() for c in r] for r in rows[1:] if r]
+    return header, data
+
+
+def goal_indices(header):
+    return [i for i, h in enumerate(header) if h and h[-1] in "+-" and h[0].isupper()]
+
+
+def to_num(s):
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def score_rows(header, data, candidates):
+    gi = goal_indices(header)
+    vals = {}
+    for r in candidates:
+        row = data[r]
+        v = [to_num(row[i]) if i < len(row) else None for i in gi]
+        if all(x is not None for x in v):
+            vals[r] = v
+    if not vals:
+        return gi, {}, {}
+    # normalise over all rows with complete goals
+    allv = {}
+    for r, row in enumerate(data):
+        v = [to_num(row[i]) if i < len(row) else None for i in gi]
+        if all(x is not None for x in v):
+            allv[r] = v
+    lo = [min(v[k] for v in allv.values()) for k in range(len(gi))]
+    hi = [max(v[k] for v in allv.values()) for k in range(len(gi))]
+    scores = {}
+    for r, v in vals.items():
+        d = 0.0
+        for k, g in enumerate(gi):
+            span = hi[k] - lo[k]
+            n = (v[k] - lo[k]) / span if span else 0.0
+            if header[g].endswith("+"):
+                n = 1 - n
+            d += n * n
+        scores[r] = math.sqrt(d / len(gi))
+    return gi, vals, scores
+
+
+def dominated_flags(header, gi, vals):
+    sign = [1 if header[g].endswith("-") else -1 for g in gi]
+    flags = {}
+    for r, v in vals.items():
+        dom = False
+        for r2, w in vals.items():
+            if r2 == r:
+                continue
+            a = [s * x for s, x in zip(sign, w)]
+            b = [s * x for s, x in zip(sign, v)]
+            if all(x <= y for x, y in zip(a, b)) and any(x < y for x, y in zip(a, b)):
+                dom = True
+                break
+        flags[r] = dom
+    return flags
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    candidates = list(range(len(data)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                try:
+                    k = int(p)
+                except ValueError:
+                    continue
+                if 0 <= k < len(data):
+                    sel.append(k)
+        if sel:
+            candidates = sel
+    gi, vals, scores = score_rows(header, data, candidates)
+    flags = dominated_flags(header, gi, vals)
+    order = sorted(scores, key=lambda r: (scores[r], r))
+    top = order[:5]
+    print("Best plans: closest to ideal (all goals minimised, normalised 0..1)")
+    print("row score nondominated " + " ".join(header[g] for g in gi))
+    for r in top:
+        print(r, round(scores[r], 4), "yes" if not flags[r] else "no",
+              " ".join(str(x) for x in vals[r]))
+    print("RESULT " + json.dumps({"best": top}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+from ask1 import load, goal_indices, to_num
+
+
+def input_columns(header):
+    gi = set(goal_indices(header))
+    return [i for i, h in enumerate(header)
+            if i not in gi and h and h[-1] != "X"]
+
+
+def column_kinds(header, data, cols):
+    kinds = {}
+    for i in cols:
+        if header[i][0].isupper():
+            nums = [to_num(r[i]) for r in data if i < len(r)]
+            nums = [x for x in nums if x is not None]
+            if nums:
+                kinds[i] = ("num", min(nums), max(nums))
+            else:
+                kinds[i] = ("sym", None, None)
+        else:
+            kinds[i] = ("sym", None, None)
+    return kinds
+
+
+def distance(a, b, kinds):
+    d = 0.0
+    n = 0
+    for i, (kind, lo, hi) in kinds.items():
+        x = a[i] if i < len(a) else "?"
+        y = b[i] if i < len(b) else "?"
+        n += 1
+        if x in ("?", "") or y in ("?", ""):
+            d += 1.0
+            continue
+        if kind == "num":
+            fx, fy = to_num(x), to_num(y)
+            if fx is None or fy is None:
+                d += 1.0
+                continue
+            span = hi - lo
+            diff = abs(fx - fy) / span if span else 0.0
+            d += diff * diff
+        else:
+            d += 0.0 if x == y else 1.0
+    return (d / n) ** 0.5 if n else 0.0
+
+
+def predict(header, data, target, train, kinds, gi, k=5):
+    ranked = sorted((distance(data[target], data[r], kinds), r) for r in train if r != target)
+    near = ranked[:k]
+    out = {}
+    if not near:
+        return {header[g]: 0.0 for g in gi}
+    ws = [1.0 / (d + 1e-6) for d, _ in near]
+    tot = sum(ws)
+    for j, g in enumerate(gi):
+        out[header[g]] = round(sum(w * to_num(data[r][g]) for w, (_, r) in zip(ws, near)) / tot, 4)
+    return out
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    header, data = load(sys.argv[1])
+    gi = goal_indices(header)
+    cols = input_columns(header)
+    kinds = column_kinds(header, data, cols)
+
+    def goals(r):
+        return [to_num(data[r][g]) if g < len(data[r]) else None for g in gi]
+
+    train = [r for r in range(len(data)) if all(x is not None for x in goals(r))]
+    targets = [r for r in range(len(data)) if all(x is None for x in goals(r))]
+    for a in sys.argv[2:]:
+        for p in a.replace(",", " ").split():
+            try:
+                v = int(p)
+            except ValueError:
+                continue
+            if 0 <= v < len(data) and v not in targets:
+                targets.append(v)
+    targets.sort()
+
+    guesses = {}
+    print("Guessed goals (weighted 5-nearest-neighbour on similar costed plans)")
+    for t in targets:
+        g = predict(header, data, t, train, kinds, gi)
+        guesses[str(t)] = g
+        print("row", t, " ".join("%s=%s" % (k, v) for k, v in g.items()))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

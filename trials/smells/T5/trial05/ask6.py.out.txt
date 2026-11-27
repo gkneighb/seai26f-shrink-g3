@@ -1,0 +1,10 @@
+Row a (256): d2h=0.088  Is_LM+=1 Is_FE+=1
+Row b (257): d2h=0.774  Is_LM+=0 Is_FE+=0
+Row a is the better one (lower distance to heaven = more smelly).
+Columns that differ most between the two methods:
+  MAXNESTING_method: a=6 b=1 (gap 0.66)
+  IsStatic_method: a=1 b=0 (gap 0.65)
+  Number_package_visibility_attributes: a=28 b=0 (gap 0.62)
+  Num_not_final_not_static_attributes: a=30 b=3 (gap 0.58)
+  Number_public_visibility_methods: a=57 b=8 (gap 0.55)
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": 6, "b": 1}, {"column": "IsStatic_method", "a": 1, "b": 0}, {"column": "Number_package_visibility_attributes", "a": 28, "b": 0}, {"column": "Num_not_final_not_static_attributes", "a": 30, "b": 3}, {"column": "Number_public_visibility_methods", "a": 57, "b": 8}]}

@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (actual vs. estimate from similar other runs):
+row 212: actual bill = 14.7482, expected ~ 152.1225, gap = 137.3742
+row 361: actual bill = 1.0910, expected ~ 133.0425, gap = 131.9515
+row 53: actual bill = 124.2263, expected ~ 15.4926, gap = 108.7336
+row 732: actual bill = 32.5284, expected ~ 129.0945, gap = 96.5661
+row 729: actual bill = 169.2668, expected ~ 74.9419, gap = 94.3249
+RESULT {"strange": [212, 361, 53, 732, 729]}

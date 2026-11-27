@@ -1,0 +1,3 @@
+batch_size=1 vs others (training bill): n=421 vs 379, median bill 46.43 vs 47.51, cohen=0.116 cliffs=0.044 ks=2.224 -> DIFFERENT
+coin heads vs tails (check): n=419 vs 381, median bill 46.9 vs 46.75, cohen=0.039 cliffs=0.025 ks=0.790 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

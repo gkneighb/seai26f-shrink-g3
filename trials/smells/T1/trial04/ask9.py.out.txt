@@ -1,0 +1,8 @@
+Strangest methods (rows numbered from 0), by average robust deviation across code metrics (goal columns excluded):
+row 53  score 2.649  main drivers: NMCS_method (20.0), IsStatic_type (20.0), Number_final_methods (20.0), Number_abstract_methods (20.0)
+row 66  score 2.542  main drivers: Number_abstract_methods (20.0), Number_final_not_static_methods (20.0), Num_final_not_static_attributes (17.3), Number_constructor_NotDefaultConstructor_methods (6.8)
+row 92  score 2.450  main drivers: Number_final_static_methods (19.9), Number_constructor_DefaultConstructor_methods (9.6), Number_final_not_static_methods (9.2), Num_final_not_static_attributes (9.2)
+row 266  score 2.416  main drivers: Number_abstract_methods (20.0), MeMCL_method (11.8), MaMCL_method (10.7), NMCS_method (4.9)
+row 67  score 2.343  main drivers: Number_final_static_methods (12.6), Num_final_not_static_attributes (10.7), Number_protected_visibility_attributes (8.2), Number_package_visibility_methods (6.6)
+Extreme size/complexity profiles with unusual structure may suggest generated code; inspect these rows manually.
+RESULT {"strange": [53, 66, 92, 266, 67]}

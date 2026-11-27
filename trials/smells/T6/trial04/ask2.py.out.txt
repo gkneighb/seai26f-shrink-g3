@@ -1,0 +1,91 @@
+Guesses (probability-like score per smell; near 1 = likely smelly):
+row 2: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 3: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 5: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 15: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 16: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 28: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 29: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 34: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 36: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 41: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 45: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 47: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 48: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 55: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 63: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 66: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 69: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 75: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 76: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 80: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 86: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 89: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 90: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 101: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 106: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 117: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 119: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 126: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 138: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 143: {'Is_LM+': 0.0, 'Is_FE+': 1.0} -> feature envy
+row 145: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 149: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 150: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 157: {'Is_LM+': 0.0, 'Is_FE+': 1.0} -> feature envy
+row 158: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 181: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 184: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 186: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 188: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 193: {'Is_LM+': 0.0, 'Is_FE+': 0.5} -> feature envy
+row 196: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 197: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 201: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 232: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 236: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 243: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 245: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 248: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 262: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 271: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 280: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 293: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 294: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 297: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 304: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 305: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 306: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 311: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 324: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 332: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 338: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 339: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 340: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 343: {'Is_LM+': 1.0, 'Is_FE+': 0.2727} -> long method
+row 344: {'Is_LM+': 0.0, 'Is_FE+': 1.0} -> feature envy
+row 348: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 356: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 368: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 377: {'Is_LM+': 0.0, 'Is_FE+': 1.0} -> feature envy
+row 378: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 386: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 388: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 389: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 397: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 401: {'Is_LM+': 0.0, 'Is_FE+': 1.0} -> feature envy
+row 403: {'Is_LM+': 0.0, 'Is_FE+': 0.5} -> feature envy
+row 405: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 406: {'Is_LM+': 0.0, 'Is_FE+': 1.0} -> feature envy
+row 412: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 415: {'Is_LM+': 1.0, 'Is_FE+': 1.0} -> both
+row 417: {'Is_LM+': 0.0, 'Is_FE+': 0.5} -> feature envy
+row 419: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 420: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 424: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 428: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 431: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 432: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+row 436: {'Is_LM+': 1.0, 'Is_FE+': 0.0} -> long method
+row 443: {'Is_LM+': 0.0, 'Is_FE+': 0.0} -> neither likely
+RESULT {"guesses": {"2": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "3": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "5": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "15": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "16": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "28": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "29": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "34": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "36": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "41": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "45": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "47": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "48": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "55": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "63": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "66": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "69": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "75": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "76": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "80": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "86": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "89": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "90": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "101": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "106": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "117": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "119": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "126": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "138": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "143": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "145": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "149": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "150": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "157": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "158": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "181": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "184": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "186": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "188": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "193": {"Is_LM+": 0.0, "Is_FE+": 0.5}, "196": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "197": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "201": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "232": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "236": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "243": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "245": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "248": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "262": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "271": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "280": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "293": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "294": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "297": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "304": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "305": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "306": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "311": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "324": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "332": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "338": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "339": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "340": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "343": {"Is_LM+": 1.0, "Is_FE+": 0.2727}, "344": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "348": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "356": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "368": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "377": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "378": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "386": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "388": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "389": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "397": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "401": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "403": {"Is_LM+": 0.0, "Is_FE+": 0.5}, "405": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "406": {"Is_LM+": 0.0, "Is_FE+": 1.0}, "412": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "415": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "417": {"Is_LM+": 0.0, "Is_FE+": 0.5}, "419": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "420": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "424": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "428": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "431": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "432": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "436": {"Is_LM+": 1.0, "Is_FE+": 0.0}, "443": {"Is_LM+": 0.0, "Is_FE+": 0.0}}}

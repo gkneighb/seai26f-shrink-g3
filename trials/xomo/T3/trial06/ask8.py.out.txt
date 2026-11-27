@@ -1,0 +1,4 @@
+Row 153: predicted RISKS- 5.90; riskiest-quarter threshold 4.56
+Change PMAT: 1.032 -> 2.024
+Predicted RISKS- after change: 4.56 (below threshold)
+RESULT {"changes": {"PMAT": 2.024}}

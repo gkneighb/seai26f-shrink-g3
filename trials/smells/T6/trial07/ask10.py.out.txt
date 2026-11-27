@@ -1,0 +1,6 @@
+Distance to heaven (lower = smellier); tie threshold 0.098
+picker (12 reviewed): row 0 d2h 0.090
+random 12 best: row 93 d2h 0.090
+true best: row 0 d2h 0.090
+ranks (0 best): {'picker': 0, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

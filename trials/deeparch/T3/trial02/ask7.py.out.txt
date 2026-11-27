@@ -1,0 +1,16 @@
+Looked at 12 training setups (rows): [90, 98, 186, 202, 237, 241, 311, 405, 455, 520, 550, 565]
+Recommended runs, cheapest first:
+  row 405: Aws-theano- = 13.54362798
+  row 241: Aws-theano- = 14.55099368
+  row 311: Aws-theano- = 14.70836139
+  row 202: Aws-theano- = 15.09303904
+  row 237: Aws-theano- = 15.75359845
+  row 90: Aws-theano- = 31.0839932
+  row 565: Aws-theano- = 34.28343701
+  row 455: Aws-theano- = 45.55203724
+  row 186: Aws-theano- = 45.99422145
+  row 520: Aws-theano- = 46.68527508
+  row 550: Aws-theano- = 77.95910525
+  row 98: Aws-theano- = 104.7794642
+Cheapest found: row 405
+RESULT {"labelled": [90, 98, 186, 202, 237, 241, 311, 405, 455, 520, 550, 565], "picks": [405, 241, 311, 202, 237, 90, 565, 455, 186, 520, 550, 98]}

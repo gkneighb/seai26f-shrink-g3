@@ -1,0 +1,11 @@
+Rows considered: 800
+Bill: min=1.055 median=46.72 mean=55.71 max=170.8
+Q1=31.18 Q3=70.66 low outlier fence=-28.04
+Rows below the outlier fence: 0
+Cheapest configs (best first):
+  row 197: bill=1.055 (z=-1.38) batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 505: bill=1.057 (z=-1.38) batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=1
+  row 526: bill=1.059 (z=-1.38) batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=0, log_epsilon=1, log_decay=1
+  row 377: bill=1.06 (z=-1.38) batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=1
+  row 374: bill=1.063 (z=-1.38) batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=0, log_lr=0, log_beta_1=1, log_beta_2=1, log_epsilon=0, log_decay=0
+RESULT {"best": [197, 505, 526, 377, 374]}

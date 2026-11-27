@@ -1,0 +1,6 @@
+Row 429: actual bill 170.7705431, model estimate 154; typical (median) bill 46.75.
+Smallest change found (fewest knobs, then smallest relative move):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+Model-estimated bill after change: 33.85 (under typical 46.75).
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

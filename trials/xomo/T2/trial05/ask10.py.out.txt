@@ -1,0 +1,6 @@
+Picker looked at goals of 10 rows and chose row 145 (score 0.2030).
+Random 12 rows: typical (median over 500 draws) best score 0.2204; 5th-95th percentile 0.1350-0.2959.
+True best row 103: score 0.1058.
+Scores within 0.05 are treated as indistinguishable (lower is better).
+Ranks (0 best): {'best': 0, 'picker': 1, 'random': 1}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 1}, "pick": 145}

@@ -1,0 +1,10 @@
+Training bill: batch_size = 1 vs other batch sizes
+  batch_size=1: n=421, median 46.43, mean 57.73
+  other: n=379, median 47.51, mean 53.15
+  Mann-Whitney p-value 0.2821 -> SAME
+Check: coin = heads vs tails
+  heads: n=419, median 46.9, mean 56.29
+  tails: n=381, median 46.75, mean 54.75
+  Mann-Whitney p-value 0.5352 -> SAME
+Answer: no real difference in bill detected for batch size 1.
+RESULT {"named": "SAME", "coin": "SAME"}

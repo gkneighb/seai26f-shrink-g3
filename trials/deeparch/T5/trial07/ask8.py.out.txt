@@ -1,0 +1,5 @@
+row 415 cost 170.8, median 46.58
+predicted cost after change: 31.32 (median 46.58)
+change conv_1_num_filters: 1 -> 0
+change conv_2_num_filters: 1 -> 0
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

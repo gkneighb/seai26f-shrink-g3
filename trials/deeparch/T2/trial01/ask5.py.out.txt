@@ -1,0 +1,8 @@
+Rows with valid bill: 800, median 46.4119, max 170.771
+Settings associated with a higher training bill:
+conv_2_num_filters = 1: 379 runs, mean bill 80.61 vs 30.61 elsewhere (t=22.4)
+conv_1_num_filters = 1: 392 runs, mean bill 74.72 vs 34.67 elsewhere (t=16.6)
+conv_3_num_filters = 1: 380 runs, mean bill 66.82 vs 42.96 elsewhere (t=8.8)
+conv_2_filter_size = 1: 387 runs, mean bill 64.28 vs 44.94 elsewhere (t=7.1)
+conv_3_filter_size = 1: 379 runs, mean bill 64.28 vs 45.31 elsewhere (t=6.9)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}]}

@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (distance to nearest neighbours on robust-scaled metrics; goal columns not used):
+row 249: strangeness 19.16; most unusual: FDP_method=37, CM_method=50, Number_not_abstract_not_final_methods=1044
+row 123: strangeness 18.95; most unusual: Num_final_attributes=150, Num_static_attributes=162, Num_final_static_attributes=149
+row 300: strangeness 18.95; most unusual: FDP_method=37, ATLD_method=193, Num_not_final_not_static_attributes=230
+row 81: strangeness 18.88; most unusual: CYCLO_method=248, CFNAMM_method=70, LOC_method=1134
+row 324: strangeness 18.51; most unusual: FANOUT_method=73, CLNAMM_method=42, Number_private_visibility_attributes=261
+Rows with extreme, atypical metric combinations are candidates for generated or machine-written code; check them by hand.
+RESULT {"strange": [249, 123, 300, 81, 324]}

@@ -1,0 +1,7 @@
+Strangest plans: goals that a model of the other plans (cross-validated) cannot explain from the plan's inputs:
+row 285 strangeness 16.068 (largest misfit: RISKS-, 15.88 std devs)
+row 223 strangeness 11.784 (largest misfit: RISKS-, 11.46 std devs)
+row 133 strangeness 10.598 (largest misfit: RISKS-, 7.94 std devs)
+row 767 strangeness 9.274 (largest misfit: RISKS-, 7.94 std devs)
+row 106 strangeness 8.322 (largest misfit: RISKS-, 8.26 std devs)
+RESULT {"strange": [285, 223, 133, 767, 106]}

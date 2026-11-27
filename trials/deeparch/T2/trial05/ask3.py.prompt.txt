@@ -1,0 +1,186 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import sys
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def analyse(path, subset=None):
+    header, rows = load(path)
+    goal_idx = header.index("Aws-theano-")
+    entries = []
+    for i, r in enumerate(rows):
+        if len(r) <= goal_idx:
+            continue
+        v = to_num(r[goal_idx])
+        if v is None:
+            continue
+        entries.append((i, v))
+    if subset is not None:
+        keep = set(subset)
+        entries = [e for e in entries if e[0] in keep]
+    entries.sort(key=lambda e: e[1])
+    vals = sorted(v for _, v in entries)
+    n = len(vals)
+    if n:
+        median = vals[n // 2]
+        q1 = vals[n // 4]
+    else:
+        median = q1 = float("nan")
+    best = entries[:5]
+    print("Rows considered:", n)
+    print("Median bill: %.4f, lower quartile: %.4f" % (median, q1))
+    print("Cheapest configs (row, bill):")
+    for i, v in best:
+        cfg = dict(zip(header, rows[i]))
+        print(" row %d bill %.4f %s" % (
+            i, v, {k: cfg[k] for k in header[:-1]}))
+    return [i for i, _ in best]
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    subset = None
+    if len(sys.argv) > 2:
+        subset = []
+        for a in sys.argv[2:]:
+            for p in a.split(","):
+                p = p.strip()
+                if p:
+                    subset.append(int(p))
+    best = analyse(sys.argv[1], subset)
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+from ask1 import load, to_num
+
+GOAL = "Aws-theano-"
+
+
+def build_features(header, rows, goal_idx):
+    cols = [j for j in range(len(header)) if j != goal_idx]
+    info = {}
+    for j in cols:
+        vals = [r[j].strip() if j < len(r) else "?" for r in rows]
+        nums = [to_num(v) for v in vals]
+        present = [v for v in vals if v not in ("?", "")]
+        numeric = bool(present) and all(to_num(v) is not None for v in present)
+        if numeric:
+            xs = [x for x in nums if x is not None]
+            lo, hi = min(xs), max(xs)
+            info[j] = ("num", lo, (hi - lo) or 1.0)
+        else:
+            info[j] = ("cat", None, None)
+    return cols, info
+
+
+def feat(r, j, info):
+    if j >= len(r):
+        return None
+    s = r[j].strip()
+    if s in ("?", ""):
+        return None
+    kind, lo, rng = info[j]
+    if kind == "num":
+        x = to_num(s)
+        return None if x is None else (x - lo) / rng
+    return s
+
+
+def dist(a, b, cols, info):
+    d = 0.0
+    for j in cols:
+        x, y = a[j], b[j]
+        if x is None or y is None:
+            d += 0.25
+        elif info[j][0] == "num":
+            d += (x - y) ** 2
+        else:
+            d += 0.0 if x == y else 1.0
+    return d ** 0.5
+
+
+def predict(path, k=5):
+    header, rows = load(path)
+    goal_idx = header.index(GOAL)
+    cols, info = build_features(header, rows, goal_idx)
+    known, unknown = [], []
+    for i, r in enumerate(rows):
+        v = to_num(r[goal_idx]) if goal_idx < len(r) else None
+        f = {j: feat(r, j, info) for j in cols}
+        if v is None:
+            unknown.append((i, f))
+        else:
+            known.append((f, v))
+    guesses = {}
+    if known:
+        allv = sorted(v for _, v in known)
+        median = allv[len(allv) // 2]
+    else:
+        median = 0.0
+    for i, f in unknown:
+        if not known:
+            guesses[str(i)] = {GOAL: median}
+            continue
+        ds = sorted(((dist(f, kf, cols, info), v) for kf, v in known),
+                    key=lambda t: t[0])[:k]
+        w = [1.0 / (d + 1e-3) for d, _ in ds]
+        g = sum(wi * v for wi, (_, v) in zip(w, ds)) / sum(w)
+        guesses[str(i)] = {GOAL: g}
+    return guesses
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    guesses = predict(sys.argv[1])
+    print("Guessed bills for configs not yet run (nearest-neighbour estimate):")
+    for r, g in guesses.items():
+        print(" row %s: %.4f" % (r, g[GOAL]))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Everyone says batch size drives the bill. Does the data agree?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where batch_size is 1, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

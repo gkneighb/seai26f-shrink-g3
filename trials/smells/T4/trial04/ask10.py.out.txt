@@ -1,0 +1,5 @@
+Picker: reviewed 12 heuristic picks [118, 12, 220, 277, 87, 157, 0, 53, 275, 9, 235, 159]; chose row 118 (goal sum 2); 12 of 12 are smelly.
+Random: 12 random rows [293, 5, 177, 220, 107, 61, 93, 14, 230, 287, 324, 26]; best is row 14 (goal sum 2); 7 of 12 are smelly.
+Best in codebase: row 0 (goal sum 2).
+Ranks (0 = best, ties share a rank): {"picker": 0, "random": 0, "best": 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 118}

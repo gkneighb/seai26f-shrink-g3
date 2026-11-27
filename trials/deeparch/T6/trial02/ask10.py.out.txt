@@ -1,0 +1,6 @@
+Comparing three ways of choosing (Aws-theano-, lower is better)
+picker (looked at 12 bills): pick row 141, bill=2.698436737, best 2.698436737, median of twelve 31.12857199
+random 12: best bill 8.557540894, median 78.5692637
+cheapest ever seen: row 209, bill=1.054672718
+ranks (0 is best, ties share a rank): {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 141}

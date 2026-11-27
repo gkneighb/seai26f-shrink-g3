@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (mean distance to nearest neighbours, strangest first):
+row 54  oddness 2.1449
+row 196  oddness 1.8515
+row 289  oddness 1.8129
+row 198  oddness 1.7745
+row 40  oddness 1.7130
+These are outliers in the metric space; unusually large or oddly shaped methods are often generated code.
+RESULT {"strange": [54, 196, 289, 198, 40]}

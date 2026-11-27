@@ -1,0 +1,8 @@
+Rows whose goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-) differ most from those of the 5 most similar plans:
+Score = RMS of standardised gap between actual and neighbour-predicted goals.
+row 137: strangeness 2.780; EFFORT-=1483.22, MONTHS-=25.795, DEFECTS-=26716.808, RISKS-=5.898
+row 747: strangeness 2.346; EFFORT-=2482.014, MONTHS-=35.061, DEFECTS-=13242.116, RISKS-=1.072
+row 321: strangeness 1.967; EFFORT-=1048.355, MONTHS-=22.654, DEFECTS-=31117.492, RISKS-=5.362
+row 175: strangeness 1.801; EFFORT-=2251.998, MONTHS-=27.885, DEFECTS-=12312.619, RISKS-=5.898
+row 151: strangeness 1.781; EFFORT-=2174.68, MONTHS-=27.876, DEFECTS-=5689.032, RISKS-=3.485
+RESULT {"strange": [137, 747, 321, 175, 151]}

@@ -1,0 +1,7 @@
+Bill (Aws-theano-), lower is better
+batch_size == 1: n=420 mean=58.08 median=46.53
+batch_size != 1: n=380 mean=51.12 median=46.71
+Rank test p=0.04209, Welch p=0.01166 -> SAME
+No clear evidence that batch size 1 changes the bill; any gap looks like noise.
+Check coin heads (n=410) vs tails (n=390): rank p=0.9596, Welch p=0.6643 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

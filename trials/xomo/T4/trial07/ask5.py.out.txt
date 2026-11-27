@@ -1,0 +1,9 @@
+Bad plans = worst quarter by combined normalised distance of EFFORT-, MONTHS-, DEFECTS-, RISKS- (800 scored plans; base rate 0.25).
+Conditions most over-represented among bad plans:
+  PMAT in [1.006, 1.98933]: 54% of 267 matching plans are bad
+  SCED in [1, 1.841]: 43% of 334 matching plans are bad
+  LTEx in [2, 2.59133]: 36% of 267 matching plans are bad
+  TIME in [5.19575, 5.995]: 38% of 200 matching plans are bad
+  ETAT in [1.49933, 2.807]: 36% of 200 matching plans are bad
+  KLOC in [108.346, 124.927]: 34% of 267 matching plans are bad
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 1.9893333333333332}, {"column": "SCED", "lo": 1.0, "hi": 1.841}, {"column": "LTEx", "lo": 2.0, "hi": 2.5913333333333335}, {"column": "TIME", "lo": 5.19575, "hi": 5.995}, {"column": "ETAT", "lo": 1.4993333333333332, "hi": 2.807}, {"column": "KLOC", "lo": 108.34566666666666, "hi": 124.927}]}

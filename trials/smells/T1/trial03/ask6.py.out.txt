@@ -1,0 +1,11 @@
+Comparing row 9 (a) and row 306 (b).
+  Is_LM+: a=1  b=0
+  Is_FE+: a=1  b=0
+Row 9 (a) is the better match for the smell goals (goal totals: a=2, b=0).
+Metrics that differ most between the two methods (what the author can act on):
+  LAA_method: a=0.115385  b=1
+  FDP_method: a=7  b=0
+  NOP_method: a=13  b=1
+  NOAV_method: a=76  b=9
+  CINT_method: a=25  b=0
+RESULT {"better": "a", "reasons": [{"column": "LAA_method", "a": "0.115385", "b": "1"}, {"column": "FDP_method", "a": "7", "b": "0"}, {"column": "NOP_method", "a": "13", "b": "1"}, {"column": "NOAV_method", "a": "76", "b": "9"}, {"column": "CINT_method", "a": "25", "b": "0"}]}

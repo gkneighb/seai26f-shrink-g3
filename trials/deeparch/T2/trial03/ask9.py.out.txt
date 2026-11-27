@@ -1,0 +1,8 @@
+Checked 800 runs: each bill compared with what its nearest neighbours in settings would predict.
+Strangest runs (bill least consistent with settings):
+row 727: bill 169.267 vs expected 71.8817 (higher than expected, robust z 6.25)
+row 474: bill 100.615 vs expected 4.75263 (higher than expected, robust z 6.14)
+row 412: bill 8.40959 vs expected 77.0376 (lower than expected, robust z -5.55)
+row 324: bill 169.744 vs expected 83.5152 (higher than expected, robust z 5.45)
+row 346: bill 97.979 vs expected 14.8404 (higher than expected, robust z 5.24)
+RESULT {"strange": [727, 474, 412, 324, 346]}

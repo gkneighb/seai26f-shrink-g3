@@ -1,0 +1,15 @@
+Looked at the bills of 12 rows: [397, 88, 235, 719, 187, 542, 331, 625, 143, 637, 158, 128]
+Recommended twelve runs (best first):
+  row 625: measured bill 28.1812
+  row 158: measured bill 28.5087
+  row 449: predicted bill 28.8717
+  row 437: predicted bill 28.8717
+  row 311: predicted bill 28.8717
+  row 61: predicted bill 28.8940
+  row 100: predicted bill 28.8940
+  row 790: predicted bill 28.9112
+  row 578: predicted bill 28.9112
+  row 496: predicted bill 28.9112
+  row 84: predicted bill 28.9112
+  row 217: predicted bill 29.3275
+RESULT {"labelled": [397, 88, 235, 719, 187, 542, 331, 625, 143, 637, 158, 128], "picks": [625, 158, 449, 437, 311, 61, 100, 790, 578, 496, 84, 217]}

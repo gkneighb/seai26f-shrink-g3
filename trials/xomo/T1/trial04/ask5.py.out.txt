@@ -1,0 +1,9 @@
+Bad plans = worst 200 of 800 rows by average normalised effort, months, defects, risks.
+Settings most over-represented among bad plans (vs the rest):
+  PMAT in [1.006, 3.077]: in 92% of bad plans, 63% of others
+  SCED in [1.001, 2.025]: in 81% of bad plans, 41% of others
+  KLOC in [80.102, 124.927]: in 96% of bad plans, 88% of others
+  LTEx in [2.0, 3.578]: in 90% of bad plans, 76% of others
+  RUSE in [2.196, 4.0]: in 94% of bad plans, 88% of others
+  TIME in [3.283, 5.995]: in 94% of bad plans, 90% of others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 3.077}, {"column": "SCED", "lo": 1.001, "hi": 2.025}, {"column": "KLOC", "lo": 80.102, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 3.578}, {"column": "RUSE", "lo": 2.196, "hi": 4.0}, {"column": "TIME", "lo": 3.283, "hi": 5.995}]}

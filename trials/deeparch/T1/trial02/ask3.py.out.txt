@@ -1,0 +1,15 @@
+Question: does batch size drive the bill (Aws-theano-, lower is better)?
+batch_size = 1 vs other batch sizes:
+  batch 1: n=421 mean=57.7275 median=46.4257
+  others: n=379 mean=53.1520 median=47.5108
+  mean difference = 4.5755
+  Mann-Whitney p = 0.2821, permutation (means) p = 0.1096
+  verdict: SAME
+Check: coin heads vs tails:
+  heads: n=419 mean=56.2932 median=46.9030
+  tails: n=381 mean=54.7533 median=46.7499
+  mean difference = 1.5399
+  Mann-Whitney p = 0.5351, permutation (means) p = 0.5841
+  verdict: SAME
+Answer: no clear evidence that batch size 1 differs from the others in bill.
+RESULT {"named": "SAME", "coin": "SAME"}

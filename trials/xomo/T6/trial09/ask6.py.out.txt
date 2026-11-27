@@ -1,0 +1,13 @@
+Row a = 99 (distance to heaven 0.1042), row b = 522 (0.6162); lower is better.
+Plan A is the better plan (row 99).
+Goal comparison (lower is better):
+  EFFORT-: a=437.3 b=1307.203 -> the chosen plan is lower
+  MONTHS-: a=19.857 b=27.825 -> the chosen plan is lower
+  DEFECTS-: a=4912.834 b=7428.195 -> the chosen plan is lower
+Largest differences in project inputs:
+  KLOC: a=76.767 b=117.16 (normalised gap 0.82)
+  TEAM: a=2.9 b=2.17 (normalised gap 0.79)
+  DATA: a=2.555 b=4.563 (normalised gap 0.76)
+  LTEx: a=3.536 b=2.452 (normalised gap 0.67)
+  AEXP: a=2.213 b=2.735 (normalised gap 0.64)
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": 19.857, "b": 27.825}, {"column": "EFFORT-", "a": 437.3, "b": 1307.203}, {"column": "DEFECTS-", "a": 4912.834, "b": 7428.195}, {"column": "KLOC", "a": 76.767, "b": 117.16}, {"column": "TEAM", "a": 2.9, "b": 2.17}, {"column": "DATA", "a": 2.555, "b": 4.563}, {"column": "LTEx", "a": 3.536, "b": 2.452}, {"column": "AEXP", "a": 2.213, "b": 2.735}]}

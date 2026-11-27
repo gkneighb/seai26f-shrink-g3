@@ -1,0 +1,7 @@
+Rows whose bill fits their settings worst (row, misfit score):
+14 2.801
+503 2.71
+420 2.655
+181 2.587
+137 2.524
+RESULT {"strange": [14, 503, 420, 181, 137]}

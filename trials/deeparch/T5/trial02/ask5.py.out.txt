@@ -1,0 +1,48 @@
+rows: 800  cost mean: 55.560 sd: 39.431
+    n   d2hAws-theano-
+  800 55.56    55.56  
+  416 31.07    31.07  conv_2_num_filters == 0
+  218 17.67    17.67  |  conv_1_num_filters ~= 1
+  108 11.22    11.22  |  |  conv_3_num_filters ~= 1
+▲  48  6.96     6.96  |  |  |  conv_1_filter_size == 0
+   60 14.63    14.63  |  |  |  conv_1_filter_size ~= 0
+  110 23.99    23.99  |  |  conv_3_num_filters == 1
+   47 14.96    14.96  |  |  |  batch_size ~= 1
+   63 30.74    30.74  |  |  |  batch_size == 1
+  198 45.82    45.82  |  conv_1_num_filters == 1
+  106 39.13    39.13  |  |  conv_3_num_filters == 0
+   51 31.94    31.94  |  |  |  conv_2_filter_size ~= 1
+   55 45.81    45.81  |  |  |  conv_2_filter_size == 1
+   92 53.53    53.53  |  |  conv_3_num_filters ~= 0
+   53 49.08    49.08  |  |  |  conv_2_filter_size ~= 1
+   39 59.57    59.57  |  |  |  conv_2_filter_size == 1
+  384 82.09    82.09  conv_2_num_filters ~= 0
+  185 58.68    58.68  |  conv_1_num_filters ~= 1
+   97 40.28    40.28  |  |  conv_3_num_filters == 0
+   48 33.15    33.15  |  |  |  conv_3_filter_size == 0
+   49 47.27    47.27  |  |  |  conv_3_filter_size ~= 0
+   88 78.96    78.96  |  |  conv_3_num_filters ~= 0
+   41 52.91    52.91  |  |  |  conv_3_filter_size ~= 1
+   47 101.68   101.68  |  |  |  conv_3_filter_size == 1
+  199 103.86   103.86  |  conv_1_num_filters == 1
+   94 78.44    78.44  |  |  conv_2_filter_size == 0
+   48 63.41    63.41  |  |  |  conv_3_num_filters == 0
+   46 94.13    94.13  |  |  |  conv_3_num_filters ~= 0
+  105 126.62   126.62  |  |  conv_2_filter_size ~= 0
+   57 108.22   108.22  |  |  |  conv_3_num_filters == 0
+▼  48 148.47   148.47  |  |  |  conv_3_num_filters ~= 0
+most expensive leaf mean cost: 148.467
+knob effects (spread of mean cost across values):
+  conv_2_num_filters     spread 51.027  priciest value 1 (mean 82.094)
+  conv_1_num_filters     spread 38.421  priciest value 1 (mean 74.915)
+  conv_3_num_filters     spread 23.205  priciest value 1 (mean 67.626)
+  conv_3_filter_size     spread 19.365  priciest value 1 (mean 65.363)
+  conv_2_filter_size     spread 18.879  priciest value 1 (mean 65.094)
+  log_beta_2             spread 5.132  priciest value 0 (mean 58.209)
+  batch_size             spread 4.575  priciest value 1 (mean 57.727)
+  conv_1_filter_size     spread 4.292  priciest value 1 (mean 57.738)
+  log_beta_1             spread 3.826  priciest value 1 (mean 57.559)
+  log_lr                 spread 2.564  priciest value 1 (mean 56.832)
+  log_epsilon            spread 0.471  priciest value 0 (mean 55.790)
+  log_decay              spread 0.185  priciest value 0 (mean 55.654)
+RESULT {"factors": [{"column": "conv_1_num_filters", "value": 1}, {"column": "conv_2_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_2", "value": 0}]}

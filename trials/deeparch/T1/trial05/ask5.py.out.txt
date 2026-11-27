@@ -1,0 +1,3 @@
+800 runs; mean bill 56.02; expensive = bill >= 70.91 (200 runs)
+conv_2_num_filters = 1: 392 runs, 51% expensive (base 25%), mean bill 81.56
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}]}

@@ -1,0 +1,7 @@
+Smelliest methods (ranked by Is_LM+ and Is_FE+ flags, ties broken by size/complexity/coupling metrics):
+row 272: LM=1 FE=1 LOC=394 CYCLO=92 ATFD=52
+row 0: LM=1 FE=1 LOC=391 CYCLO=54 ATFD=42
+row 68: LM=1 FE=1 LOC=363 CYCLO=47 ATFD=32
+row 123: LM=1 FE=1 LOC=345 CYCLO=101 ATFD=35
+row 220: LM=1 FE=1 LOC=374 CYCLO=87 ATFD=24
+RESULT {"best": [272, 0, 68, 123, 220]}

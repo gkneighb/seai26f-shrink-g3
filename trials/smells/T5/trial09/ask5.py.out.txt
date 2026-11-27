@@ -1,0 +1,8 @@
+rows=356 smelly rate=0.449
+NOAV_method > 10                              smell rate 0.908 vs 0.016 elsewhere (n=173)
+CYCLO_method > 4                              smell rate 0.931 vs 0.061 elsewhere (n=159)
+LOC_method > 16                               smell rate 0.804 vs 0.025 elsewhere (n=194)
+MAXNESTING_method > 2                         smell rate 0.867 vs 0.084 elsewhere (n=166)
+NOLV_method > 11                              smell rate 0.975 vs 0.186 elsewhere (n=119)
+CINT_method > 4                               smell rate 0.947 vs 0.160 elsewhere (n=131)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 11, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 248}, {"column": "LOC_method", "lo": 17, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 12, "hi": 148}, {"column": "CINT_method", "lo": 5, "hi": 77}]}

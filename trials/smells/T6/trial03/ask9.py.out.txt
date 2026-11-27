@@ -1,0 +1,7 @@
+Methods least like the rest of the codebase (mean distance over the x metrics to other methods; high = odd, possible generated code):
+row 207: mean distance 0.401
+row 267: mean distance 0.399
+row 142: mean distance 0.390
+row 334: mean distance 0.374
+row 277: mean distance 0.357
+RESULT {"strange": [207, 267, 142, 334, 277]}

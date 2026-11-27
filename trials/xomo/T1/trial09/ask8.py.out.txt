@@ -1,0 +1,4 @@
+Row 136: RISKS- = 5.898; riskiest quarter starts at RISKS- >= 4.558
+Change SCED: 1.214 -> 1.802
+Estimated RISKS- after change: 4.56 (threshold 4.558)
+RESULT {"changes": {"SCED": 1.802}}

@@ -1,0 +1,9 @@
+Distance to ideal over the whole set (0 = best on every goal; lower is better).
+True best plan: row 106, distance 0.1116
+Picker (looked at goals of at most 12 rows): chose row 733, distance 0.2802
+Random 12 rows (best of 12, repeated 200 times): median 0.2294, range 0.1116..0.3516
+best: rank 0
+picker: rank 1
+random: rank 0
+Rank 0 is best; methods sharing a rank cannot be told apart.
+RESULT {"ranks": {"picker": 1, "random": 0, "best": 0}, "pick": 733}

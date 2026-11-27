@@ -1,0 +1,7 @@
+Row 334: current goals Is_LM+=1.0, Is_FE+=1.0
+Model risk now: 0.94
+Model risk after change: 0.43
+Smallest change to un-flag:
+  LOC_method: 429 -> 48.00000000000003
+  CYCLO_method: 97 -> 7
+RESULT {"changes": {"LOC_method": 48.00000000000003, "CYCLO_method": 7}}

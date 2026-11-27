@@ -1,0 +1,15 @@
+Looked at the bills of 12 rows: [30, 343, 700, 467, 512, 514, 765, 679, 341, 579, 600, 638]
+Recommended twelve runs (best first):
+  row 638: known bill 12.48
+  row 529: estimated bill 12.6
+  row 431: estimated bill 12.62
+  row 546: estimated bill 12.62
+  row 397: estimated bill 12.63
+  row 774: estimated bill 12.63
+  row 737: estimated bill 12.63
+  row 635: estimated bill 12.63
+  row 764: estimated bill 12.63
+  row 765: known bill 12.64
+  row 133: estimated bill 12.64
+  row 470: estimated bill 12.64
+RESULT {"labelled": [30, 343, 700, 467, 512, 514, 765, 679, 341, 579, 600, 638], "picks": [638, 529, 431, 546, 397, 774, 737, 635, 764, 765, 133, 470]}

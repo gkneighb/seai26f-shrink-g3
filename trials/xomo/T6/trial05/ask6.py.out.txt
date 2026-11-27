@@ -1,0 +1,12 @@
+Plan A distance-to-heaven: 0.1034; plan B: 0.4667 (lower is better)
+Plan A is the better plan, so backing A is supported.
+  RISKS- (goal): A=1.072  B=4.021
+  EFFORT- (goal): A=437.3  B=1023.402
+  DEFECTS- (goal): A=4912.834  B=7781.761
+  MONTHS- (goal): A=19.857  B=22.087
+  PREC (setting): A=1.875  B=1.107
+  STOR (setting): A=4.579  B=3.025
+  TIME (setting): A=3.19  B=5.403
+  LTEx (setting): A=3.536  B=2.096
+  PCON (setting): A=2.38  B=2.737
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "EFFORT-", "a": "437.3", "b": "1023.402"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7781.761"}, {"column": "MONTHS-", "a": "19.857", "b": "22.087"}, {"column": "PREC", "a": "1.875", "b": "1.107"}, {"column": "STOR", "a": "4.579", "b": "3.025"}, {"column": "TIME", "a": "3.19", "b": "5.403"}, {"column": "LTEx", "a": "3.536", "b": "2.096"}, {"column": "PCON", "a": "2.38", "b": "2.737"}]}

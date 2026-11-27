@@ -1,0 +1,99 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+import statistics
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "" or s == "?":
+        return None
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    if v != v:
+        return None
+    return v
+
+
+def analyse(path, subset=None):
+    header, rows = load(path)
+    header = [h.strip() for h in header]
+    gi = header.index("Aws-theano-")
+    cands = []
+    for i, r in enumerate(rows):
+        if subset is not None and i not in subset:
+            continue
+        if gi >= len(r):
+            continue
+        v = to_num(r[gi])
+        if v is None:
+            continue
+        cands.append((v, i))
+    cands.sort()
+    vals = [v for v, _ in cands]
+    print(f"Rows considered: {len(vals)}")
+    if not vals:
+        print('RESULT {"best": []}')
+        return
+    med = statistics.median(vals)
+    if len(vals) >= 4:
+        q = statistics.quantiles(vals, n=4)
+        q1, q3 = q[0], q[2]
+    else:
+        q1 = q3 = med
+    iqr = q3 - q1
+    fence = q1 - 1.5 * iqr
+    print(f"Bill: min={vals[0]:.4g} Q1={q1:.4g} median={med:.4g} Q3={q3:.4g} max={vals[-1]:.4g}")
+    unusual = [c for c in cands if c[0] < fence]
+    print(f"Rows below the low outlier fence ({fence:.4g}): {len(unusual)}")
+    print("Cheapest configs (lowest training bill):")
+    for v, i in cands[:5]:
+        cfg = ", ".join(f"{h}={rows[i][k]}" for k, h in enumerate(header) if k != gi and k < len(rows[i]))
+        print(f"  row {i}: bill={v:.4g} | {cfg}")
+    best = [i for _, i in cands[:5]]
+    print("RESULT " + json.dumps({"best": best}))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: script.py <csv> [row numbers]")
+        return
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for p in a.split(","):
+                p = p.strip()
+                if p.isdigit():
+                    subset.add(int(p))
+    analyse(sys.argv[1], subset)
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Guess the bill for this config before I hit launch."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

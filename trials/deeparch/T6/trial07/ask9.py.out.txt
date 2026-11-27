@@ -1,0 +1,7 @@
+Runs whose bill is least explained by their settings (compared with the bill of the most similar other runs):
+row 733: bill=32.52844572, expected ~ 121.1, gap 88.55
+row 240: bill=15.71456909, expected ~ 99.94, gap 84.22
+row 719: bill=1.246614933, expected ~ 83.97, gap 82.73
+row 53: bill=98.97705293, expected ~ 23.1, gap 75.88
+row 406: bill=8.409592867, expected ~ 83.47, gap 75.06
+RESULT {"strange": [733, 240, 719, 53, 406]}

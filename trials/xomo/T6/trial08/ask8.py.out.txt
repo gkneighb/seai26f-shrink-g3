@@ -1,0 +1,6 @@
+Riskiest-quarter threshold (RISKS- >= 4.558)
+Row 155 RISKS- is 5.898
+Model estimate for current plan: 4.941
+Change KLOC from 114.389 to 115.319
+Estimated RISKS- after change: 4.023 (threshold 4.558)
+RESULT {"changes": {"KLOC": 115.319}}

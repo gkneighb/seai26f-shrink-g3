@@ -1,0 +1,8 @@
+Row a (573): Aws-theano- = 1.045173168, distance to heaven 0.085
+Row b (326): Aws-theano- = 47.08800507, distance to heaven 0.405
+Launch config a: it has the lower training bill (1.045173168 vs 47.08800507).
+Main differing settings, ranked by how strongly they explain bill across all runs:
+  conv_1_num_filters: a=0 b=1
+  conv_3_filter_size: a=0 b=1
+  batch_size: a=0 b=1
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_filter_size", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}]}

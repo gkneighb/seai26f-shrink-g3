@@ -1,0 +1,14 @@
+Plan A = row 99, plan B = row 522
+  EFFORT-: A=437.3  B=1307 (lower is better)
+  MONTHS-: A=19.86  B=27.82 (lower is better)
+  DEFECTS-: A=4913  B=7428 (lower is better)
+  RISKS-: A=1.072  B=1.072 (lower is better)
+Combined normalised distance to ideal (0 best): A=0.106, B=0.389
+Verdict: plan A (row 99) is the better plan.
+Reasons (inputs where the better plan's setting predicts a better outcome than the other plan's setting):
+  KLOC: A has 76.767, B has 117.16; giving the better plan the other plan's value would worsen its predicted score by 0.171
+  LTEx: A has 3.536, B has 2.452; giving the better plan the other plan's value would worsen its predicted score by 0.053
+  TIME: A has 3.19, B has 3.593; giving the better plan the other plan's value would worsen its predicted score by 0.027
+  DATA: A has 2.555, B has 4.563; giving the better plan the other plan's value would worsen its predicted score by 0.015
+  RESL: A has 2.815, B has 1.755; giving the better plan the other plan's value would worsen its predicted score by 0.014
+RESULT {"better": "a", "reasons": [{"column": "KLOC", "a": "76.767", "b": "117.16"}, {"column": "LTEx", "a": "3.536", "b": "2.452"}, {"column": "TIME", "a": "3.19", "b": "3.593"}, {"column": "DATA", "a": "2.555", "b": "4.563"}, {"column": "RESL", "a": "2.815", "b": "1.755"}]}

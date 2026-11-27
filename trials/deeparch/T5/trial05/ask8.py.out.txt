@@ -1,0 +1,5 @@
+row 175 cost 170.6282685, median cost 47.08800507
+Smallest change found (2 knob(s), via tree-model estimate):
+  conv_1_num_filters: 1 -> 0
+  conv_2_num_filters: 1 -> 0
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

@@ -1,0 +1,7 @@
+Distance to heaven over all 800 plans (lower is better):
+  picker (12 labelled, chose row 618): 0.1720
+  random 12 (best of 12, median of 30 draws): 0.2343
+  true best plan (row 99): 0.1058
+Plans within 0.0461 of each other are treated as indistinguishable.
+Ranks (0 = best): {'best': 0, 'picker': 1, 'random': 2}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 618}

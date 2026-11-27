@@ -1,0 +1,9 @@
+smelly rate overall: 0.458 (163 of 356)
+Metrics that best separate smelly methods:
+  {"column": "NOAV_method", "lo": 11, "hi": 179}  smelly rate 0.899 (n=179, base 0.458)
+  {"column": "CYCLO_method", "lo": 5, "hi": 248}  smelly rate 0.933 (n=164, base 0.458)
+  {"column": "LOC_method", "lo": 17, "hi": 1134}  smelly rate 0.817 (n=197, base 0.458)
+  {"column": "MAXNESTING_method", "lo": 3, "hi": 11}  smelly rate 0.877 (n=171, base 0.458)
+  {"column": "NOLV_method", "lo": 6, "hi": 148}  smelly rate 0.891 (n=165, base 0.458)
+  {"column": "CINT_method", "lo": 6, "hi": 77}  smelly rate 0.956 (n=135, base 0.458)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 11, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 248}, {"column": "LOC_method", "lo": 17, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 6, "hi": 148}, {"column": "CINT_method", "lo": 6, "hi": 77}]}

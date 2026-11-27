@@ -1,0 +1,8 @@
+Recommendation: plan A (row 103) is preferred over plan B (row 77).
+All four goals (effort, months, defects, risks) are to be minimised; lower is better.
+Reasons:
+- RISKS-: plan A has 1.072 versus 4.021 for plan B, which is lower and therefore better.
+- EFFORT-: plan A has 437.3 versus 1023.402 for plan B, which is lower and therefore better.
+- MONTHS-: plan A has 19.857 versus 22.087 for plan B, which is lower and therefore better.
+- DEFECTS-: plan A has 4912.834 versus 7781.761 for plan B, which is lower and therefore better.
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "EFFORT-", "a": "437.3", "b": "1023.402"}, {"column": "MONTHS-", "a": "19.857", "b": "22.087"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7781.761"}]}

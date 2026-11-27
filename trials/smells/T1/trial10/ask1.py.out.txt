@@ -1,0 +1,7 @@
+Smelliest methods (Is_LM+ and Is_FE+ flags first, then size/complexity/coupling metrics):
+row 78: smell flags=2, metric score=7.41
+row 125: smell flags=2, metric score=5.36
+row 160: smell flags=2, metric score=5.05
+row 163: smell flags=2, metric score=4.47
+row 0: smell flags=2, metric score=4.39
+RESULT {"best": [78, 125, 160, 163, 0]}

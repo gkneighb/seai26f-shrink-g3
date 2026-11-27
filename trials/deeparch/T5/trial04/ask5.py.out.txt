@@ -1,0 +1,9 @@
+rows 800, cost median 46.52, max 170.8, 'expensive' = cost > 97.98 (20% of rows)
+Knobs most associated with expensive runs:
+  conv_2_num_filters     1..1  n=377  expensive rate 42% (base 20%)
+  conv_3_filter_size     1..1  n=388  expensive rate 31% (base 20%)
+  conv_2_filter_size     1..1  n=398  expensive rate 30% (base 20%)
+  conv_1_num_filters     1..1  n=389  expensive rate 30% (base 20%)
+  conv_3_num_filters     1..1  n=385  expensive rate 28% (base 20%)
+  conv_1_filter_size     1..1  n=392  expensive rate 23% (base 20%)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_1_filter_size", "value": 1}]}

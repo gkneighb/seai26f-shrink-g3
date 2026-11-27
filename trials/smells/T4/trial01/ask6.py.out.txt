@@ -1,0 +1,10 @@
+Comparing row 66 (a) and row 28 (b); 'better' = the one with more smells found (goals are maximised), decided by goal.
+  Is_LM+: a=1, b=0
+  Is_FE+: a=1, b=0
+Row a is better. Metrics that most explain the difference:
+  NOAV_method: row 66 = 32, row 28 = 5 (smell rate 0.93 when in [12, 179], 0.03 outside)
+  CYCLO_method: row 66 = 25, row 28 = 1 (smell rate 0.94 when in [5, 150], 0.06 outside)
+  LOC_method: row 66 = 235, row 28 = 5 (smell rate 0.88 when in [22.6, 722], 0.06 outside)
+  MAXNESTING_method: row 66 = 8, row 28 = 1 (smell rate 0.88 when in [3, 11], 0.08 outside)
+  NOLV_method: row 66 = 24, row 28 = 1 (smell rate 0.87 when in [6, 148], 0.10 outside)
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "32", "b": "5"}, {"column": "CYCLO_method", "a": "25", "b": "1"}, {"column": "LOC_method", "a": "235", "b": "5"}, {"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "NOLV_method", "a": "24", "b": "1"}]}

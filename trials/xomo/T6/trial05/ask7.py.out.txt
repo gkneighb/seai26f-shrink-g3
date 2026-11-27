@@ -1,0 +1,3 @@
+Send these 12 plans for full review (best first): [324, 446, 482, 665, 189, 694, 76, 696, 569, 788, 777, 143]
+Chosen by active learning; only these plans' goals were looked at.
+RESULT {"labelled": [76, 569, 665, 788, 694, 777, 696, 189, 482, 324, 446, 143], "picks": [324, 446, 482, 665, 189, 694, 76, 696, 569, 788, 777, 143]}

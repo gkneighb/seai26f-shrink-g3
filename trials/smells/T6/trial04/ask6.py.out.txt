@@ -1,0 +1,12 @@
+Goals: Is_LM+, Is_FE+ (1 = smelly; higher is better for the client)
+Row 290 goals: [1, 1], distance to smelly 0.000
+Row 302 goals: [0, 0], distance to smelly 1.000
+Row 290 is the more smelly one (flagged more strongly) than row 302.
+Columns that differ most between the two methods (what the author can act on):
+  MAXNESTING_method: row 290 = 7, row 302 = 1
+  CINT_method: row 290 = 20, row 302 = 0
+  MeMCL_method: row 290 = 1, row 302 = 0
+  MaMCL_method: row 290 = 1, row 302 = 0
+  LOC_method: row 290 = 177, row 302 = 4
+Suggestion: reduce size, nesting, complexity and foreign-data access (LOC, CYCLO, MAXNESTING, ATFD, FDP) in the flagged method.
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": 7, "b": 1}, {"column": "CINT_method", "a": 20, "b": 0}, {"column": "MeMCL_method", "a": 1, "b": 0}, {"column": "MaMCL_method", "a": 1, "b": 0}, {"column": "LOC_method", "a": 177, "b": 4}]}

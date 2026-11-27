@@ -1,0 +1,9 @@
+Worst 200 of 800 plans (farthest from ideal on effort, months, defects, risk).
+Base rate of bad plans: 25%. Settings most shared by bad plans:
+  PMAT in 1.006..2.06125: 50% of the 300 plans with it are bad
+  SCED in 1.0..1.50275: 48% of the 200 plans with it are bad
+  LTEx in 2.0..2.9615: 35% of the 400 plans with it are bad
+  ETAT in 1.757625..2.4275: 39% of the 100 plans with it are bad
+  KLOC in 99.98349999999999..124.927: 32% of the 400 plans with it are bad
+  TIME in 4.817375..5.995: 32% of the 300 plans with it are bad
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.06125}, {"column": "SCED", "lo": 1.0, "hi": 1.50275}, {"column": "LTEx", "lo": 2.0, "hi": 2.9615}, {"column": "ETAT", "lo": 1.757625, "hi": 2.4275}, {"column": "KLOC", "lo": 99.98349999999999, "hi": 124.927}, {"column": "TIME", "lo": 4.817375, "hi": 5.995}]}

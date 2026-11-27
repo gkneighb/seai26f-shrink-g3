@@ -1,0 +1,14 @@
+Twelve methods to deep-review (row numbers, worst first):
+  row 270  prior=0.907  labelled, smell score 2
+  row 73  prior=0.882  labelled, smell score 2
+  row 119  prior=0.879  labelled, smell score 2
+  row 164  prior=0.867  labelled, smell score 2
+  row 60  prior=0.867  labelled, smell score 2
+  row 216  prior=0.863  labelled, smell score 2
+  row 161  prior=0.858  labelled, smell score 2
+  row 280  prior=0.854  labelled, smell score 2
+  row 11  prior=0.851  labelled, smell score 2
+  row 102  prior=0.847  labelled, smell score 2
+  row 86  prior=0.847  labelled, smell score 2
+  row 236  prior=0.846  labelled, smell score 2
+RESULT {"labelled": [270, 73, 119, 164, 60, 216, 161, 280, 11, 102, 86, 236], "picks": [270, 73, 119, 164, 60, 216, 161, 280, 11, 102, 86, 236]}

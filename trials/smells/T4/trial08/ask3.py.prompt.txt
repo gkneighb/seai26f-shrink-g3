@@ -1,0 +1,204 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys, csv, json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        r = csv.reader(f)
+        header = next(r)
+        rows = list(r)
+    return header, rows
+
+
+def num(v):
+    try:
+        return float(v)
+    except Exception:
+        return None
+
+
+def score_rows(header, rows):
+    idx = {h: i for i, h in enumerate(header)}
+    goals = [h for h in header if h.endswith("+")]
+    feats = [h for h in header if h not in goals and h[:1].isupper() and not h.endswith("X")]
+    cols = {}
+    for h in feats:
+        vals = [num(r[idx[h]]) if idx[h] < len(r) else None for r in rows]
+        good = [v for v in vals if v is not None]
+        if not good:
+            continue
+        lo, hi = min(good), max(good)
+        cols[h] = (vals, lo, hi)
+    scores = []
+    for i, r in enumerate(rows):
+        gs = 0.0
+        for g in goals:
+            v = num(r[idx[g]]) if idx[g] < len(r) else None
+            if v:
+                gs += v
+        scores.append(gs)
+    return goals, feats, cols, scores, idx
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    goals, feats, cols, scores, idx = score_rows(header, rows)
+    n = len(rows)
+    # Heuristic smelliness (features), used as a tie-breaker / fallback
+    key = ["ATFD_method", "FDP_method", "LOC_method", "CYCLO_method", "MAXNESTING_method",
+           "CFNAMM_method", "CINT_method", "FANOUT_method", "NOLV_method", "CC_method", "CM_method"]
+    heur = [0.0] * n
+    for h in key:
+        if h in cols:
+            vals, lo, hi = cols[h]
+            rng = (hi - lo) or 1.0
+            for i, v in enumerate(vals):
+                if v is not None:
+                    heur[i] += (v - lo) / rng
+    # Combine known labels with a model-based estimate
+    try:
+        from sklearn.ensemble import RandomForestClassifier
+        X = []
+        for i in range(n):
+            X.append([(cols[h][0][i] if cols[h][0][i] is not None else 0.0) for h in cols])
+        pred = [0.0] * n
+        y = [1 if s > 0 else 0 for s in scores]
+        if 0 < sum(y) < n:
+            m = RandomForestClassifier(n_estimators=200, random_state=0, oob_score=True,
+                                       min_samples_leaf=2, bootstrap=True)
+            m.fit(X, y)
+            pred = [p[1] for p in m.oob_decision_function_] if hasattr(m, "oob_decision_function_") else [0] * n
+            pred = [0.0 if p != p else p for p in pred]
+    except Exception:
+        pred = [0.0] * n
+    final = [scores[i] * 10 + pred[i] * 2 + heur[i] * 0.1 for i in range(n)]
+    order = sorted(range(n), key=lambda i: -final[i])
+    best = order[:5]
+    print("Smelliest methods (row numbers, 0-based), review these first:")
+    for i in best:
+        print(f"row {i}: smell labels={scores[i]:.0f}, "
+              f"LOC={rows[i][idx['LOC_method']]}, CYCLO={rows[i][idx['CYCLO_method']]}, "
+              f"ATFD={rows[i][idx['ATFD_method']]}")
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, num
+
+
+def to_num(v):
+    x = num(v)
+    if x is not None:
+        return x
+    s = str(v).strip().lower()
+    if s == "true":
+        return 1.0
+    if s == "false":
+        return 0.0
+    return None
+
+
+def build(header, rows):
+    goals = [h for h in header if h.endswith("+")]
+    feats = [h for h in header
+             if h not in goals and h[:1].isupper() and not h.endswith("X")]
+    idx = {h: i for i, h in enumerate(header)}
+
+    def get(r, h):
+        i = idx[h]
+        return r[i] if i < len(r) else "?"
+
+    X = [[(to_num(get(r, h)) if to_num(get(r, h)) is not None else 0.0) for h in feats]
+         for r in rows]
+    return goals, feats, X, get
+
+
+def guess(path, targets=None):
+    header, rows = load(path)
+    goals, feats, X, get = build(header, rows)
+    n = len(rows)
+    unknown = [i for i in range(n)
+               if all(str(get(rows[i], g)).strip() == "?" for g in goals)]
+    if targets:
+        tset = [t for t in targets if 0 <= t < n]
+    else:
+        tset = unknown
+    tgt = set(tset)
+    out = {}
+    if not tset:
+        return out
+    from sklearn.ensemble import RandomForestClassifier
+    for g in goals:
+        tr = [i for i in range(n)
+              if i not in tgt and to_num(get(rows[i], g)) is not None]
+        y = [1 if to_num(get(rows[i], g)) > 0 else 0 for i in tr]
+        Xt = [X[i] for i in tr]
+        if not tr:
+            probs = {i: 0.5 for i in tset}
+        elif len(set(y)) < 2:
+            probs = {i: float(y[0]) for i in tset}
+        else:
+            m = RandomForestClassifier(n_estimators=300, random_state=0,
+                                       min_samples_leaf=2,
+                                       class_weight="balanced")
+            m.fit(Xt, y)
+            p = m.predict_proba([X[i] for i in tset])
+            ci = list(m.classes_).index(1)
+            probs = {i: float(p[k][ci]) for k, i in enumerate(tset)}
+        for i in tset:
+            out.setdefault(str(i), {})[g] = round(probs[i], 4)
+    return out
+
+
+def main():
+    path = sys.argv[1]
+    targets = []
+    for a in sys.argv[2:]:
+        try:
+            targets.append(int(a))
+        except ValueError:
+            pass
+    res = guess(path, targets or None)
+    print("Guessed probability that each new method has the smell:")
+    for k, v in res.items():
+        parts = []
+        for g, p in v.items():
+            parts.append(f"{g}={p:.2f}")
+        lm = v.get("Is_LM+", 0)
+        fe = v.get("Is_FE+", 0)
+        if lm >= 0.5 and fe >= 0.5:
+            verdict = "both"
+        elif lm >= 0.5:
+            verdict = "long method"
+        elif fe >= 0.5:
+            verdict = "feature envy"
+        else:
+            verdict = "neither"
+        print(f"row {k}: {', '.join(parts)} -> {verdict}")
+    print("RESULT " + json.dumps({"guesses": res}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Our senior dev says anything over 50 lines is a smell. Is the data with him?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where LOC_method is above 50, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

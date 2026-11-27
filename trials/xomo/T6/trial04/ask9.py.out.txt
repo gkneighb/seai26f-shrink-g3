@@ -1,0 +1,7 @@
+Plans whose goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-) least fit their inputs (gap to the 5 most similar costed plans, higher = stranger):
+row 779  strangeness=0.74  EFFORT-=2020.38 MONTHS-=32.33 DEFECTS-=18529.44 RISKS-=2.41
+row 649  strangeness=0.53  EFFORT-=531.16 MONTHS-=20.81 DEFECTS-=5633.94 RISKS-=1.07
+row 285  strangeness=0.49  EFFORT-=834.63 MONTHS-=21.21 DEFECTS-=9162.46 RISKS-=4.56
+row 181  strangeness=0.49  EFFORT-=534.77 MONTHS-=20.78 DEFECTS-=5244.98 RISKS-=1.07
+row 10  strangeness=0.48  EFFORT-=801.78 MONTHS-=21.19 DEFECTS-=6217.19 RISKS-=3.49
+RESULT {"strange": [779, 649, 285, 181, 10]}

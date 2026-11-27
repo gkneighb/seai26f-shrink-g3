@@ -1,0 +1,14 @@
+Twelve methods to deep-review, worst offender first:
+row 209  heuristic=1.289  LM=1 FE=1
+row 120  heuristic=1.281  LM=1 FE=1
+row 61  heuristic=1.279  LM=1 FE=1
+row 266  heuristic=1.244  LM=1 FE=1
+row 71  heuristic=1.238  LM=1 FE=1
+row 0  heuristic=1.225  LM=1 FE=1
+row 231  heuristic=1.217  LM=1 FE=1
+row 264  heuristic=1.208  LM=1 FE=1
+row 162  heuristic=1.207  LM=1 FE=1
+row 225  heuristic=1.205  LM=1 FE=1
+row 239  heuristic=1.198  LM=1 FE=1
+row 183  heuristic=1.195  LM=1 FE=1
+RESULT {"labelled": [209, 120, 61, 266, 71, 0, 231, 264, 162, 225, 239, 183], "picks": [209, 120, 61, 266, 71, 0, 231, 264, 162, 225, 239, 183]}

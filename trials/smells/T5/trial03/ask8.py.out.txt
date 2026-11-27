@@ -1,0 +1,5 @@
+row 144 goals {'Is_LM+': 1, 'Is_FE+': 1}
+change ATFD_method: 16 -> 2
+change CYCLO_method: 17 -> 7
+predicted goals after change: [0.0, 0.0]
+RESULT {"changes": {"ATFD_method": 2, "CYCLO_method": 7}}

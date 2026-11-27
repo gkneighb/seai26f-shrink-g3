@@ -1,0 +1,21 @@
+Rows with a bill: 800; bill min 1.055, median 46.72, max 170.8
+Expensive = top quartile (bill >= 70.64)
+batch_size: correlation with bill +0.06
+conv_1_num_filters: correlation with bill +0.48
+conv_1_filter_size: correlation with bill +0.05
+conv_2_num_filters: correlation with bill +0.64
+conv_2_filter_size: correlation with bill +0.26
+conv_3_num_filters: correlation with bill +0.29
+conv_3_filter_size: correlation with bill +0.26
+log_lr: correlation with bill +0.03
+log_beta_1: correlation with bill +0.04
+log_beta_2: correlation with bill -0.04
+log_epsilon: correlation with bill +0.02
+log_decay: correlation with bill -0.01
+Expensive factor: conv_2_num_filters = 1.0: 52% of those runs are expensive vs 25% overall (387 runs)
+Expensive factor: conv_1_num_filters = 1.0: 39% of those runs are expensive vs 25% overall (396 runs)
+Expensive factor: conv_3_num_filters = 1.0: 35% of those runs are expensive vs 25% overall (391 runs)
+Expensive factor: conv_2_filter_size = 1.0: 34% of those runs are expensive vs 25% overall (388 runs)
+Expensive factor: conv_3_filter_size = 1.0: 33% of those runs are expensive vs 25% overall (390 runs)
+Expensive factor: log_beta_1 = 1.0: 27% of those runs are expensive vs 25% overall (389 runs)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}, {"column": "log_beta_1", "value": 1.0}]}

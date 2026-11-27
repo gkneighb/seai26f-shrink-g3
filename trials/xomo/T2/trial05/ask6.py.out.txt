@@ -1,0 +1,12 @@
+Plan A (row 103) is the better plan than row 77.
+Overall normalized distance to ideal: a=0.1058, b=0.3872 (lower is better).
+Reasons from the predicted goals:
+  EFFORT-: row 103 has 437.3 against 1023.402 for row 77 (lower is better).
+  MONTHS-: row 103 has 19.857 against 22.087 for row 77 (lower is better).
+  DEFECTS-: row 103 has 4912.834 against 7781.761 for row 77 (lower is better).
+  RISKS-: row 103 has 1.072 against 4.021 for row 77 (lower is better).
+Main differences in the plan settings:
+  STOR: row a has 4.579, row b has 3.025.
+  PREC: row a has 1.875, row b has 1.107.
+  TIME: row a has 3.19, row b has 5.403.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1023.402"}, {"column": "MONTHS-", "a": "19.857", "b": "22.087"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7781.761"}, {"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "STOR", "a": "4.579", "b": "3.025"}, {"column": "PREC", "a": "1.875", "b": "1.107"}, {"column": "TIME", "a": "3.19", "b": "5.403"}]}

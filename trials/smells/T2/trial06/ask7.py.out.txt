@@ -1,0 +1,14 @@
+Twelve methods to deep-review (best first):
+row 76: score=1.176 (smell flags=2)
+row 270: score=1.152 (smell flags=2)
+row 238: score=1.148 (smell flags=2)
+row 213: score=1.139 (smell flags=2)
+row 36: score=1.138 (smell flags=2)
+row 0: score=1.129 (smell flags=2)
+row 64: score=1.127 (heuristic only)
+row 90: score=1.122 (heuristic only)
+row 54: score=1.117 (heuristic only)
+row 329: score=1.114 (heuristic only)
+row 9: score=1.110 (heuristic only)
+row 75: score=1.105 (heuristic only)
+RESULT {"labelled": [76, 270, 238, 213, 36, 0], "picks": [76, 270, 238, 213, 36, 0, 64, 90, 54, 329, 9, 75]}

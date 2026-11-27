@@ -1,0 +1,200 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import sys
+
+
+def num(v):
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return None
+
+
+def ranks(vals):
+    idx = [i for i, v in enumerate(vals) if v is not None]
+    idx.sort(key=lambda i: vals[i])
+    out = [0.0] * len(vals)
+    n = max(len(idx) - 1, 1)
+    pos = 0
+    while pos < len(idx):
+        end = pos
+        while end + 1 < len(idx) and vals[idx[end + 1]] == vals[idx[pos]]:
+            end += 1
+        r = (pos + end) / 2 / n
+        for k in range(pos, end + 1):
+            out[idx[k]] = r
+        pos = end + 1
+    return out
+
+
+def load(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def score_rows(rows):
+    pos = {"LOC_method": 1, "CYCLO_method": 1, "MAXNESTING_method": 1,
+           "NOLV_method": 1, "CC_method": 1, "ATFD_method": 1,
+           "CFNAMM_method": 1, "CINT_method": 1,
+           "LAA_method": -1, "FDP_method": -1}
+    total = [0.0] * len(rows)
+    for col, sign in pos.items():
+        vals = [num(r.get(col)) for r in rows]
+        rk = ranks(vals)
+        for i, x in enumerate(rk):
+            total[i] += x if sign > 0 else (1 - x)
+    heur = [t / len(pos) for t in total]
+    scores = []
+    for i, r in enumerate(rows):
+        lab = 0.0
+        for c in ("Is_LM+", "Is_FE+"):
+            v = num(r.get(c))
+            if v:
+                lab += v
+        scores.append(10 * lab + heur[i])
+    return scores
+
+
+def main():
+    rows = load(sys.argv[1])
+    cand = list(range(len(rows)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                if p.isdigit() and int(p) < len(rows):
+                    sel.append(int(p))
+        if sel:
+            cand = sel
+    scores = score_rows(rows)
+    order = sorted(cand, key=lambda i: -scores[i])
+    top = order[:5]
+    print("Smelliest methods (row numbers, by known smell labels then size/complexity/envy metrics):")
+    for i in top:
+        r = rows[i]
+        print(f"row {i}: LM+={r.get('Is_LM+')} FE+={r.get('Is_FE+')} "
+              f"LOC={r.get('LOC_method')} CYCLO={r.get('CYCLO_method')} "
+              f"ATFD={r.get('ATFD_method')} score={scores[i]:.3f}")
+    import json
+    print("RESULT " + json.dumps({"best": top}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+from ask1 import load, num, ranks, score_rows
+
+GOALS = ["Is_LM+", "Is_FE+"]
+
+
+def to_num(v):
+    x = num(v)
+    if x is not None:
+        return x
+    if isinstance(v, str):
+        s = v.strip().lower()
+        if s == "true":
+            return 1.0
+        if s == "false":
+            return 0.0
+    return None
+
+
+def is_missing(v):
+    return v is None or str(v).strip() in ("?", "")
+
+
+def features(rows, cols):
+    mat = [[0.5] * len(cols) for _ in rows]
+    for j, c in enumerate(cols):
+        vals = [to_num(r.get(c)) for r in rows]
+        rk = ranks(vals)
+        for i, v in enumerate(vals):
+            mat[i][j] = rk[i] if v is not None else 0.5
+    return mat
+
+
+def guess(rows, k=7):
+    cols = [c for c in rows[0].keys() if c not in GOALS and c and c[-1] != "X"]
+    unknown = [i for i, r in enumerate(rows)
+               if all(is_missing(r.get(g)) for g in GOALS)]
+    known = [i for i, r in enumerate(rows)
+             if all(not is_missing(r.get(g)) and num(r.get(g)) is not None
+                    for g in GOALS)]
+    out = {}
+    if not unknown:
+        return out
+    mat = features(rows, cols)
+    scores = score_rows(rows)
+    for u in unknown:
+        if not known:
+            h = scores[u]
+            out[u] = {g: (1 if h > 0.6 else 0) for g in GOALS}
+            continue
+        d = []
+        for t in known:
+            s = 0.0
+            a, b = mat[u], mat[t]
+            for j in range(len(cols)):
+                s += (a[j] - b[j]) ** 2
+            d.append((s ** 0.5, t))
+        d.sort()
+        nn = d[:k]
+        res = {}
+        for g in GOALS:
+            wsum = 0.0
+            acc = 0.0
+            for dist, t in nn:
+                w = 1.0 / (dist + 1e-6)
+                wsum += w
+                acc += w * num(rows[t][g])
+            p = acc / wsum if wsum else 0.0
+            res[g] = 1 if p >= 0.5 else 0
+        out[u] = res
+    return out
+
+
+def main():
+    rows = load(sys.argv[1])
+    if not rows:
+        print("No data.")
+        print("RESULT " + json.dumps({"guesses": {}}))
+        return
+    g = guess(rows)
+    print("Guesses for new methods (1 = has smell):")
+    for i, res in g.items():
+        lm, fe = res["Is_LM+"], res["Is_FE+"]
+        if lm and fe:
+            verdict = "both long method and feature envy"
+        elif lm:
+            verdict = "long method"
+        elif fe:
+            verdict = "feature envy"
+        else:
+            verdict = "neither"
+        print(f"row {i}: {verdict}")
+    print("RESULT " + json.dumps({"guesses": {str(i): v for i, v in g.items()}}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Our senior dev says anything over 50 lines is a smell. Is the data with him?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where LOC_method is above 50, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

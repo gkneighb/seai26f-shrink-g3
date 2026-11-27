@@ -1,0 +1,11 @@
+Question: are methods over 50 LOC (A) different from the rest (B) in smell rate?
+[LOC>50 vs <=50] group A n=140, group B n=216
+  Is_LM+: mean A=0.900, mean B=0.000, diff=+0.900, p=0.0002
+  Is_FE+: mean A=0.600, mean B=0.134, diff=+0.466, p=0.0002
+  verdict: DIFFERENT
+Answer: the data supports the senior dev; long methods differ in smell rate.
+[coin heads vs tails] group A n=186, group B n=170
+  Is_LM+: mean A=0.339, mean B=0.371, diff=-0.032, p=0.5763
+  Is_FE+: mean A=0.312, mean B=0.324, diff=-0.012, p=0.8138
+  verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

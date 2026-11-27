@@ -1,0 +1,14 @@
+Twelve methods to deep-review, best first:
+row 71 (score 3.716)
+row 120 (score 3.629)
+row 61 (score 3.594)
+row 162 (score 3.503)
+row 231 (score 3.492)
+row 264 (score 3.492)
+row 56 (score 3.447)
+row 254 (score 3.442)
+row 239 (score 3.427)
+row 84 (score 3.396)
+row 10 (score 3.379)
+row 225 (score 3.375)
+RESULT {"labelled": [266, 0, 209, 205, 102, 145, 204], "picks": [71, 120, 61, 162, 231, 264, 56, 254, 239, 84, 10, 225]}

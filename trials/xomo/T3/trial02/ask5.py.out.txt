@@ -1,0 +1,9 @@
+800 plans; 200 labelled bad (worst 25% on combined rank of effort, months, defects, risk).
+Bad plans have in common (share of bad among plans with this property vs base 0.25):
+  PMAT in [1.006, 2.19]: 0.41 bad
+  KLOC in [110.0453, 124.855]: 0.42 bad
+  DATA in [4.0965, 4.991]: 0.38 bad
+  TIME in [5.722, 5.995]: 0.46 bad
+  LTEx in [2.0, 2.9450000000000003]: 0.34 bad
+  SCED in [1.001, 2.009]: 0.33 bad
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.19}, {"column": "KLOC", "lo": 110.0453, "hi": 124.855}, {"column": "DATA", "lo": 4.0965, "hi": 4.991}, {"column": "TIME", "lo": 5.722, "hi": 5.995}, {"column": "LTEx", "lo": 2.0, "hi": 2.9450000000000003}, {"column": "SCED", "lo": 1.001, "hi": 2.009}]}

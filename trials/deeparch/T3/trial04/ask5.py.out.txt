@@ -1,0 +1,24 @@
+800 runs; analysing 200 expensive runs (top quartile of Aws-theano-); mean Aws-theano- = 54.785
+
+Knob importance (share of bill variance explained):
+  conv_2_num_filters: 0.412
+  conv_1_num_filters: 0.235
+  conv_3_num_filters: 0.090
+  conv_3_filter_size: 0.077
+  conv_2_filter_size: 0.055
+  conv_1_filter_size: 0.006
+  batch_size: 0.006
+  log_beta_2: 0.003
+  log_epsilon: 0.003
+  log_beta_1: 0.002
+  log_decay: 0.000
+  log_lr: 0.000
+
+Values most associated with expensive runs:
+  conv_2_num_filters = 1: 53% of 377 runs expensive (baseline 25%), mean Aws-theano- 81.802
+  conv_1_num_filters = 1: 40% of 389 runs expensive (baseline 25%), mean Aws-theano- 74.572
+  conv_3_num_filters = 1: 36% of 385 runs expensive (baseline 25%), mean Aws-theano- 67.172
+  conv_3_filter_size = 1: 34% of 388 runs expensive (baseline 25%), mean Aws-theano- 66.165
+  conv_2_filter_size = 1: 31% of 398 runs expensive (baseline 25%), mean Aws-theano- 64.184
+  log_beta_2 = 0: 28% of 402 runs expensive (baseline 25%), mean Aws-theano- 57.096
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}, {"column": "log_beta_2", "value": "0"}]}

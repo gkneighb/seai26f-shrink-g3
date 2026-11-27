@@ -1,0 +1,9 @@
+800 plans analysed; the worst 200 (top quarter on combined effort/months/defects/risk badness) are treated as 'bad'.
+Bad plans have in common (share of plans with this setting that are bad, baseline 25%):
+  PMAT in [1.006, 2.196]: 43% bad
+  KLOC in [109.346, 124.734]: 42% bad
+  LTEx in [2.002, 2.568]: 38% bad
+  SCED in [1.199, 2.001]: 36% bad
+  TIME in [4.977, 5.995]: 35% bad
+  RUSE in [3.139, 4]: 32% bad
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.196}, {"column": "KLOC", "lo": 109.346, "hi": 124.734}, {"column": "LTEx", "lo": 2.002, "hi": 2.568}, {"column": "SCED", "lo": 1.199, "hi": 2.001}, {"column": "TIME", "lo": 4.977, "hi": 5.995}, {"column": "RUSE", "lo": 3.139, "hi": 4}]}

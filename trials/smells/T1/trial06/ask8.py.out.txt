@@ -1,0 +1,3 @@
+Row 342 is flagged (LM+ or FE+).
+No change found that moves this method toward un-flagged neighbours.
+RESULT {"changes": {}}

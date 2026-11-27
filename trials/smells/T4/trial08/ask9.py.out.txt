@@ -1,0 +1,9 @@
+Methods least like the rest of the codebase (most anomalous first).
+Based on metrics only (goal labels ignored); unusual metric profiles
+such as extreme size/complexity or odd combinations may hint at generated code.
+row 147: anomaly score=0.642; most unusual: Num_final_static_attributes=189 (typical 0), CC_method=65 (typical 0), CM_method=46 (typical 0)
+row 193: anomaly score=0.629; most unusual: Number_static_methods=64 (typical 0), Number_protected_visibility_methods=63 (typical 0), Num_final_attributes=65 (typical 0)
+row 257: anomaly score=0.628; most unusual: Num_final_static_attributes=55 (typical 0), Num_static_attributes=56 (typical 1), Num_final_attributes=55 (typical 0)
+row 298: anomaly score=0.616; most unusual: Num_final_static_attributes=192 (typical 0), CYCLO_method=625 (typical 3), ATLD_method=102 (typical 1)
+row 26: anomaly score=0.609; most unusual: Number_private_visibility_methods=357 (typical 1), Number_standard_design_methods=477 (typical 8), Number_not_final_not_static_methods=378 (typical 8)
+RESULT {"strange": [147, 193, 257, 298, 26]}

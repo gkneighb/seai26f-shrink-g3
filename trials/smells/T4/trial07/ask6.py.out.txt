@@ -1,0 +1,8 @@
+Row 255 (a) vs row 305 (b): row a is the smellier method (scores a=2.000, b=0.000).
+What differs, in terms the author can act on:
+  NOAV_method: a=43, b=15
+  CYCLO_method: a=21, b=3
+  LOC_method: a=118, b=79
+  MAXNESTING_method: a=6, b=5
+  NOLV_method: a=22, b=10
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "43", "b": "15"}, {"column": "CYCLO_method", "a": "21", "b": "3"}, {"column": "LOC_method", "a": "118", "b": "79"}, {"column": "MAXNESTING_method", "a": "6", "b": "5"}, {"column": "NOLV_method", "a": "22", "b": "10"}]}

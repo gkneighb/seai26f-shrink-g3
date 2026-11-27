@@ -1,0 +1,5 @@
+riskiest quarter: RISKS- >= 4.558; row 428 has 5.898
+baseline predicted risk 3.593
+recommended change (predicted risk 3.593, cutoff 4.558):
+  PCON: 2.988 -> 2.999
+RESULT {"changes": {"PCON": 2.999}}

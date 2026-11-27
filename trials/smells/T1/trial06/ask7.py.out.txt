@@ -1,0 +1,15 @@
+Recommended methods to deep-review (row number, heuristic score, long-method signal, envy signal):
+row 270: score=1.410 LM-signal=0.961 FE-signal=0.898
+row 76: score=1.401 LM-signal=0.996 FE-signal=0.809
+row 0: score=1.396 LM-signal=0.952 FE-signal=0.888
+row 213: score=1.381 LM-signal=0.956 FE-signal=0.851
+row 118: score=1.373 LM-signal=0.917 FE-signal=0.912
+row 64: score=1.371 LM-signal=0.949 FE-signal=0.845
+row 238: score=1.358 LM-signal=0.970 FE-signal=0.776
+row 54: score=1.352 LM-signal=0.885 FE-signal=0.910
+row 36: score=1.345 LM-signal=0.970 FE-signal=0.749
+row 90: score=1.343 LM-signal=0.838 FE-signal=0.924
+row 13: score=1.334 LM-signal=0.931 FE-signal=0.805
+row 225: score=1.318 LM-signal=0.906 FE-signal=0.824
+Ranking is from code metrics only (size, complexity, nesting, foreign data access, locality); no goal labels were examined.
+RESULT {"labelled": [], "picks": [270, 76, 0, 213, 118, 64, 238, 54, 36, 90, 13, 225]}

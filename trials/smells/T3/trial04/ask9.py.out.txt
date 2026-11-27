@@ -1,0 +1,7 @@
+Most unusual methods (possible generated code or outliers), strangest first:
+row 66: score 1.496; most extreme: Number_abstract_methods=17, Number_final_not_static_methods=531, Num_final_not_static_attributes=28
+row 153: score 1.491; most extreme: Number_package_visibility_methods=126, Number_final_methods=399, MaMCL_method=9
+row 233: score 1.487; most extreme: IsStatic_type=2, Number_protected_visibility_methods=156, NMCS_method=17
+row 53: score 1.487; most extreme: IsStatic_type=2, Number_abstract_methods=20, Number_final_methods=470
+row 159: score 1.484; most extreme: Number_final_static_methods=10, Number_package_visibility_attributes=15, Number_static_methods=12
+RESULT {"strange": [66, 153, 233, 53, 159]}

@@ -1,0 +1,5 @@
+Rows considered: 356; goal score = sum of Is_LM+ and Is_FE+ (max 2).
+My picker inspected 12 rows ranked by a smell heuristic and chose row 76 (score 2.0, rank 0).
+Best of 12 random rows: row 130 (score 2.0, rank 0).
+Best row in the codebase has score 2.0 (rank 0).
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 76}

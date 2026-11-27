@@ -1,0 +1,4 @@
+Riskiest quarter = RISKS- >= 4.558 (200 of 800 plans). Row 136 has RISKS-=5.898, neighbour-predicted 4.684.
+Change ACAP from 2.677 to 2.674
+Predicted RISKS- after change: 4.022 (below 4.558).
+RESULT {"changes": {"ACAP": 2.674}}

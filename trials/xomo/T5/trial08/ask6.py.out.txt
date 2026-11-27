@@ -1,0 +1,9 @@
+Distance to heaven (0 = best): plan A = 0.104, plan B = 0.633
+The data supports backing plan A over plan B.
+- EFFORT- is lower (better) for plan A: 437.3 vs 1254.393
+- MONTHS- is lower (better) for plan A: 19.857 vs 27.116
+- DEFECTS- is lower (better) for plan A: 4912.834 vs 10182.853
+- Input TEAM differs most: plan A=2.9, plan B=2.016
+- Input PREC differs most: plan A=1.875, plan B=1.119
+- Input KLOC differs most: plan A=76.767, plan B=112.451
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1254.393"}, {"column": "MONTHS-", "a": "19.857", "b": "27.116"}, {"column": "DEFECTS-", "a": "4912.834", "b": "10182.853"}, {"column": "TEAM", "a": "2.9", "b": "2.016"}, {"column": "PREC", "a": "1.875", "b": "1.119"}, {"column": "KLOC", "a": "76.767", "b": "112.451"}]}

@@ -1,0 +1,9 @@
+Methods that look least like the rest of the codebase
+(robust per-column deviation from the median across all metrics):
+  row 160: strangeness score 180.14
+  row 256: strangeness score 154.62
+  row 232: strangeness score 132.85
+  row 15: strangeness score 130.10
+  row 334: strangeness score 126.59
+Check these rows for generated code or unusual structure.
+RESULT {"strange": [160, 256, 232, 15, 334]}

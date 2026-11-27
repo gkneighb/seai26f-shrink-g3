@@ -1,0 +1,8 @@
+Row a (row 571): bill 1.045 (actual)
+Row b (row 321): bill 46.52 (actual)
+Launch row 571: it is expected to cost 97.8% less than row 321.
+Knobs that differ and push the bill in favour of the chosen config:
+  conv_1_num_filters: row a = 0, row b = 1 (across past runs, higher values tend to cost more; corr +0.48)
+  conv_3_num_filters: row a = 0, row b = 1 (across past runs, higher values tend to cost more; corr +0.30)
+  batch_size: row a = 0, row b = 1 (across past runs, higher values tend to cost more; corr +0.08)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

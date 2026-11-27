@@ -1,0 +1,369 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goal = header.index("Aws-theano-")
+    vals = []
+    for i, r in enumerate(rows):
+        if len(r) <= goal:
+            continue
+        v = to_num(r[goal])
+        if v is not None:
+            vals.append((v, i))
+    vals.sort()
+    n = len(vals)
+    sv = [v for v, _ in vals]
+    median = sv[n // 2] if n else float("nan")
+    q1 = sv[n // 4] if n else float("nan")
+    print(f"{n} rows with a bill; median={median:.4g}, Q1={q1:.4g}, min={sv[0]:.4g}")
+    print("Cheapest configs (lowest training bill):")
+    top = vals[:5]
+    for v, i in top:
+        print(f"  row {i}: bill={v:.4g}  {dict(zip(header[:-1], rows[i][:-1]))}")
+    print("RESULT " + json.dumps({"best": [i for _, i in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import json
+import sys
+import math
+
+from ask1 import load, to_num
+
+
+def goal_cols(header):
+    return [i for i, h in enumerate(header) if h and h[-1] in "+-"]
+
+
+def feature_cols(header, goals):
+    return [i for i, h in enumerate(header)
+            if i not in goals and not h.endswith("X")]
+
+
+def build(header, rows, targets, goals, feats):
+    train = []
+    for i, r in enumerate(rows):
+        if i in targets:
+            continue
+        ys = [to_num(r[g]) if g < len(r) else None for g in goals]
+        if any(y is None for y in ys):
+            continue
+        train.append((i, ys))
+    return train
+
+
+def predict(header, rows, targets):
+    goals = goal_cols(header)
+    feats = feature_cols(header, goals)
+
+    def fv(r):
+        return [to_num(r[c]) if c < len(r) else None for c in feats]
+
+    allf = {i: fv(r) for i, r in enumerate(rows)}
+    train = build(header, rows, targets, goals, feats)
+    means, stds = [], []
+    for j in range(len(feats)):
+        col = [allf[i][j] for i, _ in train if allf[i][j] is not None]
+        if not col:
+            means.append(0.0)
+            stds.append(1.0)
+            continue
+        m = sum(col) / len(col)
+        s = math.sqrt(sum((x - m) ** 2 for x in col) / len(col))
+        means.append(m)
+        stds.append(s if s > 0 else 1.0)
+
+    def norm(v):
+        return [((x if x is not None else means[j]) - means[j]) / stds[j]
+                for j, x in enumerate(v)]
+
+    tnorm = [(norm(allf[i]), ys) for i, ys in train]
+    out = {}
+    k = 5
+    for t in sorted(targets):
+        x = norm(allf[t])
+        guess = {}
+        if not tnorm:
+            continue
+        d = []
+        for v, ys in tnorm:
+            dist = math.sqrt(sum((a - b) ** 2 for a, b in zip(x, v)))
+            d.append((dist, ys))
+        d.sort(key=lambda p: p[0])
+        nb = d[:k]
+        ws = [1.0 / (dd + 1e-6) for dd, _ in nb]
+        sw = sum(ws)
+        for gi, g in enumerate(goals):
+            guess[header[g]] = sum(w * ys[gi] for w, (_, ys) in zip(ws, nb)) / sw
+        out[t] = guess
+    return out
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    goals = goal_cols(header)
+    if len(sys.argv) > 2:
+        targets = set(int(a) for a in sys.argv[2:] if a.lstrip("-").isdigit())
+        targets = {t for t in targets if 0 <= t < len(rows)}
+    else:
+        targets = set()
+        for i, r in enumerate(rows):
+            if all(g >= len(r) or to_num(r[g]) is None for g in goals):
+                targets.add(i)
+    guesses = predict(header, rows, targets)
+    print("Guessed training bills (nearest-neighbour on similar configs):")
+    for t in sorted(guesses):
+        for name, v in guesses[t].items():
+            print(f"  row {t}: {name} ~ {v:.4g}")
+    print("RESULT " + json.dumps(
+        {"guesses": {str(t): g for t, g in sorted(guesses.items())}}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import json
+import math
+import sys
+
+from ask1 import load, to_num
+
+
+def mann_whitney(a, b):
+    """Two-sided Mann-Whitney U test (normal approx, tie-corrected). Returns p."""
+    n1, n2 = len(a), len(b)
+    if n1 < 2 or n2 < 2:
+        return 1.0
+    allv = sorted([(v, 0) for v in a] + [(v, 1) for v in b])
+    n = len(allv)
+    ranks = [0.0] * n
+    tie_term = 0.0
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and allv[j + 1][0] == allv[i][0]:
+            j += 1
+        r = (i + j) / 2.0 + 1
+        for k in range(i, j + 1):
+            ranks[k] = r
+        t = j - i + 1
+        tie_term += t ** 3 - t
+        i = j + 1
+    r1 = sum(ranks[k] for k in range(n) if allv[k][1] == 0)
+    u1 = r1 - n1 * (n1 + 1) / 2.0
+    mu = n1 * n2 / 2.0
+    var = n1 * n2 / 12.0 * ((n + 1) - tie_term / (n * (n - 1)))
+    if var <= 0:
+        return 1.0
+    z = (u1 - mu) / math.sqrt(var)
+    return math.erfc(abs(z) / math.sqrt(2))
+
+
+def median(v):
+    s = sorted(v)
+    n = len(s)
+    if not n:
+        return float("nan")
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2.0
+
+
+def perm_p(a, b, iters=4000):
+    """Permutation test on difference of means (fixed seed)."""
+    import random
+    rng = random.Random(12345)
+    if len(a) < 2 or len(b) < 2:
+        return 1.0
+    obs = abs(sum(a) / len(a) - sum(b) / len(b))
+    pool = a + b
+    na = len(a)
+    cnt = 0
+    for _ in range(iters):
+        rng.shuffle(pool)
+        x = pool[:na]
+        y = pool[na:]
+        if abs(sum(x) / len(x) - sum(y) / len(y)) >= obs:
+            cnt += 1
+    return (cnt + 1) / (iters + 1)
+
+
+def compare(name, ga, gb, la, lb):
+    p_mw = mann_whitney(ga, gb)
+    p_pm = perm_p(list(ga), list(gb))
+    print(f"{name}: {la} n={len(ga)} median={median(ga):.4g} "
+          f"mean={(sum(ga)/len(ga) if ga else float('nan')):.4g}; "
+          f"{lb} n={len(gb)} median={median(gb):.4g} "
+          f"mean={(sum(gb)/len(gb) if gb else float('nan')):.4g}")
+    print(f"  Mann-Whitney p={p_mw:.4g}, permutation (mean) p={p_pm:.4g}")
+    # require both tests to agree at 1% level
+    return "DIFFERENT" if (p_mw < 0.01 and p_pm < 0.05) else "SAME"
+
+
+def analyse(header, rows):
+    goal = header.index("Aws-theano-")
+    bs = header.index("batch_size")
+    coin = header.index("coin") if "coin" in header else None
+
+    one, other, heads, tails = [], [], [], []
+    for r in rows:
+        if len(r) <= goal:
+            continue
+        y = to_num(r[goal])
+        if y is None:
+            continue
+        b = to_num(r[bs]) if bs < len(r) else None
+        if b is not None:
+            (one if b == 1 else other).append(y)
+        if coin is not None and coin < len(r):
+            c = r[coin].strip().lower()
+            if c == "heads":
+                heads.append(y)
+            elif c == "tails":
+                tails.append(y)
+
+    named = compare("batch_size == 1 vs others", one, other,
+                    "batch=1", "others")
+    if coin is not None:
+        coin_res = compare("coin heads vs tails", heads, tails,
+                           "heads", "tails")
+    else:
+        print("no coin column found")
+        coin_res = "SAME"
+    if named == "DIFFERENT":
+        d = "cheaper" if median(one) < median(other) else "more expensive"
+        print(f"Batch size 1 runs are typically {d} than the rest: "
+              f"the data agrees batch size matters.")
+    else:
+        print("No real difference in bill between batch size 1 and the rest.")
+    return {"named": named, "coin": coin_res}
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    res = analyse(header, rows)
+    print("RESULT " + json.dumps(res))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import json
+import math
+import sys
+
+from ask1 import load, to_num
+from ask2 import goal_cols, feature_cols
+
+
+def stream_flags(header, rows, k=5, warmup=10, q=0.25):
+    goals = goal_cols(header)
+    feats = feature_cols(header, goals)
+    g = goals[0]
+    nf = len(feats)
+    hist_x = []
+    hist_y = []
+    s1 = [0.0] * nf
+    s2 = [0.0] * nf
+    cnt = [0] * nf
+    flagged = []
+    for i, r in enumerate(rows):
+        x = [to_num(r[c]) if c < len(r) else None for c in feats]
+        if len(hist_y) >= warmup:
+            means, stds = [], []
+            for j in range(nf):
+                if cnt[j] > 0:
+                    m = s1[j] / cnt[j]
+                    v = max(s2[j] / cnt[j] - m * m, 0.0)
+                    s = math.sqrt(v) or 1.0
+                else:
+                    m, s = 0.0, 1.0
+                means.append(m)
+                stds.append(s)
+
+            def norm(v):
+                return [((a if a is not None else means[j]) - means[j]) / stds[j]
+                        for j, a in enumerate(v)]
+            xn = norm(x)
+            d = []
+            for hx, hy in zip(hist_x, hist_y):
+                hn = norm(hx)
+                dist = math.sqrt(sum((a - b) ** 2 for a, b in zip(xn, hn)))
+                d.append((dist, hy))
+            d.sort(key=lambda p: p[0])
+            nb = d[:k]
+            ws = [1.0 / (dd + 1e-6) for dd, _ in nb]
+            pred = sum(w * y for w, (_, y) in zip(ws, nb)) / sum(ws)
+            sy = sorted(hist_y)
+            thr = sy[int(q * (len(sy) - 1))]
+            if pred <= thr:
+                flagged.append(i)
+        # reveal goal after decision
+        y = to_num(r[g]) if g < len(r) else None
+        if y is not None:
+            hist_x.append(x)
+            hist_y.append(y)
+            for j, a in enumerate(x):
+                if a is not None:
+                    s1[j] += a
+                    s2[j] += a * a
+                    cnt[j] += 1
+    return flagged
+
+
+def main():
+    header, rows = load(sys.argv[1])
+    flagged = stream_flags(header, rows)
+    print(f"Flagged {len(flagged)} of {len(rows)} configs as likely cheap "
+          f"(predicted from earlier rows only):")
+    print("  " + ", ".join(str(i) for i in flagged))
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Why are the expensive runs expensive? Which knobs?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). RESULT {"factors": [...]}: up to 6 factors, most important first, each either {"column": name, "value": v} for one value of a column, or {"column": name, "lo": a, "hi": b} for the numbers from a to b inclusive.

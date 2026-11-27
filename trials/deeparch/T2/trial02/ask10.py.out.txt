@@ -1,0 +1,5 @@
+Picker (looked at 12 rows' bills): chose row 0, bill 2.57587
+Random 12 rows [426, 750, 10, 305, 377, 198, 276, 579, 446, 165, 382, 127]: cheapest is row 198, bill 13.1633
+Cheapest config in the data: row 209, bill 1.05467
+Ranks (0 = best, ties share a rank): picker 1, random 2, best 0
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 0}

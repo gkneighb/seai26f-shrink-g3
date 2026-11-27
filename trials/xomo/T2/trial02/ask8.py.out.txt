@@ -1,0 +1,5 @@
+Riskiest quarter: RISKS- >= 4.558 (200 of 800 rows)
+Row 144: risk 5.898, model estimate 4.6837
+Smallest recommended change (estimated risk 4.0187 vs cutoff 4.558):
+  STOR: 4.969 -> 4.995
+RESULT {"changes": {"STOR": 4.995}}

@@ -1,0 +1,13 @@
+Plan a (row 115) is better than plan b (row 677).
+Combined distance to ideal (lower is better): row 115=0.0116, row 677=0.1493
+  EFFORT-: row 115=437.3, row 677=1254.39
+  MONTHS-: row 115=19.857, row 677=27.116
+  DEFECTS-: row 115=4912.83, row 677=10182.9
+  RISKS-: row 115=1.072, row 677=1.072
+Reasons (inputs that differ and that, across the historical plans, go with better results):
+  SCED: plan a has 2.999, plan b has 2.111; the winner's setting is associated with lower cost/risk
+  KLOC: plan a has 76.767, plan b has 112.451; the winner's setting is associated with lower cost/risk
+  LTEx: plan a has 3.536, plan b has 2.331; the winner's setting is associated with lower cost/risk
+  TIME: plan a has 3.19, plan b has 4.029; the winner's setting is associated with lower cost/risk
+  RESL: plan a has 2.815, plan b has 2.077; the winner's setting is associated with lower cost/risk
+RESULT {"better": "a", "reasons": [{"column": "SCED", "a": "2.999", "b": "2.111"}, {"column": "KLOC", "a": "76.767", "b": "112.451"}, {"column": "LTEx", "a": "3.536", "b": "2.331"}, {"column": "TIME", "a": "3.19", "b": "4.029"}, {"column": "RESL", "a": "2.815", "b": "2.077"}]}

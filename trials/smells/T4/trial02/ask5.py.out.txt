@@ -1,0 +1,9 @@
+167 of 356 methods are smelly (long method or feature envy).
+Most discriminating metrics:
+  NOAV_method in [12, 179]: smelly rate 0.92 (overall 0.47)
+  CYCLO_method in [5, 248]: smelly rate 0.93 (overall 0.47)
+  LOC_method in [32, 1134]: smelly rate 0.91 (overall 0.47)
+  CINT_method in [4, 77]: smelly rate 0.91 (overall 0.47)
+  MAXNESTING_method in [3, 11]: smelly rate 0.87 (overall 0.47)
+  ATFD_method in [3, 83]: smelly rate 0.95 (overall 0.47)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12.0, "hi": 179.0}, {"column": "CYCLO_method", "lo": 5.0, "hi": 248.0}, {"column": "LOC_method", "lo": 32.0, "hi": 1134.0}, {"column": "CINT_method", "lo": 4.0, "hi": 77.0}, {"column": "MAXNESTING_method", "lo": 3.0, "hi": 11.0}, {"column": "ATFD_method", "lo": 3.0, "hi": 83.0}]}

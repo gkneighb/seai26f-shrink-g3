@@ -1,0 +1,6 @@
+LOC>50 vs rest Is_LM+: group1 n=140 rate=0.900 | group2 n=216 rate=0.000 | cohen=4.770 cliffs=0.900 ks=8.295 -> DIFFERENT
+LOC>50 vs rest Is_FE+: group1 n=140 rate=0.600 | group2 n=216 rate=0.134 | cohen=1.144 cliffs=0.466 ks=4.292 -> DIFFERENT
+coin heads vs tails Is_LM+: group1 n=186 rate=0.339 | group2 n=170 rate=0.371 | cohen=0.067 cliffs=0.032 ks=0.300 -> SAME
+coin heads vs tails Is_FE+: group1 n=186 rate=0.312 | group2 n=170 rate=0.324 | cohen=0.025 cliffs=0.012 ks=0.110 -> SAME
+Rows over 50 lines differ from the rest in smell rates: the data supports the senior dev.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

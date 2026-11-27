@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (most anomalous first),
+judged by an isolation forest over all method/type metrics; unusual size, shape or structure may hint at generated code:
+- row 344: anomaly score 0.639
+- row 279: anomaly score 0.632
+- row 199: anomaly score 0.604
+- row 256: anomaly score 0.601
+- row 266: anomaly score 0.601
+RESULT {"strange": [344, 279, 199, 256, 266]}

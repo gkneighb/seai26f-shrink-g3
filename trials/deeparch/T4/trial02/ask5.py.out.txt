@@ -1,0 +1,8 @@
+Overall bill: mean 55.5599, median 46.7987
+Knob settings most associated with expensive runs (t = strength):
+conv_2_num_filters = 1: n=384, mean bill 82.0939 inside vs 31.0669 outside (t=23.4)
+conv_1_num_filters = 1: n=397, mean bill 74.9146 inside vs 36.4933 outside (t=15.7)
+conv_3_num_filters = 1: n=384, mean bill 67.6264 inside vs 44.4215 outside (t=8.6)
+conv_3_filter_size = 1: n=395, mean bill 65.3633 inside vs 45.9985 outside (t=7.1)
+conv_2_filter_size = 1: n=396, mean bill 65.0936 inside vs 46.2149 outside (t=6.9)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

@@ -1,0 +1,11 @@
+Question: are methods with LOC_method > 50 smellier than the rest?
+  LOC>50: n=146   LOC<=50: n=210
+  Is_LM+: mean LOC>50=0.8836 vs LOC<=50=0.0000, p=4.556e-65, cliff_delta=0.884 -> different
+  Is_FE+: mean LOC>50=0.5753 vs LOC<=50=0.1333, p=1.132e-18, cliff_delta=0.442 -> different
+  Verdict: DIFFERENT
+Check: coin heads vs tails
+  heads: n=172   tails: n=184
+  Is_LM+: mean heads=0.3837 vs tails=0.3424, p=0.4182, cliff_delta=0.041 -> same/noise
+  Is_FE+: mean heads=0.2733 vs tails=0.3533, p=0.1048, cliff_delta=-0.080 -> same/noise
+  Verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

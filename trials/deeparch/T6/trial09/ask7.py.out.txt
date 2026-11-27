@@ -1,0 +1,14 @@
+Twelve configs to train (cheapest expected first):
+row 6 bill 1.250141621
+row 174 bill 2.616533756
+row 578 bill 9.233046293
+row 147 bill 12.64814639
+row 92 bill 14.72261262
+row 70 bill 29.84836197
+row 184 bill 31.31942773
+row 459 bill 46.07770848
+row 257 bill 51.7157433
+row 29 bill 55.61258984
+row 79 bill 99.17516208
+row 176 bill 170.0809813
+RESULT {"labelled": [147, 176, 6, 29, 70, 184, 578, 79, 92, 174, 257, 459], "picks": [6, 174, 578, 147, 92, 70, 184, 459, 257, 29, 79, 176]}

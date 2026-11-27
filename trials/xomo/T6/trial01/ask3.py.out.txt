@@ -1,0 +1,5 @@
+SCED above median (2.014): n=399 mean RISKS=1.532
+SCED at/below median: n=401 mean RISKS=4.579
+Relaxed vs rest: DIFFERENT
+Coin check: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

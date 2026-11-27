@@ -1,0 +1,14 @@
+Recommended methods for deep review (row numbers, best first):
+row 76 (checked, score 50.22)
+row 118 (checked, score 35.25)
+row 270 (checked, score 32.57)
+row 158 (checked, score 27.44)
+row 0 (checked, score 25.66)
+row 36 (checked, score 23.91)
+row 161 (checked, score 23.44)
+row 238 (checked, score 21.51)
+row 180 (heuristic, score 21.45)
+row 230 (heuristic, score 20.84)
+row 64 (heuristic, score 20.69)
+row 301 (heuristic, score 20.49)
+RESULT {"labelled": [76, 118, 270, 158, 0, 36, 161, 238], "picks": [76, 118, 270, 158, 0, 36, 161, 238, 180, 230, 64, 301]}

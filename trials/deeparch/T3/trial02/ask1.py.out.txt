@@ -1,0 +1,7 @@
+Cheapest training configs (lowest Aws-theano- bill):
+row 209: bill 1.05467
+row 506: bill 1.05694
+row 529: bill 1.0593
+row 389: bill 1.05973
+row 386: bill 1.06295
+RESULT {"best": [209, 506, 529, 389, 386]}

@@ -1,0 +1,5 @@
+SCED median = 1.9995; relaxed (above median) n=400, others n=400
+Median RISKS-: relaxed 1.072 vs others 4.558 (p=4.839e-139, Cliff's delta=-1.000)
+Relaxed-schedule plans really differ in risk (lower).
+Check coin heads vs tails: p=0.7367, delta=-0.013 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

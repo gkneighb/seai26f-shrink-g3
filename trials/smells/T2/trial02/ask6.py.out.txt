@@ -1,0 +1,11 @@
+Row 155 (a) is the stronger smell candidate than row 144.
+Smells flagged: row 155=2, row 144=0; complexity/coupling score: row 155=0.273, row 144=0.037.
+What differs, and what the author can act on:
+  Is_LM+: row 155 = 1, row 144 = 0
+  Is_FE+: row 155 = 1, row 144 = 0
+  NOAV_method: row 155 = 36, row 144 = 3
+  CYCLO_method: row 155 = 44, row 144 = 1
+  CINT_method: row 155 = 15, row 144 = 3
+  LOC_method: row 155 = 208, row 144 = 7
+Actions: split long methods into smaller ones, reduce branching and nesting, and reduce access to foreign data (ATFD/FANOUT) by moving logic to the class that owns the data.
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": "1", "b": "0"}, {"column": "Is_FE+", "a": "1", "b": "0"}, {"column": "NOAV_method", "a": "36", "b": "3"}, {"column": "CYCLO_method", "a": "44", "b": "1"}, {"column": "CINT_method", "a": "15", "b": "3"}, {"column": "LOC_method", "a": "208", "b": "7"}]}

@@ -1,0 +1,14 @@
+Twelve runs to launch (looked at goals of 12 rows), best first:
+row 683: Aws-theano-=12.88441086
+row 157: Aws-theano-=14.24979281
+row 666: Aws-theano-=16.43613315
+row 402: Aws-theano-=29.83608055
+row 239: Aws-theano-=30.08086443
+row 485: Aws-theano-=32.55922151
+row 694: Aws-theano-=35.29080439
+row 326: Aws-theano-=51.92040062
+row 788: Aws-theano-=77.84442806
+row 76: Aws-theano-=102.0728848
+row 149: Aws-theano-=104.4315209
+row 569: Aws-theano-=123.0653319
+RESULT {"labelled": [76, 694, 788, 569, 149, 402, 239, 157, 666, 326, 683, 485], "picks": [683, 157, 666, 402, 239, 485, 694, 326, 788, 76, 149, 569]}

@@ -1,0 +1,8 @@
+Rows with a bill: 800; expensive = bill >= 70.9082 (top quarter)
+Knob settings most associated with high bills:
+ conv_2_num_filters = 1.0: n=392 mean bill 81.5553 (t=22.9)
+ conv_1_num_filters = 1.0: n=401 mean bill 75.0444 (t=15.6)
+ conv_3_num_filters = 1.0: n=387 mean bill 68.4243 (t=8.9)
+ conv_3_filter_size = 1.0: n=390 mean bill 65.8685 (t=7.0)
+ conv_2_filter_size = 1.0: n=403 mean bill 64.5462 (t=6.3)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

@@ -1,0 +1,5 @@
+Does batch_size drive the bill (Aws-theano-, lower is better)?
+batch_size==1 vs others: n=408 median=46.52 | n=392 median=47.83 | cohen=0.144 cliffs=0.048 ks=2.034 -> DIFFERENT
+coin heads vs tails: n=382 median=47.6 | n=418 median=46.75 | cohen=0.129 cliffs=0.066 ks=1.046 -> SAME
+Answer: the data agrees; batch size 1 rows differ in bill.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

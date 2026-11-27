@@ -1,0 +1,9 @@
+Plan A = row 110, plan B = row 447
+Distance from ideal on effort, months, defects, risk (lower is better): A=0.0807, B=0.3755
+Plan A is the better plan. Reasons:
+  - EFFORT- is better in plan a (437.3 vs 1244.587)
+  - MONTHS- is better in plan a (19.857 vs 27.446)
+  - DEFECTS- is better in plan a (4912.834 vs 11263.393)
+  - PMAT: plan b has 2.111, a setting typical of bad plans (PMAT in [1.006, 2.197] in 78% of bad plans vs 28% of others)
+  - KLOC: plan b has 122.196, a setting typical of bad plans (KLOC in [100.094, 124.855] in 64% of bad plans vs 46% of others)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1244.587"}, {"column": "MONTHS-", "a": "19.857", "b": "27.446"}, {"column": "DEFECTS-", "a": "4912.834", "b": "11263.393"}, {"column": "PMAT", "a": "2.817", "b": "2.111"}, {"column": "KLOC", "a": "76.767", "b": "122.196"}]}

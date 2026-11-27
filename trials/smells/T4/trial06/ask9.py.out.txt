@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (outlier detection on all metrics):
+row 54: unusual in Number_protected_visibility_methods=63, Number_static_methods=64, Number_not_abstract_not_final_methods=897
+row 40: unusual in Num_static_attributes=190, CLNAMM_method=51, IsStatic_type=3
+row 341: unusual in Number_standard_design_methods=1037, Num_static_attributes=153, NOP_method=62
+row 196: unusual in Number_static_methods=64, Number_protected_visibility_methods=63, Num_final_static_attributes=65
+row 198: unusual in Number_protected_visibility_methods=137, CFNAMM_method=195, Num_not_final_not_static_attributes=208
+Extreme size/complexity/coupling values with many unusual metrics at once can hint at generated code, but this is only a hint.
+RESULT {"strange": [54, 40, 341, 196, 198]}

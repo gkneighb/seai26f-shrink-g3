@@ -1,0 +1,7 @@
+Smelliest methods (rows numbered from 0), ranked by Is_LM+ and Is_FE+ labels, ties broken by a model's smell probability:
+row 0: score=2.198 (Is_LM+=1, Is_FE+=1)
+row 57: score=2.198 (Is_LM+=1, Is_FE+=1)
+row 68: score=2.198 (Is_LM+=1, Is_FE+=1)
+row 16: score=2.198 (Is_LM+=1, Is_FE+=1)
+row 91: score=2.198 (Is_LM+=1, Is_FE+=1)
+RESULT {"best": [0, 57, 68, 16, 91]}

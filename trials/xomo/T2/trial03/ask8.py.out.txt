@@ -1,0 +1,5 @@
+Riskiest quarter = the 200 plans with RISKS- >= 4.558. Row 140 has RISKS- = 5.898.
+Smallest change found (fewest settings, then smallest normalised move), judged by the 5 most similar other plans:
+  SCED: 1.214 -> 1.208
+Predicted RISKS- before 4.013, after 4.013 (threshold 4.558).
+RESULT {"changes": {"SCED": 1.208}}

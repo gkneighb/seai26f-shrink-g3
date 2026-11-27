@@ -1,0 +1,11 @@
+Goal: Aws-theano- (lower is better). Rows: 800, mean 56.39, median 46.99, max 170.8
+Expensive group: 201 rows (top quartile, bill >= 76.21)
+
+Knob settings most associated with high bills:
+  conv_2_num_filters = 1: 387 runs, mean bill 82.65 (overall 56.39), 52% are expensive, z=13.1
+  conv_1_num_filters = 1: 405 runs, mean bill 75.01 (overall 56.39), 38% are expensive, z=9.5
+  conv_3_num_filters = 1: 387 runs, mean bill 69.56 (overall 56.39), 37% are expensive, z=6.6
+  conv_3_filter_size = 1: 390 runs, mean bill 66.22 (overall 56.39), 31% are expensive, z=4.9
+  conv_2_filter_size = 1: 400 runs, mean bill 65.37 (overall 56.39), 32% are expensive, z=4.6
+  log_beta_1 = 1: 385 runs, mean bill 59.71 (overall 56.39), 29% are expensive, z=1.7
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}, {"column": "log_beta_1", "value": "1"}]}

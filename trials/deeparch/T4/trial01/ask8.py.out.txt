@@ -1,0 +1,7 @@
+Median bill over all rows: 46.4
+Row 430: actual bill 170.8
+Change conv_2_num_filters: 1 -> 0
+Change conv_1_num_filters: 1 -> 0
+Change batch_size: 1 -> 0
+Estimated bill after change: 21.36 (typical 46.4)
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_1_num_filters": 0, "batch_size": 0}}

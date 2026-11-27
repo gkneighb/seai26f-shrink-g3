@@ -1,0 +1,4 @@
+Predicted smell scores now: {'Is_LM+': 1.0, 'Is_FE+': 1.0}
+Recommended changes (input columns): {}
+Predicted smell scores after: {'Is_LM+': 1.0, 'Is_FE+': 1.0}
+RESULT {"changes": {}}

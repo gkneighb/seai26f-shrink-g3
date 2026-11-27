@@ -1,0 +1,7 @@
+Comparing row 209 (a) with row 623 (b)
+Aws-theano-: a=1.054672718 b=46.8211689 (lower is cheaper)
+Distance to heaven: a=0.087 b=0.407
+Launch config a: it has the lower training bill.
+Settings that differ and that the data's tree splits on:
+  conv_1_num_filters: a=0 b=1
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}]}

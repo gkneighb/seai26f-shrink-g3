@@ -1,0 +1,7 @@
+Score = distance to ideal over normalised goals (0 best, 1 worst).
+Rows usable: 800; tie tolerance 0.0268
+Picker (looked at 12 rows) chose row 417: score 0.2207
+Random 12 best row 388: score 0.2414
+True best row 115: score 0.1079
+Ranks (0 best): {'best': 0, 'picker': 1, 'random': 1}
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 1}, "pick": 417}

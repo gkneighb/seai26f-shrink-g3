@@ -1,0 +1,9 @@
+Base rate of smelly methods (long method or feature envy): 0.478
+Metric ranges most associated with smelly methods:
+  NOAV_method in [18, 179]: smell rate 0.974 over 155 methods
+  CYCLO_method in [11, 248]: smell rate 0.979 over 143 methods
+  LOC_method in [51, 1134]: smell rate 0.954 over 151 methods
+  MAXNESTING_method in [4, 11]: smell rate 0.964 over 140 methods
+  NOLV_method in [10, 148]: smell rate 0.964 over 140 methods
+  CINT_method in [6, 77]: smell rate 0.962 over 132 methods
+RESULT {"factors": [{"column": "NOAV_method", "lo": 18, "hi": 179}, {"column": "CYCLO_method", "lo": 11, "hi": 248}, {"column": "LOC_method", "lo": 51, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 4, "hi": 11}, {"column": "NOLV_method", "lo": 10, "hi": 148}, {"column": "CINT_method", "lo": 6, "hi": 77}]}

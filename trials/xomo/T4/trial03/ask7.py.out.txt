@@ -1,0 +1,14 @@
+Send these 12 plans for full cost review (best expected first). Chosen by sequentially reviewing plans and steering a model toward the best region; at most 12 plans were examined.
+row 652: distance=0.3147  EFFORT-=530.111, MONTHS-=17.795, DEFECTS-=11824.1, RISKS-=3.485
+row 655: distance=0.3284  EFFORT-=908.683, MONTHS-=24.989, DEFECTS-=3282.62, RISKS-=1.072
+row 27: distance=0.3286  EFFORT-=860.442, MONTHS-=20.825, DEFECTS-=7938.97, RISKS-=3.485
+row 37: distance=0.3902  EFFORT-=1082.92, MONTHS-=21.53, DEFECTS-=7999.02, RISKS-=3.485
+row 369: distance=0.3965  EFFORT-=918.09, MONTHS-=20.821, DEFECTS-=13517.7, RISKS-=3.485
+row 32: distance=0.4660  EFFORT-=1141.49, MONTHS-=26.608, DEFECTS-=10470.7, RISKS-=1.072
+row 674: distance=0.5075  EFFORT-=1254.39, MONTHS-=27.116, DEFECTS-=10182.9, RISKS-=1.072
+row 648: distance=0.6448  EFFORT-=1518.49, MONTHS-=29.131, DEFECTS-=11374.5, RISKS-=1.072
+row 377: distance=0.6552  EFFORT-=1240.28, MONTHS-=23.622, DEFECTS-=11322.5, RISKS-=5.898
+row 578: distance=0.6723  EFFORT-=1309.08, MONTHS-=29.905, DEFECTS-=16674.4, RISKS-=2.413
+row 669: distance=0.7116  EFFORT-=1691.09, MONTHS-=30.411, DEFECTS-=6848.57, RISKS-=1.072
+row 130: distance=0.7534  EFFORT-=1190.04, MONTHS-=22.797, DEFECTS-=25633.7, RISKS-=5.362
+RESULT {"labelled": [27, 32, 37, 130, 369, 377, 578, 648, 652, 655, 669, 674], "picks": [652, 655, 27, 37, 369, 32, 674, 648, 377, 578, 669, 130]}

@@ -1,0 +1,6 @@
+Rows considered: 356
+Score = Is_LM+ + Is_FE+ (max 2). Best in codebase: 2.0
+Picker looked at rows [36, 123, 19, 272, 245, 299, 164, 165, 183, 0, 262, 101]; chose row 0 with score 2.0 (rank 0)
+Random 12 rows [197, 215, 20, 132, 261, 248, 207, 155, 244, 183, 298, 111]; best score 2.0 (rank 0)
+Random: 1.08 avg smell score; picker's 12: 1.92
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 0}

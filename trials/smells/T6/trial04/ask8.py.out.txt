@@ -1,0 +1,3 @@
+Row 262: current goals {'Is_LM+': 1, 'Is_FE+': 1}, model smell score 1.00
+No change found that reduces the predicted smell.
+RESULT {"changes": {}}

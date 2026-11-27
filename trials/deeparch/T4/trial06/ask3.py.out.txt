@@ -1,0 +1,10 @@
+Batch size 1 vs all other batch sizes (training bill, lower is better):
+  batch size 1: n=414, mean bill=57.12, median=46.33
+  batch others: n=386, mean bill=53.58, median=47.54
+  Mann-Whitney p=0.418, permutation p=0.204 -> SAME
+Check: coin heads vs tails:
+  coin heads: n=404, mean bill=56.73, median=46.83
+  coin tails: n=396, mean bill=54.07, median=46.54
+  Mann-Whitney p=0.562, permutation p=0.328 -> SAME
+The data do not show a real difference for batch size 1.
+RESULT {"named": "SAME", "coin": "SAME"}

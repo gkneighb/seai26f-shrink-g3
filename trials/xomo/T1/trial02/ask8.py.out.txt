@@ -1,0 +1,4 @@
+Row 144: RISKS- = 5.898; riskiest quarter is RISKS- >= 4.558 (200 rows)
+Predicted RISKS- before: 4.83, after: 4.56 (threshold 4.558)
+Change RESL: 1.322 -> 1.445
+RESULT {"changes": {"RESL": 1.445}}

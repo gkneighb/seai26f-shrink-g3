@@ -1,0 +1,7 @@
+Training bill (lower is better), 800 configs in the data
+Our picker (12 evaluated): row 627, bill 30.0716
+Best of 12 random configs: row 382, bill 1.24886
+Cheapest config ever seen: row 569, bill 1.04517
+Our pick is more expensive than the best random draw.
+Our pick is 29.0264 above the cheapest config.
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 627}

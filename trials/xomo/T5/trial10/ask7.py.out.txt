@@ -1,0 +1,2 @@
+Looked at the goals of 8 plans; recommending these 12 plans for full cost review (best first): [419, 694, 76, 461, 82, 569, 788, 148, 0, 4, 6, 7]
+RESULT {"labelled": [419, 694, 76, 461, 82, 569, 788, 148], "picks": [419, 694, 76, 461, 82, 569, 788, 148, 0, 4, 6, 7]}

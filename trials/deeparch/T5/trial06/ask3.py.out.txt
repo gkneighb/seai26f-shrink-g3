@@ -1,0 +1,8 @@
+batch_size==1: n=414, others: n=386
+median bill: 46.36 vs 47.57
+cohen=0.090 cliffs=0.033 ks=2.234
+batch_size effect: DIFFERENT
+coin heads n=404 tails n=396
+cohen=0.068 cliffs=0.024 ks=0.706
+coin effect: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

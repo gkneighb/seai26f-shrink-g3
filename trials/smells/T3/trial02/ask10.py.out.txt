@@ -1,0 +1,6 @@
+Goal score = sum of Is_LM+ and Is_FE+ (max 2).
+Rows considered: 356
+Picker: looked at 12 rows, chose row 81 (score 2); 12 of 12 inspected were smelly.
+Random 12: best score 2, mean score 0.916667, 7 smelly.
+Best in codebase: row 0 (score 2).
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 81}

@@ -1,0 +1,12 @@
+Rows whose bill is most out of line with their settings (robust residual from a fitted model, in robust std units):
+  row 550: bill=1.237868071 score=23.96 (lower than expected)
+  row 7: bill=124.2786868 score=16.82 (higher than expected)
+  row 155: bill=4.834766865 score=13.57 (lower than expected)
+  row 248: bill=3.319449663 score=13.53 (lower than expected)
+  row 411: bill=8.409592867 score=13.36 (lower than expected)
+  row 658: bill=4.395537376 score=12.65 (lower than expected)
+  row 738: bill=8.557540894 score=12.32 (lower than expected)
+  row 665: bill=98.79517531 score=11.59 (higher than expected)
+  row 705: bill=4.359889507 score=11.42 (lower than expected)
+  row 73: bill=2.842599154 score=10.68 (lower than expected)
+RESULT {"strange": [550, 7, 155, 248, 411]}

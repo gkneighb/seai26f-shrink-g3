@@ -1,0 +1,15 @@
+Looked at the bill of 12 rows (budget 12): [80, 401, 743, 371, 462, 368, 120, 456, 556, 529, 584, 205]
+Recommended twelve runs, best (cheapest expected) first:
+row 371: measured bill 2.519
+row 556: measured bill 2.658
+row 529: measured bill 2.665
+row 120: measured bill 2.703
+row 205: measured bill 3.144
+row 735: predicted bill 5.334
+row 162: predicted bill 6.286
+row 291: predicted bill 6.615
+row 14: predicted bill 7.666
+row 285: predicted bill 8.57
+row 652: predicted bill 8.659
+row 584: measured bill 9.233
+RESULT {"labelled": [80, 401, 743, 371, 462, 368, 120, 456, 556, 529, 584, 205], "picks": [371, 556, 529, 120, 205, 735, 162, 291, 14, 285, 652, 584]}

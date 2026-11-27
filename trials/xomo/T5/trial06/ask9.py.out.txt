@@ -1,0 +1,7 @@
+Rows whose goals disagree most with those of similar plans:
+row 347  strangeness 2.039
+row 27  strangeness 1.832
+row 448  strangeness 1.725
+row 350  strangeness 1.717
+row 568  strangeness 1.688
+RESULT {"strange": [347, 27, 448, 350, 568]}

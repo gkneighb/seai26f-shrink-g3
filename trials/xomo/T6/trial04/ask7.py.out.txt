@@ -1,0 +1,14 @@
+Send these 12 plans for full cost review (best first, distance to heaven, 0 = ideal):
+row 40  d2h=0.17
+row 333  d2h=0.31
+row 415  d2h=0.32
+row 681  d2h=0.35
+row 412  d2h=0.35
+row 733  d2h=0.41
+row 13  d2h=0.43
+row 371  d2h=0.46
+row 481  d2h=0.49
+row 55  d2h=0.76
+row 147  d2h=0.82
+row 25  d2h=0.83
+RESULT {"labelled": [147, 40, 55, 733, 412, 25, 371, 13, 481, 415, 333, 681], "picks": [40, 333, 415, 681, 412, 733, 13, 371, 481, 55, 147, 25]}

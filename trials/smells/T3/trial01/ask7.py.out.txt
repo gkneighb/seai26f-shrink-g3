@@ -1,0 +1,14 @@
+Twelve methods to deep-review (best first), ranked by size/complexity/foreign-data-access heuristic:
+row 267: heuristic=9.96 LM+=1 FE+=1
+row 0: heuristic=9.80 LM+=1 FE+=1
+row 55: heuristic=9.63 LM+=1 FE+=1
+row 65: heuristic=9.52 LM+=1 FE+=1
+row 161: heuristic=9.42 LM+=1 FE+=1
+row 12: heuristic=9.38 LM+=1 FE+=1
+row 277: heuristic=9.34 LM+=1 FE+=1
+row 90: heuristic=9.29 LM+=1 FE+=1
+row 106: heuristic=9.21 LM+=1 FE+=1
+row 10: heuristic=9.20 LM+=1 FE+=1
+row 307: heuristic=9.20 LM+=1 FE+=1
+row 14: heuristic=9.19 LM+=1 FE+=1
+RESULT {"labelled": [0, 10, 12, 14, 55, 65, 90, 106, 161, 267, 277, 307], "picks": [267, 0, 55, 65, 161, 12, 277, 90, 106, 10, 307, 14]}

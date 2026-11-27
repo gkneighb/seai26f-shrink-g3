@@ -1,0 +1,5 @@
+Bill (Aws-theano-) for batch_size=1: n=414 mean=57.1169; other: n=386 mean=53.5850
+Mann-Whitney p=0.4177, permutation p=0.2086
+The data do not show a real difference in bill for batch size 1.
+Check coin: heads n=404 mean=56.7323; tails n=396 mean=54.0665 -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

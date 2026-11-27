@@ -1,0 +1,14 @@
+Send these plans for full review (best first), chosen with a model trained on only 12 looked-at plans:
+row 44: score=-1.324 (checked)
+row 277: score=-1.270 (checked)
+row 66: score=-0.656 (predicted)
+row 638: score=-0.600 (predicted)
+row 556: score=-0.576 (predicted)
+row 391: score=-0.563 (predicted)
+row 699: score=-0.561 (predicted)
+row 375: score=-0.560 (predicted)
+row 71: score=-0.534 (predicted)
+row 531: score=-0.533 (predicted)
+row 223: score=-0.516 (predicted)
+row 477: score=-0.513 (predicted)
+RESULT {"labelled": [769, 639, 430, 57, 293, 678, 373, 42, 781, 496, 44, 277], "picks": [44, 277, 66, 638, 556, 391, 699, 375, 71, 531, 223, 477]}

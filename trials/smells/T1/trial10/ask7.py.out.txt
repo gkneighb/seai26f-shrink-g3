@@ -1,0 +1,14 @@
+Recommended methods to deep-review (row numbers, worst first):
+row 78: smell goals sum=2, heuristic score=35.35
+row 125: smell goals sum=2, heuristic score=29.69
+row 160: smell goals sum=2, heuristic score=25.16
+row 0: smell goals sum=2, heuristic score=22.96
+row 163: smell goals sum=2, heuristic score=22.13
+row 64: smell goals sum=2, heuristic score=18.25
+row 254: smell goals sum=2, heuristic score=17.28
+row 297: smell goals sum=2, heuristic score=16.76
+row 242: smell goals sum=2, heuristic score=16.07
+row 34: smell goals sum=2, heuristic score=16.03
+row 218: smell goals sum=2, heuristic score=15.70
+row 306: smell goals sum=2, heuristic score=15.68
+RESULT {"labelled": [78, 125, 160, 0, 163, 64, 254, 297, 242, 34, 218, 306], "picks": [78, 125, 160, 0, 163, 64, 254, 297, 242, 34, 218, 306]}

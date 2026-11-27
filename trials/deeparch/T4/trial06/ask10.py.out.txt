@@ -1,0 +1,5 @@
+Picker (looked at <=12 goals): chose row 516, bill 1.057
+Random 12 configs: typical best bill 3.184 (middle half of 500 draws: 1.249 to 14.44)
+Cheapest config ever seen: row 579, bill 1.045
+Ranks (0 = best, ties share a rank): picker=1, random=2, best=0
+RESULT {"ranks": {"best": 0, "picker": 1, "random": 2}, "pick": 516}

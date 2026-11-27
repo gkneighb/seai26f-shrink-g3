@@ -1,0 +1,7 @@
+Plans whose goals least fit their inputs (out-of-fold random forest residuals, normalised by goal spread):
+row 751: strangeness=2.479  EFFORT-=2482.01 (expected 1.27e+03), MONTHS-=35.061 (expected 26.3), DEFECTS-=13242.1 (expected 1.44e+04), RISKS-=1.072 (expected 2.79)
+row 149: strangeness=2.298  EFFORT-=1761.62 (expected 1.08e+03), MONTHS-=27.268 (expected 23.6), DEFECTS-=28641.6 (expected 1.11e+04), RISKS-=5.898 (expected 4.18)
+row 424: strangeness=2.059  EFFORT-=1997.8 (expected 942), MONTHS-=31.334 (expected 24.5), DEFECTS-=10678.1 (expected 8.26e+03), RISKS-=1.072 (expected 2.02)
+row 541: strangeness=2.027  EFFORT-=1544.42 (expected 1.21e+03), MONTHS-=25.724 (expected 24), DEFECTS-=33002.2 (expected 1.49e+04), RISKS-=4.558 (expected 4.34)
+row 277: strangeness=1.824  EFFORT-=1084.15 (expected 887), MONTHS-=22.895 (expected 23.9), DEFECTS-=20331.4 (expected 6.49e+03), RISKS-=5.898 (expected 2.43)
+RESULT {"strange": [751, 149, 424, 541, 277]}

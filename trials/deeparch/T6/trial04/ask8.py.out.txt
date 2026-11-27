@@ -1,0 +1,4 @@
+Row 419 bill 170.7705431 vs typical (median) 46.52079058
+Change conv_2_filter_size: 1 -> 0
+Estimated bill after change: 43.77
+RESULT {"changes": {"conv_2_filter_size": 0}}

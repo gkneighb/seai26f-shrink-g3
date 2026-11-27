@@ -1,0 +1,7 @@
+Send these 12 plans for full cost review (best first):
+46, 682, 418, 31, 390, 580, 769, 595, 701, 639, 350, 457
+Chosen by looking at the goals of only 12 plans, guided by a random forest on the inputs.
+row 46: score=0.1021
+row 682: score=0.2310
+row 418: score=0.2859
+RESULT {"labelled": [595, 769, 418, 457, 682, 46, 31, 390, 701, 639, 580, 350], "picks": [46, 682, 418, 31, 390, 580, 769, 595, 701, 639, 350, 457]}

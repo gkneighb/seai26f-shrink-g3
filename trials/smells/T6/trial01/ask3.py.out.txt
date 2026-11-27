@@ -1,0 +1,5 @@
+Smell score = Is_LM+ + Is_FE+ per method (0..2).
+LOC > 50: n=140 mean smell=1.500; LOC <= 50: n=216 mean smell=0.134 -> DIFFERENT
+coin heads: n=186 mean=0.651; tails: n=170 mean=0.694 -> SAME
+The data backs the senior dev: methods over 50 lines differ in smelliness.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,7 @@
+Goals (all minimised unless +): EFFORT-, MONTHS-, DEFECTS-, RISKS-
+Score = distance from ideal after min-max scaling over all rows (0 is best).
+picker  row   582 score 0.2563 rank 2  EFFORT-=588.092, MONTHS-=18.24, DEFECTS-=4429.23, RISKS-=3.485
+random  row   305 score 0.1478 rank 1  EFFORT-=579.971, MONTHS-=22.087, DEFECTS-=5838.91, RISKS-=1.072
+best    row   110 score 0.0807 rank 0  EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.83, RISKS-=1.072
+Picker looked at 12 rows; random sample of 12 rows.
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 582}

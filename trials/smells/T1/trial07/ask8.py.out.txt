@@ -1,0 +1,6 @@
+Row 2: current flags Is_LM+=1, Is_FE+=1
+Smallest change found (per a decision-tree model learned from the data) that un-flags it:
+  LOC_method: 176 -> 74
+  ATFD_method: 6 -> 4
+Predicted result: Is_LM+ = 0 and Is_FE+ = 0
+RESULT {"changes": {"LOC_method": 74, "ATFD_method": 4}}

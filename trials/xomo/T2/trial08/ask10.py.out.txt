@@ -1,0 +1,8 @@
+Distance to ideal over all 800 rows (lower is better; 0 = ideal on all goals).
+Picker: reviewed 12 rows, chose row 320, distance 0.3188
+Random 12: typical (median of 200 draws) best-of-12 distance 0.2076; one example draw [1, 109, 123, 145, 223, 275, 305, 387, 454, 590, 766, 785] -> row 123, distance 0.2358
+True best: row 115, distance 0.1079
+best: rank 0
+picker: rank 2
+random: rank 1
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 320}

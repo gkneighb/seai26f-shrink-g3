@@ -1,0 +1,7 @@
+Smallest suggested change to un-flag this method (Is_LM+ and Is_FE+ both predicted 0):
+  CINT_method: 6 -> 0
+  Number_not_final_static_methods: 16 -> 0
+  CYCLO_method: 97 -> 1
+  MAXNESTING_method: 7 -> 1
+  LOC_method: 429 -> 1
+RESULT {"changes": {"CINT_method": 0, "Number_not_final_static_methods": 0, "CYCLO_method": 1, "MAXNESTING_method": 1, "LOC_method": 1}}

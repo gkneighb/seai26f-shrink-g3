@@ -1,0 +1,9 @@
+Recommendation: back plan A (row 105).
+Plan A (row 105): EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.83, RISKS-=1.072; distance to ideal=0.1045 (lower is better)
+Plan B (row 518): EFFORT-=1264.68, MONTHS-=28.596, DEFECTS-=3061.98, RISKS-=1.072; distance to ideal=0.3897 (lower is better)
+Reasons (plan settings where the chosen plan's value predicts a better outcome):
+  KLOC: A=76.767, B=106.334
+  DATA: A=2.555, B=4.045
+  PMAT: A=2.817, B=2.279
+  ETAT: A=4.238, B=5.815
+RESULT {"better": "a", "reasons": [{"column": "KLOC", "a": "76.767", "b": "106.334"}, {"column": "DATA", "a": "2.555", "b": "4.045"}, {"column": "PMAT", "a": "2.817", "b": "2.279"}, {"column": "ETAT", "a": "4.238", "b": "5.815"}]}

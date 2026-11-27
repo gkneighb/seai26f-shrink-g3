@@ -1,0 +1,7 @@
+Plans ranked by closeness to the ideal (0 = best on all of EFFORT-, MONTHS-, DEFECTS-, RISKS-), goals min-max normalised:
+row 105: distance 0.1045  (EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072)
+row 510: distance 0.1208  (EFFORT-=512.179, MONTHS-=20.717, DEFECTS-=2149.427, RISKS-=1.072)
+row 776: distance 0.1253  (EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072)
+row 722: distance 0.1310  (EFFORT-=506.762, MONTHS-=20.722, DEFECTS-=5309.571, RISKS-=1.072)
+row 207: distance 0.1337  (EFFORT-=534.773, MONTHS-=20.779, DEFECTS-=5244.979, RISKS-=1.072)
+RESULT {"best": [105, 510, 776, 722, 207]}

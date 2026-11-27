@@ -1,0 +1,11 @@
+Row 197: bill 1.054672718 ; row 63: bill 46.74986076 (actual, lower is better)
+Launch row 197 rather than row 63.
+800 runs; 'expensive' = bill >= 70.63 (top quarter); overall mean bill 55.71
+Knob settings most associated with expensive runs:
+  conv_2_num_filters = 1: 387 runs, 52% expensive (vs 25% overall), mean bill 81.85, z=12.2
+  conv_1_num_filters = 1: 396 runs, 39% expensive (vs 25% overall), mean bill 74.86, z=6.5
+  conv_3_num_filters = 1: 391 runs, 35% expensive (vs 25% overall), mean bill 67.65, z=4.6
+  conv_2_filter_size = 1: 388 runs, 34% expensive (vs 25% overall), mean bill 66.45, z=4.0
+  conv_3_filter_size = 1: 390 runs, 33% expensive (vs 25% overall), mean bill 66.36, z=3.7
+  conv_1_num_filters: a=0 b=1 (row 63 is in the expensive range of conv_1_num_filters)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}]}

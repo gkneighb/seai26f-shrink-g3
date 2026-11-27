@@ -1,0 +1,4 @@
+Relaxed half (SCED > 2.002): n=399 mean risk=1.512
+Other rows: n=401 mean risk=4.569
+Risk of relaxed vs other: really different
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

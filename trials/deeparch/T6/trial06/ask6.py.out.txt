@@ -1,0 +1,9 @@
+Row a (579): bill 1.045173168
+Row b (660): bill 46.75119424
+Launch row a: it has the lower bill (1.045173168 vs 46.75119424).
+Settings that differ and that the data links to cheaper runs:
+  conv_1_num_filters: a=0, b=1 (estimated effect -0.966 sd of bill)
+  conv_3_num_filters: a=0, b=1 (estimated effect -0.582 sd of bill)
+  log_epsilon: a=0, b=1 (estimated effect -0.101 sd of bill)
+  batch_size: a=0, b=1 (estimated effect -0.0904 sd of bill)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "conv_3_num_filters", "a": 0, "b": 1}, {"column": "log_epsilon", "a": 0, "b": 1}, {"column": "batch_size", "a": 0, "b": 1}]}

@@ -1,0 +1,12 @@
+Question: methods with LOC > 50 (A) vs the rest (B)
+LOC>50: group A n=146, group B n=210
+  Is_LM+: rate A=0.897, rate B=0.000, gap=0.897, permutation p=0.0003
+  Is_FE+: rate A=0.623, rate B=0.124, gap=0.499, permutation p=0.0003
+  -> DIFFERENT
+Interpretation: the senior dev's 50-line rule is supported (smell rates differ) by the data.
+Check: coin heads (A) vs tails (B)
+coin: group A n=171, group B n=185
+  Is_LM+: rate A=0.374, rate B=0.362, gap=0.012, permutation p=0.8231
+  Is_FE+: rate A=0.298, rate B=0.357, gap=0.059, permutation p=0.2682
+  -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

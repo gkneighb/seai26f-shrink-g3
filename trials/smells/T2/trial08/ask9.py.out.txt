@@ -1,0 +1,7 @@
+Methods that look least like the rest of the codebase (largest combined robust deviation across all metrics; unusual profiles can hint at generated code):
+row 188: strangeness 1709.7
+row 147: strangeness 1586.3
+row 193: strangeness 1571.4
+row 298: strangeness 1437.9
+row 80: strangeness 1424.0
+RESULT {"strange": [188, 147, 193, 298, 80]}

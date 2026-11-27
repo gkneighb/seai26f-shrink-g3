@@ -1,0 +1,7 @@
+Rows whose bill is least consistent with their settings (out-of-fold model residual, robust z-score):
+  row 361: bill=1.091040611, robust z=60.70
+  row 53: bill=124.2262843, robust z=42.77
+  row 80: bill=2.842599154, robust z=28.96
+  row 212: bill=14.74821782, robust z=28.93
+  row 257: bill=3.319449663, robust z=28.49
+RESULT {"strange": [361, 53, 80, 212, 257]}

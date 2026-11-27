@@ -1,0 +1,15 @@
+Looked up the bill for these rows (to learn the landscape): [84, 406, 18, 666, 617, 187, 290, 532, 81, 71, 538, 620]
+Recommended twelve runs, cheapest expected first:
+  row 71: recorded bill 2.8426
+  row 18: recorded bill 3.0942
+  row 212: estimated bill 16.8656
+  row 3: estimated bill 17.5237
+  row 138: estimated bill 18.3730
+  row 787: estimated bill 18.9688
+  row 8: estimated bill 19.1225
+  row 511: estimated bill 19.6526
+  row 694: estimated bill 19.8608
+  row 769: estimated bill 20.0848
+  row 102: estimated bill 20.2880
+  row 112: estimated bill 20.7394
+RESULT {"labelled": [84, 406, 18, 666, 617, 187, 290, 532, 81, 71, 538, 620], "picks": [71, 18, 212, 3, 138, 787, 8, 511, 694, 769, 102, 112]}

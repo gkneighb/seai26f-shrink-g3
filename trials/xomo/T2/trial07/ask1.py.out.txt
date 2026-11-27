@@ -1,0 +1,8 @@
+Plans closest to the ideal on effort, months, defects and risk together
+(each goal scaled 0..1 across all rows; score = distance from the ideal, lower is better)
+row 114: score 0.0996; EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+row 502: score 0.1139; EFFORT-=512.179, MONTHS-=20.717, DEFECTS-=2149.427, RISKS-=1.072
+row 780: score 0.1188; EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072
+row 722: score 0.1248; EFFORT-=506.762, MONTHS-=20.722, DEFECTS-=5309.571, RISKS-=1.072
+row 472: score 0.1293; EFFORT-=557.901, MONTHS-=21.032, DEFECTS-=4279.102, RISKS-=1.072
+RESULT {"best": [114, 502, 780, 722, 472]}

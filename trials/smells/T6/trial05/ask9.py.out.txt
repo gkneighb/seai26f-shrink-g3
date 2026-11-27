@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (outlier score = mean distance
+to nearest neighbours over the metric columns; high may suggest generated code):
+row 160 score 0.283 {'LOC_method': 1589, 'CYCLO_method': 29, 'NOLV_method': 11, 'ATFD_method': 11}
+row 197 score 0.283 {'LOC_method': 119, 'CYCLO_method': 32, 'NOLV_method': 7, 'ATFD_method': 4}
+row 256 score 0.282 {'LOC_method': 381, 'CYCLO_method': 150, 'NOLV_method': 29, 'ATFD_method': 41}
+row 128 score 0.281 {'LOC_method': 124, 'CYCLO_method': 1, 'NOLV_method': 11, 'ATFD_method': 0}
+row 219 score 0.280 {'LOC_method': 17, 'CYCLO_method': 325, 'NOLV_method': 6, 'ATFD_method': 15}
+RESULT {"strange": [160, 197, 256, 128, 219]}

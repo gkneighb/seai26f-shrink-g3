@@ -1,0 +1,8 @@
+Rows whose goal values (effort, months, defects, risks) deviate most
+from those of plans with similar inputs:
+  row 133: strangeness 22.324
+  row 319: strangeness 20.983
+  row 748: strangeness 19.932
+  row 144: strangeness 16.393
+  row 158: strangeness 15.648
+RESULT {"strange": [133, 319, 748, 144, 158]}

@@ -1,0 +1,10 @@
+Plan A = row 103, plan B = row 77.
+Plan A goals: {'EFFORT-': 437.3, 'MONTHS-': 19.857, 'DEFECTS-': 4912.834, 'RISKS-': 1.072}; combined distance to ideal 0.1058 (lower is better)
+Plan B goals: {'EFFORT-': 1023.402, 'MONTHS-': 22.087, 'DEFECTS-': 7781.761, 'RISKS-': 4.021}; combined distance to ideal 0.3872 (lower is better)
+The data support backing plan A: it is closer to the ideal across effort, months, defects and risk.
+Main differences accounting for the gap (estimated from a model of costed plans):
+  SCED: plan A has 2.999, plan B has 1.992 (estimated score effect 0.0831)
+  LTEx: plan A has 3.536, plan B has 2.096 (estimated score effect 0.0468)
+  TIME: plan A has 3.19, plan B has 5.403 (estimated score effect 0.0258)
+  KLOC: plan A has 76.767, plan B has 96.212 (estimated score effect 0.0184)
+RESULT {"better": "a", "reasons": [{"column": "SCED", "a": "2.999", "b": "1.992"}, {"column": "LTEx", "a": "3.536", "b": "2.096"}, {"column": "TIME", "a": "3.19", "b": "5.403"}, {"column": "KLOC", "a": "76.767", "b": "96.212"}]}

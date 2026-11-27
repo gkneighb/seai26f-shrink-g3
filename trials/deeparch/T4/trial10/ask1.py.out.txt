@@ -1,0 +1,7 @@
+Cheapest training configs (lowest bill):
+row 569 bill 1.045173168 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '0', 'log_beta_1': '1', 'log_beta_2': '0', 'log_epsilon': '0', 'log_decay': '0'}
+row 212 bill 1.054672718 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '1', 'log_beta_1': '1', 'log_beta_2': '1', 'log_epsilon': '1', 'log_decay': '1'}
+row 511 bill 1.056939363 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '0', 'log_beta_1': '0', 'log_beta_2': '1', 'log_epsilon': '1', 'log_decay': '1'}
+row 530 bill 1.059296608 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '0', 'log_beta_1': '0', 'log_beta_2': '0', 'log_epsilon': '1', 'log_decay': '1'}
+row 388 bill 1.059725046 {'batch_size': '0', 'conv_1_num_filters': '0', 'conv_1_filter_size': '0', 'conv_2_num_filters': '0', 'conv_2_filter_size': '1', 'conv_3_num_filters': '0', 'conv_3_filter_size': '0', 'log_lr': '1', 'log_beta_1': '1', 'log_beta_2': '0', 'log_epsilon': '0', 'log_decay': '1'}
+RESULT {"best": [569, 212, 511, 530, 388]}

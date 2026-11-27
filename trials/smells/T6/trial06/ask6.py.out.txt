@@ -1,0 +1,10 @@
+Row 103 is flagged more strongly than row 317 (distance-to-heaven 0.0862 vs 0.7713).
+What differs most (row a=103, row b=317):
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+  MAXNESTING_method: a=9 b=1
+  FDP_method: a=7 b=0
+  FANOUT_method: a=9 b=0
+  CFNAMM_method: a=16 b=0
+  Number_constructor_DefaultConstructor_methods: a=1 b=0
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": 1, "b": 0}, {"column": "Is_FE+", "a": 1, "b": 0}, {"column": "MAXNESTING_method", "a": 9, "b": 1}, {"column": "FDP_method", "a": 7, "b": 0}, {"column": "FANOUT_method", "a": 9, "b": 0}, {"column": "CFNAMM_method", "a": 16, "b": 0}, {"column": "Number_constructor_DefaultConstructor_methods", "a": 1, "b": 0}]}

@@ -1,0 +1,15 @@
+Looked at the goals of 10 plans: [0, 315, 343, 381, 140, 360, 652, 87, 145, 93]
+Recommended twelve plans for full review (best first):
+row 145: score=0.1520 (measured)
+row 140: score=0.2652 (measured)
+row 674: predicted score=0.2843 (estimated from similar plans)
+row 598: predicted score=0.2889 (estimated from similar plans)
+row 582: predicted score=0.3003 (estimated from similar plans)
+row 469: predicted score=0.3017 (estimated from similar plans)
+row 81: predicted score=0.3026 (estimated from similar plans)
+row 595: predicted score=0.3054 (estimated from similar plans)
+row 38: predicted score=0.3060 (estimated from similar plans)
+row 505: predicted score=0.3101 (estimated from similar plans)
+row 460: predicted score=0.3105 (estimated from similar plans)
+row 217: predicted score=0.3111 (estimated from similar plans)
+RESULT {"labelled": [0, 315, 343, 381, 140, 360, 652, 87, 145, 93], "picks": [145, 140, 674, 598, 582, 469, 81, 595, 38, 505, 460, 217]}

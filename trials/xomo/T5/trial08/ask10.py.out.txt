@@ -1,0 +1,6 @@
+distance to heaven (lower is better), 20 repeats, 12 labels each
+  picker  median 0.174  rank 1
+  random  median 0.257  rank 2
+  best    median 0.09  rank 0
+picker chose row 656 ; true best row 510
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 656}

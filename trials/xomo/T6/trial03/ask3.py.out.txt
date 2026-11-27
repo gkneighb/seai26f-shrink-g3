@@ -1,0 +1,7 @@
+SCED median = 2
+relaxed (SCED > median): n=399 mean risk=1.52 | other rows: n=401 mean risk=4.6
+Relaxed vs other plans on RISKS-: DIFFERENT
+The gap is real (effect size, rank and cdf tests all flag it).
+coin=heads: n=392 mean risk=3.03 | coin=tails: n=408 mean risk=3.1
+Coin check: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

@@ -1,0 +1,15 @@
+Rows whose bill I looked at (12 max): 403, 252, 103, 378, 80, 87, 108, 1, 651, 589, 479, 452
+Recommended twelve runs (best first):
+row 651: observed bill ~ 2.5074
+row 108: observed bill ~ 2.5243
+row 318: predicted bill ~ 2.5330
+row 789: predicted bill ~ 2.5369
+row 214: predicted bill ~ 2.5369
+row 65: predicted bill ~ 2.5369
+row 408: predicted bill ~ 2.5369
+row 379: predicted bill ~ 2.5373
+row 275: predicted bill ~ 2.5442
+row 1: observed bill ~ 2.5759
+row 373: predicted bill ~ 2.5769
+row 752: predicted bill ~ 2.5958
+RESULT {"labelled": [403, 252, 103, 378, 80, 87, 108, 1, 651, 589, 479, 452], "picks": [651, 108, 318, 789, 214, 65, 408, 379, 275, 1, 373, 752]}

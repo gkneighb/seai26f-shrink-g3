@@ -1,0 +1,14 @@
+Twelve methods to deep-review first (rows numbered from 0), ranked by size, complexity, nesting and foreign-data-access metrics (no goal labels were inspected):
+  row 118: score=1.477
+  row 12: score=1.461
+  row 220: score=1.461
+  row 277: score=1.439
+  row 87: score=1.431
+  row 157: score=1.431
+  row 0: score=1.428
+  row 53: score=1.416
+  row 275: score=1.401
+  row 9: score=1.400
+  row 235: score=1.395
+  row 159: score=1.394
+RESULT {"labelled": [], "picks": [118, 12, 220, 277, 87, 157, 0, 53, 275, 9, 235, 159]}

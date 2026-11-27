@@ -1,0 +1,4 @@
+Riskiest-quarter threshold: RISKS- >= 4.558
+Row 136: RISKS- = 5.898, model estimate 4.9417
+Smallest single change: TEAM 2.525 -> 2.55 (estimated risk 4.0212)
+RESULT {"changes": {"TEAM": 2.55}}

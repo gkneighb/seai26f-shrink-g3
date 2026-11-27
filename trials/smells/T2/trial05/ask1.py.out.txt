@@ -1,0 +1,7 @@
+Smelliest methods (rows numbered from 0), ranked by known smell labels, then size/complexity/coupling:
+row 121: smell flags=2, heuristic=5.981
+row 267: smell flags=2, heuristic=5.853
+row 158: smell flags=2, heuristic=5.336
+row 160: smell flags=2, heuristic=4.838
+row 0: smell flags=2, heuristic=4.826
+RESULT {"best": [121, 267, 158, 160, 0]}

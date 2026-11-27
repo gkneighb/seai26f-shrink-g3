@@ -1,0 +1,6 @@
+Row 416: current Aws-theano- = 170.8 (model estimate 166.1)
+Typical (median) Aws-theano- = 46.72
+Change conv_1_num_filters: 1 -> 0
+Change conv_2_num_filters: 1 -> 0
+Predicted Aws-theano- after change: 34.74 (typical 46.72)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

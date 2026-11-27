@@ -1,0 +1,9 @@
+Smelly methods (long method or feature envy): 170 of 356 (47.8%)
+Metrics that best separate smelly from clean methods:
+- NOAV_method in [12, 179]: smell rate 94.3% inside vs 2.2% outside (gini gain 0.4240)
+- CYCLO_method in [5, 248]: smell rate 92.9% inside vs 6.5% outside (gini gain 0.3733)
+- LOC_method in [35, 1134]: smell rate 93.3% inside vs 9.3% outside (gini gain 0.3497)
+- MAXNESTING_method in [3, 11]: smell rate 89.1% inside vs 8.2% outside (gini gain 0.3266)
+- NOLV_method in [6, 148]: smell rate 89.4% inside vs 9.7% outside (gini gain 0.3172)
+- CINT_method in [4, 77]: smell rate 91.6% inside vs 13.9% outside (gini gain 0.2967)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 248}, {"column": "LOC_method", "lo": 35, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "NOLV_method", "lo": 6, "hi": 148}, {"column": "CINT_method", "lo": 4, "hi": 77}]}

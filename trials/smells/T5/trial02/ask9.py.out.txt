@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (mean distance over the x columns to a sample of 128 rows):
+  row 257  strangeness 0.4
+  row 81  strangeness 0.38
+  row 327  strangeness 0.37
+  row 332  strangeness 0.36
+  row 11  strangeness 0.36
+Rows far from everything else are candidates for generated or otherwise atypical code; review them first.
+RESULT {"strange": [257, 81, 327, 332, 11]}

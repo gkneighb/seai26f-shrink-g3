@@ -1,0 +1,4 @@
+batch_size==1 vs others: n=416 vs 384, median bill 46.75 vs 47.51, cohen=0.143 cliffs=0.068 ks=2.250 -> DIFFERENT
+coin heads vs tails: n=375 vs 425, median bill 47.15 vs 46.84, cohen=0.067 cliffs=0.036 ks=0.979 -> SAME
+The data agrees: batch size 1 rows have a different bill than the rest.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

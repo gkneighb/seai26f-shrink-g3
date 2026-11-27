@@ -1,0 +1,13 @@
+Rows whose Aws-theano- is least consistent with their settings
+(additive robust model of settings -> bill; score = robust z of residual)
+row 290: actual 101.2, expected -2.882, score 10.30
+row 416: actual 124, expected 32.81, score 9.03
+row 182: actual 123.2, expected 32.55, score 8.98
+row 427: actual 2.665, expected 92.19, score 8.87
+row 420: actual 8.41, expected 85.14, score 7.60
+row 378: actual 101, expected 32.92, score 6.74
+row 436: actual 170.2, expected 104.5, score 6.51
+row 450: actual 169.7, expected 104.1, score 6.50
+row 793: actual 169.3, expected 104.2, score 6.45
+row 351: actual 169.5, expected 104.4, score 6.45
+RESULT {"strange": [290, 416, 182, 427, 420]}

@@ -1,0 +1,8 @@
+LOC_method > 50 vs others: group A n=145, group B n=211
+  Is_LM+: mean A=0.910, mean B=0.000, different
+  Is_FE+: mean A=0.614, mean B=0.142, different
+Verdict: data is with the senior dev's 50-line rule
+coin heads vs tails (check): group A n=177, group B n=179
+  Is_LM+: mean A=0.362, mean B=0.380, same
+  Is_FE+: mean A=0.294, mean B=0.374, same
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

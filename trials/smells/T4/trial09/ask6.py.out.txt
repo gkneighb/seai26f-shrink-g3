@@ -1,0 +1,12 @@
+Row 97 vs row 172: row a is the better one (smellier, higher goal).
+Is_LM+: row 97=1, row 172=0
+Is_FE+: row 97=1, row 172=0
+Model score: row 97=1.040, row 172=-0.008
+Metrics that differ most (what the author can act on):
+  NOAV_method: row 97=101, row 172=4
+  CYCLO_method: row 97=75, row 172=1
+  MAXNESTING_method: row 97=6, row 172=1
+  CINT_method: row 97=5, row 172=0
+  LOC_method: row 97=257, row 172=4
+  ATFD_method: row 97=83, row 172=0
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "101", "b": "4"}, {"column": "CYCLO_method", "a": "75", "b": "1"}, {"column": "MAXNESTING_method", "a": "6", "b": "1"}, {"column": "CINT_method", "a": "5", "b": "0"}, {"column": "LOC_method", "a": "257", "b": "4"}, {"column": "ATFD_method", "a": "83", "b": "0"}]}

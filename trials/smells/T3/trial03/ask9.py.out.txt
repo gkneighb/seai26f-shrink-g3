@@ -1,0 +1,8 @@
+Most unusual methods (compared to the rest of the codebase), strangest first:
+  row 207: score=2.001; unusual: Number_final_static_methods=143 (z=+10.0), Num_static_not_final_attributes=72 (z=+7.8), Number_final_not_static_methods=290 (z=+7.8), NMCS_method=16 (z=+7.0)
+  row 141: score=1.995; unusual: IsStatic_type=2 (z=+10.0), Number_package_visibility_methods=255 (z=+8.2), CC_method=61 (z=+8.0), Number_protected_visibility_methods=174 (z=+5.4)
+  row 206: score=1.990; unusual: Number_final_static_methods=64 (z=+10.0), Number_final_methods=125 (z=+7.4), Number_final_not_static_methods=61 (z=+5.7), Number_static_methods=64 (z=+4.6)
+  row 142: score=1.982; unusual: Num_static_not_final_attributes=79 (z=+8.0), Number_static_methods=187 (z=+5.8), Number_protected_visibility_attributes=235 (z=+5.3), Number_constructor_DefaultConstructor_methods=2 (z=+5.2)
+  row 101: score=1.979; unusual: NMCS_method=17 (z=+7.1), Number_constructor_DefaultConstructor_methods=3 (z=+6.6), Number_package_visibility_attributes=62 (z=+6.4), Number_public_visibility_methods=582 (z=+5.3)
+These are statistical outliers (isolation forest + robust z-scores); unusually large or oddly shaped methods are often generated code, but this should be confirmed by reading them.
+RESULT {"strange": [207, 141, 206, 142, 101]}

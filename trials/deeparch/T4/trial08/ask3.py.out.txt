@@ -1,0 +1,9 @@
+batch_size == 1 vs others: n=408 vs n=392
+  mean bill 58.2176 vs 53.0913; median 46.4188 vs 47.0088
+  permutation p (mean) = 0.0634, p (median) = 0.4183
+  verdict: SAME
+coin heads vs tails: n=373 vs n=427
+  mean bill 56.3362 vs 55.1549; median 46.7512 vs 46.6402
+  permutation p (mean) = 0.6627, p (median) = 0.8988
+  verdict: SAME
+RESULT {"named": "SAME", "coin": "SAME"}

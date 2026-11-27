@@ -1,0 +1,9 @@
+800 plans; 'bad' = worst 25% on combined rank over goals (200 plans, baseline 25%).
+Conditions most associated with bad plans:
+  PMAT in [1.007, 2.4675000000000002]: 39% of such plans are bad, covers 78% of bad plans
+  KLOC in [100.11099999999999, 124.927]: 38% of such plans are bad, covers 75% of bad plans
+  LTEx in [2.002, 2.962]: 35% of such plans are bad, covers 70% of bad plans
+  SCED in [1.001, 2.195]: 31% of such plans are bad, covers 74% of bad plans
+  TIME in [3.6454, 5.995]: 28% of such plans are bad, covers 90% of bad plans
+  DATA in [3.2296, 4.991]: 30% of such plans are bad, covers 72% of bad plans
+RESULT {"factors": [{"column": "PMAT", "lo": 1.007, "hi": 2.4675000000000002}, {"column": "KLOC", "lo": 100.11099999999999, "hi": 124.927}, {"column": "LTEx", "lo": 2.002, "hi": 2.962}, {"column": "SCED", "lo": 1.001, "hi": 2.195}, {"column": "TIME", "lo": 3.6454, "hi": 5.995}, {"column": "DATA", "lo": 3.2296, "hi": 4.991}]}

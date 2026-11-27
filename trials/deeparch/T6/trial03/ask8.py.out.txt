@@ -1,0 +1,6 @@
+Row 422: Aws-theano- = 170.8; typical (median) run = 46.99
+Smallest knob change to get under the typical bill:
+  conv_2_num_filters: 1 -> 0
+  conv_1_num_filters: 1 -> 0
+Predicted Aws-theano- after change: 25.69
+RESULT {"changes": {"conv_2_num_filters": 0, "conv_1_num_filters": 0}}

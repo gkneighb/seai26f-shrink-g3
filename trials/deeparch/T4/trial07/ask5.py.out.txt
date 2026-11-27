@@ -1,0 +1,8 @@
+800 runs with a bill; mean 54.7747, median 46.5837, 75th pct 70.5663
+Knob settings associated with higher bills (most important first):
+  conv_2_num_filters = 1: n=375, mean bill 81.8744 vs 30.8631 elsewhere (t=23.4)
+  conv_1_num_filters = 1: n=392, mean bill 73.9557 vs 36.3459 elsewhere (t=15.4)
+  conv_3_num_filters = 1: n=391, mean bill 67.4067 vs 42.6986 elsewhere (t=9.4)
+  conv_3_filter_size = 1: n=389, mean bill 64.8000 vs 45.2860 elsewhere (t=7.2)
+  conv_2_filter_size = 1: n=386, mean bill 63.4290 vs 46.7057 elsewhere (t=6.1)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

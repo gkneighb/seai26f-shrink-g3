@@ -1,0 +1,7 @@
+Rows whose Aws-theano- does not fit their settings (out-of-fold model prediction vs recorded bill):
+  row 747: recorded 1.0452, expected 102.8077, robust z=-113.8
+  row 140: recorded 72.5895, expected 169.2885, robust z=-108.1
+  row 193: recorded 14.8668, expected 99.2003, robust z=-94.3
+  row 474: recorded 100.6151, expected 16.0274, robust z=94.2
+  row 346: recorded 97.9790, expected 25.8801, robust z=80.3
+RESULT {"strange": [747, 140, 193, 474, 346]}

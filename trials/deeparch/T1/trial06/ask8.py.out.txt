@@ -1,0 +1,5 @@
+Row 429: bill 170.771; typical (median) bill 46.7505
+Change conv_1_num_filters: 1 -> 0
+Change conv_2_num_filters: 1 -> 0
+Model-predicted bill: 42.1649 (baseline model estimate 127.258, typical 46.7505)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

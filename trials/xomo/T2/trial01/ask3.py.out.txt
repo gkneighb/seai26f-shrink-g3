@@ -1,0 +1,6 @@
+SCED median=2.0134999999999996. Relaxed (SCED above median): n=400, mean RISKS=1.531, median=1.072
+Others: n=400, mean RISKS=4.588, median=4.558
+Mann-Whitney p=1.506e-135, Cliff's delta=-0.987 -> DIFFERENT
+Relaxed plans carry less risk.
+Check coin heads (n=389, mean=3.055) vs tails (n=411, mean=3.064): p=0.9098, delta=-0.005 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

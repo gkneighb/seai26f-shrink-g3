@@ -1,0 +1,6 @@
+rows analysed: 800, bad (worst quarter by distance to heaven): 199
+Factors most common among bad plans (precision = share of plans with this setting that are bad; base rate 0.25):
+  PMAT in 1.006..2.806  precision 0.34 recall 0.87
+  KLOC in 87.972..124.927  precision 0.31 recall 0.90
+  SCED in 1.0..2.8  precision 0.26 recall 0.96
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.806}, {"column": "KLOC", "lo": 87.972, "hi": 124.927}, {"column": "SCED", "lo": 1.0, "hi": 2.8}]}

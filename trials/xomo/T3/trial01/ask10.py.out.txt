@@ -1,0 +1,7 @@
+Score = RMS of min-max normalised goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-); 0 is ideal, lower is better.
+Candidate rows: 800. Picker and random each looked at 12 rows.
+picker  row 498   score 0.2197  EFFORT-=691.038, MONTHS-=24.012, DEFECTS-=4083.45, RISKS-=1.072  rank 2
+random  row 685   score 0.1624  EFFORT-=606.915, MONTHS-=21.466, DEFECTS-=6528.94, RISKS-=1.072  rank 1
+best    row 110   score 0.1035  EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.83, RISKS-=1.072  rank 0
+Scores within 0.02 are treated as indistinguishable (same rank).
+RESULT {"ranks": {"best": 0, "random": 1, "picker": 2}, "pick": 498}

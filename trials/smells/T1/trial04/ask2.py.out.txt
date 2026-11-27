@@ -1,0 +1,91 @@
+Guesses (probability that the method has each smell; >=0.5 means likely):
+row 2: Is_LM+=0.867 Is_FE+=0.433 -> long method
+row 3: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 5: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 15: Is_LM+=0.155 Is_FE+=0.288 -> neither
+row 16: Is_LM+=0.722 Is_FE+=1.0 -> both long method and feature envy
+row 28: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 29: Is_LM+=0.234 Is_FE+=0.154 -> neither
+row 34: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 36: Is_LM+=0.047 Is_FE+=0.026 -> neither
+row 41: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 45: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 47: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 48: Is_LM+=0.566 Is_FE+=0.277 -> long method
+row 55: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 63: Is_LM+=0.726 Is_FE+=0.155 -> long method
+row 66: Is_LM+=0.0 Is_FE+=0.12 -> neither
+row 69: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 75: Is_LM+=0.741 Is_FE+=0.873 -> both long method and feature envy
+row 76: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 80: Is_LM+=1.0 Is_FE+=1.0 -> both long method and feature envy
+row 86: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 89: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 90: Is_LM+=0.731 Is_FE+=0.286 -> long method
+row 101: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 106: Is_LM+=0.0 Is_FE+=0.099 -> neither
+row 117: Is_LM+=0.862 Is_FE+=1.0 -> both long method and feature envy
+row 119: Is_LM+=0.0 Is_FE+=0.109 -> neither
+row 126: Is_LM+=0.799 Is_FE+=1.0 -> both long method and feature envy
+row 138: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 143: Is_LM+=1.0 Is_FE+=0.272 -> long method
+row 145: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 149: Is_LM+=0.703 Is_FE+=1.0 -> both long method and feature envy
+row 150: Is_LM+=1.0 Is_FE+=0.27 -> long method
+row 157: Is_LM+=0.569 Is_FE+=1.0 -> both long method and feature envy
+row 158: Is_LM+=0.668 Is_FE+=0.292 -> long method
+row 181: Is_LM+=1.0 Is_FE+=0.567 -> both long method and feature envy
+row 184: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 186: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 188: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 193: Is_LM+=0.0 Is_FE+=0.446 -> neither
+row 196: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 197: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 201: Is_LM+=1.0 Is_FE+=0.425 -> long method
+row 232: Is_LM+=1.0 Is_FE+=1.0 -> both long method and feature envy
+row 236: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 243: Is_LM+=0.583 Is_FE+=0.274 -> long method
+row 245: Is_LM+=0.557 Is_FE+=0.146 -> long method
+row 248: Is_LM+=0.446 Is_FE+=0.138 -> neither
+row 262: Is_LM+=0.16 Is_FE+=0.291 -> neither
+row 271: Is_LM+=0.598 Is_FE+=0.132 -> long method
+row 280: Is_LM+=1.0 Is_FE+=0.429 -> long method
+row 293: Is_LM+=1.0 Is_FE+=1.0 -> both long method and feature envy
+row 294: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 297: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 304: Is_LM+=0.746 Is_FE+=0.579 -> both long method and feature envy
+row 305: Is_LM+=0.11 Is_FE+=0.11 -> neither
+row 306: Is_LM+=0.855 Is_FE+=1.0 -> both long method and feature envy
+row 311: Is_LM+=0.254 Is_FE+=0.0 -> neither
+row 324: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 332: Is_LM+=0.716 Is_FE+=0.568 -> both long method and feature envy
+row 338: Is_LM+=0.904 Is_FE+=0.183 -> long method
+row 339: Is_LM+=0.14 Is_FE+=0.302 -> neither
+row 340: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 343: Is_LM+=1.0 Is_FE+=0.713 -> both long method and feature envy
+row 344: Is_LM+=0.13 Is_FE+=0.744 -> feature envy
+row 348: Is_LM+=1.0 Is_FE+=1.0 -> both long method and feature envy
+row 356: Is_LM+=0.146 Is_FE+=0.146 -> neither
+row 368: Is_LM+=0.143 Is_FE+=0.143 -> neither
+row 377: Is_LM+=0.0 Is_FE+=0.136 -> neither
+row 378: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 386: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 388: Is_LM+=0.737 Is_FE+=1.0 -> both long method and feature envy
+row 389: Is_LM+=0.0 Is_FE+=0.135 -> neither
+row 397: Is_LM+=1.0 Is_FE+=0.863 -> both long method and feature envy
+row 401: Is_LM+=0.101 Is_FE+=0.101 -> neither
+row 403: Is_LM+=0.0 Is_FE+=0.154 -> neither
+row 405: Is_LM+=0.0 Is_FE+=0.107 -> neither
+row 406: Is_LM+=0.0 Is_FE+=0.407 -> neither
+row 412: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 415: Is_LM+=0.755 Is_FE+=0.876 -> both long method and feature envy
+row 417: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 419: Is_LM+=0.737 Is_FE+=0.268 -> long method
+row 420: Is_LM+=1.0 Is_FE+=0.139 -> long method
+row 424: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 428: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 431: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 432: Is_LM+=0.0 Is_FE+=0.0 -> neither
+row 436: Is_LM+=0.6 Is_FE+=0.271 -> long method
+row 443: Is_LM+=0.0 Is_FE+=0.0 -> neither
+RESULT {"guesses": {"2": {"Is_LM+": 0.867, "Is_FE+": 0.433}, "3": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "5": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "15": {"Is_LM+": 0.155, "Is_FE+": 0.288}, "16": {"Is_LM+": 0.722, "Is_FE+": 1.0}, "28": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "29": {"Is_LM+": 0.234, "Is_FE+": 0.154}, "34": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "36": {"Is_LM+": 0.047, "Is_FE+": 0.026}, "41": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "45": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "47": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "48": {"Is_LM+": 0.566, "Is_FE+": 0.277}, "55": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "63": {"Is_LM+": 0.726, "Is_FE+": 0.155}, "66": {"Is_LM+": 0.0, "Is_FE+": 0.12}, "69": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "75": {"Is_LM+": 0.741, "Is_FE+": 0.873}, "76": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "80": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "86": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "89": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "90": {"Is_LM+": 0.731, "Is_FE+": 0.286}, "101": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "106": {"Is_LM+": 0.0, "Is_FE+": 0.099}, "117": {"Is_LM+": 0.862, "Is_FE+": 1.0}, "119": {"Is_LM+": 0.0, "Is_FE+": 0.109}, "126": {"Is_LM+": 0.799, "Is_FE+": 1.0}, "138": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "143": {"Is_LM+": 1.0, "Is_FE+": 0.272}, "145": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "149": {"Is_LM+": 0.703, "Is_FE+": 1.0}, "150": {"Is_LM+": 1.0, "Is_FE+": 0.27}, "157": {"Is_LM+": 0.569, "Is_FE+": 1.0}, "158": {"Is_LM+": 0.668, "Is_FE+": 0.292}, "181": {"Is_LM+": 1.0, "Is_FE+": 0.567}, "184": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "186": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "188": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "193": {"Is_LM+": 0.0, "Is_FE+": 0.446}, "196": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "197": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "201": {"Is_LM+": 1.0, "Is_FE+": 0.425}, "232": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "236": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "243": {"Is_LM+": 0.583, "Is_FE+": 0.274}, "245": {"Is_LM+": 0.557, "Is_FE+": 0.146}, "248": {"Is_LM+": 0.446, "Is_FE+": 0.138}, "262": {"Is_LM+": 0.16, "Is_FE+": 0.291}, "271": {"Is_LM+": 0.598, "Is_FE+": 0.132}, "280": {"Is_LM+": 1.0, "Is_FE+": 0.429}, "293": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "294": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "297": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "304": {"Is_LM+": 0.746, "Is_FE+": 0.579}, "305": {"Is_LM+": 0.11, "Is_FE+": 0.11}, "306": {"Is_LM+": 0.855, "Is_FE+": 1.0}, "311": {"Is_LM+": 0.254, "Is_FE+": 0.0}, "324": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "332": {"Is_LM+": 0.716, "Is_FE+": 0.568}, "338": {"Is_LM+": 0.904, "Is_FE+": 0.183}, "339": {"Is_LM+": 0.14, "Is_FE+": 0.302}, "340": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "343": {"Is_LM+": 1.0, "Is_FE+": 0.713}, "344": {"Is_LM+": 0.13, "Is_FE+": 0.744}, "348": {"Is_LM+": 1.0, "Is_FE+": 1.0}, "356": {"Is_LM+": 0.146, "Is_FE+": 0.146}, "368": {"Is_LM+": 0.143, "Is_FE+": 0.143}, "377": {"Is_LM+": 0.0, "Is_FE+": 0.136}, "378": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "386": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "388": {"Is_LM+": 0.737, "Is_FE+": 1.0}, "389": {"Is_LM+": 0.0, "Is_FE+": 0.135}, "397": {"Is_LM+": 1.0, "Is_FE+": 0.863}, "401": {"Is_LM+": 0.101, "Is_FE+": 0.101}, "403": {"Is_LM+": 0.0, "Is_FE+": 0.154}, "405": {"Is_LM+": 0.0, "Is_FE+": 0.107}, "406": {"Is_LM+": 0.0, "Is_FE+": 0.407}, "412": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "415": {"Is_LM+": 0.755, "Is_FE+": 0.876}, "417": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "419": {"Is_LM+": 0.737, "Is_FE+": 0.268}, "420": {"Is_LM+": 1.0, "Is_FE+": 0.139}, "424": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "428": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "431": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "432": {"Is_LM+": 0.0, "Is_FE+": 0.0}, "436": {"Is_LM+": 0.6, "Is_FE+": 0.271}, "443": {"Is_LM+": 0.0, "Is_FE+": 0.0}}}

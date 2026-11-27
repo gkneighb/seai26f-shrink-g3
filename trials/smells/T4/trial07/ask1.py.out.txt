@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, 0-based), most smelly first:
+row 15: score 1.002
+row 60: score 1.002
+row 62: score 1.002
+row 63: score 1.002
+row 90: score 1.002
+RESULT {"best": [15, 60, 62, 63, 90]}

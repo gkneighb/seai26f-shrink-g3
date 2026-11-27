@@ -1,0 +1,7 @@
+Smelliest methods to review first (row numbers from 0):
+  row 16: Is_LM+=1, Is_FE+=1, model smell score=2.00
+  row 94: Is_LM+=1, Is_FE+=1, model smell score=2.00
+  row 232: Is_LM+=1, Is_FE+=1, model smell score=2.00
+  row 0: Is_LM+=1, Is_FE+=1, model smell score=1.99
+  row 115: Is_LM+=1, Is_FE+=1, model smell score=1.99
+RESULT {"best": [16, 94, 232, 0, 115]}

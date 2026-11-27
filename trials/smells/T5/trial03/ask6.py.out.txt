@@ -1,0 +1,11 @@
+row a=9 disty=0.09 | row b=306 disty=0.776
+goals (higher is smellier): Is_LM+ a=1 b=0, Is_FE+ a=1 b=0
+Row a is the more smelly method.
+Biggest differences between the two methods (flagged one first):
+  FDP_method: a=7 b=0 (normalized gap 0.73)
+  LAA_method: a=0.115385 b=1 (normalized gap 0.69)
+  NOP_method: a=13 b=1 (normalized gap 0.67)
+  CFNAMM_method: a=16 b=0 (normalized gap 0.67)
+  CINT_method: a=25 b=0 (normalized gap 0.66)
+Act on these columns: reduce them in the flagged method toward the values seen in the cleaner one.
+RESULT {"better": "a", "reasons": [{"column": "FDP_method", "a": 7, "b": 0}, {"column": "LAA_method", "a": 0.115385, "b": 1}, {"column": "NOP_method", "a": 13, "b": 1}, {"column": "CFNAMM_method", "a": 16, "b": 0}, {"column": "CINT_method", "a": 25, "b": 0}]}

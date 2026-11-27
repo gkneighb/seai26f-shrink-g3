@@ -1,0 +1,8 @@
+Plan a is better on distance to heaven (a=0.1058, b=0.4291; lower is better).
+ - RISKS- is better in plan a (1.072 vs 4.558; lower is better)
+ - EFFORT- is better in plan a (437.3 vs 797.57; lower is better)
+ - MONTHS- is better in plan a (19.857 vs 20.434; lower is better)
+ - Input SCED differs: a=2.999, b=1.181
+ - Input TIME differs: a=3.19, b=5.793
+ - Input PREC differs: a=1.875, b=1.03
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": 1.072, "b": 4.558}, {"column": "EFFORT-", "a": 437.3, "b": 797.57}, {"column": "MONTHS-", "a": 19.857, "b": 20.434}, {"column": "SCED", "a": 2.999, "b": 1.181}, {"column": "TIME", "a": 3.19, "b": 5.793}, {"column": "PREC", "a": 1.875, "b": 1.03}]}

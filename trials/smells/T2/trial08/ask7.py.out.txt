@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked by size, complexity, nesting and foreign-data coupling metrics; no goal labels were inspected):
+row 71: score 6.75
+row 120: score 5.22
+row 266: score 5.14
+row 0: score 4.79
+row 239: score 4.59
+row 162: score 4.39
+row 16: score 4.27
+row 61: score 4.12
+row 24: score 3.83
+row 296: score 3.75
+row 231: score 3.69
+row 254: score 3.65
+RESULT {"labelled": [], "picks": [71, 120, 266, 0, 239, 162, 16, 61, 24, 296, 231, 254]}

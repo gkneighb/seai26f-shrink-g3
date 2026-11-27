@@ -1,0 +1,8 @@
+Rows: 800, expensive group: 200 (top 25% by Aws-theano-)
+Mean bill overall: 54.77
+conv_2_num_filters = 1: 200/375 runs expensive (base 25%), mean bill 81.87, z=12.7
+conv_1_num_filters = 1: 154/392 runs expensive (base 25%), mean bill 73.96, z=6.5
+conv_3_num_filters = 1: 143/391 runs expensive (base 25%), mean bill 67.41, z=5.3
+conv_3_filter_size = 1: 127/389 runs expensive (base 25%), mean bill 64.8, z=3.5
+conv_2_filter_size = 1: 119/386 runs expensive (base 25%), mean bill 63.43, z=2.6
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}]}

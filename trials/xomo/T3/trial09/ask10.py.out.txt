@@ -1,0 +1,9 @@
+Score = normalised distance to the ideal on all goals (0 is ideal, lower is better).
+Rows: 800, usable: 800
+Picker looked at rows [481, 186, 745, 592, 311, 205, 67, 127, 475, 763, 625, 628]; chose row 475, score 0.1371
+Random 12 rows [251, 271, 362, 419, 510, 545, 651, 733, 740, 752, 775, 776]; best of them row 775, score 0.1269
+Best row in the whole set: row 99, score 0.1058
+  picker: EFFORT-=557.901, MONTHS-=21.032, DEFECTS-=4279.102, RISKS-=1.072
+  random: EFFORT-=518.783, MONTHS-=20.39, DEFECTS-=5507.539, RISKS-=1.072
+  best: EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 475}

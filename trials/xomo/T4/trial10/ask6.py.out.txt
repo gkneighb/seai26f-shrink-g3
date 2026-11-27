@@ -1,0 +1,8 @@
+Plan A = row 110, plan B = row 535. Distance from ideal (lower is better): A=0.113, B=0.398.
+Plan A is the better plan. Reasons:
+  - EFFORT-: plan A has 437.3 versus 797.57 (lower is better).
+  - MONTHS-: plan A has 19.857 versus 20.434 (lower is better).
+  - RISKS-: plan A has 1.072 versus 4.558 (lower is better).
+  - SCED: plan A has 2.999, the other has 1.181, a setting linked to the worst-quarter plans.
+  - TIME: plan A has 3.19, the other has 5.793, a setting linked to the worst-quarter plans.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "797.57"}, {"column": "MONTHS-", "a": "19.857", "b": "20.434"}, {"column": "RISKS-", "a": "1.072", "b": "4.558"}, {"column": "SCED", "a": "2.999", "b": "1.181"}, {"column": "TIME", "a": "3.19", "b": "5.793"}]}

@@ -1,0 +1,8 @@
+Comparing row 569 (a) and row 336 (b) on Aws-theano- (lower is better).
+Row a bill: 1.045173168; row b bill: 47.08800507.
+Launch row 569 (a): it has the lower bill.
+Settings that differ and are associated with lower bills across the data:
+  conv_1_num_filters: a=0, b=1 (mean bill 36.81 for the chosen value vs 75.15 for the other)
+  conv_3_filter_size: a=0, b=1 (mean bill 47.55 for the chosen value vs 65.32 for the other)
+  batch_size: a=0, b=1 (mean bill 53.21 for the chosen value vs 58.82 for the other)
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.045173168", "b": "47.08800507"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

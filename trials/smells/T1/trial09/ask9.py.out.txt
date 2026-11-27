@@ -1,0 +1,8 @@
+Strangest methods (robust distance from the typical method, over 46 numeric features):
+row 74 score 65.71: FANOUT_method=30.0, CYCLO_method=248.0, MAXNESTING_method=10.0, NOAV_method=153.0
+row 338 score 59.67: MAXNESTING_method=7.0, LAA_method=0.59375, CDISP_method=0.5, CYCLO_method=97.0
+row 196 score 55.80: Number_static_methods=64.0, Number_protected_visibility_methods=63.0, CDISP_method=0.833333, MAXNESTING_method=9.0
+row 65 score 55.31: MAXNESTING_method=7.0, LAA_method=0.4, CDISP_method=0.4, NOAV_method=55.0
+row 236 score 53.06: Number_public_visibility_methods=158.0, MAXNESTING_method=7.0, FANOUT_method=17.0, Number_not_abstract_not_final_methods=174.0
+Rows that are extreme on many size/complexity metrics at once may be generated code; review them manually.
+RESULT {"strange": [74, 338, 196, 65, 236]}

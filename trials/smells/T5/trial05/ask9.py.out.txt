@@ -1,0 +1,7 @@
+Strangest methods (mean distance to a sample of the codebase, over the independent columns):
+  row 256  strangeness 0.398
+  row 334  strangeness 0.366
+  row 194  strangeness 0.365
+  row 271  strangeness 0.359
+  row 160  strangeness 0.359
+RESULT {"strange": [256, 334, 194, 271, 160]}

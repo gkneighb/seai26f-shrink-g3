@@ -1,0 +1,8 @@
+rows: 800 bad (worst third by distance to heaven): 266
+PMAT in 1.006..1.986: 52% bad (base 33%)
+KLOC in 108.347..124.927: 51% bad (base 33%)
+LTEx in 2.0..2.591: 50% bad (base 33%)
+TIME in 5.207..5.995: 50% bad (base 33%)
+SCED in 1.0..1.488: 49% bad (base 33%)
+ETAT in 1.49..2.398: 48% bad (base 33%)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 1.986}, {"column": "KLOC", "lo": 108.347, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.591}, {"column": "TIME", "lo": 5.207, "hi": 5.995}, {"column": "SCED", "lo": 1.0, "hi": 1.488}, {"column": "ETAT", "lo": 1.49, "hi": 2.398}]}

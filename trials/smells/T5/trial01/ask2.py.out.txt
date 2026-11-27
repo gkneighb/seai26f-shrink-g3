@@ -1,0 +1,90 @@
+row 1: P(LM)=0.868 P(FE)=0.192 -> long method
+row 4: P(LM)=1 P(FE)=0.611 -> both long method and feature envy
+row 5: P(LM)=0 P(FE)=0 -> neither smell likely
+row 14: P(LM)=0.936 P(FE)=0.586 -> both long method and feature envy
+row 16: P(LM)=1 P(FE)=1 -> both long method and feature envy
+row 20: P(LM)=0 P(FE)=0 -> neither smell likely
+row 27: P(LM)=0.924 P(FE)=0.188 -> long method
+row 30: P(LM)=0 P(FE)=0 -> neither smell likely
+row 35: P(LM)=0 P(FE)=0 -> neither smell likely
+row 36: P(LM)=0 P(FE)=0.083 -> neither smell likely
+row 38: P(LM)=0 P(FE)=0 -> neither smell likely
+row 54: P(LM)=0 P(FE)=0 -> neither smell likely
+row 63: P(LM)=0.338 P(FE)=0 -> neither smell likely
+row 64: P(LM)=1 P(FE)=0.393 -> long method
+row 66: P(LM)=0 P(FE)=0.185 -> neither smell likely
+row 83: P(LM)=0 P(FE)=0 -> neither smell likely
+row 84: P(LM)=0 P(FE)=0 -> neither smell likely
+row 88: P(LM)=0.42 P(FE)=0.143 -> neither smell likely
+row 95: P(LM)=1 P(FE)=0.938 -> both long method and feature envy
+row 104: P(LM)=0 P(FE)=0 -> neither smell likely
+row 106: P(LM)=0 P(FE)=0 -> neither smell likely
+row 108: P(LM)=0 P(FE)=0 -> neither smell likely
+row 113: P(LM)=0 P(FE)=0 -> neither smell likely
+row 124: P(LM)=0 P(FE)=0 -> neither smell likely
+row 128: P(LM)=0 P(FE)=0 -> neither smell likely
+row 134: P(LM)=0.806 P(FE)=1 -> both long method and feature envy
+row 137: P(LM)=1 P(FE)=0.857 -> both long method and feature envy
+row 139: P(LM)=0.374 P(FE)=0.953 -> feature envy
+row 148: P(LM)=0 P(FE)=0 -> neither smell likely
+row 151: P(LM)=1 P(FE)=1 -> both long method and feature envy
+row 152: P(LM)=0 P(FE)=0.234 -> neither smell likely
+row 157: P(LM)=0.489 P(FE)=1 -> feature envy
+row 167: P(LM)=0.937 P(FE)=0.875 -> both long method and feature envy
+row 170: P(LM)=0 P(FE)=0 -> neither smell likely
+row 178: P(LM)=0 P(FE)=0.124 -> neither smell likely
+row 179: P(LM)=0 P(FE)=0 -> neither smell likely
+row 182: P(LM)=0.874 P(FE)=0.663 -> both long method and feature envy
+row 189: P(LM)=0.938 P(FE)=0.202 -> long method
+row 193: P(LM)=0 P(FE)=0.361 -> neither smell likely
+row 195: P(LM)=0 P(FE)=0 -> neither smell likely
+row 199: P(LM)=1 P(FE)=0.935 -> both long method and feature envy
+row 211: P(LM)=0 P(FE)=0 -> neither smell likely
+row 212: P(LM)=0.939 P(FE)=0.405 -> long method
+row 216: P(LM)=0 P(FE)=0 -> neither smell likely
+row 223: P(LM)=0 P(FE)=0 -> neither smell likely
+row 226: P(LM)=0.813 P(FE)=0.133 -> long method
+row 233: P(LM)=0 P(FE)=0 -> neither smell likely
+row 235: P(LM)=0.738 P(FE)=0.733 -> both long method and feature envy
+row 241: P(LM)=0 P(FE)=0 -> neither smell likely
+row 245: P(LM)=0.796 P(FE)=0.259 -> long method
+row 246: P(LM)=1 P(FE)=0.941 -> both long method and feature envy
+row 250: P(LM)=0.883 P(FE)=0.179 -> long method
+row 255: P(LM)=0.203 P(FE)=0.189 -> neither smell likely
+row 267: P(LM)=0 P(FE)=0 -> neither smell likely
+row 269: P(LM)=1 P(FE)=1 -> both long method and feature envy
+row 273: P(LM)=0 P(FE)=0.062 -> neither smell likely
+row 276: P(LM)=0.877 P(FE)=0.812 -> both long method and feature envy
+row 286: P(LM)=1 P(FE)=1 -> both long method and feature envy
+row 288: P(LM)=0.941 P(FE)=0.934 -> both long method and feature envy
+row 289: P(LM)=0 P(FE)=0 -> neither smell likely
+row 293: P(LM)=0.942 P(FE)=1 -> both long method and feature envy
+row 299: P(LM)=0 P(FE)=0.059 -> neither smell likely
+row 300: P(LM)=0.203 P(FE)=0.528 -> feature envy
+row 314: P(LM)=0 P(FE)=0.145 -> neither smell likely
+row 316: P(LM)=0 P(FE)=0 -> neither smell likely
+row 317: P(LM)=0 P(FE)=0 -> neither smell likely
+row 323: P(LM)=0.938 P(FE)=0.925 -> both long method and feature envy
+row 328: P(LM)=0 P(FE)=0 -> neither smell likely
+row 329: P(LM)=0 P(FE)=0 -> neither smell likely
+row 332: P(LM)=0.87 P(FE)=0.934 -> both long method and feature envy
+row 345: P(LM)=0 P(FE)=0 -> neither smell likely
+row 353: P(LM)=0 P(FE)=0 -> neither smell likely
+row 358: P(LM)=1 P(FE)=1 -> both long method and feature envy
+row 359: P(LM)=0 P(FE)=0 -> neither smell likely
+row 369: P(LM)=0 P(FE)=0.197 -> neither smell likely
+row 374: P(LM)=0.667 P(FE)=0.063 -> long method
+row 382: P(LM)=0 P(FE)=0.06 -> neither smell likely
+row 387: P(LM)=0 P(FE)=0 -> neither smell likely
+row 388: P(LM)=1 P(FE)=1 -> both long method and feature envy
+row 408: P(LM)=0.736 P(FE)=1 -> both long method and feature envy
+row 410: P(LM)=0 P(FE)=0.047 -> neither smell likely
+row 430: P(LM)=0 P(FE)=0 -> neither smell likely
+row 434: P(LM)=0.939 P(FE)=1 -> both long method and feature envy
+row 435: P(LM)=0 P(FE)=0 -> neither smell likely
+row 438: P(LM)=0.749 P(FE)=0.129 -> long method
+row 439: P(LM)=0.934 P(FE)=0.194 -> long method
+row 441: P(LM)=0.327 P(FE)=0.486 -> neither smell likely
+row 443: P(LM)=0 P(FE)=0 -> neither smell likely
+row 444: P(LM)=0 P(FE)=0 -> neither smell likely
+RESULT {"guesses": {"1": {"Is_LM+": 0.868, "Is_FE+": 0.192}, "4": {"Is_LM+": 1, "Is_FE+": 0.611}, "5": {"Is_LM+": 0, "Is_FE+": 0}, "14": {"Is_LM+": 0.936, "Is_FE+": 0.586}, "16": {"Is_LM+": 1, "Is_FE+": 1}, "20": {"Is_LM+": 0, "Is_FE+": 0}, "27": {"Is_LM+": 0.924, "Is_FE+": 0.188}, "30": {"Is_LM+": 0, "Is_FE+": 0}, "35": {"Is_LM+": 0, "Is_FE+": 0}, "36": {"Is_LM+": 0, "Is_FE+": 0.083}, "38": {"Is_LM+": 0, "Is_FE+": 0}, "54": {"Is_LM+": 0, "Is_FE+": 0}, "63": {"Is_LM+": 0.338, "Is_FE+": 0}, "64": {"Is_LM+": 1, "Is_FE+": 0.393}, "66": {"Is_LM+": 0, "Is_FE+": 0.185}, "83": {"Is_LM+": 0, "Is_FE+": 0}, "84": {"Is_LM+": 0, "Is_FE+": 0}, "88": {"Is_LM+": 0.42, "Is_FE+": 0.143}, "95": {"Is_LM+": 1, "Is_FE+": 0.938}, "104": {"Is_LM+": 0, "Is_FE+": 0}, "106": {"Is_LM+": 0, "Is_FE+": 0}, "108": {"Is_LM+": 0, "Is_FE+": 0}, "113": {"Is_LM+": 0, "Is_FE+": 0}, "124": {"Is_LM+": 0, "Is_FE+": 0}, "128": {"Is_LM+": 0, "Is_FE+": 0}, "134": {"Is_LM+": 0.806, "Is_FE+": 1}, "137": {"Is_LM+": 1, "Is_FE+": 0.857}, "139": {"Is_LM+": 0.374, "Is_FE+": 0.953}, "148": {"Is_LM+": 0, "Is_FE+": 0}, "151": {"Is_LM+": 1, "Is_FE+": 1}, "152": {"Is_LM+": 0, "Is_FE+": 0.234}, "157": {"Is_LM+": 0.489, "Is_FE+": 1}, "167": {"Is_LM+": 0.937, "Is_FE+": 0.875}, "170": {"Is_LM+": 0, "Is_FE+": 0}, "178": {"Is_LM+": 0, "Is_FE+": 0.124}, "179": {"Is_LM+": 0, "Is_FE+": 0}, "182": {"Is_LM+": 0.874, "Is_FE+": 0.663}, "189": {"Is_LM+": 0.938, "Is_FE+": 0.202}, "193": {"Is_LM+": 0, "Is_FE+": 0.361}, "195": {"Is_LM+": 0, "Is_FE+": 0}, "199": {"Is_LM+": 1, "Is_FE+": 0.935}, "211": {"Is_LM+": 0, "Is_FE+": 0}, "212": {"Is_LM+": 0.939, "Is_FE+": 0.405}, "216": {"Is_LM+": 0, "Is_FE+": 0}, "223": {"Is_LM+": 0, "Is_FE+": 0}, "226": {"Is_LM+": 0.813, "Is_FE+": 0.133}, "233": {"Is_LM+": 0, "Is_FE+": 0}, "235": {"Is_LM+": 0.738, "Is_FE+": 0.733}, "241": {"Is_LM+": 0, "Is_FE+": 0}, "245": {"Is_LM+": 0.796, "Is_FE+": 0.259}, "246": {"Is_LM+": 1, "Is_FE+": 0.941}, "250": {"Is_LM+": 0.883, "Is_FE+": 0.179}, "255": {"Is_LM+": 0.203, "Is_FE+": 0.189}, "267": {"Is_LM+": 0, "Is_FE+": 0}, "269": {"Is_LM+": 1, "Is_FE+": 1}, "273": {"Is_LM+": 0, "Is_FE+": 0.062}, "276": {"Is_LM+": 0.877, "Is_FE+": 0.812}, "286": {"Is_LM+": 1, "Is_FE+": 1}, "288": {"Is_LM+": 0.941, "Is_FE+": 0.934}, "289": {"Is_LM+": 0, "Is_FE+": 0}, "293": {"Is_LM+": 0.942, "Is_FE+": 1}, "299": {"Is_LM+": 0, "Is_FE+": 0.059}, "300": {"Is_LM+": 0.203, "Is_FE+": 0.528}, "314": {"Is_LM+": 0, "Is_FE+": 0.145}, "316": {"Is_LM+": 0, "Is_FE+": 0}, "317": {"Is_LM+": 0, "Is_FE+": 0}, "323": {"Is_LM+": 0.938, "Is_FE+": 0.925}, "328": {"Is_LM+": 0, "Is_FE+": 0}, "329": {"Is_LM+": 0, "Is_FE+": 0}, "332": {"Is_LM+": 0.87, "Is_FE+": 0.934}, "345": {"Is_LM+": 0, "Is_FE+": 0}, "353": {"Is_LM+": 0, "Is_FE+": 0}, "358": {"Is_LM+": 1, "Is_FE+": 1}, "359": {"Is_LM+": 0, "Is_FE+": 0}, "369": {"Is_LM+": 0, "Is_FE+": 0.197}, "374": {"Is_LM+": 0.667, "Is_FE+": 0.063}, "382": {"Is_LM+": 0, "Is_FE+": 0.06}, "387": {"Is_LM+": 0, "Is_FE+": 0}, "388": {"Is_LM+": 1, "Is_FE+": 1}, "408": {"Is_LM+": 0.736, "Is_FE+": 1}, "410": {"Is_LM+": 0, "Is_FE+": 0.047}, "430": {"Is_LM+": 0, "Is_FE+": 0}, "434": {"Is_LM+": 0.939, "Is_FE+": 1}, "435": {"Is_LM+": 0, "Is_FE+": 0}, "438": {"Is_LM+": 0.749, "Is_FE+": 0.129}, "439": {"Is_LM+": 0.934, "Is_FE+": 0.194}, "441": {"Is_LM+": 0.327, "Is_FE+": 0.486}, "443": {"Is_LM+": 0, "Is_FE+": 0}, "444": {"Is_LM+": 0, "Is_FE+": 0}}}

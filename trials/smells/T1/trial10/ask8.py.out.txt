@@ -1,0 +1,5 @@
+Row 188 flags: Is_LM+=1, Is_FE+=1
+Model smell probabilities: [1.0, 0.4]
+Change CYCLO_method from 29 to 9
+Model probabilities after change: [0.0, 0.4]
+RESULT {"changes": {"CYCLO_method": 9}}

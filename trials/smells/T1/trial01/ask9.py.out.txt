@@ -1,0 +1,8 @@
+Methods least like the rest of the codebase (robust per-column deviation from median):
+row 258 score 66.99; most unusual: CYCLO_method=150, Num_static_attributes=56, Number_public_visibility_methods=216, Number_not_abstract_not_final_methods=224
+row 335 score 58.72; most unusual: Number_private_visibility_attributes=94, Num_static_not_final_attributes=31, Num_static_attributes=54, CYCLO_method=97
+row 70 score 56.74; most unusual: Num_static_attributes=33, CYCLO_method=66, Num_final_not_static_attributes=7, Number_private_visibility_attributes=23
+row 196 score 56.18; most unusual: Number_final_static_methods=64, Number_final_methods=125, Num_static_attributes=65, Number_private_visibility_methods=64
+row 94 score 53.50; most unusual: CYCLO_method=60, Num_final_not_static_attributes=5, Num_static_attributes=19, Number_protected_visibility_attributes=34
+These are candidates for generated or atypical code; inspect them manually.
+RESULT {"strange": [258, 335, 70, 196, 94]}

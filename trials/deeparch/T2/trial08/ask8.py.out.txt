@@ -1,0 +1,5 @@
+Row 416: bill 170.8; typical (median) bill 46.72
+  change conv_1_num_filters: 1.0 -> 0
+  change conv_2_num_filters: 1.0 -> 0
+Predicted bill after change ~ 35.14 (typical 46.72)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

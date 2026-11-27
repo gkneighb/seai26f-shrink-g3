@@ -1,0 +1,7 @@
+Plans whose goal numbers fit their inputs worst (vs. nearest similar plans; higher = stranger):
+row 751  oddness=2.340
+row 143  oddness=2.318
+row 424  oddness=2.099
+row 183  oddness=1.971
+row 541  oddness=1.839
+RESULT {"strange": [751, 143, 424, 183, 541]}

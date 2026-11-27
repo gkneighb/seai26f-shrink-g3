@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked from size/complexity/nesting and foreign-data-access metrics; no goal labels were looked at):
+row 15: LOC=413 CYCLO=89 ATFD=19 score=0.867
+row 218: LOC=374 CYCLO=87 ATFD=24 score=0.867
+row 64: LOC=363 CYCLO=47 ATFD=32 score=0.860
+row 125: LOC=345 CYCLO=101 ATFD=35 score=0.852
+row 160: LOC=204 CYCLO=25 ATFD=27 score=0.832
+row 231: LOC=210 CYCLO=48 ATFD=21 score=0.820
+row 69: LOC=251 CYCLO=66 ATFD=8 score=0.811
+row 78: LOC=1134 CYCLO=248 ATFD=13 score=0.809
+row 163: LOC=289 CYCLO=34 ATFD=16 score=0.808
+row 188: LOC=228 CYCLO=29 ATFD=3 score=0.805
+row 0: LOC=391 CYCLO=54 ATFD=42 score=0.800
+row 145: LOC=194 CYCLO=29 ATFD=10 score=0.792
+RESULT {"labelled": [], "picks": [15, 218, 64, 125, 160, 231, 69, 78, 163, 188, 0, 145]}

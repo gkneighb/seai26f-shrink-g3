@@ -1,0 +1,7 @@
+Rows considered: 356
+Score = Is_LM+ + Is_FE+ (max 2). Smelly rows overall: 160
+Picker: inspected 12 rows chosen by a heuristic (high ATFD/LOC/CYCLO/nesting/NOLV/CFNAMM, low LAA); picked row 73 with score 2
+Candidate scores: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+Random 12: best score 1, mean 0.583333
+Best in codebase: row 0 with score 2
+RESULT {"ranks": {"picker": 0, "random": 1, "best": 0}, "pick": 73}

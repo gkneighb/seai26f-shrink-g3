@@ -1,0 +1,8 @@
+Row 222: model's flag probability (max over Long Method / Feature Envy) is 0.97.
+Smallest change found that un-flags it (both smells predicted 0):
+  LOC_method: 102 -> 0
+  FDP_method: 4 -> 0
+  NOAV_method: 57 -> 0
+  CYCLO_method: 18 -> 0
+Resulting flag probability: 0.47
+RESULT {"changes": {"LOC_method": 0, "FDP_method": 0, "NOAV_method": 0, "CYCLO_method": 0}}

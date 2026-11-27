@@ -1,0 +1,5 @@
+SCED median = 1.9994999999999998. Relaxed half = SCED above median.
+Relaxed (SCED > median) vs others, RISKS-: n=400 vs 400; mean risk 1.5145 vs 4.5830; median 1.0720 vs 4.2895; p=0.0000; Cliff's delta=-1.000 -> DIFFERENT
+Relaxed schedules do carry lower risk.
+Check: coin heads vs tails, RISKS-: n=399 vs 401; mean risk 3.0262 vs 3.0712; median 2.4130 vs 3.4850; p=0.7367; Cliff's delta=-0.013 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

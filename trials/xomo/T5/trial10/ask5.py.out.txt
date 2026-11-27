@@ -1,0 +1,9 @@
+rows: 800 bad (worst quarter by distance to heaven): 199
+Bad plans most often share:
+  PMAT in 1.006..2.375 (score 0.50)
+  KLOC in 96.657..124.734 (score 0.48)
+  LTEx in 2.002..2.876 (score 0.46)
+  SCED in 1.0..1.918 (score 0.45)
+  TIME in 4.022..5.995 (score 0.43)
+  RUSE in 2.867..4.0 (score 0.43)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.375}, {"column": "KLOC", "lo": 96.657, "hi": 124.734}, {"column": "LTEx", "lo": 2.002, "hi": 2.876}, {"column": "SCED", "lo": 1.0, "hi": 1.918}, {"column": "TIME", "lo": 4.022, "hi": 5.995}, {"column": "RUSE", "lo": 2.867, "hi": 4.0}]}

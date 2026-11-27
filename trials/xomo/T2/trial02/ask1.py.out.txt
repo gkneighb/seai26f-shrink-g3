@@ -1,0 +1,8 @@
+Best plans: closest to ideal (all goals minimised, normalised 0..1)
+row score nondominated EFFORT- MONTHS- DEFECTS- RISKS-
+110 0.0807 yes 437.3 19.857 4912.834 1.072
+511 0.0934 yes 512.179 20.717 2149.427 1.072
+777 0.1006 no 518.783 20.39 5507.539 1.072
+216 0.1086 no 534.773 20.779 5244.979 1.072
+282 0.109 no 559.502 21.108 3439.334 1.072
+RESULT {"best": [110, 511, 777, 216, 282]}

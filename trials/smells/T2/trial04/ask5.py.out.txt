@@ -1,0 +1,9 @@
+Share of methods with a smell (LM or FE): 0.458
+Metric ranges most associated with smelly methods:
+  NOAV_method in [19, 179]: smell rate 0.993 (n=141)
+  CYCLO_method in [8, 248]: smell rate 0.972 (n=143)
+  LOC_method in [32, 1134]: smell rate 0.937 (n=159)
+  CINT_method in [6, 77]: smell rate 0.984 (n=127)
+  NOLV_method in [10, 148]: smell rate 0.963 (n=136)
+  MAXNESTING_method in [5, 11]: smell rate 0.976 (n=126)
+RESULT {"factors": [{"column": "NOAV_method", "lo": 19, "hi": 179}, {"column": "CYCLO_method", "lo": 8, "hi": 248}, {"column": "LOC_method", "lo": 32, "hi": 1134}, {"column": "CINT_method", "lo": 6, "hi": 77}, {"column": "NOLV_method", "lo": 10, "hi": 148}, {"column": "MAXNESTING_method", "lo": 5, "hi": 11}]}

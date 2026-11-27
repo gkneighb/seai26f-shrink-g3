@@ -1,0 +1,7 @@
+Rows whose bill least fits their settings (cross-validated forest residuals):
+  row 449: actual bill 1.244, expected 116.5, robust z -100.2
+  row 124: actual bill 104.5, expected 3.173, robust z 87.4
+  row 137: actual bill 72.59, expected 169.4, robust z -84.2
+  row 372: actual bill 28.56, expected 123.5, robust z -82.6
+  row 728: actual bill 32.53, expected 124.2, robust z -79.7
+RESULT {"strange": [449, 124, 137, 372, 728]}

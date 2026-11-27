@@ -1,0 +1,7 @@
+Best plans (lowest distance to heaven over EFFORT-, MONTHS-, DEFECTS-, RISKS-):
+row 506 d2h=0.089 goals=[512.179, 20.717, 2149.427, 1.072]
+row 106 d2h=0.104 goals=[437.3, 19.857, 4912.834, 1.072]
+row 476 d2h=0.111 goals=[557.901, 21.032, 4279.102, 1.072]
+row 40 d2h=0.114 goals=[598.899, 21.607, 2508.514, 1.072]
+row 725 d2h=0.120 goals=[506.762, 20.722, 5309.571, 1.072]
+RESULT {"best": [506, 106, 476, 40, 725]}

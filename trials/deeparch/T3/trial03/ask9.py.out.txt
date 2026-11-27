@@ -1,0 +1,7 @@
+Rows whose bill is least consistent with their settings (cross-validated model residuals, strangest first):
+row 747: bill=1.045173168, anomaly score=303.93
+row 474: bill=100.6150973, anomaly score=172.25
+row 193: bill=14.8668468, anomaly score=163.07
+row 412: bill=8.409592867, anomaly score=162.84
+row 346: bill=97.97899604, anomaly score=157.17
+RESULT {"strange": [747, 474, 193, 412, 346]}

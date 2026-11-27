@@ -1,0 +1,8 @@
+Comparing row 209 (a) with row 623 (b), using recorded bills:
+row 209: bill 1.0547; row 623: bill 46.8212
+Launch row 209 (a): lower expected training bill (1.0547 vs 46.8212).
+Knob settings that explain the difference:
+conv_1_num_filters: row 209 = 0, row 623 = 1 (model-estimated saving 30.8553)
+conv_3_filter_size: row 209 = 0, row 623 = 1 (model-estimated saving 1.3019)
+log_epsilon: row 209 = 1, row 623 = 0 (model-estimated saving 0.2422)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "log_epsilon", "a": "1", "b": "0"}]}

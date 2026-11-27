@@ -1,0 +1,6 @@
+rows: 356 budget: 12 trials: 20
+picker  median d2h 0.090  min 0.090  max 0.561  rank 0
+random  median d2h 0.090  min 0.090  max 0.544  rank 0
+best    median d2h 0.090  min 0.090  max 0.090  rank 0
+picked row 102, true best row 0
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 102}

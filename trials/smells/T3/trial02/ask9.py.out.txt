@@ -1,0 +1,8 @@
+Strangest methods (isolation forest on robust-scaled code metrics):
+row 327 score 0.643; most unusual: Number_not_final_static_methods=103, Num_static_attributes=139, NOP_method=72
+row 257 score 0.629; most unusual: Num_final_static_attributes=55, Number_public_visibility_methods=216, Num_static_attributes=56
+row 81 score 0.598; most unusual: CYCLO_method=248, CFNAMM_method=70, LOC_method=1134
+row 123 score 0.590; most unusual: Number_private_visibility_methods=869, Num_final_static_attributes=149, Number_not_final_not_static_methods=777
+row 249 score 0.588; most unusual: Number_static_methods=108, Number_not_abstract_not_final_methods=1044, CM_method=50
+Rows with extreme size/complexity and unusual attribute patterns may be generated code; review these manually.
+RESULT {"strange": [327, 257, 81, 123, 249]}

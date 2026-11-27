@@ -1,0 +1,6 @@
+Rows considered: 800
+Picker (12 evaluated rows): chose row 606, bill 1.22831
+Random 12 configs: best row 198, bill 13.1633
+Cheapest config in data: row 209, bill 1.05467
+Picker is 0.173635 above the cheapest ever seen; random is 12.1086 above.
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 606}

@@ -1,0 +1,14 @@
+Plans to send for review (looked at goals of these rows only; best first):
+row 733: distance to ideal among reviewed = 0.2979
+row 423: distance to ideal among reviewed = 0.3538
+row 464: distance to ideal among reviewed = 0.3775
+row 561: distance to ideal among reviewed = 0.4083
+row 539: distance to ideal among reviewed = 0.4389
+row 256: distance to ideal among reviewed = 0.5222
+row 344: distance to ideal among reviewed = 0.5714
+row 0: distance to ideal among reviewed = 0.5823
+row 317: distance to ideal among reviewed = 0.6188
+row 702: distance to ideal among reviewed = 0.6977
+row 727: distance to ideal among reviewed = 0.7133
+row 258: distance to ideal among reviewed = 0.7268
+RESULT {"labelled": [0, 317, 344, 733, 727, 256, 258, 464, 539, 561, 702, 423], "picks": [733, 423, 464, 561, 539, 256, 344, 0, 317, 702, 727, 258]}

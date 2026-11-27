@@ -1,0 +1,7 @@
+Rows whose goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-) least fit what their inputs predict:
+row 133: strangeness score 473.38
+row 767: strangeness score 429.69
+row 606: strangeness score 419.36
+row 144: strangeness score 414.13
+row 158: strangeness score 413.55
+RESULT {"strange": [133, 767, 606, 144, 158]}

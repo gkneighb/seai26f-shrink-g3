@@ -1,0 +1,9 @@
+Comparing row 327 (a) and row 170 (b): row 327 is the stronger smell candidate, based on known smell labels (a=2, b=0).
+Metrics that differ most, ranked by how well they separate smelly from clean methods:
+- NOAV_method: a=65, b=6
+- CYCLO_method: a=97, b=3
+- LOC_method: a=429, b=18
+- MAXNESTING_method: a=7, b=2
+- NOLV_method: a=34, b=7
+To act: reduce the metrics above (length, complexity, nesting, foreign data access) in the flagged method, e.g. by extracting helper methods.
+RESULT {"better": "a", "reasons": [{"column": "NOAV_method", "a": "65", "b": "6"}, {"column": "CYCLO_method", "a": "97", "b": "3"}, {"column": "LOC_method", "a": "429", "b": "18"}, {"column": "MAXNESTING_method", "a": "7", "b": "2"}, {"column": "NOLV_method", "a": "34", "b": "7"}]}

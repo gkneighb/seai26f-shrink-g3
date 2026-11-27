@@ -1,0 +1,11 @@
+Row 327 vs row 170: row a is the smellier (more likely flagged) method.
+Most relevant differences (a = row 327, b = row 170):
+ Is_LM+: a=1 b=0
+ Is_FE+: a=1 b=0
+ ATLD_method: a=19 b=0
+ CLNAMM_method: a=12 b=0
+ LOC_method: a=429 b=18
+ Number_private_visibility_attributes: a=94 b=0
+ CYCLO_method: a=97 b=3
+ Num_not_final_not_static_attributes: a=44 b=1
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": "1", "b": "0"}, {"column": "Is_FE+", "a": "1", "b": "0"}, {"column": "ATLD_method", "a": "19", "b": "0"}, {"column": "CLNAMM_method", "a": "12", "b": "0"}, {"column": "LOC_method", "a": "429", "b": "18"}, {"column": "Number_private_visibility_attributes", "a": "94", "b": "0"}, {"column": "CYCLO_method", "a": "97", "b": "3"}, {"column": "Num_not_final_not_static_attributes", "a": "44", "b": "1"}]}

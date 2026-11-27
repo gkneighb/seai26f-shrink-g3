@@ -1,0 +1,15 @@
+
+== LOC_method > 50 vs <= 50 ==
+LOC>50: n=146   LOC<=50: n=210
+  Is_LM+: mean LOC>50=0.904, mean LOC<=50=0.000, p=2.122e-67, cliff_delta=0.904 -> differs
+  Is_FE+: mean LOC>50=0.582, mean LOC<=50=0.114, p=5.088e-21, cliff_delta=0.468 -> differs
+Verdict: DIFFERENT
+
+== coin check: heads vs tails ==
+heads: n=174   tails: n=182
+  Is_LM+: mean heads=0.397, mean tails=0.346, p=0.3261, cliff_delta=0.050 -> no real difference
+  Is_FE+: mean heads=0.305, mean tails=0.308, p=0.9501, cliff_delta=-0.003 -> no real difference
+Verdict: SAME
+
+Answer: the data is with the senior dev: methods over 50 LOC differ in smell rates.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

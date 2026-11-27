@@ -1,0 +1,10 @@
+Row 66 (a) distance-to-heaven 0.084; row 28 (b) 0.770 (lower is better)
+  goal Is_LM+: a=1 b=0
+  goal Is_FE+: a=1 b=0
+Row 66 is the smellier method (closer to the smell goals). Columns that differ most:
+  MAXNESTING_method: a=8 b=1 (normalized gap 0.77)
+  LAA_method: a=0 b=1 (normalized gap 0.76)
+  LOC_method: a=235 b=5 (normalized gap 0.66)
+  Number_constructor_DefaultConstructor_methods: a=0 b=1 (normalized gap 0.61)
+  NOLV_method: a=24 b=1 (normalized gap 0.52)
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "LAA_method", "a": "0", "b": "1"}, {"column": "LOC_method", "a": "235", "b": "5"}, {"column": "Number_constructor_DefaultConstructor_methods", "a": "0", "b": "1"}, {"column": "NOLV_method", "a": "24", "b": "1"}]}

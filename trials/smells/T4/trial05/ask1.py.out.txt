@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, 0-based), best first:
+row 62: score 2.000, smells (LM+,FE+) total = 2
+row 65: score 2.000, smells (LM+,FE+) total = 2
+row 228: score 2.000, smells (LM+,FE+) total = 2
+row 242: score 2.000, smells (LM+,FE+) total = 2
+row 258: score 2.000, smells (LM+,FE+) total = 2
+RESULT {"best": [62, 65, 228, 242, 258]}

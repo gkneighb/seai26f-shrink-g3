@@ -1,0 +1,11 @@
+Row a=97 disty=0.079, row b=172 disty=0.764 (lower is better)
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the smellier one (closer to the goals).
+Columns that differ most between the two methods:
+  LAA_method: a=0.023529 b=1 (gap 0.74)
+  NOAV_method: a=101 b=4 (gap 0.74)
+  FDP_method: a=8 b=0 (gap 0.74)
+  CYCLO_method: a=75 b=1 (gap 0.71)
+  ATFD_method: a=83 b=0 (gap 0.71)
+RESULT {"better": "a", "reasons": [{"column": "LAA_method", "a": 0.023529, "b": 1}, {"column": "NOAV_method", "a": 101, "b": 4}, {"column": "FDP_method", "a": 8, "b": 0}, {"column": "CYCLO_method", "a": 75, "b": 1}, {"column": "ATFD_method", "a": 83, "b": 0}]}

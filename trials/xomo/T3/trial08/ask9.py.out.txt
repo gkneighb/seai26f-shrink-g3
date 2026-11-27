@@ -1,0 +1,12 @@
+Rows whose goals (EFFORT-, MONTHS-, DEFECTS-, RISKS-) least fit what their plan inputs predict:
+row 752 score 2619.61
+row 435 score 2617.96
+row 510 score 2617.59
+row 420 score 2617.56
+row 103 score 2617.39
+row 115 score 2617.23
+row 598 score 2617.17
+row 104 score 2617.06
+row 142 score 2616.94
+row 778 score 2616.78
+RESULT {"strange": [752, 435, 510, 420, 103]}

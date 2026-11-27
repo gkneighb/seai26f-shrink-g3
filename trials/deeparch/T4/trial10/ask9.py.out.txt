@@ -1,0 +1,7 @@
+Runs whose bill doesn't fit their settings (largest out-of-fold model residuals, strangest first):
+  row 181: recorded bill 1.1017, expected from settings 124.1109, robust score 117.84
+  row 503: recorded bill 1.2372, expected from settings 116.0257, robust score 109.98
+  row 137: recorded bill 72.5895, expected from settings 169.5682, robust score 92.95
+  row 111: recorded bill 30.1616, expected from settings 119.5527, robust score 85.70
+  row 734: recorded bill 32.5284, expected from settings 111.2821, robust score 75.52
+RESULT {"strange": [181, 503, 137, 111, 734]}

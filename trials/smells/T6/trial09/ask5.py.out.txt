@@ -1,0 +1,8 @@
+Smelly methods (either smell): 160 of 356 (44.9%)
+NOAV_method in [12, 179]: smell rate 0.91 (n=170), gain 0.694
+CYCLO_method in [5, 248]: smell rate 0.93 (n=159), gain 0.647
+LOC_method in [31, 1134]: smell rate 0.89 (n=160), gain 0.521
+MAXNESTING_method in [3, 11]: smell rate 0.87 (n=166), gain 0.507
+CINT_method in [5, 77]: smell rate 0.95 (n=131), gain 0.481
+CDISP_method in [0.125, 0.857143]: smell rate 0.90 (n=146), gain 0.471
+RESULT {"factors": [{"column": "NOAV_method", "lo": 12, "hi": 179}, {"column": "CYCLO_method", "lo": 5, "hi": 248}, {"column": "LOC_method", "lo": 31, "hi": 1134}, {"column": "MAXNESTING_method", "lo": 3, "hi": 11}, {"column": "CINT_method", "lo": 5, "hi": 77}, {"column": "CDISP_method", "lo": 0.125, "hi": 0.857143}]}

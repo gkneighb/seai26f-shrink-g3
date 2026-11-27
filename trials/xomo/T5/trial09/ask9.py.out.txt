@@ -1,0 +1,7 @@
+Rows whose goals disagree most with their nearest look-alike plans:
+row 137  strangeness 0.650
+row 594  strangeness 0.501
+row 216  strangeness 0.466
+row 168  strangeness 0.463
+row 789  strangeness 0.458
+RESULT {"strange": [137, 594, 216, 168, 789]}

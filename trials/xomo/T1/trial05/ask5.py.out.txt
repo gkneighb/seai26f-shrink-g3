@@ -1,0 +1,9 @@
+Worst 200 of 800 plans (highest combined normalised effort, months, defects, risk) compared with the rest.
+Conditions most common among the bad plans:
+  SCED in [1, 1.937]  (bad plans matching: 162 of 200; other plans matching: 212 of 600)
+  PMAT in [1.009, 2.781]  (bad plans matching: 176 of 200; other plans matching: 314 of 600)
+  KLOC in [79.183, 124.927]  (bad plans matching: 196 of 200; other plans matching: 543 of 600)
+  LTEx in [2, 3.825]  (bad plans matching: 190 of 200; other plans matching: 547 of 600)
+  STOR in [3.002, 4.827]  (bad plans matching: 190 of 200; other plans matching: 548 of 600)
+  RUSE in [2.147, 4]  (bad plans matching: 189 of 200; other plans matching: 542 of 600)
+RESULT {"factors": [{"column": "SCED", "lo": 1, "hi": 1.937}, {"column": "PMAT", "lo": 1.009, "hi": 2.781}, {"column": "KLOC", "lo": 79.183, "hi": 124.927}, {"column": "LTEx", "lo": 2, "hi": 3.825}, {"column": "STOR", "lo": 3.002, "hi": 4.827}, {"column": "RUSE", "lo": 2.147, "hi": 4}]}

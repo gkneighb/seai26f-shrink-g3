@@ -1,0 +1,8 @@
+Runs with bill: 800; expensive = bill >= 70.6664 (top quarter); median bill 46.5837
+Knobs associated with expensive runs (most significant first):
+  conv_2_num_filters in 1: n=375, mean bill 81.8744 vs 30.8631 elsewhere, 53% of these are expensive (p=4.82e-83)
+  conv_1_num_filters in 1: n=392, mean bill 73.9557 vs 36.3459 elsewhere, 39% of these are expensive (p=1.21e-49)
+  conv_3_num_filters in 1: n=391, mean bill 67.4067 vs 42.6986 elsewhere, 37% of these are expensive (p=1.91e-19)
+  conv_3_filter_size in 1: n=389, mean bill 64.8000 vs 45.2860 elsewhere, 33% of these are expensive (p=2.5e-11)
+  conv_2_filter_size in 1: n=386, mean bill 63.4290 vs 46.7057 elsewhere, 31% of these are expensive (p=2.69e-07)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}]}

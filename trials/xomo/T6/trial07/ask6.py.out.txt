@@ -1,0 +1,11 @@
+Plan A (row 114) is better: distance to heaven 0.1046 (row 114) vs 0.5555 (row 683); lower is better.
+Reasons:
+  EFFORT-: plan A has 437.3, plan B has 758.464
+  DEFECTS-: plan A has 4912.834, plan B has 13805.015
+  RISKS-: plan A has 1.072, plan B has 4.021
+  SCED: plan A has 2.999, plan B has 1.034
+  KLOC: plan A has 76.767, plan B has 106.41
+  PMAT: plan A has 2.817, plan B has 2.065
+  DATA: plan A has 2.555, plan B has 3.801
+  LTEx: plan A has 3.536, plan B has 3.127
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": 437.3, "b": 758.464}, {"column": "DEFECTS-", "a": 4912.834, "b": 13805.015}, {"column": "RISKS-", "a": 1.072, "b": 4.021}, {"column": "SCED", "a": 2.999, "b": 1.034}, {"column": "KLOC", "a": 76.767, "b": 106.41}, {"column": "PMAT", "a": 2.817, "b": 2.065}, {"column": "DATA", "a": 2.555, "b": 3.801}, {"column": "LTEx", "a": 3.536, "b": 3.127}]}

@@ -1,0 +1,6 @@
+Row 144 current labels: {'Is_LM+': 1, 'Is_FE+': 1}
+Model-predicted flag probability: {'Is_LM+': 1.0, 'Is_FE+': 1.0}
+Change CYCLO_method: 17.0 -> 9
+Change LAA_method: 0.2 -> 0.619
+These 2 change(s) are predicted to set both Is_LM+ and Is_FE+ to 0.
+RESULT {"changes": {"CYCLO_method": 9, "LAA_method": 0.619}}

@@ -1,0 +1,186 @@
+You are helping a tech lead reviewing Java pull requests. The data is a csv file; its header is:
+NOP_method,CC_method,ATFD_method,FDP_method,CM_method,MAXNESTING_method,LOC_method,CYCLO_method,NMCS_method,NOLV_method,MaMCL_method,NOAV_method,LAA_method,FANOUT_method,CFNAMM_method,ATLD_method,CLNAMM_method,CINT_method,MeMCL_method,CDISP_method,IsStatic_type,Number_private_visibility_attributes,Number_protected_visibility_attributes,Number_package_visibility_attributes,Num_final_attributes,Num_static_attributes,Num_final_static_attributes,Num_not_final_not_static_attributes,Num_final_not_static_attributes,Num_static_not_final_attributes,Number_public_visibility_methods,Number_private_visibility_methods,Number_protected_visibility_methods,Number_package_visibility_methods,Number_final_methods,Number_abstract_methods,Number_not_abstract_not_final_methods,Number_static_methods,Number_final_static_methods,Number_final_not_static_methods,Number_not_final_static_methods,Number_not_final_not_static_methods,Number_standard_design_methods,Number_constructor_DefaultConstructor_methods,Number_constructor_NotDefaultConstructor_methods,IsStatic_method,Is_LM+,Is_FE+
+Goals: Is_LM+ and Is_FE+ (1 = the method has the smell; the client wants to find smelly methods, so higher is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def to_num(v):
+    try:
+        return float(v)
+    except (ValueError, TypeError):
+        return 0.0
+
+
+def score_rows(header, rows):
+    idx = {h: i for i, h in enumerate(header)}
+    goals = [h for h in ("Is_LM+", "Is_FE+") if h in idx]
+    feats = [h for h in header if h not in goals]
+    num_feats = [h for h in feats if h[:1].isupper()]
+
+    # Standardize numeric features
+    cols = {}
+    for h in num_feats:
+        vals = [to_num(r[idx[h]]) if idx[h] < len(r) else 0.0 for r in rows]
+        m = sum(vals) / len(vals) if vals else 0.0
+        var = sum((v - m) ** 2 for v in vals) / len(vals) if vals else 0.0
+        sd = var ** 0.5 or 1.0
+        cols[h] = [(v - m) / sd for v in vals]
+
+    # Try a supervised model if goals exist
+    scores = None
+    try:
+        import numpy as np
+        from sklearn.ensemble import RandomForestClassifier
+        X = np.array([[cols[h][i] for h in num_feats] for i in range(len(rows))])
+        y = np.zeros(len(rows))
+        for g in goals:
+            y += np.array([to_num(r[idx[g]]) for r in rows])
+        if len(set(y.tolist())) > 1:
+            yb = (y > 0).astype(int)
+            clf = RandomForestClassifier(n_estimators=200, random_state=0,
+                                         class_weight="balanced", oob_score=True,
+                                         min_samples_leaf=2, n_jobs=-1)
+            clf.fit(X, yb)
+            p = clf.oob_decision_function_[:, 1]
+            p = np.nan_to_num(p)
+            scores = (p + 0.001 * y).tolist()
+    except Exception:
+        scores = None
+
+    if scores is None:
+        key = [h for h in ("LOC_method", "CYCLO_method", "ATFD_method",
+                           "FDP_method", "MAXNESTING_method", "CFNAMM_method")
+               if h in cols]
+        scores = [sum(cols[h][i] for h in key) for i in range(len(rows))]
+    return scores
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    scores = score_rows(header, rows)
+    order = sorted(range(len(rows)), key=lambda i: -scores[i])
+    top = order[:5]
+    print("Smelliest methods (row numbers, 0-based), most smelly first:")
+    for i in top:
+        print(f"row {i}: score {scores[i]:.3f}")
+    print("RESULT " + json.dumps({"best": top}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+
+from ask1 import load, to_num
+
+GOALS = ["Is_LM+", "Is_FE+"]
+
+
+def feature_names(header):
+    return [h for h in header
+            if h not in GOALS and h[:1].isupper() and not h.endswith("X")]
+
+
+def build_matrix(header, rows, feats):
+    idx = {h: i for i, h in enumerate(header)}
+    return np.array([[to_num(r[idx[h]]) if idx[h] < len(r) else 0.0 for h in feats]
+                     for r in rows], dtype=float).reshape(len(rows), len(feats))
+
+
+def is_unknown(row, idx, goals):
+    return all(idx[g] >= len(row) or row[idx[g]].strip() == "?" for g in goals)
+
+
+def has_known(row, idx, goals):
+    return all(idx[g] < len(row) and row[idx[g]].strip() not in ("?", "") for g in goals)
+
+
+def guess(header, rows, targets):
+    idx = {h: i for i, h in enumerate(header)}
+    goals = [g for g in GOALS if g in idx]
+    feats = feature_names(header)
+    X = build_matrix(header, rows, feats)
+    tset = set(targets)
+    train = [i for i, r in enumerate(rows) if i not in tset and has_known(r, idx, goals)]
+    result = {str(t): {} for t in targets}
+    if not targets:
+        return result
+    for g in goals:
+        if train:
+            y = np.array([1 if to_num(rows[i][idx[g]]) > 0 else 0 for i in train])
+        else:
+            y = np.array([])
+        if len(set(y.tolist())) < 2:
+            val = float(y[0]) if len(y) else 0.0
+            for t in targets:
+                result[str(t)][g] = val
+            continue
+        clf = RandomForestClassifier(n_estimators=300, random_state=0,
+                                     class_weight="balanced",
+                                     min_samples_leaf=2, n_jobs=-1)
+        clf.fit(X[train], y)
+        p = clf.predict_proba(X[targets])[:, list(clf.classes_).index(1)]
+        for t, pi in zip(targets, p):
+            result[str(t)][g] = 1 if pi >= 0.5 else 0
+    return result
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    idx = {h: i for i, h in enumerate(header)}
+    goals = [g for g in GOALS if g in idx]
+    if len(sys.argv) > 2:
+        targets = [int(a) for a in sys.argv[2:] if a.lstrip("-").isdigit()]
+        targets = [t for t in targets if 0 <= t < len(rows)]
+    else:
+        targets = [i for i, r in enumerate(rows) if is_unknown(r, idx, goals)]
+    res = guess(header, rows, targets)
+    for t in targets:
+        g = res[str(t)]
+        lm = g.get("Is_LM+", 0)
+        fe = g.get("Is_FE+", 0)
+        if lm and fe:
+            verdict = "both long method and feature envy"
+        elif lm:
+            verdict = "long method"
+        elif fe:
+            verdict = "feature envy"
+        else:
+            verdict = "neither smell"
+        print(f"row {t}: {verdict} (Is_LM+={lm}, Is_FE+={fe})")
+    print("RESULT " + json.dumps({"guesses": res}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Our senior dev says anything over 50 lines is a smell. Is the data with him?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where LOC_method is above 50, against all other rows. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

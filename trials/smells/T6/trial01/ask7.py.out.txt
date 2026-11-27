@@ -1,0 +1,4 @@
+Twelve methods to deep-review, most suspicious first
+(ranked from size/coupling metrics only; no goal values were looked at):
+267, 0, 65, 55, 161, 277, 265, 90, 12, 14, 106, 211
+RESULT {"labelled": [], "picks": [267, 0, 65, 55, 161, 277, 265, 90, 12, 14, 106, 211]}

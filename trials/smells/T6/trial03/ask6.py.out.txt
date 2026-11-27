@@ -1,0 +1,10 @@
+row a (9): Is_LM+=1, Is_FE+=1, distance to smelly 0.090
+row b (306): Is_LM+=0, Is_FE+=0, distance to smelly 0.776
+Row a (9) is the smellier method, so it is the one flagged.
+Metrics that differ most between the two methods (act on these):
+  FDP_method: a=7, b=0
+  LAA_method: a=0.115385, b=1
+  NOP_method: a=13, b=1
+  CFNAMM_method: a=16, b=0
+  CINT_method: a=25, b=0
+RESULT {"better": "a", "reasons": [{"column": "FDP_method", "a": 7, "b": 0}, {"column": "LAA_method", "a": 0.115385, "b": 1}, {"column": "NOP_method", "a": 13, "b": 1}, {"column": "CFNAMM_method", "a": 16, "b": 0}, {"column": "CINT_method", "a": 25, "b": 0}]}

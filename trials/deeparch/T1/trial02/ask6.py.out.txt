@@ -1,0 +1,8 @@
+Row a bill: 1.054672718   Row b bill: 46.8211689
+Launch row a: its bill is lower by 45.7665 (97.7% less).
+Settings that differ and, across all recorded runs, tend to lower the bill in the chosen row's direction:
+  conv_1_num_filters: a=0, b=1 (trend-predicted bill effect -38.42)
+  conv_3_filter_size: a=0, b=1 (trend-predicted bill effect -19.36)
+  batch_size: a=0, b=1 (trend-predicted bill effect -4.575)
+Note: effects are linear trends over the dataset, not proof of causation.
+RESULT {"better": "a", "reasons": [{"column": "Aws-theano-", "a": "1.054672718", "b": "46.8211689"}, {"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}]}

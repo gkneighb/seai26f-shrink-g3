@@ -1,0 +1,14 @@
+Plan A = row 110, plan B = row 447.
+Distance to ideal (normalised EFFORT, MONTHS, DEFECTS, RISKS; lower is better): A=0.0807, B=0.3755.
+The data supports backing plan A.
+Outcome reasons (plan A vs the other):
+  - EFFORT- is lower for plan A: 437.3 against 1244.59.
+  - MONTHS- is lower for plan A: 19.857 against 27.446.
+  - DEFECTS- is lower for plan A: 4912.83 against 11263.4.
+Input reasons (settings that, across all past plans, go with better outcomes):
+  - KLOC: plan A has 76.767 vs 122.196; lower values tend to give better plans overall.
+  - SCED: plan A has 2.999 vs 2.063; higher values tend to give better plans overall.
+  - TIME: plan A has 3.19 vs 4.907; lower values tend to give better plans overall.
+  - PMAT: plan A has 2.817 vs 2.111; higher values tend to give better plans overall.
+  - DATA: plan A has 2.555 vs 4.081; lower values tend to give better plans overall.
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1244.587"}, {"column": "MONTHS-", "a": "19.857", "b": "27.446"}, {"column": "DEFECTS-", "a": "4912.834", "b": "11263.393"}, {"column": "KLOC", "a": "76.767", "b": "122.196"}, {"column": "SCED", "a": "2.999", "b": "2.063"}, {"column": "TIME", "a": "3.19", "b": "4.907"}, {"column": "PMAT", "a": "2.817", "b": "2.111"}, {"column": "DATA", "a": "2.555", "b": "4.081"}]}

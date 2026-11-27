@@ -1,0 +1,9 @@
+Bill (Aws-theano-, lower is better): batch_size==1 vs others
+batch_size==1: n=415 mean=57.144 sd=37.223 median=46.541
+batch_size!=1: n=385 mean=53.322 sd=40.445 median=47.123
+batch_size verdict: DIFFERENT
+Check: coin heads vs tails
+heads: n=400 mean=56.518 sd=40.335 median=47.103
+tails: n=400 mean=54.091 sd=37.275 median=46.753
+coin verdict: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

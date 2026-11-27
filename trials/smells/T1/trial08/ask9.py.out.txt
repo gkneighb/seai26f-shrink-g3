@@ -1,0 +1,8 @@
+Strangest methods (by distance to nearest neighbours in robust-scaled, log-transformed metrics):
+row 298 score 16.815
+row 188 score 15.791
+row 315 score 14.886
+row 80 score 14.471
+row 193 score 13.838
+Rows with unusually large metrics (size, complexity, many attributes) are candidates for generated code.
+RESULT {"strange": [298, 188, 315, 80, 193]}

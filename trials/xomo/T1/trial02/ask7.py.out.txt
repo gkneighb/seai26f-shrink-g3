@@ -1,0 +1,4 @@
+Send these 12 plans for full cost review (best first): [85, 582, 707, 51, 225, 751, 417, 165, 673, 23, 546, 204]
+Goals were inspected for only 12 plans: [0, 446, 66, 580, 215, 582, 558, 383, 471, 363, 85, 95]
+Best inspected plan: row 85
+RESULT {"labelled": [0, 446, 66, 580, 215, 582, 558, 383, 471, 363, 85, 95], "picks": [85, 582, 707, 51, 225, 751, 417, 165, 673, 23, 546, 204]}

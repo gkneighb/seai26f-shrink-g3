@@ -1,0 +1,7 @@
+Runs whose bill is least explained by their settings (largest out-of-fold prediction error):
+row 361 bill 1.091040611 error 143.8
+row 212 bill 14.74821782 error 131.3
+row 53 bill 124.2262843 error 108.6
+row 419 bill 8.409592867 error 85.49
+row 282 bill 30.91640878 error 77.77
+RESULT {"strange": [361, 212, 53, 419, 282]}

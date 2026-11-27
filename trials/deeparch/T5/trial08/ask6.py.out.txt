@@ -1,0 +1,9 @@
+Row a (197): Aws-theano- = 1.054672718
+Row b (63): Aws-theano- = 46.74986076
+Launch config a: its bill is lower (distance to best 0.087 vs 0.405).
+Settings that differ and matter most for the bill:
+  conv_1_num_filters: a=0 b=1
+  log_beta_1: a=1 b=0
+  log_epsilon: a=1 b=0
+  log_decay: a=1 b=0
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": 0, "b": 1}, {"column": "log_beta_1", "a": 1, "b": 0}, {"column": "log_epsilon", "a": 1, "b": 0}, {"column": "log_decay", "a": 1, "b": 0}, {"column": "Aws-theano-", "a": 1.054672718, "b": 46.74986076}]}

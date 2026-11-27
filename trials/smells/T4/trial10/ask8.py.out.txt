@@ -1,0 +1,5 @@
+Row 188: predicted smell risk 0.99. Smallest change found to un-flag it (risk after 0.48):
+- change LOC_method: 228 -> 0
+- change CINT_method: 30 -> 1
+- change NOAV_method: 32 -> 10
+RESULT {"changes": {"LOC_method": 0, "CINT_method": 1, "NOAV_method": 10}}

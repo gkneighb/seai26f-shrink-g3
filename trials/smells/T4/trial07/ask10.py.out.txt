@@ -1,0 +1,6 @@
+Picker (looked at labels of 8 rows) chose: [75, 126, 165, 0, 263, 15, 107, 18, 167, 36, 185, 63]
+Random twelve: [293, 5, 177, 220, 107, 61, 93, 14, 230, 287, 324, 26]
+True best row in codebase: 0
+Best goal score (0-2) in the set: picker=2, random=2 (average over many random draws 1.96), best=2
+Rank (0 is best, ties share a rank): {"picker": 0, "random": 0, "best": 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 75}

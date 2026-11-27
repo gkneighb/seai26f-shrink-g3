@@ -1,0 +1,9 @@
+800 plans; 'bad' = worst quarter (200) by average rank over ['EFFORT-', 'MONTHS-', 'DEFECTS-', 'RISKS-']
+Bad plans are over-represented when:
+  PMAT in [1.009, 1.8938]: 45% bad among 240 plans (baseline 25%)
+  KLOC in [109.843, 124.927]: 40% bad among 240 plans (baseline 25%)
+  LTEx in [2, 2.571]: 38% bad among 241 plans (baseline 25%)
+  TIME in [5.4086, 5.995]: 41% bad among 160 plans (baseline 25%)
+  SCED in [1.3934, 2.0015]: 38% bad among 240 plans (baseline 25%)
+  RUSE in [2.951, 4]: 32% bad among 400 plans (baseline 25%)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.009, "hi": 1.8938000000000001}, {"column": "KLOC", "lo": 109.8429, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.571}, {"column": "TIME", "lo": 5.408600000000001, "hi": 5.995}, {"column": "SCED", "lo": 1.3934, "hi": 2.0015}, {"column": "RUSE", "lo": 2.951, "hi": 4.0}]}

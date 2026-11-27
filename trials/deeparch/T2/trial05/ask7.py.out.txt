@@ -1,0 +1,15 @@
+Looked at the bills of 12 rows: [12, 23, 54, 55, 80, 89, 178, 212, 331, 517, 648, 668]
+Recommended runs (best first):
+ row 648 known bill 2.5074
+ row 12 known bill 2.7294
+ row 448 estimated bill 7.8863
+ row 527 estimated bill 7.8863
+ row 776 estimated bill 8.2319
+ row 86 estimated bill 8.2403
+ row 190 estimated bill 8.6656
+ row 284 estimated bill 8.6656
+ row 123 estimated bill 11.9685
+ row 590 estimated bill 11.9829
+ row 9 estimated bill 12.2376
+ row 14 estimated bill 12.3570
+RESULT {"labelled": [12, 23, 54, 55, 80, 89, 178, 212, 331, 517, 648, 668], "picks": [648, 12, 448, 527, 776, 86, 190, 284, 123, 590, 9, 14]}

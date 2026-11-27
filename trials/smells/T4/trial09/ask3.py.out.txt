@@ -1,0 +1,11 @@
+== LOC_method > 50 vs others ==
+group sizes: first=140, second=216
+Is_LM+: first mean=0.886 (n=140), second mean=0.000 (n=216), p=0.0002
+Is_FE+: first mean=0.536 (n=140), second mean=0.144 (n=216), p=0.0002
+LOC_method > 50 vs others: DIFFERENT
+== coin heads vs tails ==
+group sizes: first=175, second=181
+Is_LM+: first mean=0.320 (n=175), second mean=0.376 (n=181), p=0.3159
+Is_FE+: first mean=0.274 (n=175), second mean=0.320 (n=181), p=0.3517
+coin heads vs tails: SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

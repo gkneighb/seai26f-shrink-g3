@@ -1,0 +1,9 @@
+800 plans; the worst 200 (top quartile on mean of normalised EFFORT-, MONTHS-, DEFECTS-, RISKS-) are called bad.
+Bad plans have in common (baseline bad rate 25%):
+  SCED in [1.001, 2.009]: 40% of the 401 matching plans are bad
+  PMAT in [1.006, 2.6945]: 37% of the 467 matching plans are bad
+  KLOC in [90.7977, 124.927]: 31% of the 533 matching plans are bad
+  LTEx in [2, 3.3]: 30% of the 533 matching plans are bad
+  RESL in [1.003, 2.325]: 29% of the 534 matching plans are bad
+  TIME in [3.953, 5.995]: 28% of the 534 matching plans are bad
+RESULT {"factors": [{"column": "SCED", "lo": 1.001, "hi": 2.009}, {"column": "PMAT", "lo": 1.006, "hi": 2.6944999999999997}, {"column": "KLOC", "lo": 90.79766666666667, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 3.3}, {"column": "RESL", "lo": 1.003, "hi": 2.325}, {"column": "TIME", "lo": 3.953, "hi": 5.995}]}

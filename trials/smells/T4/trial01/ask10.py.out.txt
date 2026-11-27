@@ -1,0 +1,8 @@
+Picker's twelve: [267, 65, 0, 161, 12, 265, 55, 49, 8, 14, 145, 90]
+  best of them: row 267, smells found = 2
+Random twelve: [197, 215, 20, 132, 261, 248, 207, 155, 244, 183, 298, 111]
+  best of them: row 207, smells found = 2
+Worst offender in whole codebase: row 0, smells found = 2
+Average smells per method overall: 0.671; in picker's twelve: 2.000; in random twelve: 0.833
+Ranks (0 = best, ties share a rank): {"picker": 0, "random": 0, "best": 0}
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 267}

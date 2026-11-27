@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (isolation-forest anomaly score on the code metrics; rows numbered from 0):
+  row 207: score 0.669; most unusual: Number_final_static_methods=143, Num_static_not_final_attributes=72, Number_final_not_static_methods=290
+  row 267: score 0.641; most unusual: Num_final_static_attributes=55, Num_final_attributes=55, Number_abstract_methods=4
+  row 142: score 0.628; most unusual: Num_static_not_final_attributes=79, Number_static_methods=187, Number_private_visibility_attributes=267
+  row 101: score 0.622; most unusual: Number_public_visibility_methods=582, Number_package_visibility_attributes=62, Number_constructor_NotDefaultConstructor_methods=19
+  row 243: score 0.615; most unusual: Num_final_not_static_attributes=38, ATFD_method=195, Num_not_final_not_static_attributes=273
+These are outliers in size, complexity and structure; unusually large, regular or extreme methods are plausible candidates for generated code, but this should be confirmed by inspecting them.
+RESULT {"strange": [207, 267, 142, 101, 243]}

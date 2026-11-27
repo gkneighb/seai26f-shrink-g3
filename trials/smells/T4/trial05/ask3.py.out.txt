@@ -1,0 +1,10 @@
+Methods with LOC > 50 vs the rest:
+LOC>50: 148 rows; LOC<=50: 208 rows
+  Is_LM+: mean 0.892 (LOC>50) vs 0.000 (LOC<=50), permutation p = 0.0002
+  Is_FE+: mean 0.595 (LOC>50) vs 0.120 (LOC<=50), permutation p = 0.0002
+Verdict: the data backs the senior dev: long methods differ in smell rates
+Check: coin heads vs tails:
+heads: 168 rows; tails: 188 rows
+  Is_LM+: mean 0.387 (heads) vs 0.356 (tails), permutation p = 0.5889
+  Is_FE+: mean 0.339 (heads) vs 0.298 (tails), permutation p = 0.4233
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

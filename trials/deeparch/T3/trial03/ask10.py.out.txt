@@ -1,0 +1,4 @@
+Picker (12 evaluated configs): row 538, bill 1.092324257
+Random 12 configs: best row 127, bill 28.68355227
+Cheapest config in data: row 577, bill 1.045173168
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 538}

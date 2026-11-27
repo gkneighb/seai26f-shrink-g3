@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, best first):
+row 0: smell goals sum=2, complexity hint=7.75
+row 125: smell goals sum=2, complexity hint=7.75
+row 78: smell goals sum=2, complexity hint=7.73
+row 64: smell goals sum=2, complexity hint=7.57
+row 15: smell goals sum=2, complexity hint=7.47
+RESULT {"best": [0, 125, 78, 64, 15]}

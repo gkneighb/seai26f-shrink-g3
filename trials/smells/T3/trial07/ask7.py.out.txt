@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked by size/complexity for Long Method and foreign-data access/coupling for Feature Envy; no goal values inspected):
+row 126: score=1.841 LM-like=0.88 FE-like=0.93
+row 165: score=1.811 LM-like=0.89 FE-like=0.91
+row 63: score=1.788 LM-like=0.90 FE-like=0.87
+row 221: score=1.783 LM-like=0.91 FE-like=0.85
+row 167: score=1.764 LM-like=0.85 FE-like=0.89
+row 0: score=1.750 LM-like=0.75 FE-like=0.92
+row 272: score=1.736 LM-like=0.87 FE-like=0.86
+row 56: score=1.718 LM-like=0.71 FE-like=0.91
+row 153: score=1.715 LM-like=0.87 FE-like=0.83
+row 237: score=1.714 LM-like=0.88 FE-like=0.80
+row 49: score=1.714 LM-like=0.79 FE-like=0.88
+row 9: score=1.713 LM-like=0.86 FE-like=0.84
+RESULT {"labelled": [], "picks": [126, 165, 63, 221, 167, 0, 272, 56, 153, 237, 49, 9]}

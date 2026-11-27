@@ -1,0 +1,15 @@
+Labelled 12 configs (budget 12); the cheapest of them first:
+row 792: bill=2.500688791 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=0, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=0, log_decay=0
+row 141: bill=2.698436737 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=1
+row 11: bill=2.72942996 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=0
+row 559: bill=2.77593565 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=0, log_decay=1
+row 788: bill=3.157977104 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=1, log_lr=0, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+row 22: bill=29.57490993 | batch_size=1, conv_1_num_filters=0, conv_1_filter_size=1, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=1, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+row 496: bill=30.01395774 | batch_size=1, conv_1_num_filters=0, conv_1_filter_size=1, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=1, log_beta_1=0, log_beta_2=1, log_epsilon=1, log_decay=1
+row 226: bill=34.63451886 | batch_size=1, conv_1_num_filters=0, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=1, log_lr=0, log_beta_1=1, log_beta_2=1, log_epsilon=1, log_decay=1
+row 569: bill=45.75052238 | batch_size=0, conv_1_num_filters=1, conv_1_filter_size=0, conv_2_num_filters=1, conv_2_filter_size=0, conv_3_num_filters=0, conv_3_filter_size=1, log_lr=0, log_beta_1=1, log_beta_2=0, log_epsilon=0, log_decay=0
+row 694: bill=51.16888094 | batch_size=0, conv_1_num_filters=0, conv_1_filter_size=1, conv_2_num_filters=1, conv_2_filter_size=1, conv_3_num_filters=0, conv_3_filter_size=1, log_lr=1, log_beta_1=1, log_beta_2=0, log_epsilon=1, log_decay=1
+row 49: bill=60.6997273 | batch_size=1, conv_1_num_filters=1, conv_1_filter_size=0, conv_2_num_filters=0, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=0, log_lr=0, log_beta_1=0, log_beta_2=1, log_epsilon=0, log_decay=1
+row 76: bill=168.730082 | batch_size=0, conv_1_num_filters=1, conv_1_filter_size=0, conv_2_num_filters=1, conv_2_filter_size=1, conv_3_num_filters=1, conv_3_filter_size=1, log_lr=1, log_beta_1=0, log_beta_2=0, log_epsilon=0, log_decay=1
+Recommended twelve runs: 792, 141, 11, 559, 788, 22, 496, 226, 569, 694, 49, 76
+RESULT {"labelled": [792, 141, 11, 559, 788, 22, 496, 226, 569, 694, 49, 76], "picks": [792, 141, 11, 559, 788, 22, 496, 226, 569, 694, 49, 76]}

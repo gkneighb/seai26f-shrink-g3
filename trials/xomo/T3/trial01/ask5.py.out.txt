@@ -1,0 +1,9 @@
+Bad plans = worst quarter (200 of 800) by average normalised EFFORT-, MONTHS-, DEFECTS-, RISKS-.
+Factors that most separate bad plans from the rest (score = share of bad covered minus share of good covered):
+  SCED in [1.0, 1.9765599999999999]  (score 0.46)
+  PMAT in [1.006, 2.4709600000000003]  (score 0.42)
+  KLOC in [98.62264, 124.927]  (score 0.25)
+  LTEx in [2.0, 2.90952]  (score 0.24)
+  RESL in [1.003, 2.09744]  (score 0.17)
+  TIME in [4.2908, 5.995]  (score 0.16)
+RESULT {"factors": [{"column": "SCED", "lo": 1.0, "hi": 1.9765599999999999}, {"column": "PMAT", "lo": 1.006, "hi": 2.4709600000000003}, {"column": "KLOC", "lo": 98.62264, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.90952}, {"column": "RESL", "lo": 1.003, "hi": 2.09744}, {"column": "TIME", "lo": 4.2908, "hi": 5.995}]}

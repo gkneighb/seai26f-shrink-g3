@@ -1,0 +1,8 @@
+Plans whose goal values (effort, months, defects, risks) fit their inputs worst
+(score = combined out-of-fold prediction error; higher = stranger):
+  row 353: score 1121826991.69
+  row 143: score 986722707.59
+  row 277: score 703638918.03
+  row 140: score 502594882.93
+  row 192: score 352917821.75
+RESULT {"strange": [353, 143, 277, 140, 192]}

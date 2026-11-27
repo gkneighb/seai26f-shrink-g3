@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (out-of-fold model residual):
+row 135: actual bill = 2.5007, expected from settings = 103.9150, score = 97.2
+row 660: actual bill = 4.3955, expected from settings = 46.8226, score = 61.8
+row 265: actual bill = 3.3194, expected from settings = 33.1130, score = 60.1
+row 528: actual bill = 35.1333, expected from settings = 3.6839, score = 58.2
+row 209: actual bill = 6.6475, expected from settings = 60.9901, score = 58.0
+RESULT {"strange": [135, 660, 265, 528, 209]}

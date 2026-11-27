@@ -1,0 +1,11 @@
+Row 256 is the stronger smell flag (row 257 is weaker).
+Metrics where the two methods differ most (a=row 256, b=row 257):
+  Is_LM+: a=1, b=0
+  Is_FE+: a=1, b=0
+  MAXNESTING_method: a=6, b=1
+  IsStatic_method: a=1, b=0
+  Number_package_visibility_attributes: a=28, b=0
+  Num_not_final_not_static_attributes: a=30, b=3
+  Number_public_visibility_methods: a=57, b=8
+To act: reduce the metrics on the flagged method (size, complexity, foreign data access) toward the values of the unflagged one.
+RESULT {"better": "a", "reasons": [{"column": "Is_LM+", "a": 1, "b": 0}, {"column": "Is_FE+", "a": 1, "b": 0}, {"column": "MAXNESTING_method", "a": 6, "b": 1}, {"column": "IsStatic_method", "a": 1, "b": 0}, {"column": "Number_package_visibility_attributes", "a": 28, "b": 0}, {"column": "Num_not_final_not_static_attributes", "a": 30, "b": 3}, {"column": "Number_public_visibility_methods", "a": 57, "b": 8}]}

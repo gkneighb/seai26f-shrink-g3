@@ -1,0 +1,10 @@
+Row a=255: Is_LM+=1, Is_FE+=1
+Row b=305: Is_LM+=0, Is_FE+=0
+Row a is better: it shows more of the smells (Is_LM+, Is_FE+) the client wants to find.
+Main measurements that differ between the two methods (what the author can act on):
+  LAA_method: a=0.277778, b=1
+  MaMCL_method: a=2, b=0
+  MeMCL_method: a=2, b=0
+  FDP_method: a=8, b=0
+  CDISP_method: a=0.46875, b=1
+RESULT {"better": "a", "reasons": [{"column": "LAA_method", "a": "0.277778", "b": "1"}, {"column": "MaMCL_method", "a": "2", "b": "0"}, {"column": "MeMCL_method", "a": "2", "b": "0"}, {"column": "FDP_method", "a": "8", "b": "0"}, {"column": "CDISP_method", "a": "0.46875", "b": "1"}]}

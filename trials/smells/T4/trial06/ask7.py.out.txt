@@ -1,0 +1,14 @@
+Twelve methods to deep-review (ranked by size, complexity, foreign-data access and coupling; no goal values were inspected):
+row 76: complexity score=33.99
+row 180: complexity score=25.93
+row 270: complexity score=25.59
+row 310: complexity score=23.43
+row 255: complexity score=23.11
+row 118: complexity score=22.55
+row 0: complexity score=21.21
+row 301: complexity score=18.97
+row 64: complexity score=17.48
+row 213: complexity score=16.79
+row 158: complexity score=16.14
+row 13: complexity score=16.13
+RESULT {"labelled": [], "picks": [76, 180, 270, 310, 255, 118, 0, 301, 64, 213, 158, 13]}

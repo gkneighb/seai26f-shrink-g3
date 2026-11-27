@@ -1,0 +1,6 @@
+LOC>50: n=148, LOC<=50: n=208
+Is_LM+: rate LOC>50 = 0.892, LOC<=50 = 0.000
+Is_FE+: rate LOC>50 = 0.595, LOC<=50 = 0.120
+Long-vs-short methods: DIFFERENT
+coin check: heads n=168, tails n=188 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

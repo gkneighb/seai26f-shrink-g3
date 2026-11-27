@@ -1,0 +1,7 @@
+Question: does batch size 1 vs other batch sizes change the bill (lower is better)?
+batch_size==1 (A) vs others (B): group A n=415 mean=57.14 median=46.54; group B n=385 mean=53.32 median=47.12; permutation p=0.1689
+  -> SAME
+Data does not show a real bill difference for batch size 1.
+coin heads (A) vs tails (B): group A n=400 mean=56.52 median=47.1; group B n=400 mean=54.09 median=46.75; permutation p=0.3842
+  -> SAME
+RESULT {"named": "SAME", "coin": "SAME"}

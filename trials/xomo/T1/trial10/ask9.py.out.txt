@@ -1,0 +1,8 @@
+Rows whose goal values (effort, months, defects, risks) deviate most from
+those of the plans with the most similar inputs:
+  row 532: score 5.54  goal deviations (robust z): {'EFFORT-': 1.21, 'MONTHS-': 0.31, 'DEFECTS-': 5.4, 'RISKS-': 0.0}
+  row 324: score 4.56  goal deviations (robust z): {'EFFORT-': -0.44, 'MONTHS-': -0.77, 'DEFECTS-': 4.35, 'RISKS-': 1.06}
+  row 147: score 4.28  goal deviations (robust z): {'EFFORT-': 1.75, 'MONTHS-': 0.88, 'DEFECTS-': 3.8, 'RISKS-': 0.19}
+  row 216: score 4.28  goal deviations (robust z): {'EFFORT-': 3.46, 'MONTHS-': 1.05, 'DEFECTS-': 2.29, 'RISKS-': 0.0}
+  row 430: score 4.21  goal deviations (robust z): {'EFFORT-': 3.69, 'MONTHS-': 1.91, 'DEFECTS-': 0.43, 'RISKS-': 0.58}
+RESULT {"strange": [532, 324, 147, 216, 430]}

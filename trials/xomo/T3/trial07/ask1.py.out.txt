@@ -1,0 +1,8 @@
+Plans that look unusually good on effort, months, defects and risk together
+(ranked by closeness to the ideal of all four goals minimal, normalised):
+row 114 score 0.100 EFFORT-=437.3 MONTHS-=19.857 DEFECTS-=4912.834 RISKS-=1.072
+row 502 score 0.114 EFFORT-=512.179 MONTHS-=20.717 DEFECTS-=2149.427 RISKS-=1.072
+row 780 score 0.119 EFFORT-=518.783 MONTHS-=20.39 DEFECTS-=5507.539 RISKS-=1.072
+row 722 score 0.125 EFFORT-=506.762 MONTHS-=20.722 DEFECTS-=5309.571 RISKS-=1.072
+row 472 score 0.129 EFFORT-=557.901 MONTHS-=21.032 DEFECTS-=4279.102 RISKS-=1.072
+RESULT {"best": [114, 502, 780, 722, 472]}

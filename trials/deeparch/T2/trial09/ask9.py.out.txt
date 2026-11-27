@@ -1,0 +1,7 @@
+Runs whose bill doesn't fit their settings (compared with similar configs):
+  row 186: bill=170.6, off from similar-config estimate by +78.32 (score 7.1)
+  row 612: bill=123.4, off from similar-config estimate by +77.76 (score 7.1)
+  row 445: bill=116.5, off from similar-config estimate by +74.39 (score 6.8)
+  row 416: bill=8.41, off from similar-config estimate by -74.86 (score 6.6)
+  row 406: bill=100.1, off from similar-config estimate by +69.28 (score 6.3)
+RESULT {"strange": [186, 612, 445, 416, 406]}

@@ -1,0 +1,9 @@
+Row 10: actual flags Is_LM+=1, Is_FE+=1
+Model flag probabilities: Is_LM+=0.99, Is_FE+=1.00
+Smallest change found (per model):
+  ATFD_method: 19 -> 0
+  MAXNESTING_method: 6 -> 1
+  CYCLO_method: 17 -> 1
+  NOAV_method: 47 -> 0
+After change, flag probabilities: Is_LM+=0.39, Is_FE+=0.46
+RESULT {"changes": {"ATFD_method": 0, "MAXNESTING_method": 1, "CYCLO_method": 1, "NOAV_method": 0}}

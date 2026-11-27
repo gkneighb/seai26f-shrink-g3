@@ -1,0 +1,9 @@
+Comparison of row 577 (a) and row 109 (b) on Aws-theano- (lower is better).
+Observed Aws-theano-: a = 1.045173168, b = 46.99177122
+Model-estimated Aws-theano-: a = 1.055, b = 46.94
+Launch config a: it has the lower expected training bill.
+Settings that differ and most explain the gap (model-based swap estimate):
+  conv_1_num_filters: a = 0, b = 1 (estimated effect on bill 37.82 in favour of a)
+  batch_size: a = 0, b = 1 (estimated effect on bill 6.787 in favour of a)
+  conv_3_filter_size: a = 0, b = 1 (estimated effect on bill 0.3974 in favour of a)
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "batch_size", "a": "0", "b": "1"}, {"column": "conv_3_filter_size", "a": "0", "b": "1"}]}

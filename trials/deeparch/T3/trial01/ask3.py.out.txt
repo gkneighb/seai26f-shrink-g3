@@ -1,0 +1,15 @@
+Question: does batch_size drive the bill (Aws-theano-, lower is better)?
+Comparing batch_size == 1 against all other batch sizes.
+Group batch_size=1: n=414, mean=56.96, median=46.23
+Group other: n=386, mean=51.44, median=46.72
+Permutation p-values: means p=0.0472, ranks p=0.1175
+Verdict on batch size: SAME
+
+Check: coin = heads vs tails
+Group heads: n=376, mean=54.89, median=46.68
+Group tails: n=424, mean=53.77, median=46.17
+Permutation p-values: means p=0.6856, ranks p=0.4608
+Verdict on coin: SAME
+
+The data do not show a real difference in bill for batch size 1 vs the rest.
+RESULT {"named": "SAME", "coin": "SAME"}

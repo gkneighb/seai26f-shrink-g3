@@ -1,0 +1,7 @@
+Smallest change suggested for row 262 to un-flag it (ok):
+  set ATFD_method to 3
+  set LOC_method to 15.75
+  set NOLV_method to 5
+  set NOAV_method to 4
+  set CINT_method to 0
+RESULT {"changes": {"ATFD_method": 3, "LOC_method": 15.75, "NOLV_method": 5, "NOAV_method": 4, "CINT_method": 0}}

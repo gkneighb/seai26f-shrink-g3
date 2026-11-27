@@ -1,0 +1,5 @@
+Row 57: current model risk (LM, FE) = 1.00, 1.00
+Smallest change that should un-flag it:
+  set LOC_method: 132 -> 80
+  set LAA_method: 0.176471 -> 0.4444
+RESULT {"changes": {"LOC_method": 80, "LAA_method": 0.4444}}

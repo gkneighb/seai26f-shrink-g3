@@ -1,0 +1,424 @@
+You are helping an ML engineer who trains convolutional networks on rented cloud GPUs and pays for the time. The data is a csv file; its header is:
+batch_size,conv_1_num_filters,conv_1_filter_size,conv_2_num_filters,conv_2_filter_size,conv_3_num_filters,conv_3_filter_size,log_lr,log_beta_1,log_beta_2,log_epsilon,log_decay,Aws-theano-
+Goals: Aws-theano- (the training bill; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+import statistics
+
+
+def load(path):
+    with open(path, newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    return header, rows
+
+
+def main():
+    path = sys.argv[1]
+    subset = None
+    if len(sys.argv) > 2:
+        subset = set()
+        for a in sys.argv[2:]:
+            for tok in a.replace(",", " ").split():
+                try:
+                    subset.add(int(tok))
+                except ValueError:
+                    pass
+    header, rows = load(path)
+    goal = "Aws-theano-"
+    gi = header.index(goal)
+    items = []
+    for i, r in enumerate(rows):
+        if subset is not None and i not in subset:
+            continue
+        if len(r) <= gi:
+            continue
+        v = r[gi].strip()
+        if v == "?" or v == "":
+            continue
+        try:
+            items.append((float(v), i))
+        except ValueError:
+            continue
+    if not items:
+        print("No usable rows.")
+        print("RESULT " + json.dumps({"best": []}))
+        return
+    vals = sorted(v for v, _ in items)
+    med = statistics.median(vals)
+    q = statistics.quantiles(vals, n=4) if len(vals) >= 2 else [vals[0]] * 3
+    q1, q3 = q[0], q[2]
+    iqr = q3 - q1
+    fence = q1 - 1.5 * iqr
+    items.sort()
+    n_out = sum(1 for v, _ in items if v < fence)
+    print(f"{len(items)} configs with a bill; median {med:.4g}, Q1 {q1:.4g}, Q3 {q3:.4g}")
+    print(f"Unusually cheap threshold (Q1 - 1.5*IQR) = {fence:.4g}; {n_out} rows below it")
+    print("Cheapest 5 configs:")
+    best = []
+    for v, i in items[:5]:
+        best.append(i)
+        cfg = ", ".join(f"{h}={rows[i][k]}" for k, h in enumerate(header) if k != gi)
+        print(f"row {i}: bill {v:.4g} ({med / v:.2f}x cheaper than median) | {cfg}")
+    print("RESULT " + json.dumps({"best": best}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+
+GOAL = "Aws-theano-"
+
+
+def to_float(v):
+    v = v.strip()
+    if v == "" or v == "?":
+        return None
+    try:
+        return float(v)
+    except ValueError:
+        return None
+
+
+def build(header, rows):
+    gi = header.index(GOAL)
+    feat_idx = [k for k, h in enumerate(header)
+                if k != gi and not h.endswith("X")]
+    return gi, feat_idx
+
+
+def predict(path):
+    header, rows = load(path)
+    gi, feat_idx = build(header, rows)
+    train_X, train_y, test_rows = [], [], []
+    for i, r in enumerate(rows):
+        if len(r) <= gi:
+            continue
+        y = to_float(r[gi])
+        x = [to_float(r[k]) if k < len(r) else None for k in feat_idx]
+        if y is None:
+            test_rows.append((i, x))
+        else:
+            train_X.append(x)
+            train_y.append(y)
+    guesses = {}
+    if not test_rows:
+        print("No rows need guessing.")
+        return guesses
+    X = np.array([[np.nan if v is None else v for v in x] for x in train_X], dtype=float)
+    y = np.array(train_y, dtype=float)
+    T = np.array([[np.nan if v is None else v for v in x] for _, x in test_rows], dtype=float)
+    if len(y) == 0:
+        fallback = 0.0
+        for i, _ in test_rows:
+            guesses[str(i)] = {GOAL: fallback}
+    else:
+        med = np.nanmedian(X, axis=0) if X.size else np.zeros(len(feat_idx))
+        med = np.where(np.isnan(med), 0.0, med)
+        X = np.where(np.isnan(X), med, X)
+        T = np.where(np.isnan(T), med, T)
+        preds = None
+        if len(y) >= 5:
+            try:
+                from sklearn.ensemble import RandomForestRegressor
+                m = RandomForestRegressor(n_estimators=300, random_state=0, min_samples_leaf=1)
+                m.fit(X, y)
+                preds = m.predict(T)
+            except Exception:
+                preds = None
+        if preds is None:
+            preds = np.full(len(test_rows), float(np.mean(y)))
+        for (i, _), p in zip(test_rows, preds):
+            guesses[str(i)] = {GOAL: float(p)}
+    print(f"Estimated bill ({GOAL}) for {len(guesses)} config(s):")
+    for k, v in guesses.items():
+        print(f"row {k}: {v[GOAL]:.4g}")
+    return guesses
+
+
+def main():
+    path = sys.argv[1]
+    guesses = predict(path)
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask3.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import to_float, GOAL
+
+
+def compare(a, b, n_perm=5000, seed=0):
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    if len(a) < 2 or len(b) < 2:
+        return "SAME", 1.0
+    rng = np.random.default_rng(seed)
+    # Welch-style statistic with permutation test on rank-free values
+    def stat(x, y):
+        return abs(np.mean(x) - np.mean(y)) / np.sqrt(
+            np.var(x, ddof=1) / len(x) + np.var(y, ddof=1) / len(y) + 1e-300)
+    obs = stat(a, b)
+    allv = np.concatenate([a, b])
+    na = len(a)
+    cnt = 0
+    for _ in range(n_perm):
+        p = rng.permutation(allv)
+        if stat(p[:na], p[na:]) >= obs:
+            cnt += 1
+    pval = (cnt + 1) / (n_perm + 1)
+    # also a rank-based check (Mann-Whitney) to be robust to skew
+    try:
+        from scipy.stats import mannwhitneyu
+        pm = mannwhitneyu(a, b, alternative="two-sided").pvalue
+        pval = max(pval, pm) if False else min(max(pval, pm), 1.0)
+    except Exception:
+        pass
+    return ("DIFFERENT" if pval < 0.01 else "SAME"), pval
+
+
+def describe(name, a, b, la, lb, verdict, p):
+    print(f"{name}: {la} n={len(a)} median {np.median(a):.4g} mean {np.mean(a):.4g}; "
+          f"{lb} n={len(b)} median {np.median(b):.4g} mean {np.mean(b):.4g}; "
+          f"p={p:.3g} -> {verdict}")
+
+
+def main():
+    path = sys.argv[1]
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    bi = header.index("batch_size") if "batch_size" in header else None
+    ci = header.index("coin") if "coin" in header else None
+
+    named_a, named_b, coin_a, coin_b = [], [], [], []
+    for r in rows:
+        if len(r) <= gi:
+            continue
+        y = to_float(r[gi])
+        if y is None:
+            continue
+        if bi is not None and bi < len(r):
+            bv = to_float(r[bi])
+            if bv is not None:
+                (named_a if bv == 1 else named_b).append(y)
+        if ci is not None and ci < len(r):
+            c = r[ci].strip().lower()
+            if c == "heads":
+                coin_a.append(y)
+            elif c == "tails":
+                coin_b.append(y)
+
+    named, pn = compare(named_a, named_b)
+    if named_a and named_b:
+        describe("batch_size", named_a, named_b, "batch=1", "others", named, pn)
+    else:
+        print("batch_size: not enough data in both groups")
+    coin, pc = compare(coin_a, coin_b)
+    if coin_a and coin_b:
+        describe("coin", coin_a, coin_b, "heads", "tails", coin, pc)
+    else:
+        print("coin: column missing or not enough data")
+    print("RESULT " + json.dumps({"named": named, "coin": coin}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask4.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import to_float, GOAL, build
+
+WARMUP = 8
+REFIT_EVERY = 5
+
+
+def parse_subset(args):
+    if not args:
+        return None
+    s = set()
+    for a in args:
+        for tok in a.replace(",", " ").split():
+            try:
+                s.add(int(tok))
+            except ValueError:
+                pass
+    return s
+
+
+def flag_stream(header, rows, subset=None):
+    gi, feat_idx = build(header, rows)
+    seen_X, seen_y = [], []
+    flagged = []
+    model = None
+    med = None
+    since_fit = 0
+    for i, r in enumerate(rows):
+        if subset is not None and i not in subset:
+            continue
+        x = [to_float(r[k]) if k < len(r) else None for k in feat_idx]
+        xv = np.array([np.nan if v is None else v for v in x], dtype=float)
+        # decide before seeing the goal
+        if len(seen_y) >= WARMUP:
+            if model is None or since_fit >= REFIT_EVERY:
+                try:
+                    from sklearn.ensemble import RandomForestRegressor
+                    X = np.array(seen_X, dtype=float)
+                    med = np.nanmedian(X, axis=0)
+                    med = np.where(np.isnan(med), 0.0, med)
+                    X = np.where(np.isnan(X), med, X)
+                    model = RandomForestRegressor(n_estimators=150, random_state=0,
+                                                  min_samples_leaf=2, n_jobs=1)
+                    model.fit(X, np.array(seen_y, dtype=float))
+                    since_fit = 0
+                except Exception:
+                    model = None
+            if model is not None:
+                t = np.where(np.isnan(xv), med, xv).reshape(1, -1)
+                p = float(model.predict(t)[0])
+                thr = float(np.quantile(seen_y, 0.25))
+                if p <= thr:
+                    flagged.append(i)
+        # now the goal is revealed
+        y = to_float(r[gi]) if gi < len(r) else None
+        if y is not None:
+            seen_X.append(xv)
+            seen_y.append(y)
+            since_fit += 1
+    return flagged
+
+
+def main():
+    path = sys.argv[1]
+    subset = parse_subset(sys.argv[2:])
+    header, rows = load(path)
+    flagged = flag_stream(header, rows, subset)
+    print(f"Flagged {len(flagged)} config(s) as likely cheap (predicted in best quarter "
+          f"of bills seen so far; first {WARMUP} labeled rows used only for warm-up):")
+    print(", ".join(str(i) for i in flagged) if flagged else "none")
+    print("RESULT " + json.dumps({"flagged": flagged}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask5.py ---
+import sys
+import json
+
+import numpy as np
+
+from ask1 import load
+from ask2 import to_float, GOAL
+
+
+def analyze(path):
+    header, rows = load(path)
+    gi = header.index(GOAL)
+    feats = [k for k, h in enumerate(header) if k != gi and not h.endswith("X")]
+    keep = [r for r in rows if len(r) > gi and to_float(r[gi]) is not None]
+    y = np.array([to_float(r[gi]) for r in keep], dtype=float)
+    if len(y) < 4:
+        print("Not enough data.")
+        return []
+    thr = np.quantile(y, 0.75)
+    exp = y >= thr
+    if exp.all() or not exp.any():
+        exp = y > np.median(y)
+    p0 = exp.mean()
+    n = len(y)
+    print(f"{n} runs; expensive = bill >= {thr:.4g} (top quarter, {int(exp.sum())} runs); "
+          f"median bill {np.median(y):.4g}")
+    cands = []
+    for k in feats:
+        name = header[k]
+        col = [to_float(r[k]) if k < len(r) else None for r in keep]
+        ok = np.array([v is not None for v in col])
+        if ok.sum() < 4:
+            continue
+        x = np.array([v if v is not None else np.nan for v in col], dtype=float)
+        uniq = np.unique(x[ok])
+        if len(uniq) < 2:
+            continue
+        if len(uniq) > 15:
+            uniq = np.unique(np.quantile(x[ok], np.linspace(0, 1, 16)))
+            uniq = np.unique(uniq)
+        best = None
+        for i in range(len(uniq)):
+            for j in range(i, len(uniq)):
+                lo, hi = uniq[i], uniq[j]
+                m = ok & (x >= lo) & (x <= hi)
+                ni = int(m.sum())
+                if ni < max(5, 0.05 * n) or ni > 0.7 * n:
+                    continue
+                pin = exp[m].mean()
+                if pin <= p0:
+                    continue
+                z = (pin - p0) * np.sqrt(ni) / np.sqrt(p0 * (1 - p0))
+                if best is None or z > best[0]:
+                    best = (z, lo, hi, ni, pin, y[m].mean(), y[~m].mean() if (~m).any() else np.nan)
+        if best:
+            cands.append((best, name))
+    cands.sort(key=lambda t: -t[0][0])
+    factors = []
+    for (z, lo, hi, ni, pin, my_in, my_out), name in cands[:6]:
+        if z < 2.5:
+            continue
+        lo_f, hi_f = float(lo), float(hi)
+        if lo_f == hi_f:
+            factors.append({"column": name, "value": lo_f})
+            desc = f"{name} = {lo_f:g}"
+        else:
+            factors.append({"column": name, "lo": lo_f, "hi": hi_f})
+            desc = f"{name} in [{lo_f:g}, {hi_f:g}]"
+        print(f"{desc}: {ni} runs, {pin*100:.0f}% expensive (vs {p0*100:.0f}% overall); "
+              f"mean bill {my_in:.4g} inside vs {my_out:.4g} outside; score {z:.1f}")
+    if not factors:
+        print("No knob clearly separates expensive runs.")
+    return factors
+
+
+def main():
+    factors = analyze(sys.argv[1])
+    print("RESULT " + json.dumps({"factors": factors}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Justify to finance why we're launching this config and not that one."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). Two row numbers follow the csv file name on the command line: row a, then row b. They are the two the client is asking about. RESULT {"better": "a" or "b", "reasons": [{"column": name, "a": value in row a, "b": value in row b}, ...]}, every value quoted exactly as it appears in the data.

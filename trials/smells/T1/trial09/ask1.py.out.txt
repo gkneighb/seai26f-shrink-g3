@@ -1,0 +1,7 @@
+Smelliest methods (by labelled smells, then size/complexity/coupling score):
+row 73: goal_sum=2 heuristic=7.077
+row 270: goal_sum=2 heuristic=5.948
+row 119: goal_sum=2 heuristic=5.648
+row 161: goal_sum=2 heuristic=5.496
+row 164: goal_sum=2 heuristic=5.088
+RESULT {"best": [73, 270, 119, 161, 164]}

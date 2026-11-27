@@ -1,0 +1,13 @@
+Row 188: predicted smell probabilities: Is_LM+=0.98, Is_FE+=0.68
+Actual labels: Is_LM+=1, Is_FE+=1
+Change Number_not_abstract_not_final_methods from 14 to 15
+Change CYCLO_method from 29 to 3
+Change Number_standard_design_methods from 14 to 8
+Change ATLD_method from 2 to 3
+Change LOC_method from 228 to 46
+Change NOLV_method from 27 to 26
+Change Number_private_visibility_methods from 0 to 3
+Change Number_static_methods from 14 to 15
+Change NOAV_method from 32 to 9
+After change, probabilities: Is_LM+=0.33, Is_FE+=0.46
+RESULT {"changes": {"Number_not_abstract_not_final_methods": 15, "CYCLO_method": 3, "Number_standard_design_methods": 8, "ATLD_method": 3, "LOC_method": 46, "NOLV_method": 26, "Number_private_visibility_methods": 3, "Number_static_methods": 15, "NOAV_method": 9}}

@@ -1,0 +1,7 @@
+Smelliest methods (rows numbered from 0): ranked by number of smells (Is_LM+, Is_FE+), then by size/complexity/coupling metrics.
+row 81: smells=2 complexity_score=0.802
+row 268: smells=2 complexity_score=0.533
+row 127: smells=2 complexity_score=0.526
+row 163: smells=2 complexity_score=0.502
+row 166: smells=2 complexity_score=0.459
+RESULT {"best": [81, 268, 127, 163, 166]}

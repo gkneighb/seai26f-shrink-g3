@@ -1,0 +1,9 @@
+Strangest methods (row numbers from 0), most unlike the rest first,
+judged on the code metrics only (mean distance to nearest neighbours):
+row 249: strangeness 0.249  LOC=6
+row 257: strangeness 0.239  LOC=381
+row 7: strangeness 0.238  LOC=4
+row 204: strangeness 0.235  LOC=3
+row 324: strangeness 0.233  LOC=14
+These are candidates for generated or otherwise atypical code; check them by hand.
+RESULT {"strange": [249, 257, 7, 204, 324]}

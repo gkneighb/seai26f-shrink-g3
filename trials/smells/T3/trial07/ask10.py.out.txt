@@ -1,0 +1,5 @@
+Rows considered: 356; score = Is_LM+ plus Is_FE+ (0..2)
+Picker looked at 12 rows, chose row 307 (score 2, rank 0)
+12 random rows: best is row 291 (score 2, rank 0)
+Best in codebase: row 0 (score 2, rank 0)
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 307}

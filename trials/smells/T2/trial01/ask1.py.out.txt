@@ -1,0 +1,7 @@
+Smelliest methods (row numbers, best first):
+row 267: smell flags=2, score=30.906
+row 33: smell flags=2, score=29.592
+row 254: smell flags=2, score=28.162
+row 239: smell flags=2, score=27.092
+row 0: smell flags=2, score=25.481
+RESULT {"best": [267, 33, 254, 239, 0]}

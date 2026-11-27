@@ -1,0 +1,7 @@
+Strangest runs (bill does not fit settings):
+124 score=4.285 bill= 104.4937372
+112 score=2.938 bill= 106.0003526
+161 score=2.288 bill= 4.834766865
+717 score=2.107 bill= 101.7084849
+18 score=2.072 bill= 13.0253489
+RESULT {"strange": [124, 112, 161, 717, 18]}

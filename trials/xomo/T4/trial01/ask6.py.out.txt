@@ -1,0 +1,11 @@
+Comparing plan A (row 110) with plan B (row 339).
+  Plan A: EFFORT-=437.3, MONTHS-=19.857, DEFECTS-=4912.834, RISKS-=1.072; closeness-to-ideal score 0.1035 (lower is better)
+  Plan B: EFFORT-=1152.382, MONTHS-=27.281, DEFECTS-=13040.389, RISKS-=1.072; closeness-to-ideal score 0.3871 (lower is better)
+Plan A is the better plan, being closer to the ideal on effort, months, defects and risk together.
+Settings that differ and that, across all plans in the data, go with better results:
+  KLOC: plan A has 76.767, plan B has 123.948
+  SCED: plan A has 2.999, plan B has 2.378
+  TIME: plan A has 3.19, plan B has 5.304
+  RESL: plan A has 2.815, plan B has 1.676
+  ETAT: plan A has 4.238, plan B has 2.884
+RESULT {"better": "a", "reasons": [{"column": "KLOC", "a": "76.767", "b": "123.948"}, {"column": "SCED", "a": "2.999", "b": "2.378"}, {"column": "TIME", "a": "3.19", "b": "5.304"}, {"column": "RESL", "a": "2.815", "b": "1.676"}, {"column": "ETAT", "a": "4.238", "b": "2.884"}]}

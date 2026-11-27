@@ -1,0 +1,6 @@
+Row 144 current flags: {'Is_LM+': '1', 'Is_FE+': '1'}
+Smallest change the model suggests to un-flag it (both Is_LM+ and Is_FE+ -> 0):
+  CYCLO_method: 17 -> 7
+  LAA_method: 0.2 -> 0.583333
+This is an estimate from a model learned on the labelled methods.
+RESULT {"changes": {"CYCLO_method": 7, "LAA_method": 0.583333}}

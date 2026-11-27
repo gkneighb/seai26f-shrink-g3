@@ -1,0 +1,7 @@
+Runs whose bill fits their settings worst (actual vs k-nearest-neighbour expectation from similar configs, leave-one-out); bill sd 39.56
+row 732: bill=32.53, expected~122.9, off by 90.42 (2.29 sd)
+row 730: bill=1.091, expected~87.73, off by 86.64 (2.19 sd)
+row 207: bill=99.01, expected~18.37, off by 80.63 (2.04 sd)
+row 408: bill=8.41, expected~83.47, off by 75.06 (1.90 sd)
+row 253: bill=12.84, expected~85.88, off by 73.04 (1.85 sd)
+RESULT {"strange": [732, 730, 207, 408, 253]}

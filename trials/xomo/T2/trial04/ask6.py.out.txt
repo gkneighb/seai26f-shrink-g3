@@ -1,0 +1,12 @@
+Plan A = row 106, plan B = row 650.
+Distance to ideal (0 = best on all goals): A=0.1116, B=0.4095
+Plan A is better overall.
+Reasons:
+- RISKS- is lower (better) in plan A: 1.072 vs 4.021
+- EFFORT- is lower (better) in plan A: 437.3 vs 1091.088
+- MONTHS- is lower (better) in plan A: 19.857 vs 22.889
+- DEFECTS- is lower (better) in plan A: 4912.834 vs 6693.447
+- AEXP = 2.213 in plan A vs 2.935: past plans with 2.213 average a distance-to-ideal of 0.210, those with 2.935 average 0.482
+- PREC = 1.875 in plan A vs 1.41: past plans with 1.875 average a distance-to-ideal of 0.255, those with 1.41 average 0.440
+- TOOL = 2.557 in plan A vs 2.954: past plans with 2.557 average a distance-to-ideal of 0.360, those with 2.954 average 0.375
+RESULT {"better": "a", "reasons": [{"column": "RISKS-", "a": "1.072", "b": "4.021"}, {"column": "EFFORT-", "a": "437.3", "b": "1091.088"}, {"column": "MONTHS-", "a": "19.857", "b": "22.889"}, {"column": "DEFECTS-", "a": "4912.834", "b": "6693.447"}, {"column": "AEXP", "a": "2.213", "b": "2.935"}, {"column": "PREC", "a": "1.875", "b": "1.41"}, {"column": "TOOL", "a": "2.557", "b": "2.954"}]}

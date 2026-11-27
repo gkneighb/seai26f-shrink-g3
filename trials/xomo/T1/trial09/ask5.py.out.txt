@@ -1,0 +1,8 @@
+Rows: 800, bad rows (worst on combined effort/months/defects/risk): 200
+Common in bad plans: SCED in 1.001..2.039 (169 of 400 rows with this are bad; 169 of 200 bad rows)
+Common in bad plans: PMAT in 1.006..1.928 (122 of 267 rows with this are bad; 122 of 200 bad rows)
+Common in bad plans: LTEx in 2..2.961 (141 of 400 rows with this are bad; 141 of 200 bad rows)
+Common in bad plans: KLOC in 99.504..124.927 (136 of 401 rows with this are bad; 136 of 200 bad rows)
+Common in bad plans: TIME in 4.461..5.995 (133 of 401 rows with this are bad; 133 of 200 bad rows)
+Common in bad plans: TEAM in 2.003..2.671 (154 of 533 rows with this are bad; 154 of 200 bad rows)
+RESULT {"factors": [{"column": "SCED", "lo": 1.001, "hi": 2.039}, {"column": "PMAT", "lo": 1.006, "hi": 1.928}, {"column": "LTEx", "lo": 2.0, "hi": 2.961}, {"column": "KLOC", "lo": 99.504, "hi": 124.927}, {"column": "TIME", "lo": 4.461, "hi": 5.995}, {"column": "TEAM", "lo": 2.003, "hi": 2.671}]}

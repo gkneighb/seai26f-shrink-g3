@@ -1,0 +1,7 @@
+Methods least like the rest of the codebase (robust deviation across all metric columns; goal labels ignored). Extreme profiles may be generated code:
+row 256: strangeness=97.95; most unusual: CYCLO_method=150, Num_static_attributes=56, Num_final_attributes=55, Number_public_visibility_methods=216
+row 344: strangeness=96.60; most unusual: CM_method=59, FANOUT_method=86, IsStatic_type=2, Number_abstract_methods=11
+row 266: strangeness=94.77; most unusual: NMCS_method=23, CFNAMM_method=181, IsStatic_type=3, Num_static_attributes=145
+row 78: strangeness=86.99; most unusual: CYCLO_method=248, LOC_method=1134, CINT_method=77, CFNAMM_method=70
+row 331: strangeness=83.45; most unusual: Num_static_not_final_attributes=31, Num_static_attributes=54, CYCLO_method=97, Number_private_visibility_attributes=94
+RESULT {"strange": [256, 344, 266, 78, 331]}

@@ -1,0 +1,6 @@
+Distance from ideal on all four goals (lower is better):
+  picker (examined at most 12 rows) chose row 292: 0.192
+  random 12 rows, best of them: median 0.240 (90% of 200 draws between 0.142 and 0.317)
+  best plan in whole set, row 110: 0.113
+Ranks (0 best, ties shared): picker=1, random=1, best=0
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 292}

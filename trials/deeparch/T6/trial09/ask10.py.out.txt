@@ -1,0 +1,5 @@
+Picker (12 rows labelled): best bill 1.250141621, median 31.31942773, rows [6, 29, 70, 79, 92, 147, 174, 176, 184, 257, 459, 578]
+Random 12: best bill 1.242431879, median 45.50499487, rows [128, 181, 187, 208, 226, 247, 318, 477, 481, 574, 603, 778]
+Cheapest config ever seen: row 570, bill 1.045173168
+Ranks (0 is best, ties share a rank): {'best': 0, 'picker': 1, 'random': 1}
+RESULT {"ranks": {"picker": 1, "random": 1, "best": 0}, "pick": 6}

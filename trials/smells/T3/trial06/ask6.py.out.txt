@@ -1,0 +1,11 @@
+Row a (103): goals {'Is_LM+': '1', 'Is_FE+': '1'}, predicted score 2.000
+Row b (317): goals {'Is_LM+': '0', 'Is_FE+': '0'}, predicted score 0.000
+Row a is more smelly (better for finding smells), based on actual smell labels.
+Most influential differing properties (by model importance):
+  CYCLO_method: a=26, b=1
+  NOAV_method: a=48, b=0
+  ATFD_method: a=16, b=0
+  LOC_method: a=175, b=3
+  LAA_method: a=0.058824, b=0
+To act: reduce size, complexity, and foreign-data access in the flagged method (e.g. LOC, CYCLO, nesting, ATFD/FDP) by extracting or moving code.
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "26", "b": "1"}, {"column": "NOAV_method", "a": "48", "b": "0"}, {"column": "ATFD_method", "a": "16", "b": "0"}, {"column": "LOC_method", "a": "175", "b": "3"}, {"column": "LAA_method", "a": "0.058824", "b": "0"}]}

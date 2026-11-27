@@ -1,0 +1,7 @@
+Smelliest region of the tree (mean distance to smelly 0.090):
+Metrics that make methods smelly:
+  CYCLO_method in 11..150
+  ATFD_method in 5..83
+  LOC_method in 56..673
+  LAA_method in 0..0.428571
+RESULT {"factors": [{"column": "CYCLO_method", "lo": 11, "hi": 150}, {"column": "ATFD_method", "lo": 5, "hi": 83}, {"column": "LOC_method", "lo": 56, "hi": 673}, {"column": "LAA_method", "lo": 0, "hi": 0.428571}]}

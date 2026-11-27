@@ -1,0 +1,8 @@
+Most unusual methods (robust per-column deviation from the median across all metrics):
+row 220: score 204.8; most atypical: Number_protected_visibility_methods (50.0 robust SDs), Number_package_visibility_methods (50.0 robust SDs), Num_static_attributes (50.0 robust SDs)
+row 267: score 180.6; most atypical: CYCLO_method (49.6 robust SDs), Number_abstract_methods (41.3 robust SDs), Num_static_attributes (37.1 robust SDs)
+row 75: score 154.2; most atypical: CYCLO_method (50.0 robust SDs), LOC_method (34.0 robust SDs), CINT_method (25.3 robust SDs)
+row 139: score 153.9; most atypical: Number_not_abstract_not_final_methods (50.0 robust SDs), Num_static_not_final_attributes (50.0 robust SDs), Num_final_static_attributes (50.0 robust SDs)
+row 206: score 150.5; most atypical: Number_final_static_methods (50.0 robust SDs), Number_final_methods (50.0 robust SDs), Num_static_attributes (43.2 robust SDs)
+Very large, deeply nested or extreme-metric methods like these are candidates for generated code; inspect them manually.
+RESULT {"strange": [220, 267, 75, 139, 206]}

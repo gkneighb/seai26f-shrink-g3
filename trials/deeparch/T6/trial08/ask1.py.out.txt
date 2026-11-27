@@ -1,0 +1,12 @@
+Cheapest past training configs (lowest Aws-theano-):
+row 197 cost 1.054672718
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 0, 'log_lr': 1, 'log_beta_1': 1, 'log_beta_2': 1, 'log_epsilon': 1, 'log_decay': 1}
+row 505 cost 1.056939363
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 0, 'log_lr': 0, 'log_beta_1': 0, 'log_beta_2': 1, 'log_epsilon': 1, 'log_decay': 1}
+row 526 cost 1.059296608
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 0, 'log_lr': 0, 'log_beta_1': 0, 'log_beta_2': 0, 'log_epsilon': 1, 'log_decay': 1}
+row 377 cost 1.059725046
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 0, 'log_lr': 1, 'log_beta_1': 1, 'log_beta_2': 0, 'log_epsilon': 0, 'log_decay': 1}
+row 374 cost 1.062948942
+    {'batch_size': 0, 'conv_1_num_filters': 0, 'conv_1_filter_size': 0, 'conv_2_num_filters': 0, 'conv_2_filter_size': 1, 'conv_3_num_filters': 0, 'conv_3_filter_size': 0, 'log_lr': 0, 'log_beta_1': 1, 'log_beta_2': 1, 'log_epsilon': 0, 'log_decay': 0}
+RESULT {"best": [197, 505, 526, 377, 374]}

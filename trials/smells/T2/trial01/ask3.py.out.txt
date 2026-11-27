@@ -1,0 +1,8 @@
+Group A: LOC_method > 50; group B: LOC_method <= 50
+LOC>50 | Is_LM+: group A n=140 mean=0.900, group B n=216 mean=0.000, p=0.0005
+LOC>50 | Is_FE+: group A n=140 mean=0.600, group B n=216 mean=0.134, p=0.0005
+Check: group A: coin=heads; group B: coin=tails
+coin | Is_LM+: group A n=186 mean=0.339, group B n=170 mean=0.371, p=0.5767
+coin | Is_FE+: group A n=186 mean=0.312, group B n=170 mean=0.324, p=0.8301
+Verdict on 50-line rule: the data is with the senior dev.
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

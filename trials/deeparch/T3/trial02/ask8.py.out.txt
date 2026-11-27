@@ -1,0 +1,6 @@
+Median Aws-theano-: 46.7987
+Row 428: actual 170.7705431, model prediction 161.0687
+Change conv_1_num_filters: 1 -> 0
+Change conv_2_num_filters: 1 -> 0
+Predicted cost after change: 32.8053 (median 46.7987)
+RESULT {"changes": {"conv_1_num_filters": 0, "conv_2_num_filters": 0}}

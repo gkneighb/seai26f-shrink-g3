@@ -1,0 +1,94 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+You may use numpy and scikit-learn (they are installed) as well as the standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import sys
+import csv
+import json
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [r for r in rows[1:] if any(c.strip() for c in r)]
+    return header, data
+
+
+def to_num(s):
+    s = s.strip()
+    if s == "?" or s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def analyse(path, subset=None):
+    header, data = load(path)
+    goals = [i for i, h in enumerate(header) if h.endswith("-") or h.endswith("+")]
+    goals = [i for i in goals if not header[i].endswith("X")]
+    cand = []
+    for n, r in enumerate(data):
+        if subset is not None and n not in subset:
+            continue
+        vals = []
+        ok = True
+        for i in goals:
+            v = to_num(r[i]) if i < len(r) else None
+            if v is None:
+                ok = False
+                break
+            vals.append(v)
+        if ok:
+            cand.append((n, vals))
+    if not cand:
+        return header, goals, []
+    lo = [min(c[1][k] for c in cand) for k in range(len(goals))]
+    hi = [max(c[1][k] for c in cand) for k in range(len(goals))]
+    scored = []
+    for n, vals in cand:
+        s = 0.0
+        for k, i in enumerate(goals):
+            rng = hi[k] - lo[k]
+            x = (vals[k] - lo[k]) / rng if rng else 0.0
+            if header[i].endswith("+"):
+                x = 1 - x
+            s += x * x
+        scored.append((s / len(goals), n, vals))
+    scored.sort()
+    return header, goals, scored
+
+
+def main():
+    path = sys.argv[1]
+    subset = None
+    if len(sys.argv) > 2:
+        try:
+            subset = set(int(a.strip(",[]")) for a in sys.argv[2:] if a.strip(",[]"))
+        except ValueError:
+            subset = None
+    header, goals, scored = analyse(path, subset)
+    top = scored[:5]
+    print("Best plans (lowest normalised distance to ideal across effort, months, defects, risk):")
+    print("row\tscore\t" + "\t".join(header[i] for i in goals))
+    for s, n, vals in top:
+        print(f"{n}\t{s:.4f}\t" + "\t".join(f"{v:g}" for v in vals))
+    print("RESULT " + json.dumps({"best": [n for _, n, _ in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "Here's a plan nobody has costed yet. Guess its effort, months, defects and risk before I send it to the estimators."
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). When the harness runs this script, some rows have '?' in every goal column; those are the cases the client wants guessed. RESULT {"guesses": {"<row number>": {"<goal column>": <number>, ...}, ...}} with an entry for every row whose goals are '?'.

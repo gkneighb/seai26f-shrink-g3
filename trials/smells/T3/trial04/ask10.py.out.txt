@@ -1,0 +1,6 @@
+Rows considered: 356
+Picker examined 12 rows, chose row 72 (goal sum 2)
+12 random rows: best goal sum 2 (row 215)
+Best row in whole data: row 0 (goal sum 2)
+Smelly methods among picker's 12: 12; among random 12: 7
+RESULT {"ranks": {"picker": 0, "random": 0, "best": 0}, "pick": 72}

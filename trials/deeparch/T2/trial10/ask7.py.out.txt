@@ -1,0 +1,15 @@
+Looked at the bills of 12 rows: [84, 406, 18, 273, 370, 531, 316, 511, 538, 264, 654, 123]
+Recommended runs (best first), with actual or predicted bill:
+  row 511: 1.0569 (actual)
+  row 608: 2.2126 (predicted)
+  row 741: 2.2652 (predicted)
+  row 414: 2.3004 (predicted)
+  row 531: 2.6655 (actual)
+  row 18: 3.0942 (actual)
+  row 194: 5.9393 (predicted)
+  row 555: 6.6469 (predicted)
+  row 306: 8.8846 (predicted)
+  row 694: 9.0327 (predicted)
+  row 138: 9.2543 (predicted)
+  row 550: 9.4504 (predicted)
+RESULT {"labelled": [84, 406, 18, 273, 370, 531, 316, 511, 538, 264, 654, 123], "picks": [511, 608, 741, 414, 531, 18, 194, 555, 306, 694, 138, 550]}

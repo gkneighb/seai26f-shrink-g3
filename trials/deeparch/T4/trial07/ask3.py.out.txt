@@ -1,0 +1,8 @@
+batch_size == 1 vs other: n=420 vs n=380
+  mean bill 58.0796 vs 51.1219; median 46.5308 vs 46.7082
+  Mann-Whitney p = 0.04209 -> SAME
+coin heads vs tails: n=410 vs n=390
+  mean bill 54.1889 vs 55.3905; median 46.5308 vs 46.6556
+  Mann-Whitney p = 0.9596 -> SAME
+The data does not show a real difference for batch size 1.
+RESULT {"named": "SAME", "coin": "SAME"}

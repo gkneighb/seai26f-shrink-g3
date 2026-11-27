@@ -1,0 +1,7 @@
+Picker's twelve (rows): [5, 241, 202, 237, 504, 551, 65, 518, 753, 405, 10, 718]
+Picker's top choice: row 5, bill 14.3516
+Random twelve (rows): [299, 500, 303, 40, 495, 436, 236, 605, 389, 231, 14, 240]
+Best of the random twelve: row 389, bill 1.0597
+Cheapest config ever seen: row 209, bill 1.0547
+Ranks (0 = best, ties shared): {'picker': 1, 'random': 0, 'best': 0}
+RESULT {"ranks": {"picker": 1, "random": 0, "best": 0}, "pick": 5}

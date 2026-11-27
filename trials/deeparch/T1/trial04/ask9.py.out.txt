@@ -1,0 +1,8 @@
+Rows whose bill is most out of line with what their settings predict
+(additive robust model of settings -> bill; z = robust residual score):
+row 730: bill 1.091040611, z=-28.39 (lower than expected)
+row 148: bill 1.226104498, z=-16.10 (lower than expected)
+row 764: bill 1.227599144, z=-16.10 (lower than expected)
+row 794: bill 1.237433434, z=-16.07 (lower than expected)
+row 608: bill 1.228307247, z=-16.05 (lower than expected)
+RESULT {"strange": [730, 148, 764, 794, 608]}

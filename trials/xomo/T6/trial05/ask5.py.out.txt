@@ -1,0 +1,9 @@
+Bad plans = worst quarter by distance to heaven (200 of 800).
+Settings most over-represented among bad plans:
+  {"column": "PMAT", "lo": 1.009, "hi": 2.257}  (score 0.36; 334 plans, 137 bad = 41%)
+  {"column": "KLOC", "lo": 99.879, "hi": 124.927}  (score 0.29; 402 plans, 144 bad = 36%)
+  {"column": "LTEx", "lo": 2.0, "hi": 2.973}  (score 0.25; 403 plans, 139 bad = 34%)
+  {"column": "SCED", "lo": 1.0, "hi": 2.017}  (score 0.21; 408 plans, 133 bad = 33%)
+  {"column": "TIME", "lo": 4.479, "hi": 5.995}  (score 0.21; 404 plans, 132 bad = 33%)
+  {"column": "RUSE", "lo": 2.953, "hi": 4.0}  (score 0.20; 399 plans, 129 bad = 32%)
+RESULT {"factors": [{"column": "PMAT", "lo": 1.009, "hi": 2.257}, {"column": "KLOC", "lo": 99.879, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.973}, {"column": "SCED", "lo": 1.0, "hi": 2.017}, {"column": "TIME", "lo": 4.479, "hi": 5.995}, {"column": "RUSE", "lo": 2.953, "hi": 4.0}]}

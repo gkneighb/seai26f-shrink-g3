@@ -1,0 +1,9 @@
+Overall mean Aws-theano-: 55.71
+Settings most associated with high cost (mean cost with value vs without):
+  conv_2_num_filters = 1: mean 81.85 vs 31.21 (n=387, t=18.05)
+  conv_1_num_filters = 1: mean 74.86 vs 36.93 (n=396, t=13.53)
+  conv_3_num_filters = 1: mean 67.65 vs 44.29 (n=391, t=8.33)
+  conv_2_filter_size = 1: mean 66.45 vs 45.59 (n=388, t=7.44)
+  conv_3_filter_size = 1: mean 66.36 vs 45.57 (n=390, t=7.41)
+  batch_size = 1: mean 58.22 vs 53.09 (n=408, t=1.83)
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": "1"}, {"column": "conv_1_num_filters", "value": "1"}, {"column": "conv_3_num_filters", "value": "1"}, {"column": "conv_2_filter_size", "value": "1"}, {"column": "conv_3_filter_size", "value": "1"}, {"column": "batch_size", "value": "1"}]}

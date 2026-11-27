@@ -1,0 +1,14 @@
+Send these plans for full cost review (best first):
+row 48: score 0.256
+row 45: score 0.275
+row 771: score 0.317
+row 95: score 0.390
+row 746: score 0.433
+row 768: score 0.450
+row 266: score 0.539
+row 729: score 0.578
+row 599: score 0.605
+row 411: score 0.705
+row 384: score 0.805
+row 712: score 0.943
+RESULT {"labelled": [384, 768, 266, 712, 411, 599, 95, 729, 45, 771, 48, 746], "picks": [48, 45, 771, 95, 746, 768, 266, 729, 599, 411, 384, 712]}

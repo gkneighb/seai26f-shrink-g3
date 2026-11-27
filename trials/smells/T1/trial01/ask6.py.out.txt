@@ -1,0 +1,12 @@
+Row a (#66) goal score: 2.0; row b (#28) goal score: 0.0
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is more likely to be flagged as smelly (higher goal values).
+Main differing metrics (normalised by column range):
+  LAA_method: a=0 b=1 (relative difference 1.00)
+  Number_constructor_DefaultConstructor_methods: a=0 b=1 (relative difference 1.00)
+  MAXNESTING_method: a=8 b=1 (relative difference 0.70)
+  CDISP_method: a=0.333333 b=0 (relative difference 0.33)
+  LOC_method: a=235 b=5 (relative difference 0.32)
+Author action: reduce the metrics above (size, complexity, foreign-data access, coupling) in the flagged method, e.g. by splitting or moving logic.
+RESULT {"better": "a", "reasons": [{"column": "LAA_method", "a": "0", "b": "1"}, {"column": "Number_constructor_DefaultConstructor_methods", "a": "0", "b": "1"}, {"column": "MAXNESTING_method", "a": "8", "b": "1"}, {"column": "CDISP_method", "a": "0.333333", "b": "0"}, {"column": "LOC_method", "a": "235", "b": "5"}]}

@@ -1,0 +1,18 @@
+800 runs; bill mean 54.295, median 46.404, max 170.771; expensive = top quarter (>= 69.858)
+
+Knobs ranked by share of bill variance explained:
+  conv_2_num_filters: 40.3% ; costliest value 1 -> mean bill 80.609 (379 runs, 53% of them expensive)
+  conv_1_num_filters: 25.9% ; costliest value 1 -> mean bill 74.725 (392 runs, 42% of them expensive)
+  conv_3_num_filters: 9.2% ; costliest value 1 -> mean bill 66.823 (380 runs, 34% of them expensive)
+  conv_2_filter_size: 6.0% ; costliest value 1 -> mean bill 64.281 (387 runs, 31% of them expensive)
+  conv_3_filter_size: 5.8% ; costliest value 1 -> mean bill 64.277 (379 runs, 34% of them expensive)
+  batch_size: 0.5% ; costliest value 1 -> mean bill 56.956 (414 runs, 25% of them expensive)
+  conv_1_filter_size: 0.5% ; costliest value 1 -> mean bill 57.077 (393 runs, 25% of them expensive)
+  log_epsilon: 0.3% ; costliest value 1 -> mean bill 56.356 (385 runs, 26% of them expensive)
+  log_beta_1: 0.2% ; costliest value 1 -> mean bill 56.232 (389 runs, 27% of them expensive)
+  log_beta_2: 0.1% ; costliest value 0 -> mean bill 55.429 (407 runs, 26% of them expensive)
+  log_decay: 0.0% ; costliest value 0 -> mean bill 54.895 (396 runs, 25% of them expensive)
+  log_lr: 0.0% ; costliest value 0 -> mean bill 54.727 (399 runs, 25% of them expensive)
+
+Expensive runs are concentrated at the listed knob values above.
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "conv_3_filter_size", "value": 1}]}

@@ -1,0 +1,7 @@
+Rows: 800, mean bill 55.41. Explaining the most expensive quarter of runs (cost >= 70.6) (201 rows).
+conv_2_num_filters = 1: 381 runs, 53% expensive (2.1x baseline), mean bill 81.39
+conv_1_num_filters = 1: 405 runs, 39% expensive (1.6x baseline), mean bill 74.04
+conv_3_num_filters = 1: 389 runs, 35% expensive (1.4x baseline), mean bill 67.09
+conv_3_filter_size = 1: 387 runs, 33% expensive (1.3x baseline), mean bill 65.73
+conv_2_filter_size = 1: 386 runs, 32% expensive (1.3x baseline), mean bill 65.24
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}]}

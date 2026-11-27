@@ -1,0 +1,6 @@
+Rows considered: 800
+My picker (12 evaluations): row 104, bill 1.08355
+Best of 12 random configs: row 10, bill 14.4406
+Cheapest config ever seen: row 573, bill 1.04517
+Median bill over all rows: 47.0707
+RESULT {"ranks": {"picker": 1, "random": 2, "best": 0}, "pick": 104}

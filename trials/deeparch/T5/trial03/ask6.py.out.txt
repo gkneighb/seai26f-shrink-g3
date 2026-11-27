@@ -1,0 +1,7 @@
+Row 577 (a) vs row 109 (b), goal Aws-theano- (lower is cheaper)
+  a: Aws-theano- = 1.045173168, distance to ideal 0.08
+  b: Aws-theano- = 46.99177122, distance to ideal 0.4
+Launch config a: it has the lower bill.
+  conv_1_num_filters: a=0 b=1
+  Aws-theano-: a=1.045173168 b=46.99177122
+RESULT {"better": "a", "reasons": [{"column": "conv_1_num_filters", "a": "0", "b": "1"}, {"column": "Aws-theano-", "a": "1.045173168", "b": "46.99177122"}]}

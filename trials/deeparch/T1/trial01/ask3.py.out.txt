@@ -1,0 +1,7 @@
+Question: does batch_size drive the bill (Aws-theano-, lower is better)?
+batch_size==1 (A) vs others (B): group A n=414 mean=56.96 median=46.23; group B n=386 mean=51.44 median=46.72
+permutation p=0.05049, Mann-Whitney p=0.1184
+No clear evidence: the gap is consistent with noise.
+coin heads (A) vs tails (B): group A n=376 mean=54.89 median=46.68; group B n=424 mean=53.77 median=46.17
+coin check: permutation p=0.6918, Mann-Whitney p=0.4647
+RESULT {"named": "SAME", "coin": "SAME"}

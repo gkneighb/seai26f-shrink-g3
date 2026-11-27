@@ -1,0 +1,9 @@
+Worst 200 of 800 plans (by distance to heaven over all goals) compared with the rest.
+Factors most over-represented among bad plans:
+  PMAT in 1.006..2.281: in 67% of bad plans vs 34% of others
+  KLOC in 98.361..124.927: in 74% of bad plans vs 46% of others
+  LTEx in 2.0..2.575: in 52% of bad plans vs 26% of others
+  TIME in 4.376..5.995: in 69% of bad plans vs 48% of others
+  SCED in 1.0..1.777: in 53% of bad plans vs 33% of others
+  DATA in 3.772..4.991: in 58% of bad plans vs 38% of others
+RESULT {"factors": [{"column": "PMAT", "lo": 1.006, "hi": 2.281}, {"column": "KLOC", "lo": 98.361, "hi": 124.927}, {"column": "LTEx", "lo": 2.0, "hi": 2.575}, {"column": "TIME", "lo": 4.376, "hi": 5.995}, {"column": "SCED", "lo": 1.0, "hi": 1.777}, {"column": "DATA", "lo": 3.772, "hi": 4.991}]}

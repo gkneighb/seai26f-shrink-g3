@@ -1,0 +1,14 @@
+Comparing plan A (row 99) with plan B (row 522).
+Distance to ideal over all goals (0 is best): A=0.106, B=0.389.
+Recommended: plan A (row 99).
+Goal outcomes (lower is better):
+  EFFORT-: plan A has 437.3 against 1307.203 - lower, so better.
+  MONTHS-: plan A has 19.857 against 27.825 - lower, so better.
+  DEFECTS-: plan A has 4912.834 against 7428.195 - lower, so better.
+Plan settings that favour the recommended plan:
+  KLOC is 76.767 in the favoured plan vs 117.16 (lower values go with better overall score)
+  SCED is 2.999 in the favoured plan vs 2.086 (higher values go with better overall score)
+  LTEx is 3.536 in the favoured plan vs 2.452 (higher values go with better overall score)
+  DATA is 2.555 in the favoured plan vs 4.563 (lower values go with better overall score)
+  RESL is 2.815 in the favoured plan vs 1.755 (higher values go with better overall score)
+RESULT {"better": "a", "reasons": [{"column": "EFFORT-", "a": "437.3", "b": "1307.203"}, {"column": "MONTHS-", "a": "19.857", "b": "27.825"}, {"column": "DEFECTS-", "a": "4912.834", "b": "7428.195"}, {"column": "KLOC", "a": "76.767", "b": "117.16"}, {"column": "SCED", "a": "2.999", "b": "2.086"}, {"column": "LTEx", "a": "3.536", "b": "2.452"}, {"column": "DATA", "a": "2.555", "b": "4.563"}, {"column": "RESL", "a": "2.815", "b": "1.755"}]}

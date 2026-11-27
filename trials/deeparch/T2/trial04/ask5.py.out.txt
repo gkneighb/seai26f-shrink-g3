@@ -1,0 +1,8 @@
+Expensive = bill above 70.66 (top quarter, 200 of 800 rows); overall median 46.51
+Knob settings most associated with expensive runs (most important first):
+  conv_2_num_filters = 1: 377 rows, 53% expensive (base 25%), median bill 77.17 (1.66x), z=12.6
+  conv_1_num_filters = 1: 389 rows, 40% expensive (base 25%), median bill 61.05 (1.31x), z=6.6
+  conv_3_num_filters = 1: 385 rows, 36% expensive (base 25%), median bill 57.96 (1.25x), z=4.9
+  conv_3_filter_size = 1: 388 rows, 34% expensive (base 25%), median bill 51.54 (1.11x), z=4.0
+  conv_2_filter_size = 1: 398 rows, 31% expensive (base 25%), median bill 51.3 (1.10x), z=2.8
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1.0}, {"column": "conv_1_num_filters", "value": 1.0}, {"column": "conv_3_num_filters", "value": 1.0}, {"column": "conv_3_filter_size", "value": 1.0}, {"column": "conv_2_filter_size", "value": 1.0}]}

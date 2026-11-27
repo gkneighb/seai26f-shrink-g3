@@ -1,0 +1,5 @@
+Row 2 goals: {'Is_LM+': 1, 'Is_FE+': 1}
+Target leaf: 7 similar methods, mean flag count 0.00
+  change ATFD_method: 6 -> 4
+  change NOAV_method: 21 -> 11
+RESULT {"changes": {"ATFD_method": 4, "NOAV_method": 11}}

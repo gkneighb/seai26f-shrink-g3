@@ -1,0 +1,14 @@
+Twelve plans to send for review (best first). Chosen by sampling diverse plans, then looking at the goals of the plans most similar to the good ones found so far.
+row 46: distance from ideal=0.2196
+row 773: distance from ideal=0.2500
+row 685: distance from ideal=0.3015
+row 147: distance from ideal=0.4590
+row 51: distance from ideal=0.5168
+row 349: distance from ideal=0.5418
+row 323: distance from ideal=0.5641
+row 745: distance from ideal=0.5741
+row 400: distance from ideal=0.5807
+row 0: distance from ideal=0.6111
+row 727: distance from ideal=0.6285
+row 387: distance from ideal=0.9958
+RESULT {"labelled": [0, 323, 349, 387, 727, 773, 745, 400, 51, 147, 46, 685], "picks": [46, 773, 685, 147, 51, 349, 323, 745, 400, 0, 727, 387]}

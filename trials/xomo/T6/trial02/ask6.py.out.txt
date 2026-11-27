@@ -1,0 +1,10 @@
+Plan A (row 110) is better than plan B (row 447).
+Distance to heaven (0 = ideal) over EFFORT-, MONTHS-, DEFECTS-, RISKS-: A=0.1048, B=0.6491
+Reasons:
+  MONTHS-: plan A has 19.857, plan B has 27.446
+  EFFORT-: plan A has 437.3, plan B has 1244.587
+  DEFECTS-: plan A has 4912.834, plan B has 11263.393
+  KLOC: plan A has 76.767, plan B has 122.196
+  DATA: plan A has 2.555, plan B has 4.081
+  TIME: plan A has 3.19, plan B has 4.907
+RESULT {"better": "a", "reasons": [{"column": "MONTHS-", "a": 19.857, "b": 27.446}, {"column": "EFFORT-", "a": 437.3, "b": 1244.587}, {"column": "DEFECTS-", "a": 4912.834, "b": 11263.393}, {"column": "KLOC", "a": 76.767, "b": 122.196}, {"column": "DATA", "a": 2.555, "b": 4.081}, {"column": "TIME", "a": 3.19, "b": 4.907}]}

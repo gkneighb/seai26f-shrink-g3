@@ -1,0 +1,6 @@
+Row 2 current goals: {'Is_LM+': 1, 'Is_FE+': 1}
+Tree-predicted smell score now: 1.565
+Smallest change found (predicted smell score 0.000):
+  ATFD_method: 6 -> 4
+  NOAV_method: 21 -> 11
+RESULT {"changes": {"ATFD_method": 4, "NOAV_method": 11}}

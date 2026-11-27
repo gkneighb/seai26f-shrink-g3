@@ -1,0 +1,36 @@
+    n   d2h   Is_LM+   Is_FE+
+  356  0.57     0.36     0.31  
+  136  0.29     0.94     0.61  CYCLO_method >  10
+   86  0.16     0.92     0.92  |  ATFD_method >  4
+   41  0.09        1        1  |  |  FDP_method >  4
+▲   3  0.09        1        1  |  |  |  NOP_method <= 0
+▲  38  0.09        1        1  |  |  |  NOP_method >  0
+   45  0.22     0.84     0.84  |  |  FDP_method <= 4
+   38  0.16        1     0.84  |  |  |  LOC_method >  54
+    7  0.59        0     0.86  |  |  |  LOC_method <= 54
+   50  0.51     0.98     0.08  |  ATFD_method <= 4
+   10  0.36        1      0.4  |  |  LAA_method <= 0.4
+▲   4  0.09        1        1  |  |  |  ATFD_method >  1
+    6  0.54        1        0  |  |  |  ATFD_method <= 1
+   40  0.55     0.97        0  |  |  LAA_method >  0.4
+   37  0.54        1        0  |  |  |  LOC_method >  91
+    3  0.62     0.67        0  |  |  |  LOC_method <= 91
+  220  0.74        0     0.13  CYCLO_method <= 10
+   33  0.58        0     0.88  |  ATFD_method >  4
+   25  0.56        0        1  |  |  MAXNESTING_method >  1
+    7  0.56        0        1  |  |  |  NOP_method <= 0
+   18  0.56        0        1  |  |  |  NOP_method >  0
+    8  0.66        0      0.5  |  |  MAXNESTING_method <= 1
+    4  0.56        0        1  |  |  |  ATLD_method <= 2
+▼   4  0.77        0        0  |  |  |  ATLD_method >  2
+  187  0.77     0.01        0  |  ATFD_method <= 4
+    3  0.69     0.33        0  |  |  MAXNESTING_method >  4
+  184  0.77        0        0  |  |  MAXNESTING_method <= 4
+▼  67  0.77        0        0  |  |  |  NOP_method <= 0
+▼ 117  0.77        0        0  |  |  |  NOP_method >  0
+Smelliest leaf (disty 0.086) is reached by:
+  CYCLO_method > 10
+  ATFD_method <= 4
+  LAA_method <= 0.4
+  ATFD_method > 1
+RESULT {"factors": [{"column": "CYCLO_method", "lo": 10, "hi": 248}, {"column": "ATFD_method", "lo": 1, "hi": 4}, {"column": "LAA_method", "lo": 0, "hi": 0.4}]}

@@ -1,0 +1,8 @@
+800 runs; mean bill 55.41; 201 treated as expensive
+conv_2_num_filters = 1: 381 runs, 53% expensive, mean bill 81.39
+conv_1_num_filters = 1: 405 runs, 39% expensive, mean bill 74.04
+conv_3_num_filters = 1: 389 runs, 35% expensive, mean bill 67.09
+conv_3_filter_size = 1: 387 runs, 33% expensive, mean bill 65.73
+conv_2_filter_size = 1: 386 runs, 32% expensive, mean bill 65.24
+log_epsilon = 1: 402 runs, 27% expensive, mean bill 57.38
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_epsilon", "value": 1}]}

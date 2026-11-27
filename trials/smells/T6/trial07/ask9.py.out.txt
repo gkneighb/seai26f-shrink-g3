@@ -1,0 +1,7 @@
+Methods least like the rest of the codebase (mean distance to nearest neighbours in x-space):
+row 206 score 0.297; most unusual: Number_static_methods=64, Number_protected_visibility_methods=63, Number_final_static_methods=64
+row 318 score 0.283; most unusual: Number_static_methods=36, Number_standard_design_methods=1293, Number_public_visibility_methods=554
+row 139 score 0.280; most unusual: Number_package_visibility_attributes=15, Number_not_final_static_methods=82, Number_not_abstract_not_final_methods=897
+row 334 score 0.270; most unusual: Number_private_visibility_attributes=94, Number_constructor_NotDefaultConstructor_methods=8, Num_static_not_final_attributes=31
+row 148 score 0.270; most unusual: Number_private_visibility_methods=727, Number_not_abstract_not_final_methods=834, Number_constructor_DefaultConstructor_methods=3
+RESULT {"strange": [206, 318, 139, 334, 148]}

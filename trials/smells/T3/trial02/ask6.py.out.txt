@@ -1,0 +1,11 @@
+Row a (155) goals: {'Is_LM+': '1', 'Is_FE+': '1'} | model score 2.000
+Row b (144) goals: {'Is_LM+': '0', 'Is_FE+': '0'} | model score 0.000
+Row a is more smelly (better for finding smells).
+Main differing metrics (weighted by importance in a model of the smells):
+  CYCLO_method: a=44, b=1 (importance 0.534)
+  ATFD_method: a=7, b=1 (importance 0.292)
+  LOC_method: a=208, b=7 (importance 0.104)
+  LAA_method: a=0.3, b=0 (importance 0.035)
+  FANOUT_method: a=12, b=3 (importance 0.004)
+Authors can act on these by reducing size, complexity, coupling (e.g. foreign data access) in the flagged method.
+RESULT {"better": "a", "reasons": [{"column": "CYCLO_method", "a": "44", "b": "1"}, {"column": "ATFD_method", "a": "7", "b": "1"}, {"column": "LOC_method", "a": "208", "b": "7"}, {"column": "LAA_method", "a": "0.3", "b": "0"}, {"column": "FANOUT_method", "a": "12", "b": "3"}]}

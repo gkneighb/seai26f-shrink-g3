@@ -1,0 +1,10 @@
+800 runs; cost mean 56.024, median 47.071, max 170.628; expensive = cost >= 70.863 (top quarter)
+
+Settings most associated with expensive runs:
+- conv_2_num_filters = 1: 392 runs, mean cost 81.555 vs 31.494 otherwise, 51% of them expensive, explains 40.3% of variance
+- conv_1_num_filters = 1: 401 runs, mean cost 75.044 vs 36.908 otherwise, 39% of them expensive, explains 23.4% of variance
+- conv_3_num_filters = 1: 387 runs, mean cost 68.424 vs 44.404 otherwise, 36% of them expensive, explains 9.3% of variance
+- conv_3_filter_size = 1: 390 runs, mean cost 65.868 vs 46.660 otherwise, 32% of them expensive, explains 5.9% of variance
+- conv_2_filter_size = 1: 403 runs, mean cost 64.546 vs 47.373 otherwise, 31% of them expensive, explains 4.7% of variance
+- log_beta_1 = 1: 384 runs, mean cost 58.873 vs 53.394 otherwise, 28% of them expensive, explains 0.5% of variance
+RESULT {"factors": [{"column": "conv_2_num_filters", "value": 1}, {"column": "conv_1_num_filters", "value": 1}, {"column": "conv_3_num_filters", "value": 1}, {"column": "conv_3_filter_size", "value": 1}, {"column": "conv_2_filter_size", "value": 1}, {"column": "log_beta_1", "value": 1}]}

@@ -1,0 +1,14 @@
+Row a (255): distance to heaven 0.09
+Row b (305): distance to heaven 0.78
+Goals (higher is better):
+  Is_LM+: a=1 b=0
+  Is_FE+: a=1 b=0
+Row a is the smellier one (closer to the goals).
+Features that differ most between the two methods:
+  FDP_method: a=8 b=0 (normalized gap 0.75)
+  MeMCL_method: a=2 b=0 (normalized gap 0.62)
+  MaMCL_method: a=2 b=0 (normalized gap 0.62)
+  CINT_method: a=32 b=4 (normalized gap 0.6)
+  LAA_method: a=0.277778 b=1 (normalized gap 0.56)
+To act: reduce the values of the size/complexity/coupling features listed above toward those of the less smelly method.
+RESULT {"better": "a", "reasons": [{"column": "FDP_method", "a": "8", "b": "0"}, {"column": "MeMCL_method", "a": "2", "b": "0"}, {"column": "MaMCL_method", "a": "2", "b": "0"}, {"column": "CINT_method", "a": "32", "b": "4"}, {"column": "LAA_method", "a": "0.277778", "b": "1"}]}

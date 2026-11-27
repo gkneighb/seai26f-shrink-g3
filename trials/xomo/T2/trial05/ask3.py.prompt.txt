@@ -1,0 +1,202 @@
+You are helping a project manager planning the build of flight guidance software. The data is a csv file; its header is:
+DATA,AAX,ACAP,AEXP,BX,CPLx,DOCU,ETAT,FLEx,KLOC,LTEx,PCAP,PCON,PLEx,PMAT,PRX,PREC,PVOL,RELY,RESL,RUSE,SCED,SITE,STOR,TEAM,TIME,TOOL,EFFORT-,MONTHS-,DEFECTS-,RISKS-
+Goals: EFFORT-, MONTHS-, DEFECTS- and RISKS- (predicted effort, calendar months, defects and risk of a project plan; lower is better).
+
+Column names decide roles: a name whose first letter is upper case is a number, otherwise a symbol; a trailing + or - marks a goal to maximise or minimise; a trailing upper-case X marks a column to ignore; '?' is a missing value.
+
+Use only the Python 3 standard library.
+
+The scripts for the client's earlier requests are in the working directory; their full source is below. Reuse them: import from them rather than rewriting what they already do. Write only what is new.
+
+--- ask1.py ---
+import csv
+import json
+import sys
+
+
+def load(path):
+    with open(path, newline="") as f:
+        rows = list(csv.reader(f))
+    header = [h.strip() for h in rows[0]]
+    data = [[c.strip() for c in r] for r in rows[1:] if r]
+    return header, data
+
+
+def goal_cols(header):
+    return [i for i, h in enumerate(header) if h and h[0].isupper() and h[-1] in "+-"]
+
+
+def to_float(s):
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def score_rows(header, data, candidates):
+    gcols = goal_cols(header)
+    vals = {}
+    for idx in candidates:
+        r = data[idx]
+        v = []
+        for c in gcols:
+            x = to_float(r[c]) if c < len(r) and r[c] != "?" else None
+            if x is None:
+                v = None
+                break
+            v.append(x)
+        if v is not None:
+            vals[idx] = v
+    if not vals:
+        return [], gcols
+    lo = [min(v[k] for v in vals.values()) for k in range(len(gcols))]
+    hi = [max(v[k] for v in vals.values()) for k in range(len(gcols))]
+    scored = []
+    for idx, v in vals.items():
+        tot = 0.0
+        for k, c in enumerate(gcols):
+            span = hi[k] - lo[k]
+            n = (v[k] - lo[k]) / span if span else 0.0
+            if header[c].endswith("+"):
+                n = 1 - n
+            tot += n * n
+        scored.append((tot / len(gcols)) ** 0.5 if False else (tot / len(gcols)) ** 0.5)
+        scored[-1] = (scored[-1], idx)
+    scored.sort()
+    return scored, gcols
+
+
+def main():
+    path = sys.argv[1]
+    header, data = load(path)
+    candidates = list(range(len(data)))
+    if len(sys.argv) > 2:
+        sel = []
+        for a in sys.argv[2:]:
+            for p in a.replace(",", " ").split():
+                if p.isdigit() and int(p) < len(data):
+                    sel.append(int(p))
+        if sel:
+            candidates = sel
+    scored, gcols = score_rows(header, data, candidates)
+    top = scored[:5]
+    print("Best plans (lowest normalized distance to ideal across all goals):")
+    for s, idx in top:
+        goals = ", ".join(f"{header[c]}={data[idx][c]}" for c in gcols)
+        print(f"row {idx}: score={s:.4f}  {goals}")
+    print("RESULT " + json.dumps({"best": [idx for _, idx in top]}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+--- ask2.py ---
+import json
+import sys
+
+from ask1 import load, goal_cols, to_float
+
+
+def feature_cols(header):
+    gset = set(goal_cols(header))
+    cols = []
+    for i, h in enumerate(header):
+        if i in gset or not h or h == "DATA" or h[-1] == "X":
+            continue
+        if h[-1] in "+-":
+            continue
+        cols.append(i)
+    return cols
+
+
+def build_model(header, data, cols, train):
+    info = {}
+    for c in cols:
+        if header[c][0].isupper():
+            vs = [to_float(data[i][c]) for i in train
+                  if c < len(data[i]) and data[i][c] != "?"]
+            vs = [v for v in vs if v is not None]
+            if vs:
+                info[c] = ("n", min(vs), max(vs))
+            else:
+                info[c] = ("n", 0.0, 0.0)
+        else:
+            info[c] = ("s", None, None)
+    return info
+
+
+def dist(info, a, b):
+    tot = 0.0
+    n = 0
+    for c, (kind, lo, hi) in info.items():
+        x = a[c] if c < len(a) else "?"
+        y = b[c] if c < len(b) else "?"
+        if x == "?" or y == "?":
+            d = 1.0 if (x == "?" and y == "?") or True else 0.0
+        elif kind == "n":
+            fx, fy = to_float(x), to_float(y)
+            if fx is None or fy is None:
+                d = 1.0
+            else:
+                span = hi - lo
+                d = abs(fx - fy) / span if span else 0.0
+                d = min(d, 1.0)
+        else:
+            d = 0.0 if x == y else 1.0
+        tot += d * d
+        n += 1
+    return (tot / n) ** 0.5 if n else 0.0
+
+
+def predict(header, data, targets, gcols, k=5):
+    cols = feature_cols(header)
+    train_all = [i for i in range(len(data)) if i not in set(targets)]
+    info = build_model(header, data, cols, train_all)
+    guesses = {}
+    for t in targets:
+        ds = []
+        for i in train_all:
+            ds.append((dist(info, data[t], data[i]), i))
+        ds.sort()
+        g = {}
+        for c in gcols:
+            nb = []
+            for d, i in ds:
+                if c < len(data[i]) and data[i][c] != "?":
+                    v = to_float(data[i][c])
+                    if v is not None:
+                        nb.append((d, v))
+                if len(nb) >= k:
+                    break
+            if nb:
+                ws = [1.0 / (d + 1e-6) for d, _ in nb]
+                g[header[c]] = sum(w * v for w, (_, v) in zip(ws, nb)) / sum(ws)
+            else:
+                g[header[c]] = 0.0
+        guesses[str(t)] = g
+    return guesses
+
+
+def main():
+    path = sys.argv[1]
+    header, data = load(path)
+    gcols = goal_cols(header)
+    targets = []
+    for i, r in enumerate(data):
+        if gcols and all(c >= len(r) or r[c] == "?" for c in gcols):
+            targets.append(i)
+    guesses = predict(header, data, targets, gcols)
+    print("Guessed goals (nearest-neighbour estimate from costed plans):")
+    for t, g in guesses.items():
+        print(f"row {t}: " + ", ".join(f"{k}={v:.2f}" for k, v in g.items()))
+    print("RESULT " + json.dumps({"guesses": guesses}))
+
+
+if __name__ == "__main__":
+    main()
+--- end ---
+
+The client asks: "My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore?"
+
+Print whatever answers the client. Then, as the very last line of output, print RESULT followed by one JSON object on the same line. Rows are numbered from 0 in the order they appear in the csv file the script is given (the header line is not a row). The question is about the rows where SCED is above its median value, against all other rows, judged on RISKS- only. The file the harness runs this script on also has an extra column, coin, holding heads or tails at random; answer the same question for coin = heads against coin = tails, as a check. RESULT {"named": "SAME" or "DIFFERENT", "coin": "SAME" or "DIFFERENT"}, where DIFFERENT means the two groups really differ and SAME means any gap is noise.

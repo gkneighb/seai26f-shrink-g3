@@ -1,0 +1,3 @@
+batch_size==1 vs others: group A n=420 mean bill=58.08 | group B n=380 mean bill=51.12 -> DIFFERENT
+coin heads vs tails: group A n=410 mean bill=54.19 | group B n=390 mean bill=55.39 -> SAME
+RESULT {"named": "DIFFERENT", "coin": "SAME"}

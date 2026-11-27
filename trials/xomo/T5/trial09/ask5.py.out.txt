@@ -1,0 +1,8 @@
+rows: 800, bad (worst third by distance to heaven): 266
+KLOC: 280 rows match, 148 of them bad (53%), score 0.058
+PMAT: 280 rows match, 145 of them bad (52%), score 0.052
+LTEx: 111 rows match, 67 of them bad (60%), score 0.041
+TIME: 426 rows match, 178 of them bad (42%), score 0.024
+SCED: 457 rows match, 189 of them bad (41%), score 0.024
+STOR: 322 rows match, 139 of them bad (43%), score 0.022
+RESULT {"factors": [{"column": "KLOC", "lo": 108.029, "hi": 124.927}, {"column": "PMAT", "lo": 1.006, "hi": 1.986}, {"column": "LTEx", "lo": 2.098, "hi": 2.338}, {"column": "TIME", "lo": 4.38, "hi": 5.995}, {"column": "SCED", "lo": 1.001, "hi": 2.183}, {"column": "STOR", "lo": 3.99, "hi": 4.82}]}

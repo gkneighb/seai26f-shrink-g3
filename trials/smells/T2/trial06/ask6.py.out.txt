@@ -1,0 +1,10 @@
+Row 103: smell flags=2, score=2.392
+Row 317: smell flags=0, score=0.021
+Row 103 is the more smelly (better flagged) method. Main reasons:
+- MAXNESTING_method: row 103=9, row 317=1 (pushes toward the flag)
+- FDP_method: row 103=7, row 317=0 (pushes toward the flag)
+- FANOUT_method: row 103=9, row 317=0 (pushes toward the flag)
+- NOAV_method: row 103=48, row 317=0 (pushes toward the flag)
+- ATFD_method: row 103=16, row 317=0 (pushes toward the flag)
+To act: reduce the metrics above in the flagged method (split it up, move envied-data logic to its own class).
+RESULT {"better": "a", "reasons": [{"column": "MAXNESTING_method", "a": "9", "b": "1"}, {"column": "FDP_method", "a": "7", "b": "0"}, {"column": "FANOUT_method", "a": "9", "b": "0"}, {"column": "NOAV_method", "a": "48", "b": "0"}, {"column": "ATFD_method", "a": "16", "b": "0"}]}

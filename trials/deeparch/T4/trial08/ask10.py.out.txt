@@ -1,0 +1,6 @@
+Comparison of ways to choose a config (lower bill is better):
+  Our picker (looked at 12 rows): row 602, bill 14.3292
+  Best of 12 random configs: bill 8.4096
+  Cheapest config ever seen: row 197, bill 1.0547
+Ranks (0 is best): {'picker': 2, 'random': 1, 'best': 0}
+RESULT {"ranks": {"picker": 2, "random": 1, "best": 0}, "pick": 602}

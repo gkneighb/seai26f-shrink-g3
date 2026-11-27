@@ -1,0 +1,8 @@
+Methods that look least like the rest of the codebase (isolation-forest outlier score over the metrics, goals ignored):
+row 352: strangeness=0.631
+row 243: strangeness=0.627
+row 196: strangeness=0.600
+row 200: strangeness=0.595
+row 204: strangeness=0.593
+Unusual metric profiles can hint at generated code, but this only shows they are atypical, not that they are generated.
+RESULT {"strange": [352, 243, 196, 200, 204]}
