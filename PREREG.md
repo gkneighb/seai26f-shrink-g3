@@ -1,18 +1,19 @@
 # Pre-registration
 
-**OUTLINE, not final.** Drafted by an LLM (Claude Code) on 2026-11-13 from the
-assignment and the settled design decisions. Greg Neighbors and Taylor Brown
-write the final wording, fill in the win conditions, and remove this
-paragraph before the first trial that counts.
+**Who wrote this.** An LLM (Claude Code) drafted this file on 2026-11-13
+from the assignment and our design decisions. It also drafted the wording
+of the known limits in section 5 and of sections 7 and 8, from rules we
+chose: Greg for section 7, Taylor for section 8. The notes that marked
+those parts as drafts were removed on 2026-11-26, after the trials had run.
+No rule was changed when they were removed. See `docs/AI-DISCLOSURE.md`.
 
 **What is fixed, and what may change.** The claim is fixed: the two
 hypotheses (section 1), what is counted (settled decision 7), and the win
-conditions (sections 7 and 8). It is final once the notes marked DRAFT are
-removed, and before the first trial that counts toward a result.
+conditions (sections 7 and 8).
 
 The instrument is not frozen. The prompts, the scoring, the library given
-to T5 and T6 and the checks, all under `harness/`, may change after that,
-because runs expose faults: the labelled sample of 2026-11-17 exposed four.
+to T5 and T6 and the checks, all under `harness/`, may change, because
+runs expose faults: the labelled sample of 2026-11-17 exposed four.
 Three rules hold in place of a freeze:
 
 1. Every change to the instrument or the design is logged in
@@ -91,7 +92,7 @@ depends on one dataset's quirks cannot decide the outcome by itself.
 | T4 | LLM | numpy and scikit-learn | yes |
 | T5 | LLM | the ezr library (`harness/ezr.py`) | no |
 | T6 | LLM | the ezr library (`harness/ezr.py`) | yes |
-| T7 | Greg, by hand | his own earlier steps, in `machine/` | reuses as much as he can |
+| T7 | Greg and Taylor, by hand | the Python standard library and their own earlier rungs, in `machine/` | reuses as much as they can |
 
 ## 4. Settled design decisions
 
@@ -148,13 +149,14 @@ depends on one dataset's quirks cannot decide the outcome by itself.
    tags; charts as % of each treatment's total.
 8. **Trials.** N = 10 per arm per domain; model pinned to
    `claude-sonnet-5-5`; a fresh call per skill.
-9. **T7.** Greg builds the base inside the ladder, and it is counted. Same
+9. **T7.** We build the base inside the ladder, and it is counted. Same
    RESULT line, same scoring code. The ladder runs on smells (`step1` to
    `step10`) and is then extended to deeparch (`xfer2`) and xomo (`xfer3`);
    see section 9. T7's per-step line counts exist for smells only. Lines
    are counted under `machine/` alone (`git diff --numstat`, between tags,
    `-- machine/`), so commits to other folders between `step1` and `xfer3`
-   do not change the count and are allowed.
+   do not change the count and are allowed. A revision is charged to the
+   rung it revises; see section 9.
 10. **Label budget.** Twelve, for choose and race, in all three domains. The
     library given to T5/T6 has `budget=12` in place of `ezr.lua`'s 50: the
     budget is a constant of the experiment, not a tuning knob.
@@ -164,6 +166,9 @@ depends on one dataset's quirks cannot decide the outcome by itself.
     `few`, `p`, `keepf`, `leaf`, `maxd`, `more`, `stop` (not `budget` or
     `check`), scored by the mean quality of the saved T5/T6 scripts
     re-executed under those settings. No new LLM calls.
+    Not run (noted 2026-11-26): the library was handed to the model as
+    ported, and its settings were left as they were, apart from `budget`
+    (decision 10).
 
 Reset protocol: one headless `claude -p` call per skill with tools off, no
 session persistence, no settings sources, a replaced system prompt, and no
@@ -210,8 +215,7 @@ no other skill held any back. On 2026-11-17, after the lecturer asked for an
 2026-11-19, before `step0`, Greg extended the split to all ten skills, so
 that the data differs from trial to trial for every skill; before that, five
 skills (remember, blame, justify, choose, race) were given the identical
-file in every trial. Both changes are to be confirmed again by Greg and
-Taylor.
+file in every trial.
 
 What the change did to the scores was checked before it was adopted, without
 new model calls: the 180 saved scripts of the 2026-11-17 sample (a labelled
@@ -273,10 +277,6 @@ ladder's RESULT lines with the same code. T7 has ten quality scores per skill an
 step.
 
 **Known limits.**
-
-*Entries 3 to 9 are a DRAFT of 2026-11-14 (entry 9: 2026-11-15), written by an LLM (Claude Code)
-from the shakedown and from checks run that day. Greg and Taylor edit them
-and remove this note before the first trial that counts.*
 
 1. *Smells choose and race are at ceiling.* 100 of 445 rows tie for best, so
    twelve random rows include a best row about 95% of the time. Quality on
@@ -343,10 +343,6 @@ quality. A difference is reported only when `same` says there is one.
 
 ## 7. Win conditions for lines
 
-**DRAFT, 2026-11-14.** Greg chose the rules below; the wording was drafted
-by an LLM (Claude Code) from his choices. Greg and Taylor edit it and remove
-this paragraph before the first trial that counts.
-
 All tests are on raw new lines per step, steps 2 to 10 (step 1 has nothing
 to reuse), one value per trial per step. A failed step still counts its
 lines. "DIFFERENT" and "SAME" are the verdicts of `same` (section 6); the
@@ -402,10 +398,6 @@ new lines per step were 84 (T1) and 79 (T2), and `same` said SAME.
 
 ## 8. Win conditions for quality
 
-**DRAFT, 2026-11-15.** Taylor chose the rules below; the wording was drafted
-by an LLM (Claude Code) from those choices. Greg reviews (#5); remove this
-paragraph before the first trial that counts.
-
 The hypothesis claims less new code *and fewer errors*. Section 7 tests the
 code; this section tests the errors, in the same form, and says how the two
 combine.
@@ -459,9 +451,9 @@ above.
 
 ## 9. Transfer across domains
 
-**Design (agreed in #2).** Only T7 is tested for transfer. Greg builds the
+**Design (agreed in #2).** Only T7 is tested for transfer. The team builds the
 ten skills for smells first, tagged `step1` to `step10` from an empty
-`machine/` at `step0`. He then extends the same code to deeparch, tagged
+`machine/` at `step0`. They then extend the same code to deeparch, tagged
 `xfer2`, and then to xomo, tagged `xfer3`. The order, smells, then deeparch,
 then xomo, is fixed here before any ladder code exists. It is the order used
 everywhere else in the project, so it was not picked to suit the result. It
@@ -470,6 +462,31 @@ has to stretch to one numeric goal, and then to four, all to minimise. A
 transfer is finished when the ladder tests for that domain pass
 (`tests/test_ladder.py`: 10 tests at `step10`, 20 at `xfer2`, 30 at
 `xfer3`).
+
+**How it was built (added 2026-11-26).** The ladder was written by hand on
+a separate branch, `ladder-sandbox`, from 2026-11-19 to 2026-11-25, with a
+pull request for each rung, revision and transfer (#61 to #76). Taylor
+wrote the starting files and rungs 9 and 10; Greg wrote rungs 1 to 8, the
+revisions and both transfers. No LLM wrote ladder code; what an LLM did do
+is listed in `docs/AI-DISCLOSURE.md`.
+
+On 2026-11-26 the commits were copied onto `main` unchanged and tagged
+there. Each copied commit names its original, and the final `machine/` is
+identical to the sandbox's. `ladder-sandbox` and its pull requests are kept
+as the record of the order in which the work was done.
+
+Three rungs were revised after they first passed: rung 5 (26 lines, written
+while rung 8 was being built), rung 8 (18 lines) and rung 10 (3 lines). A
+revision is charged to the rung it revises, so on `main` the rung 5
+revision sits directly after rung 5. We chose this rule on 2026-11-26,
+after seeing the counts under both rules: it moves 26 lines from rung 8 to
+rung 5 and leaves the total unchanged.
+
+Between rungs we ran the harness's 0-to-1 scores on the ladder and saw
+them. The model-written treatments saw no score. The client measures
+(section 10) were written on 2026-11-24, after rungs 1 to 8 and their
+revisions. Rungs 9 and 10, the rung 10 revision and the spot method for
+deeparch and xomo were written after that date.
 
 **What is counted.** New lines under the same rule as every other
 treatment (settled decision 7): raw added lines from `git diff --numstat`
@@ -505,7 +522,7 @@ no cutoff is set. The two predictions, stated now:
 - *The rival:* each domain is a new problem, so each ratio is near 1: a
   second domain costs about as much as building the first.
 
-**What this cannot show.** Greg knows all three domains while he builds
+**What this cannot show.** We know all three domains while we build
 smells. Code written with deeparch and xomo in mind would raise the build
 count and lower the transfer counts, which flatters Timm. This is one reason
 no verdict is drawn from these numbers. The report states the limit beside
@@ -515,3 +532,32 @@ the transfer table (#28).
 ladder on one domain, by design. A cross-domain LLM arm would be a new
 treatment and several hundred more calls. The report says that the
 evidence for transfer comes from T7 only.
+
+## 10. Added after the trials (2026-11-26)
+
+Three things in the report are not in the sections above. All three were
+added after the trials of T1 to T6 had run and their results had been seen.
+They describe; they do not decide. No win condition in section 7 or 8 uses
+them, and no verdict changes because of them.
+
+**Client measures.** Each skill is also scored in the client's own units,
+for example the bill after a fix, or the place of a pick among the rows
+(`harness/semantic.py`). The measures and their baselines were chosen on
+2026-11-24, after the first results and after rungs 1 to 8 of the ladder;
+section 9 says which parts of the ladder came later. The 0-to-1 quality of
+section 5 is still the score that sections 7 and 8 use.
+
+**The pass line.** In a trial a treatment wins a skill when it meets that
+skill's client test: for most skills, beating a baseline such as rows
+picked at random; for fix, meeting the ask's target; for certify and
+justify, giving the right verdict. The tests are listed at the top of
+`harness/semantic.py`. A treatment passes a skill in a domain
+when it wins at least eight trials of ten. The line was ten of ten until
+2026-11-26, a value kept from the three-trial stage; we moved it after
+seeing the counts at ten, eight and seven. The report gives the counts at
+eight and states those at ten and at seven.
+
+**Budget.** $100 for model calls. The reported trials cost $71.78 at list
+price (1,800 calls). Practice runs made after cost was first recorded, on
+2026-11-15, cost about $12 more. Two pilots and a shakedown before that
+date, 2,400 calls, were not metered.
