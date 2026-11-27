@@ -279,6 +279,33 @@ def test_t7_is_scored_as_it_stood_at_a_tag():
     ladder.rmtree(tmp)
 
 
+def test_the_ladders_entry_file_is_main_when_machine_holds_several():
+    import t7
+    tmp, env = tempfile.mkdtemp(prefix="shrink-test-"), os.environ.pop("LADDER", None)
+    def put(name):
+        os.makedirs(os.path.join(tmp, "machine"), exist_ok=True)
+        with open(os.path.join(tmp, "machine", name), "w") as f: f.write("")
+        return os.path.join(tmp, "machine", name)
+    def refused():
+        try: t7.ladder_file(root=tmp); return False
+        except FileNotFoundError: return True
+    try:
+        assert refused()                                         # an empty machine/
+        only = put("m.py")
+        assert t7.ladder_file(root=tmp) == only                  # one file: that file, whatever its name
+        put("lib.py")
+        assert refused()                                         # several and no main.py: still has to be named
+        assert t7.ladder_file("machine/lib.py", root=tmp) == os.path.join(tmp, "machine", "lib.py")
+        main = put("main.py")
+        assert t7.ladder_file(root=tmp) == main                  # several: main.py
+        os.environ["LADDER"] = "machine/m.py"
+        assert t7.ladder_file(root=tmp) == only                  # the variable still decides
+    finally:
+        os.environ.pop("LADDER", None)
+        if env is not None: os.environ["LADDER"] = env
+    ladder.rmtree(tmp)
+
+
 def test_the_last_code_block_in_a_reply_is_the_script():
     """In the sample of 2026-11-17 one reply held a two-line false start and then the corrected script; the
     first block was kept and the step failed. The last block is the model's answer, for every arm."""

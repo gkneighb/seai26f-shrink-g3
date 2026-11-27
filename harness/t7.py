@@ -17,7 +17,7 @@ scores per skill on the same inputs as the LLM arms; its line count is a
 single observation, read from the tags step1..step10.
 
 The ladder file is --file, else the LADDER environment variable, else the
-only .py file in machine/.
+only .py file in machine/, else machine/main.py when machine/ holds several.
 
 With --tag the ladder is scored as it stood at that tag (PREREG section 9):
 machine/ is read out of git at the tag into a scratch directory, so the
@@ -44,10 +44,11 @@ def ladder_file(given=None, root=None):
     f = given or os.environ.get("LADDER")
     if not f:
         found = sorted(glob.glob(os.path.join(root, "machine", "*.py")))
-        if len(found) != 1:
-            raise FileNotFoundError(f"machine/ holds {len(found)} .py files; name the ladder's entry file with "
-                                    "--file or the LADDER environment variable")
-        f = found[0]
+        main = [x for x in found if os.path.basename(x) == "main.py"]
+        if len(found) != 1 and not main:
+            raise FileNotFoundError(f"machine/ holds {len(found)} .py files and no main.py; name the ladder's "
+                                    "entry file with --file or the LADDER environment variable")
+        f = found[0] if len(found) == 1 else main[0]
     f = f if os.path.isabs(f) else os.path.join(root, f)
     if not os.path.exists(f): raise FileNotFoundError(f"{f} does not exist")
     return f
