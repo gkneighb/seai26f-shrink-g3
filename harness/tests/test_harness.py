@@ -306,6 +306,22 @@ def test_the_ladders_entry_file_is_main_when_machine_holds_several():
     ladder.rmtree(tmp)
 
 
+def test_the_demo_shows_a_scored_step_and_writes_nothing():
+    import demo, t7
+    before = sorted(os.listdir(os.path.join(t7.ROOT, "results")))
+    text, sc = demo.demo("smells", "guess", trial=1)            # guess: one line per hidden row, so it is trimmed
+    ran, out, want = t7.run_ladder("smells", "guess", 1)
+    assert sc == want and ran and sc["valid"]                    # the same score as the scored path gives
+    lines = text.splitlines()
+    assert lines[0] == "--- smells guess, trial 1" and lines[-1].startswith("--- ran; valid; quality ")
+    assert lines[-2].startswith("RESULT") and len(lines) == 14 + 2 and "more lines" in lines[-3]
+    assert all(len(s) <= 160 for s in lines[1:-1])
+    assert len(out.splitlines()) - 14 + 1 == int(lines[-3].split()[1])       # the count of lines left out is right
+    short, _ = demo.demo("smells", "fix", trial=1)
+    assert "more lines" not in short and "RESULT" in short
+    assert sorted(os.listdir(os.path.join(t7.ROOT, "results"))) == before
+
+
 def test_the_last_code_block_in_a_reply_is_the_script():
     """In the sample of 2026-11-17 one reply held a two-line false start and then the corrected script; the
     first block was kept and the step failed. The last block is the model's answer, for every arm."""

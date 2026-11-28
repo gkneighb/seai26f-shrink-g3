@@ -12,6 +12,7 @@ Use a Python with the packages in `requirements.txt`.
 | `score.py` | The output note for each ask, the file each ask is run on, and the 0–1 quality score |
 | `checks.py` | Automatic checks on the generated scripts (no LLM) |
 | `t7.py` | Runs the hand-written ladder on the same prepared files and scores it. `--tag step10` (or `xfer2`, `xfer3`) scores it as it stood at that tag, read out of git, into `results/t7-<tag>.jsonl`; `--domain` picks domains |
+| `demo.py` | Runs one skill of the ladder for one client and shows its output and score: `python3 harness/demo.py xomo fix`. Uses the same path as `t7.py`; writes nothing |
 | `aggregate.py` | Tables, `same` on every pair, and one chart per domain, into `results/` |
 | `semantic.py` | The same saved answers measured in the client's own units, beside a baseline (bills, person-months, methods caught), into `results/semantic.jsonl` and `results/semantic.md`. Makes no model calls and changes no score |
 | `reexec.py` | Runs saved scripts again, optionally under other library settings (the tuning step) |
