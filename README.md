@@ -27,16 +27,49 @@ for a rung are the lines added between two tags:
 
     git diff --numstat step4 step5 -- machine/
 
+## Demos
+
+One command runs one skill of the ladder for one client:
+
+    python3 harness/demo.py deeparch guess
+    python3 harness/demo.py xomo fix
+    python3 harness/demo.py smells all
+
+The first word is the client: smells, deeparch or xomo. The second is the
+skill: remember, guess, certify, flow, blame, justify, choose, fix, spot,
+race, or all for the ten in turn. One skill takes under 20 seconds.
+
+It prints what the ladder prints, then the harness's 0-to-1 quality for
+that answer:
+
+    --- xomo fix, trial 1
+    Change SCED from 1.214 to 2.179.
+    RESULT {"changes": {"SCED": 2.179}}
+    --- ran; valid; quality 1.00 (1 columns changed)
+
+The demo runs the skill the way a scored step is run: on the file the
+harness prepares, with a fifth of the rows held back. `--trial 2` (up to
+10) picks another of the prepared files. Nothing is written.
+
+The ladder also runs on its own, on any csv file:
+
+    python3 machine/main.py choose data/deeparch.csv
+    python3 machine/main.py fix data/xomo.csv 5
+
+justify takes two row numbers and fix one, counted from 0. On a raw file
+guess has no hidden values to guess and prints an empty answer; use the
+demo for guess, certify and spot.
+
 ## Reproduce
 
-Needs Python 3.12 and, for one check, `lua`. No command here calls a
+Needs Python 3.10 or later (we used 3.12) and, for one check, `lua`. No command here calls a
 model or costs anything. Run each from the repository root.
 
     pip install -r requirements.txt pytest
 
 | Command | What it does | Time |
 |---|---|---|
-| `python3 -m pytest -q tests harness/tests` | 114 tests: 30 of the ladder, 84 of the instrument | 1 min |
+| `python3 -m pytest -q tests harness/tests` | 115 tests: 30 of the ladder, 85 of the instrument | 1 min |
 | `python3 harness/check_ezr.py` | Checks the Python port of ezr against the Lua, line by line | 1 min |
 | `python3 harness/t7.py` | Scores the ladder on all three clients, into `results/t7.jsonl` | 10 min |
 | `python3 harness/t7.py --tag step10` | Scores the ladder as it stood at a tag. Also `--tag xfer2` and `--tag xfer3` | 2 to 10 min each |
