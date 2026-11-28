@@ -1,5 +1,54 @@
 # seai26f-shrink-g3
-CSC 591 shrinking-code project, group G3.
+CSC 591 shrinking-code project, group G3: Greg Neighbors and Taylor Brown.
+
+The question: does each new skill need less new code? Ten skills are built
+seven ways (T1 to T7) for three clients (smells, deeparch, xomo). T1 to T6
+are written by a language model, ten trials each. T7 is written by hand.
+The claim and the win conditions are in `PREREG.md`; the results are in
+`results/summary.md`.
+
+## What is where
+
+| Path | What it holds |
+|---|---|
+| `PREREG.md` | The claim, the treatments and the win conditions, fixed before the trials |
+| `GOALPOSTS.md` | Every change to the design or the instrument since, with its date and reason |
+| `docs/` | The client asks (`requirements.md`), the AI disclosure, the T7 design notes |
+| `data/` | The three working data files and the untouched originals |
+| `harness/` | The instrument: prompts, scoring, statistics, tables. See `harness/README.md` |
+| `machine/` | T7, the hand-written ladder: `main.py` and `lib.py` |
+| `tests/` | Behaviour tests of the ladder, 30 |
+| `trials/` | Everything the model wrote: 180 trials, 1,800 scripts, with each prompt, reply and output |
+| `results/` | Generated tables and charts. Not edited by hand |
+
+Tags `step0` to `step10` mark the ladder after each rung; `xfer2` and
+`xfer3` mark it after the transfer to deeparch and to xomo. T7's new lines
+for a rung are the lines added between two tags:
+
+    git diff --numstat step4 step5 -- machine/
+
+## Reproduce
+
+Needs Python 3.12 and, for one check, `lua`. No command here calls a
+model or costs anything. Run each from the repository root.
+
+    pip install -r requirements.txt pytest
+
+| Command | What it does | Time |
+|---|---|---|
+| `python3 -m pytest -q tests harness/tests` | 114 tests: 30 of the ladder, 84 of the instrument | 1 min |
+| `python3 harness/check_ezr.py` | Checks the Python port of ezr against the Lua, line by line | 1 min |
+| `python3 harness/t7.py` | Scores the ladder on all three clients, into `results/t7.jsonl` | 10 min |
+| `python3 harness/t7.py --tag step10` | Scores the ladder as it stood at a tag. Also `--tag xfer2` and `--tag xfer3` | 2 to 10 min each |
+| `python3 harness/aggregate.py` | Rebuilds `results/summary.md` and the three charts from the saved trials | under 1 min |
+| `python3 harness/semantic.py --ladder machine/main.py` | Rebuilds the client-measure tables, `results/semantic.md` | 10 min |
+
+The scoring commands print nothing until they finish. Afterwards
+`git status` should show no change in `results/`, except that one record
+in `results/semantic.jsonl` can differ in its fourteenth decimal place.
+
+Running the model trials again (`harness/ladder.py`) is not needed for any
+of this and does cost money: the saved trials cost about $72.
 
 ## Data
 
