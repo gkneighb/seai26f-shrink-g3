@@ -1,0 +1,470 @@
+% Compiles with the acmart template (built locally with tectonic).
+\documentclass[acmsmall,screen,nonacm]{acmart}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\same}{\texttt{same}}
+\newcommand{\skill}[1]{\textit{#1}}
+
+\title{Does Each New Skill Need Less New Code? The Shrinking-Code Experiment on Three Clients}
+\author{Greg Neighbors}
+\author{Taylor Brown}
+\affiliation{\institution{North Carolina State University}\city{Raleigh}\state{NC}\country{USA}}
+
+\begin{abstract}
+We built the same ten data-analysis skills seven ways for three clients: six ways by prompting a language
+model (plain Python, scikit-learn, or the course's \texttt{ezr} library, each with and without being shown and
+told to reuse its earlier scripts) and one way by hand. Over ten trials, told to reuse, the model wrote 11\% to 27\% fewer new
+lines per skill on plain Python and on scikit-learn in all three domains, and 1\% to 19\% \emph{more} on
+\texttt{ezr}. Under our pre-registered rule Timm's hypothesis wins two domains of three and is mixed in the
+third; the better-factored library wins its own test in all three. The model-written lines do not fall from
+skill to skill, however; only the hand-written ladder's do, and it reached two new clients for under fifty
+lines. Lines, tokens, dollars and our own 0-to-1 score are internal metrics; on external ones, each client's own units, the shorter
+code is about as good. The treatments that write the least code read the most tokens.
+Repository: \url{https://github.com/gkneighb/seai26f-shrink-g3}.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+
+%=====================================================================================================
+\section{Hypotheses}
+
+Verbatim from the assignment:
+
+\begin{quote}
+\textbf{The Timm hypothesis.} Neuro-symbolic systems improve when their symbolic half is factored into small
+reusable structures. The ten skills are synonyms: one machine (cluster, tree, leaf) wearing ten hats. Hence an
+LLM, or a human, extends a well-factored library with less new code, and fewer errors, than a monolithic one.
+\end{quote}
+\begin{quote}
+\textbf{The rival.} The ten skills are ten separate problems. Factoring buys nothing: skill $i+1$ costs about
+the same whoever writes it, and whatever library sits underneath.
+\end{quote}
+
+\paragraph{Domains and data.} Three clients, three MOOT data sets, one code base.
+\emph{Smells}: a tech lead reviewing Java methods; 445 methods, 46 code metrics, two yes/no goals (long
+method, feature envy). \emph{Deeparch}: an ML engineer paying a GPU bill; a fixed 1,000-row sample of 4,096
+network configurations, twelve two-valued knobs, one goal (the training bill, lower is better; the file gives
+no unit). \emph{Xomo}: a project manager planning flight software; a fixed 1,000-row sample of 10,000 simulated
+project plans, 18 rated factors plus size, four goals (effort in person-months, calendar months, defects,
+risk; all lower is better). In each domain the inputs are cheap and a goal value is expensive. Code metrics
+come from a static analyzer, but a smell label takes a reviewer's time. A knob setting costs nothing to write
+down, but its bill takes a training run. A plan is quick to rate, but its outcomes take a full cost review.
+So \skill{choose} and \skill{race} may look at the goals of only twelve rows. Twelve is our constant: fixed before any trial,
+the same in all three domains, and small beside the course tool's default of 50. The files hold every goal
+value, so the budget is our rule, not the data's.
+
+\paragraph{What would make each side win.} The rules were written down in \texttt{PREREG.md} before any trial
+that counts. The measure is raw new lines per step, steps 2 to 10. \emph{The reuse test (primary):} each
+reuse treatment against its no-reuse twin (T2 against T1, T4 against T3, T6 against T5; Table~\ref{t:treatments}). A pair is for Timm
+if \same{} says the two differ and the reuse arm's mean is lower; against Timm if they differ and it is
+higher. In a domain, Timm wins if at least two of the three pairs are for Timm and none is against; the rival
+wins if no pair is for Timm; anything else is mixed. Overall, a side wins if it wins at least two of the
+three domains. Quality can veto: Timm cannot win if that test, run on quality, goes against him.
+\emph{The library test (a second verdict):} among the reuse arms, \texttt{ezr} against plain Python (T6
+against T2); Timm wins a domain if they differ and T6 writes less. \emph{The falling check (supporting):}
+within an arm, steps 6 to 10 against steps 2 to 5. T7, written by hand, is one observation per step, so it
+is described and not counted.
+
+%=====================================================================================================
+\section{Requirements}
+
+Each client has twenty asks, each tagged with the skill it demonstrates. Asks 1 to 10 are the ladder, one per
+skill in a fixed order, and are the lines given to every treatment; they are quoted in the clients' own words
+(Table~\ref{t:asks}). Asks 11 to 20 are a second lap, written and not run (Table~\ref{t:asks-lap2}).
+
+\begin{table}[t]
+\caption{Asks 1 to 10 for each client, in the client's own words. These are the lines given to every treatment.}\label{t:asks}
+\scriptsize
+\begin{tabularx}{\linewidth}{r X l}
+\toprule \# & The client asks & Skill \\
+\midrule \multicolumn{3}{l}{\textbf{Smells: the tech lead reviewing code}} \\ \midrule
+1 & Which methods in this codebase are the smelliest? I want to look at those first. & remember \\
+2 & A new method just landed in a PR. Before I read it, guess whether it's a long method, has feature envy, or both. & guess \\
+3 & Our senior dev says anything over 50 lines is a smell. Is the data with him? & certify \\
+4 & PRs come in all day. Flag the worst offenders as they arrive. & flow \\
+5 & What makes the smelly methods smelly? Which metrics? & blame \\
+6 & Explain to the author why this method got flagged, in terms they can act on. & justify \\
+7 & I have time to deep-review twelve methods this sprint. Which twelve, so the worst offender is among them? & choose \\
+8 & This method's flagged. What's the smallest change that would un-flag it? & fix \\
+9 & Which methods look nothing like the rest of the codebase? Generated code, maybe? & spot \\
+10 & How do your twelve compare with twelve methods picked at random, and with the worst offender in the whole codebase? & race \\
+\midrule \multicolumn{3}{l}{\textbf{Deeparch: the ML engineer paying a GPU bill}} \\ \midrule
+1 & Which of our past training configs were unusually cheap? & remember \\
+2 & Guess the bill for this config before I hit launch. & guess \\
+3 & Everyone says batch size drives the bill. Does the data agree? & certify \\
+4 & Configs get queued all night. Flag the ones likely to be cheap as they come in. & flow \\
+5 & Why are the expensive runs expensive? Which knobs? & blame \\
+6 & Justify to finance why we're launching this config and not that one. & justify \\
+7 & I have budget for twelve training runs this week. Which twelve, so the cheapest setup is among them? & choose \\
+8 & This config costs more than our typical run. What's the smallest knob change that gets it under? & fix \\
+9 & Some runs have a bill that doesn't fit their settings. Which ones? & spot \\
+10 & Compare your twelve against twelve random configs, and against the cheapest config we've ever seen. & race \\
+\midrule \multicolumn{3}{l}{\textbf{Xomo: the project manager planning a build}} \\ \midrule
+1 & Of all the ways we could run this project, which plans look unusually good on effort, schedule, defects and risk together? & remember \\
+2 & Here's a plan nobody has costed yet. Guess its effort, months, defects and risk before I send it to the estimators. & guess \\
+3 & My assistant manager swears a relaxed schedule is always the safer bet. Do the plans in the more relaxed half really carry less risk, or is that folklore? & certify \\
+4 & New plans come in from the proposal team all week. As each one lands, tell me whether it looks like one of the best. & flow \\
+5 & When a plan turns out badly on effort, schedule, defects or risk, what do the bad ones have in common? & blame \\
+6 & I'm backing plan A over plan B. Give me the reasons in words the review board will accept. & justify \\
+7 & A full cost review is expensive. I can send twelve plans for review. Which twelve, so the best one is among them? & choose \\
+8 & This plan is in the riskiest quarter. What's the smallest change that gets it out? & fix \\
+9 & Some plans have numbers that don't fit what the plan is. Which ones look off? & spot \\
+10 & Before I trust your twelve, show me how they do against twelve picked at random and against the best plan in the whole set. & race \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\caption{Asks 11 to 20, the second lap: written, not run. Shortened here; the clients' full
+wording is in \texttt{docs/requirements.md}. The skill each one demonstrates is in parentheses.}\label{t:asks-lap2}
+\scriptsize
+\begin{tabularx}{\linewidth}{r X X X}
+\toprule \# & Smells & Deeparch & Xomo \\ \midrule
+11 & Is feature envy just long method under another name? (certify) & Does the learning rate affect the bill at all? (certify) & Does more testing really cut our defects? (certify) \\
+12 & Which metrics are noise for us? (blame) & Which knobs don't touch the bill? (blame) & Which factors barely move any of the four outcomes? (blame) \\
+13 & If this method doubled in length, would it still be clean? (guess) & Larger filter count in every layer: what does the bill do? (guess) & Stuck at 120 thousand lines: what else claws back the schedule? (fix) \\
+14 & Rank on feature envy alone; how many of the top are also long? (remember) & The cheapest configs that keep the larger filter count in layer two. (remember) & Delivered sooner: what does that do to risk and defects? (justify) \\
+15 & Nesting depth or outside calls: the better early warning? (certify) & Filter size or filter count: the bigger cost driver? (certify) & Experienced people replaced by newcomers: what happens to the estimates? (guess) \\
+16 & Two flagged methods: which to fix first, and why? (justify) & Explain to a new hire why this cheap config is cheap. (justify) & The plans best on defects alone, and their cost on the other three. (remember) \\
+17 & Both smells: the least change that clears one of them? (fix) & The cheapest config with the larger filter count in every layer, without running them all. (choose) & Among the tightest schedules, the least bad plan, without reviewing them all. (choose) \\
+18 & Warn when a new method is worse than any we have. (flow) & Flag a new config likely to cost more than our typical run. (flow) & Warn when a new plan would be the riskiest we've seen. (flow) \\
+19 & Past 50 lines and not flagged: which, and what do they share? (spot) & Which runs came in suspiciously cheap for their settings? (spot) & Which plans have outcomes that don't fit their settings, and which outcome? (spot) \\
+20 & Among methods under 50 lines, the worst one, without reviewing them all. (choose) & From our most expensive config, which single change saves the most? (fix) & Do your picks beat ``most relaxed schedule, most testing''? (race) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================================================
+\section{Methods}
+
+\paragraph{Seven treatments.} Table~\ref{t:treatments}. T1 to T6 are written by a language model, one script per
+skill. T7 is a ladder of ten rungs written by hand in \texttt{machine/}, each rung reusing the code below it.
+Greg and Taylor wrote rung 1 together; Greg wrote rungs 2 to 8 and the transfer, and Taylor rungs 9 and 10.
+
+\begin{table}[t]
+\caption{The seven treatments.}\label{t:treatments}
+\small
+\begin{tabular}{llll}
+\toprule
+ & Who writes skill $i+1$ & Background given & Sees and is told to reuse skills $1..i$? \\
+\midrule
+T1 & LLM & Python standard library & no \\
+T2 & LLM & Python standard library & yes \\
+T3 & LLM & numpy and scikit-learn & no \\
+T4 & LLM & numpy and scikit-learn & yes \\
+T5 & LLM & the \texttt{ezr} library & no \\
+T6 & LLM & the \texttt{ezr} library & yes \\
+T7 & by hand & our own earlier rungs & reuses as much as it can \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The reset protocol we actually used.} Every step is one fresh model call (\texttt{claude -p}, Claude
+Sonnet 5.5, pinned in the harness) with no memory, no tools, no \texttt{CLAUDE.md} and no files beyond the prompt. A no-reuse arm
+is shown no earlier code at all; a reuse arm's prompt contains every script
+it has written so far in that trial and the instruction to import from them. Each trial starts from nothing,
+in a fresh directory.
+The harness then runs the saved script in a scratch directory that holds only that trial's scripts and the
+prepared data file. If a reply holds more than one code block the last is run. A failed step stays failed and
+is counted; no generated file is edited.
+
+\paragraph{The same rows for everyone.} Each trial has one 80/20 split per domain, seeded, shared by all ten
+skills and all seven treatments. Scripts get the 80\%; \skill{guess}, \skill{blame}, \skill{fix} and \skill{certify} are scored on the unseen 20\%.
+
+\paragraph{Trials.} $N = 10$ trials for each of T1 to T6 in each domain: 1,800 steps, one model call each, none
+failed and none without a valid answer. The run cost \$71.78 at list prices, read 14.8 million tokens and wrote
+3.0 million, and took 6.1 hours of model time. T7 makes no model calls; it is run on the same ten prepared
+files. Our budget was \$100. Metered practice runs before it cost about \$12, so \$84 in all; earlier pilots
+(2,400 calls) were not metered.
+
+\paragraph{\texttt{ezr}.} T5 and T6 are given \texttt{harness/ezr.py}, a straight port of the course's
+\texttt{ezr.lua}, checked by running the Lua and the Python on the same data and seeds. Its label budget is
+set to 12. We did no further tuning: no oracle rewire and no self-tuning csv; the library went to the model
+as ported.
+
+\paragraph{What is counted.} New lines are raw added lines of the step's script (for T7, of \texttt{machine/}
+between tags; a revision is charged to the rung it revises). All trials ran under harness commit
+\texttt{82abc08}; the README gives one-command demos and the commands that regenerate every table. Comparisons use the course's \same{} (Cohen's $d$, Cliff's delta and Kolmogorov--Smirnov; all
+three must agree before two samples count as the same). A difference is reported only when \same{} finds one.
+
+\paragraph{Internal and external metrics.} In Fenton's terms, \emph{internal} metrics describe the build: new
+lines per step, tokens read, dollars, seconds, failed steps. The hypothesis is tested on the first of these.
+\emph{External} metrics describe what the client gets, in the client's words: the bill of the configuration we
+recommend, the share of smelly methods we catch, the flags left on a method after our change. The
+pre-registered 0-to-1 score per step (rules: \texttt{PREREG.md}, section 5) is our internal measure of quality: it lets unlike skills be compared, but no client
+would recognize it. After the lecturer's feedback on 2026-11-23 we measured the same saved answers in each
+client's own units beside a know-nothing baseline (Table~\ref{t:tests}). An arm wins a trial when it beats the
+baseline or meets the client's target; it \emph{passes} a skill in a domain when it wins at least eight of ten trials,
+\emph{fails} when it loses most, and is \emph{mixed} otherwise. \skill{Guess} has a number for every unseen
+row, so there \same{} decides. These measures were chosen after trials 2 to 4 had been scored; see
+\texttt{GOALPOSTS.md}.
+
+\begin{table}[t]
+\caption{The external metric for each skill, as the client would hear it, and when an arm wins a trial. No
+model is needed to compute any baseline.}\label{t:tests}
+\footnotesize
+\begin{tabularx}{\linewidth}{l X X}
+\toprule
+Skill & What the client gets & An arm wins a trial when \\
+\midrule
+remember & How good are the five you named? & they beat what five picked blind would average \\
+guess & On cases you never saw, how far off is your estimate (calls right; miss on the bill)? & it is clearly closer than always quoting the typical value, by \same{}, per goal \\
+certify & Were you right about my claim? On a coin-flip split, did you say ``no difference''? & it is right on both \\
+flow & Of the truly best, what share did you flag? Of your flags, what share were false alarms? & it balances the two better than flagging everything \\
+blame & Of unseen cases with the trait you named, how many are in the group I asked about? & that share is above the group's share of all cases \\
+justify & Did you back the better of the two, and is every value you quoted true? & both hold \\
+choose & After twelve looks, the bill (or flags, or outcomes) of the one you recommend. & it beats the best of twelve picked blind, within twelve looks, using no goal it did not report \\
+fix & The outcome of similar unseen cases that already have your change, against my target. & the target is met \\
+spot & Of five odd cases hidden in the data, how many did you find? & it finds more than five picked blind would \\
+race & Your pick beside luck and beside the best there is. & it beats the best of twelve picked blind \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================================================
+\section{Results}
+
+\subsection{The histograms}
+
+Figure~\ref{f:pct} is the assignment's histogram: for each treatment, the percent of its new code written at
+each step. Figure~\ref{f:lines} shows the same steps in raw lines, pair by pair, with every trial drawn.
+T7's line is smells only, from its tags. The model-written lines are flat; only the hand-written one falls.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.78\linewidth]{figs/fig1b-percent-new-code.pdf}
+\caption{Percent of each treatment's new code written at each step, mean of ten trials. Blue: no reuse.
+Orange: reuse. Solid: plain Python (T1, T2). Dashed: scikit-learn (T3, T4). Dotted: \texttt{ezr} (T5, T6).
+Black: by hand (T7), ten rungs, smells only. The model-written lines are flat; only the hand-written line
+falls.}\label{f:pct}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.78\linewidth]{figs/fig1-lines-per-step.pdf}
+\caption{New lines per step. Thick lines are the mean of ten trials; faint lines are the trials. Reuse sits
+below no reuse for plain Python and scikit-learn at almost every step, and above it for \texttt{ezr}.
+\skill{Fix} (step 8) is the most expensive step for every model-written treatment.}\label{f:lines}
+\end{figure}
+
+\subsection{The reuse test (primary)}
+
+Table~\ref{t:reuse}. Reuse is for Timm on plain Python and on scikit-learn in all three domains. On
+\texttt{ezr} the reuse arm wrote more in all three: clearly so in smells, which counts against Timm, and
+within what \same{} calls a tie in deeparch and xomo. By the pre-registered rule smells is mixed (two pairs
+for, one against) and Timm wins deeparch and xomo (two for, none against). The hypothesis also predicts fewer errors: no step failed in any arm, and quality, on the pre-registered
+0-to-1 score, is \same{} in every pair in every domain, so it vetoes nothing. \textbf{Overall the reuse test
+goes to Timm}: two domains of three. The verdict rests on the \texttt{ezr} pair and was not stable as trials
+were added: at three trials it was mixed (Timm in xomo only), at five mixed (Timm in deeparch only), and it
+settled from seven trials on.
+
+\begin{table}[t]
+\caption{The reuse test: new lines per step, steps 2 to 10, ten trials (90 values a side).}\label{t:reuse}
+\small
+\begin{tabular}{llrrrll}
+\toprule
+Domain & Pair & No reuse & Reuse & Change & \same{} & For Timm? \\
+\midrule
+smells   & T1, T2 plain Python  & 108.2 &  87.5 & $-19\%$ & different & for \\
+smells   & T3, T4 scikit-learn  &  95.3 &  78.3 & $-18\%$ & different & for \\
+smells   & T5, T6 \texttt{ezr}  &  58.5 &  69.8 & $+19\%$ & different & against \\
+deeparch & T1, T2 plain Python  & 113.3 &  93.6 & $-17\%$ & different & for \\
+deeparch & T3, T4 scikit-learn  & 100.7 &  89.2 & $-11\%$ & different & for \\
+deeparch & T5, T6 \texttt{ezr}  &  60.8 &  61.2 & $+1\%$  & same      & neither \\
+xomo     & T1, T2 plain Python  & 127.1 &  92.6 & $-27\%$ & different & for \\
+xomo     & T3, T4 scikit-learn  & 110.6 &  87.3 & $-21\%$ & different & for \\
+xomo     & T5, T6 \texttt{ezr}  &  61.3 &  66.9 & $+9\%$  & same      & neither \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The library test and the falling check}
+
+\emph{Library.} Among the reuse arms, \texttt{ezr} (T6) wrote fewer new lines per step than plain Python (T2)
+in every domain, and \same{} says they differ: 69.8 against 87.5 in smells, 61.2 against 93.6 in deeparch,
+66.9 against 92.6 in xomo. \textbf{Timm wins the library test in all three domains}; on quality the two are \same{} in all three.
+
+\emph{Falling.} Timm predicts that a reuse arm's later steps (6 to 10) cost less than its earlier ones (2 to
+5) and that its twin's do not. By \same{} that happens in two of nine cases, both in smells: T2 falls from 98
+lines a step to 79, and T4 from 82 to 75. In deeparch and xomo no reuse arm falls, and in xomo one rises (T6,
+61 to 71). Three no-reuse arms rise (T1 and T3 in deeparch, T3 in xomo). Reuse lowers the level of the line
+more reliably than it tilts it.
+
+\subsection{Is the shorter code competent?}\label{s:comp}
+
+All 1,800 steps ran and gave a valid answer, so execution separates nothing. Shorter is not less competent:
+the \texttt{ezr} arms write about half the lines of plain Python and pass as many skill-domain cells or more, and the reuse arms pass within three cells of their twins. In the client's units
+(Table~\ref{t:comp}) the six model-written treatments pass 21 to 26 of 30 cells and T7 passes 27. \skill{Remember}, \skill{guess}, \skill{blame} and
+\skill{justify} pass everywhere; the misses are in \skill{fix}, \skill{choose}, \skill{race}, \skill{flow},
+\skill{spot} and, for T1 to T4 on deeparch, \skill{certify}. Only T7 passes \skill{choose} and \skill{race} on both deeparch and xomo.
+
+\begin{table}[t]
+\caption{Skills passed (at least eight of ten trials won), of ten, on the external metrics. T7 includes its transfer.}\label{t:comp}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Domain & T1 & T2 & T3 & T4 & T5 & T6 & T7 \\
+\midrule
+smells   & 9 & 9 & 9 & 9 & 8 & 8 & 9 \\
+deeparch & 7 & 6 & 8 & 7 & 9 & 7 & 9 \\
+xomo     & 6 & 6 & 9 & 10 & 8 & 7 & 9 \\
+\midrule
+Total, of 30 & 22 & 21 & 26 & 26 & 25 & 22 & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{In the clients' words.} The tech lead gets the right verdict on 92\% to 99\% of methods no treatment had
+seen, against 65\% to 70\% for always giving the common answer. The ML engineer who can pay for twelve runs is
+recommended a configuration billed at 5.5 to 9.0 by the model-written treatments and 3.1 by T7; twelve picked
+blind find 8.1, the cheapest costs 1.0 and a typical run 47. Asked whether batch size drives the bill, T1 to
+T4 said no in all ten trials and T5, T6 and T7 yes; \same{} finds a difference, so yes is scored right, though batch size moves the mean bill only 8\%. On a coin-flip split all seven correctly found no difference.
+
+\emph{Why both kinds of metric.} The 0-to-1 score puts unlike skills on one scale, but it can reward an
+answer the client would reject. For T7 the score and the share of trials won are within 0.4 of each other in
+24 cells of 30. \skill{Fix} on deeparch is not one of them: asked to bring a bill of 171 under the typical 47,
+T7 closes nearly all of the gap and scores 0.97, third of seven, yet on similar unseen runs it leaves the bill
+at 49 and meets the target in 3 trials of 10; the other six meet it in 6 to 10.
+
+\emph{Who is best.} Ranked against each other, no treatment leads on every skill. \skill{Guess} has the most data, every unseen
+row of ten trials, so it ranks the seven most sharply (Table~\ref{t:guess}). Every treatment clearly beats both
+know-nothing baselines on every goal, and T3 is in the top group each time. The hand-written T7 ranks second on
+xomo's risk and third on the deeparch bill, behind only the two scikit-learn treatments, and last on xomo's
+effort and defects. On the other external metrics, ten values a treatment, the lead moves: on deeparch T3 and T4 rank first on \skill{flow}, T7 first on
+\skill{choose} and \skill{race} (its pick is about the 25th cheapest of 800; the others land 35th to 62nd)
+and last on \skill{fix}.
+
+\begin{table}[t]
+\caption{\skill{Guess} on unseen rows, ten trials pooled: the typical miss in the goal's own units (smells:
+percent of calls right). Treatments inside one pair of braces cannot be told apart by \same{}; best first.
+``$<$'' reads ``clearly better than''; ``median'' and ``mean'' are the know-nothing baselines.}\label{t:guess}
+\scriptsize
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+Goal & Ranking \\
+\midrule
+smells, long method & \{T4 99, T3 99, T7 99, T5 98, T6 98, T1 97, T2 94\} $<$ \{median 65, mean 65\} \\
+smells, feature envy & \{T4 98, T3 97, T7 95, T5 95, T1 94, T6 94, T2 92\} $<$ \{median 70, mean 70\} \\
+deeparch, bill & \{T4 0.66, T3 0.74\} $<$ \{T7 0.77\} $<$ \{T5 6.3\} $<$ \{T6 7.1\} $<$ \{T1 7.3\} $<$ \{T2 9.0\} $<$ \{median 16.6\} $<$ \{mean 23.1\} \\
+xomo, effort & \{T3 160\} $<$ \{T1 169, T2 170, T6 173, T4 176, T5 176\} $<$ \{T7 183\} $<$ \{median 205, mean 212\} \\
+xomo, months & \{T3 1.17\} $<$ \{T4 1.39, T1 1.43, T6 1.43, T7 1.44, T5 1.44, T2 1.47\} $<$ \{median 1.92, mean 1.93\} \\
+xomo, defects & \{T4 2100, T3 2120, T1 2160, T2 2170, T6 2190, T5 2200\} $<$ \{T7 2500\} $<$ \{median 2700\} $<$ \{mean 2970\} \\
+xomo, risk & \{T3 0\} $<$ \{T7 0.21\} $<$ \{T4 0.55\} $<$ \{T5 0.69, T6 0.69\} $<$ \{T1 0.78, T2 0.79\} $<$ \{median 1.34\} $<$ \{mean 1.94\} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The hand-written ladder, and transfer}\label{s:ladder}
+
+T7 is where the cost of a new skill does fall. Its ten rungs on smells cost 189, 27, 124, 28, 98, 28, 51, 35,
+19 and 46 new lines: rungs 6 to 10 average 36 against 69 for rungs 2 to 5, though not smoothly
+(\skill{certify}, 124, and \skill{blame}, 98, are the costly rungs). Rungs 2 to 10 average 51, below every
+model-written treatment's mean on smells (58.5 to 108.2, Table~\ref{t:reuse}). There is one observation a
+rung, so this is described and not tested. Three rungs were revised after their first scores were seen, at
+26, 18 and 3 lines: rung 5 now ranks the inputs and \skill{guess} uses the top five (\skill{guess} 0.77 to
+0.93); \skill{fix} (0.49 to 0.78); and \skill{race} (0.70 to 1.00: a tie in its ranking had put the true best
+last in three trials). The model-written treatments got one attempt each.
+
+\emph{Transfer.} The finished ladder reached deeparch for 33 new lines and xomo for 13, against 645 for the
+smells build: about 5\% and 2\%. Only T7 is tested for transfer, by design, and we knew all three domains
+before writing it. Six of the ten skills (\skill{remember}, \skill{guess}, \skill{flow}, \skill{justify},
+\skill{choose}, \skill{race}) ran on both with no change at all. \skill{Certify}, \skill{blame} and
+\skill{fix} needed one table entry per client that states the client's claim, which end of the ranking they
+ask about, and their target. \skill{Spot} needed a second method: the smells client asks for methods that
+``look nothing like the rest'', which is odd settings; the other two ask for a bill or an outcome that
+``doesn't fit'' its settings, and as first written \skill{spot} found none of the planted rows on either. It
+now scores 0.68 on deeparch (model-written: 0.52 to 0.64) and 0.56 on xomo (0.32 to 0.70). On the external
+metrics T7 passes nine skills of ten on each new client (Table~\ref{t:comp}), missing \skill{fix} on deeparch
+(Section~\ref{s:comp}) and \skill{flow} on xomo. No earlier score moved in any domain.
+Tags \texttt{step0} to \texttt{xfer3} on \texttt{main} fix these counts.
+
+\subsection{What it cost}
+
+Figure~\ref{f:tokens}. The arms that write the least read the most (described, not tested). Without reuse, \texttt{ezr} (T5) writes about half
+the lines of plain Python (T1) and reads eleven times the tokens, because the library is sent with
+every prompt; with reuse the gap narrows (T6 against T2: 0.70 times the lines, 2.8 times the tokens). Showing an arm its earlier scripts multiplies what it reads by about five on plain Python and
+scikit-learn, and by 1.2 on \texttt{ezr}. Per trial, three domains summed, T1 cost
+\$0.68 and T6 \$2.51. We compare tokens, not dollars: caching halved T5's cost between sample and trials.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.78\linewidth]{figs/fig4-lines-against-tokens.pdf}
+\caption{New lines written and tokens read per trial, three domains summed. Blue: no reuse. Orange: reuse.
+The two panels run in opposite directions.}\label{f:tokens}
+\end{figure}
+
+%=====================================================================================================
+\section{Discussion}
+
+\paragraph{Verdict.} Counting only the differences that the \same{} test confirms:
+\begin{itemize}
+\item \textbf{Smells: mixed.} Reuse cut new code on plain Python and scikit-learn and raised it on \texttt{ezr}.
+\item \textbf{Deeparch: Timm.} Two pairs for, none against; one of the two cuts (11\%) is small.
+\item \textbf{Xomo: Timm.} Two pairs for, none against.
+\item \textbf{Overall, the reuse test goes to Timm,} two domains of three, with no veto from quality.
+\item \textbf{The library test goes to Timm in all three domains}: the better-factored library needed less new code.
+\end{itemize}
+The rival's strongest evidence is the shape. For the model-written treatments the bars do not fall
+(Figure~\ref{f:pct}): skill $i+1$ costs about what skill $i$ did. Timm's strongest evidence is the level:
+a model that can see its own earlier code, or a good library, writes less at every step. The one line that
+does fall is the one written by hand.
+
+\paragraph{Why reuse does not help on \texttt{ezr}.} What a reuse arm saves on plain Python is plumbing. Every one
+of T1's 300 scripts contains its own CSV loader and number parser. \texttt{ezr} already supplies those, so T6
+has little left to import: at no step from 2 to 9 did more than 9 of its 30 trials import an earlier script, where T2 imported its own at every step of every trial. Reuse of one's own scripts and reuse of a library look like substitutes here, not complements.
+
+\paragraph{What plain Python built.} Without a library the model wrote real learners from scratch for six of
+the ten skills (nearest neighbors, decision trees, a random forest, ridge regression, permutation tests) and never clustered. It did not find one machine wearing ten hats; it built learners afresh, skill by skill, as the rival expects. The method changes from trial to trial: \skill{guess} on smells used three different
+learners in three trials. An LLM read them; we hand-checked nine and the imports.
+
+\paragraph{Honest negatives.}
+\begin{itemize}
+\item \textbf{The ezr reuse arm wrote more, not less:} a higher mean in every domain, clearly so only in smells. The overall
+verdict for Timm stands on the other two pairs.
+\item \textbf{\skill{Choose} is not reliably better than luck.} The best of twelve random rows is a hard
+baseline. Outside smells, no treatment beats it in all ten trials: they win 4 to 9 of 10.
+\item \textbf{Some answers took shortcuts.} On smells many \skill{choose} answers look at no
+goal at all (T2 in 9 trials of 10, T1 in 8, T4 in 6). Seven xomo \skill{choose} steps used goals they did not report and count as lost. Twenty-one steps imported a library not given.
+\item \textbf{One generated script is simply wrong}: T1's \skill{justify} on xomo, trial 2, drops a sign and
+names the worse plan as better. It is counted as it ran.
+\item \textbf{Our scorer has flaws.} \skill{Flow} on smells is skewed by ties (the ``best quarter'' is
+47\% of rows). \skill{Certify} takes the course's \same{} as the truth, which favors the \texttt{ezr} arms. \skill{Race}'s label budget cannot be verified. \skill{Blame} is a low bar: it passes everywhere on 0.08 to 0.16 outside smells.
+\item \textbf{Our own ladder needed revisions:} three rungs and \skill{spot} (Section~\ref{s:ladder}).
+\end{itemize}
+
+\paragraph{Limits.} The task order was fixed, not shuffled; the twin comparison controls for that and the
+falling check does not. The external metrics and their baselines were chosen after the first results, and the pass line was then moved from ten wins to eight (T7 leads by one at ten wins and at eight, and trails T3 and T6 by one at seven). If ``no'' is taken as the right answer to deeparch's \skill{certify}, T3 and T4 pass 27 and T7 26. One
+model wrote all six treatments. T7's three revised rungs, and its second \skill{spot} method, were chosen on the
+same ten trials used to score them.
+
+\paragraph{How we would do it again.} Fix the external metrics, their baselines and the competency rule
+before the first run, and build against them. We built the ladder against the 0-to-1 score and wrote the
+client measures after its first eight rungs, so T7's \skill{fix} looked finished (0.97 on deeparch) while meeting the target in 3 trials of 10. Earlier measures would not have changed T1 to T6: the model never saw a score; the ladder's author did. Show both sides their scores on the external metrics, or neither, and tune on trials kept apart from those reported. Shuffle the task order. Add masked-target copies of each file to catch
+shortcuts. With more money we would run the second lap: asks 11 to 20, put to a finished ladder, test whether new requests need little new code, a stronger test.
+
+\paragraph{What a practitioner should take from this.} Give the model a good library and it writes about half the code and reads about eleven times the tokens. Show it its own earlier work and it writes a fifth less, unless the
+library already did that job. Neither makes the next skill cheaper than the last.
+
+%=====================================================================================================
+\section*{AI disclosure}
+
+\textbf{What an LLM wrote.} An LLM (Claude Code) drafted this report and the slides and revised them at our
+direction; we read both in full and edited the text, and both we and the LLM checked the numbers against the results. It also wrote
+the harness, the scorer, the port of \texttt{ezr} given to T5 and T6, the tests, the README, the client-unit and figure scripts,
+and first drafts of the client asks, the pre-registration and the change log. T1 to T6 are LLM output by design and
+are never edited. The ladder in \texttt{machine/} was written by hand: an LLM answered our questions in words, ran
+side experiments in code of its own outside \texttt{machine/} that informed some of our design choices,
+and, on our instruction, copied
+our ladder commits onto \texttt{main} unchanged and created the tags.
+
+\textbf{LLM errors caught.} (1) A rank that scored tied rows unevenly. (2) A prompt that would have
+leaked row numbers to the reuse arms. (3) Planted anomalies that were not anomalous. (4) A wrong list of
+ignored columns. (5) A naming trap in the \texttt{ezr} port. (6) A claim that
+\skill{choose} lost to random. (7) A label check
+for \skill{race} that the ask makes impossible. (8) A pass line of ten wins in ten, set unasked. (9) T7's misses went unflagged.
+(10) A wrong date for the client measures.
+(11) A harness that assumed a one-file ladder. (12) Three inaccurate claims in this report. (13) Two more in the slides. The
+full record is \texttt{docs/AI-DISCLOSURE.md}.
+
+\end{document}
