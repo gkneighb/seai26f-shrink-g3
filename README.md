@@ -17,9 +17,10 @@ The claim and the win conditions are in `PREREG.md`; the results are in
 | `data/` | The three working data files and the untouched originals |
 | `harness/` | The instrument: prompts, scoring, statistics, tables. See `harness/README.md` |
 | `machine/` | T7, the hand-written ladder: `main.py` and `lib.py` |
-| `tests/` | Behaviour tests of the ladder, 30 |
+| `tests/` | Behavior tests of the ladder, 30 |
 | `trials/` | Everything the model wrote: 180 trials, 1,800 scripts, with each prompt, reply and output |
 | `results/` | Generated tables and charts. Not edited by hand |
+| `report/` | The final report (`G3-report.pdf`, with its LaTeX source `paper.tex` and figures) and the final slides (`G3-slides.pdf`) |
 
 Tags `step0` to `step10` mark the ladder after each rung; `xfer2` and
 `xfer3` mark it after the transfer to deeparch and to xomo. T7's new lines
