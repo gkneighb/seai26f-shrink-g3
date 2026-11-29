@@ -32,7 +32,7 @@ the same vendor, through `claude -p`.
 | `trials/**` | the six LLM treatments T1–T6, through `claude -p`: 180 trials, 1,800 scripts | the experiment's subject matter; never edited by hand. Failed steps are kept and counted |
 | `results/**` | written by the harness (`t7.py`, `aggregate.py`, `semantic.py`), run by an LLM (Claude Code) on Greg's instruction | generated; not edited by hand. Regenerated on a fresh clone on 2026-11-27 with no difference beyond one value's fourteenth decimal place |
 | Commit messages and pull request texts outside the ladder; the tag messages | LLM (Claude Code) drafted most of them, and we read each before it was merged. Taylor wrote his own. The commit messages in the ladder sandbox were written by hand. For #75 to #83 the LLM also ran the push, merge and tag commands, each after Greg read the text and said go | repository housekeeping |
-| The report and the slides (not in this repository) | first drafts, the figure scripts, and the counts and costs quoted, by an LLM (Claude Code) from `results/` | edited by us. The LLM checked each number against `results/` on 2026-11-28 and found three errors, since corrected; we read both in full, and Taylor's review of 2026-11-28 found three more (error 12) |
+| The report and the slides (not in this repository) | first drafts, the figure scripts, and the counts and costs quoted, by an LLM (Claude Code) from `results/` | edited by us. The LLM checked each number against `results/` on 2026-11-28 and found three errors, since corrected; we read both in full, and Taylor's review of 2026-11-28 found three more (error 12). A slide-by-slide read the same day found two more in the slides (error 13) |
 | The reading of the generated scripts quoted in the report (what plain Python built, which scripts import their earlier ones) | an LLM (Claude Code) read the scripts without running them | we checked nine scripts and the import counts by hand |
 
 
@@ -125,3 +125,11 @@ it was caught. (The assignment: "zero caught errors reads as zero checking.")
     `docs/requirements.md` itself says batch size barely moves the bill;
     the report now says which answer the scorer takes as right and what the
     counts would be otherwise. All corrected the same day.
+13. 2026-11-28, the slides (LLM-drafted): two statements about certify on
+    deeparch. One slide's footer left certify out of its table as a
+    "near-tie"; it is the sharpest split in the table (T1 to T4 answer one
+    way in all ten trials, T5 to T7 the other). Another slide still said
+    T1 to T4 were "wrong", the wording corrected in the report under
+    error 12. Caught when Greg read the deck slide by slide and had an LLM
+    (Claude Code) check each slide against the data and the report. Both
+    corrected the same day.
