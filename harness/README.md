@@ -213,7 +213,7 @@ Where it comes from:
    demo runner and data-folder search are not ported.
 3. `ezr-lua/ezr-verbose.lua`: a long-hand rewrite of `ezr.lua` with
    descriptive names and a comment on every function, supplied by Taylor.
-   Same public names, same behaviour. The first `ezr.py` (2026-11-15) was a
+   Same public names, same behavior. The first `ezr.py` (2026-11-15) was a
    port of this file; the straight port replaced it before `step0`, so that
    T5 and T6 are given the class's own code and not a rewrite of it.
 
